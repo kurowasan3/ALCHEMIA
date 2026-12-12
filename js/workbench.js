@@ -11,7 +11,7 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.5.3';
+export const FILE_VERSION = '0.5.4';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -215,7 +215,13 @@ function renderCalc(host, S, ctx) {
       const ev = el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(ev, () => { vals[el.dataset.k] = el.value; onChange(el); });
     });
-    $$('#wbin .segment [data-opt]', host).forEach(b => b.addEventListener('click', () => { vals[b.dataset.key] = b.dataset.opt; ctx.play && ctx.play('tap'); drawInputs(); update(); }));
+    $$('#wbin .segment [data-opt]', host).forEach(b => b.addEventListener('click', () => {
+      const d = tool.inputs(vals).find(i => i.key === b.dataset.key);
+      const before = String(vals[b.dataset.key] ?? (d && d.value) ?? '');
+      // 量の種類などを切りかえたら、前の種類で入れた値は消す（g で入れた数を mL として使わない）
+      if (d && d.clears && before !== b.dataset.opt) for (const k of d.clears) { delete vals[k]; delete vals[k + '@u']; }
+      vals[b.dataset.key] = b.dataset.opt; ctx.play && ctx.play('tap'); drawInputs(); update();
+    }));
     $$('#wbin [data-sig]', host).forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.sig; state.settings.calcSig = k === 'auto' ? undefined : Number(k); ctx.save(); drawInputs(); update();
     }));
@@ -260,7 +266,7 @@ function inputHTML(i, vals, ctx, S) {
   const id = `wb-${i.key}`;
   const help = i.help ? `<span class="muted small">${esc(i.help)}</span>` : '';
   if (i.type === 'select') {
-    return `<div class="wb-field"><label>${esc(i.label)}</label><div class="segment small wrap">${i.options.map(([k, n]) => `<button data-key="${i.key}" data-opt="${attr(k)}" class="${String(vals[i.key]) === String(k) ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>`;
+    return `<div class="wb-field"><label>${esc(i.label)}</label><div class="segment small wrap">${i.options.map(([k, n]) => `<button data-key="${i.key}" data-opt="${attr(k)}" class="${String(vals[i.key] ?? i.value) === String(k) ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>`;
   }
   if (i.type === 'formula') {
     return `<div class="wb-field"><label for="${id}">${esc(i.label)}</label><input id="${id}" data-k="${i.key}" data-prev="formula" value="${attr(vals[i.key] ?? '')}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">

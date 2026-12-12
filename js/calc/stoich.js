@@ -9,7 +9,7 @@
 import { readQty, report, fail, fmt, fmtMid, qTeX, sigOfInputs, CONST, uTeX, convTeX, rng, strSig, unitLabel, cleanFloat, parseNum } from './core.js';
 import { molarMass, parseFormula, parseEquation, balanceCheck, balance, eqTeX, ceTeX } from './chem.js';
 
-export const FILE_VERSION = '0.5.3';
+export const FILE_VERSION = '0.5.4';
 
 // 標準状態で気体の物質（高校化学で出るもの）。これ以外で体積を求めたときは注意を出す
 export const GASES = new Set(['H2', 'O2', 'N2', 'Cl2', 'F2', 'CO2', 'CO', 'NH3', 'CH4', 'C2H6', 'C3H8', 'C4H10', 'C2H4', 'C3H6', 'C2H2', 'HCl', 'HF', 'H2S', 'SO2', 'NO', 'NO2', 'N2O', 'He', 'Ne', 'Ar', 'Kr', 'O3', 'HCHO', 'CH3Cl']);
@@ -83,19 +83,28 @@ const mole = {
   defaults: { formula: 'CO2', kind: 'mass', q: '8.8', 'q@u': 'g' },
   inputs: (v) => [
     { key: 'formula', type: 'formula', label: '物質（化学式）', help: '例：H2O、CO2、CuSO4·5H2O、Ca(OH)2' },
-    { key: 'kind', type: 'select', label: 'わかっている量', options: Object.entries(KIND_NAME).map(([k, n]) => [k, n]) },
-    { key: 'q', type: 'qty', label: KIND_NAME[v.kind] || '量', units: KIND_UNITS[v.kind] || ['g'] },
+    { key: 'kind', type: 'select', label: 'わかっている量', options: [...Object.entries(KIND_NAME), ['soln', '水溶液（モル濃度×体積）']], clears: ['q', 'c'] },
+    ...(v.kind === 'soln'
+      ? [{ key: 'c', type: 'qty', label: 'モル濃度', units: ['mol/L', 'mmol/L'] }, { key: 'q', type: 'qty', label: '水溶液の体積', units: ['mL', 'L'] }]
+      : [{ key: 'q', type: 'qty', label: KIND_NAME[v.kind] || '量', units: KIND_UNITS[v.kind] || ['g'] }]),
   ],
   compute(v, ctx) {
     const M = molar(v.formula, ctx); if (M.error) return fail(M.error);
-    const kind = v.kind in KIND_UNITS ? v.kind : 'mass';
-    const g = q(v, 'q', { label: KIND_NAME[kind], dims: [kind], unit: KIND_UNITS[kind][0] }); if (g.error) return fail(g.error);
-    const sig = sigFor(ctx, [g]);
+    const soln = v.kind === 'soln';   // v0.5.4（G1）：水溶液は n = cV
+    const kind = soln ? 'amount' : v.kind in KIND_UNITS ? v.kind : 'mass';
+    let g, Cs = null, Vs = null;
+    if (soln) {
+      Cs = q(v, 'c', { label: 'モル濃度', dim: 'conc', unit: 'mol/L' }); if (Cs.error) return fail(Cs.error);
+      Vs = q(v, 'q', { label: '水溶液の体積', dim: 'volume', unit: 'mL' }); if (Vs.error) return fail(Vs.error);
+      g = { dim: 'amount', value: Cs.value * Vs.value, sig: Math.min(Cs.sig, Vs.sig), raw: Cs.value * Vs.value, unit: 'mol' };
+    } else { g = q(v, 'q', { label: KIND_NAME[kind], dims: [kind], unit: KIND_UNITS[kind][0] }); if (g.error) return fail(g.error); }
+    const sig = sigFor(ctx, soln ? [Cs, Vs] : [g]);
     const steps = [];
     const f = v.formula.trim();
     steps.push({ tex: `M=${mTeX(M)}\\ \\mathrm{g/mol}`, note: '化学式の原子量の和がモル質量（g/mol）。1 mol あたりの質量', ask: { key: 'M', label: 'モル質量', value: M.M, unit: 'g/mol' } });
-    convStep(steps, g, BASE_OF[kind]);
-    const c = toMol(g, M.M, f);
+    if (soln) { convStep(steps, Vs, 'L'); convStep(steps, Cs, 'mol/L'); }
+    else convStep(steps, g, BASE_OF[kind]);
+    const c = soln ? { n: g.value, tex: `n=cV=${fmtMid(Cs.value, sig)}\\,\\mathrm{mol/L}\\times${fmtMid(Vs.value, sig)}\\,\\mathrm L` } : toMol(g, M.M, f);
     const n = c.n;
     if (c.tex) steps.push({ tex: `${c.tex}=${fmtMid(n, sig)}\\ \\mathrm{mol}`, note: '物質量は、どの量からもまずここを通る', ask: { key: 'n', label: '物質量', value: n, unit: 'mol' } });
     const m = n * M.M, N = n * CONST.NA.v, V = n * CONST.Vm.v;
@@ -104,10 +113,10 @@ const mole = {
     if (kind !== 'volume') steps.push({ tex: `V=n\\times22.4=${fmtMid(n, sig)}\\times22.4=${fmtMid(V, sig)}\\ \\mathrm L`, note: isGas(f) ? '標準状態（0 ℃，1.013×10⁵ Pa）の気体' : '気体だとしたときの値（下の注意）', ask: isGas(f) ? { key: 'V', label: '標準状態での体積', value: V, unit: 'L' } : null });
     // 原子の数（化学式 1 個に含まれる原子の数 × 分子の数）
     const atoms = Object.entries(M.formula.atoms);
-    const warnings = [ambiguousNote([g], ctx), approxNote(M)].filter(Boolean);
-    if (kind === 'volume' && c.gasOnly) warnings.push(`${f} は標準状態（0 ℃）で気体ではないので、22.4 L/mol は使えません（液体・固体の体積は密度から求めます）。ここでは仮に気体として計算しています。`);
+    const warnings = [ambiguousNote(soln ? [Cs, Vs] : [g], ctx), approxNote(M)].filter(Boolean);
+    if (kind === 'volume' && c.gasOnly) warnings.push(`${f} は標準状態（0 ℃）で気体ではないので、22.4 L/mol は使えません（液体・固体の体積は密度から求めます）。ここでは仮に気体として計算しています。水溶液の体積なら、「わかっている量」で「水溶液（モル濃度×体積）」を選んでください。`);
     return report({
-      given: [{ label: `${KIND_NAME[kind]}`, tex: `${ceTeX(f)}\\ ${qTeX(g.raw, g.sig, g.unit)}` }],
+      given: [soln ? { label: '水溶液', tex: `${ceTeX(f)}\\ ${qTeX(Cs.raw, Cs.sig, Cs.unit)}\\times${qTeX(Vs.raw, Vs.sig, Vs.unit)}` } : { label: `${KIND_NAME[kind]}`, tex: `${ceTeX(f)}\\ ${qTeX(g.raw, g.sig, g.unit)}` }],
       target: `${ceTeX(f)} の物質量と、それを通して質量・粒子の数・気体の体積`,
       laws: [
         { name: '物質量の定義', tex: 'n=\\dfrac{m}{M}=\\dfrac{N}{N_{\\mathrm A}}', law: 'mole-def' },
@@ -161,10 +170,52 @@ const mole = {
 // =====================================================================================
 // stoich：化学反応式と量的関係
 // =====================================================================================
-const AMT_UNITS = ['g', 'mol', 'L', 'mL', 'mg', 'mmol'];
-function speciesInputs(eq) {
+// v0.5.4（G1）：物質ごとの「量の種類」。種類が単位の候補を決める（気体の体積と水溶液の体積は別の欄）
+export const SP_KIND = { mass: '質量', amount: '物質量', gas: '気体の体積（標準状態）', soln: '水溶液（モル濃度×体積）' };
+const SP_UNITS = { mass: ['g', 'mg', 'kg'], amount: ['mol', 'mmol'], gas: ['L', 'mL'], soln: ['mL', 'L'] };
+const CONC_UNITS = ['mol/L', 'mmol/L'];
+// 水溶液としてもよく出る気体（体積を気体として計算したときに、水溶液の可能性を知らせる）
+const AQ_GASES = new Set(['HCl', 'NH3', 'HBr', 'HI', 'H2S']);
+// 種類：a{i}k があればそれ。なければ単位から推定（v0.5.3 までの保存データ・入力との互換）
+export function speciesKind(v, i) {
+  const k = v[`a${i}k`];
+  if (k in SP_KIND) return k;
+  const u = v[`a${i}@u`];
+  if (u === 'L' || u === 'mL') return 'gas';
+  if (u === 'mol' || u === 'mmol') return 'amount';
+  return 'mass';
+}
+function speciesInputs(eq, v = {}) {
   return [...eq.left.map((x, i) => ({ x, i, side: 'L' })), ...eq.right.map((x, i) => ({ x, i: eq.left.length + i, side: 'R' }))]
-    .map(({ x, i, side }) => ({ key: `a${i}`, type: 'qty', label: `${side === 'L' ? '反応物' : '生成物'} ${x.formula}`, ce: x.formula, units: AMT_UNITS, optional: true, help: side === 'L' ? '反応前の量（わかるものだけ）' : (eq.left.length ? '生じた量（実際に得た量を入れると収率を計算）' : '') }));
+    .flatMap(({ x, i, side }) => {
+      const k = speciesKind(v, i);
+      const who = `${side === 'L' ? '反応物' : '生成物'} ${x.formula}`;
+      const help = side === 'L' ? '反応前の量（わかるものだけ）' : (eq.left.length ? '生じた量（実際に得た量を入れると収率を計算）' : '');
+      const sel = { key: `a${i}k`, type: 'select', label: `${who}：量の種類`, options: Object.entries(SP_KIND), value: k, clears: [`a${i}`, `a${i}c`] };
+      if (k === 'soln') return [sel,
+        { key: `a${i}c`, type: 'qty', label: `${who} のモル濃度`, ce: x.formula, units: CONC_UNITS, optional: true, help: '水溶液のモル濃度（体積とあわせて n = cV）' },
+        { key: `a${i}`, type: 'qty', label: `${who} の水溶液の体積`, ce: x.formula, units: SP_UNITS.soln, optional: true, help }];
+      return [sel, { key: `a${i}`, type: 'qty', label: who, ce: x.formula, units: SP_UNITS[k], optional: true, help }];
+    });
+}
+// 物質 i の量を読む。{ g }（g は dim・value（mol に直す前の値）・sig・raw…）か { error }。空欄なら null
+function readSpecies(v, i, x) {
+  const k = speciesKind(v, i);
+  if (k === 'soln') {
+    const hasV = !blank(v, `a${i}`), hasC = !blank(v, `a${i}c`);
+    if (!hasV && !hasC) return null;
+    if (!hasV || !hasC) return { error: `${x.formula}：水溶液の量は、モル濃度と体積の両方を入れてください（濃度か体積を求める計算はまだありません）` };
+    const C = q(v, `a${i}c`, { label: `${x.formula} のモル濃度`, dim: 'conc', unit: 'mol/L' }); if (C.error) return C;
+    const V = q(v, `a${i}`, { label: `${x.formula} の水溶液の体積`, dim: 'volume', unit: 'mL' }); if (V.error) return V;
+    if (!CONC_UNITS.includes(C.unit) || !SP_UNITS.soln.includes(V.unit)) return { error: `${x.formula}：水溶液の濃度と体積の単位を確かめてください` };
+    const n = C.value * V.value;
+    return { g: { dim: 'soln', value: n, sig: Math.min(C.sig, V.sig), raw: null, unit: 'mol', C, V, ambiguous: C.ambiguous || V.ambiguous, parts: [C, V] } };
+  }
+  if (blank(v, `a${i}`)) return null;
+  const u = v[`a${i}@u`] || SP_UNITS[k][0];
+  if (!SP_UNITS[k].includes(u)) return { error: `${x.formula}：単位 ${unitLabel(u)} は「${SP_KIND[k]}」の単位ではありません` };
+  const g = q(v, `a${i}`, { label: x.formula, dim: k === 'gas' ? 'volume' : k, unit: u, allowZero: x.side === 'L' });
+  return g.error ? g : { g };
 }
 // 反応式の欄の共通処理：読めない・つり合わないときはエラー（係数の候補つき）
 export function readEquation(text) {
@@ -194,7 +245,7 @@ const stoich = {
     const r = readEquation(v.eq || '');
     const base = [{ key: 'eq', type: 'equation', label: '化学反応式', help: '例：2H2 + O2 -> 2H2O（係数がわからなければ係数なしで書く。つり合う係数の候補を出します）' }];
     if (r.error) return base;
-    return [...base, ...speciesInputs(r.eq), { key: 'yield', type: 'qty', label: '収率（わかっていれば）', units: ['%'], optional: true, help: '空欄なら 100 %（反応が完全に進む）' }];
+    return [...base, ...speciesInputs(r.eq, v), { key: 'yield', type: 'qty', label: '収率（わかっていれば）', units: ['%'], optional: true, help: '空欄なら 100 %（反応が完全に進む）' }];
   },
   compute(v, ctx) {
     const R0 = readEquation(v.eq || '');
@@ -208,9 +259,9 @@ const stoich = {
     }
     const given = [], errors = [];
     sp.forEach((x, i) => {
-      if (blank(v, `a${i}`)) return;
-      const g = q(v, `a${i}`, { label: x.formula, dims: ['mass', 'amount', 'volume'], unit: 'g', allowZero: x.side === 'L' });
-      if (g.error) errors.push(g.error); else given[i] = g;
+      const r = readSpecies(v, i, x);
+      if (!r) return;
+      if (r.error) errors.push(r.error); else given[i] = r.g;
     });
     let Y = null;
     if (!blank(v, 'yield')) {
@@ -220,18 +271,30 @@ const stoich = {
     if (errors.length) return fail(errors);
     const gl = given.map((g, i) => (g ? i : -1)).filter(i => i >= 0);
     if (!gl.length) return fail('少なくとも1つの物質の量を入れてください');
-    const sig = sigFor(ctx, [...given.filter(Boolean), Y]);
+    const sigIn = given.filter(Boolean).flatMap(g => g.parts || [g]);   // 水溶液は濃度と体積の両方の桁数
+    const sig = sigFor(ctx, [...sigIn, Y]);
     const steps = [];
-    const warnings = [ambiguousNote([...given.filter(Boolean), Y], ctx), ...Ms.map(approxNote)].filter(Boolean);
+    const warnings = [ambiguousNote([...sigIn, Y], ctx), ...Ms.map(approxNote)].filter(Boolean);
     // 1. わかっている量を物質量に
     const n0 = [];
     for (const i of gl) {
       const g = given[i], x = sp[i];
+      if (g.dim === 'soln') {   // G1：水溶液は n = cV
+        convStep(steps, g.V, 'L'); convStep(steps, g.C, 'mol/L');
+        n0[i] = g.value;
+        steps.push({ tex: `\\ce{${x.formula}}:\\ n=cV=${fmtMid(g.C.value, sig)}\\,\\mathrm{mol/L}\\times${fmtMid(g.V.value, sig)}\\,\\mathrm L=${fmtMid(g.value, sig)}\\ \\mathrm{mol}`, note: '水溶液の溶質の物質量は、モル濃度 × 溶液の体積（L）。体積は L に直してからかける', law: 'molarity',
+          ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: g.value, unit: 'mol', alts: [{ value: g.C.value * g.V.value * 1000, why: '体積を mL のままかけた（L に直していない）' }, { value: g.value / 22.4, why: '溶液の体積を気体の体積として 22.4 L/mol で割った' }] } });
+        continue;
+      }
       convStep(steps, g, BASE_OF[g.dim]);
       const c = toMol(g, Ms[i].M, x.formula);
       n0[i] = c.n;
       if (g.dim === 'mass') steps.push({ tex: `\\ce{${x.formula}}:\\ M=${cleanFloat(Ms[i].M)}\\,\\mathrm{g/mol},\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, note: '質量・体積は、まず物質量に直す（係数の比は物質量の比）', ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol', alts: [{ value: g.value, why: '質量（g）をそのまま物質量として使った（モル質量で割っていない）' }, { value: g.value * Ms[i].M, why: 'モル質量で割るところをかけた' }] } });
-      else if (g.dim === 'volume') { steps.push({ tex: `\\ce{${x.formula}}:\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol' } }); if (c.gasOnly) warnings.push(`${x.formula} は標準状態で気体ではないので、体積から物質量は求められません（仮に気体として計算）。`); }
+      else if (g.dim === 'volume') {
+        steps.push({ tex: `\\ce{${x.formula}}:\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol' } });
+        if (c.gasOnly) warnings.push(`${x.formula} は標準状態で気体ではないので、体積から物質量は求められません（仮に気体として計算）。水溶液の体積なら、量の種類で「水溶液（モル濃度×体積）」を選んでください。`);
+        else if (AQ_GASES.has(x.formula)) warnings.push(`${x.formula} の体積を、標準状態の気体の体積として 22.4 L/mol で計算しました。${x.formula === 'HCl' ? '塩酸' : x.formula === 'NH3' ? 'アンモニア水' : '水溶液'}の体積なら、量の種類で「水溶液（モル濃度×体積）」を選んでください。`);
+      }
     }
     const reactGiven = gl.filter(i => sp[i].side === 'L');
     const prodGiven = gl.filter(i => sp[i].side === 'R');
@@ -294,6 +357,16 @@ const stoich = {
         result.push({ label: `${r.formula}（必要）`, tex: `${qTeX(r.before, sig, 'mol')} = ${qTeX(r.before * r.M, sig, 'g')}`, value: r.before * r.M, unit: 'g', sig });
       }
     });
+    // v0.5.4（G2）：反応物ごとに、はじめの量・反応する量・残る量を分けて示す（量を与えていない反応物も、反応する量は出す）
+    if (mode === 'forward') rows.forEach((r, i) => {
+      if (r.side !== 'L') return;
+      const known = r.before != null;
+      steps.push({ tex: `\\ce{${r.formula}}:\\ \\text{反応する量}=${nu[i]}\\times${fmtMid(xi, sig)}=${fmtMid(r.change, sig)}\\ \\mathrm{mol}${known ? `,\\quad ${fmtMid(r.before, sig)}-${fmtMid(r.change, sig)}=${fmtMid(r.after, sig)}\\ \\mathrm{mol}\\ \\text{残る}` : ''}`,
+        note: known ? 'はじめの量 − 反応する量 = 残る量' : `${r.formula} は量を入れていないので、十分にあるとして反応する量だけを求める`,
+        ask: { key: `c${i}`, label: `反応する ${r.formula} の物質量`, value: r.change, unit: 'mol', alts: [{ value: r.change / nu[i] / nu[i], why: '係数でかけるところを割った' }] } });
+      result.push({ label: `${r.formula}（反応する）`, value: r.change, unit: 'mol', sig,
+        tex: known ? `はじめ ${qTeX(r.before, sig, 'mol')} − 反応 ${qTeX(r.change, sig, 'mol')} = 残り ${qTeX(r.after, sig, 'mol')}` : `${qTeX(r.change, sig, 'mol')} = ${qTeX(r.change * r.M, sig, 'g')}（十分にあるとして）` });
+    });
     if (limiting != null) result.unshift({ label: '限定反応物', tex: `\\ce{${sp[limiting].formula}}`, value: null });
     // 実際に得た生成物の量から収率
     if (actual != null) {
@@ -311,11 +384,12 @@ const stoich = {
       eq.reversible ? '可逆反応は完全には進まない。ここでは完全に進んだとしたときの量（化学平衡のツールで、どこまで進むかを扱う予定）。' : null,
     ].filter(Boolean);
     return report({
-      given: [{ label: '反応式', tex: eqTeX(eq) }, ...gl.map(i => ({ label: sp[i].side === 'L' ? '反応物' : '生成物', tex: `\\ce{${sp[i].formula}}\\ ${qTeX(given[i].raw, given[i].sig, given[i].unit)}` })), ...(Y ? [{ label: '収率', tex: `${fmt(Y.raw, Y.sig)}\\,\\%` }] : [])],
+      given: [{ label: '反応式', tex: eqTeX(eq) }, ...gl.map(i => ({ label: sp[i].side === 'L' ? '反応物' : '生成物', tex: `\\ce{${sp[i].formula}}\\ ${given[i].dim === 'soln' ? `${qTeX(given[i].C.raw, given[i].C.sig, given[i].C.unit)}\\times${qTeX(given[i].V.raw, given[i].V.sig, given[i].V.unit)}` : qTeX(given[i].raw, given[i].sig, given[i].unit)}` })), ...(Y ? [{ label: '収率', tex: `${fmt(Y.raw, Y.sig)}\\,\\%` }] : [])],
       target: mode === 'forward' ? `反応後に${limiting != null ? '残る物質・' : ''}生じる物質の量${actual != null ? 'と収率' : ''}` : '生成物を得るのに必要な反応物の量',
       laws: [
         { name: '化学反応式の量的関係', tex: 'n_{\\mathrm A}:n_{\\mathrm B}=a:b\\quad(a\\mathrm A+b\\mathrm B\\to\\cdots)', law: 'mass-conservation' },
         { name: '物質量の定義', tex: 'n=\\dfrac{m}{M}', law: 'mole-def' },
+        ...(gl.some(i => given[i].dim === 'soln') ? [{ name: 'モル濃度', tex: 'n=cV', law: 'molarity' }] : []),
         ...(gl.some(i => given[i].dim === 'volume') || rows.some(r => r.side === 'R' && isGas(r.formula)) ? [{ name: '標準状態の気体のモル体積', tex: '22.4\\,\\mathrm{L/mol}', law: 'molar-volume' }] : []),
       ],
       why: '反応式は「粒子が何個ずつ組みかわるか」を表す。係数 2 : 1 : 2 は、粒子の数の比、つまり物質量の比。原子は生じも消えもしない（質量保存の法則）ので、反応物の質量の合計と生成物の質量の合計は等しくなる。',
@@ -674,6 +748,10 @@ const prep = {
 // =====================================================================================
 // dilute：希釈・混合
 // =====================================================================================
+// v0.5.4（H2）：希釈・混合のツールは溶質の濃度だけを計算し、水の電離を含まない。
+// 濃度が 1.0×10⁻⁶ mol/L 以下では、酸・塩基の水溶液の [H⁺]・[OH⁻] は水の電離（1.0×10⁻⁷ mol/L）を無視できない（1 % 以上ずれる）
+export const LOW_CONC = 1.0e-6;
+export const lowConcNote = (c) => (Number.isFinite(c) && c <= LOW_CONC ? `濃度が $${fmt(c, 2)}$ mol/L と、水の電離で生じる H⁺・OH⁻（25 ℃ で 1.0×10⁻⁷ mol/L）に近いか下回ります。溶質の濃度としてはこの値でよいが、酸・塩基の水溶液では [H⁺] や pH をこの濃度から求めてはいけません（水の電離を無視できない。酸をいくら薄めても pH は 7 をこえない）。` : null);
 const DMODE = { dilute: '希釈（水で薄める）', mix: '混合（同じ溶質の 2 つの溶液）', mixpct: '混合（質量パーセント濃度）' };
 const dilute = {
   id: 'dilute', theme: 'dilute', name: '希釈・混合',
@@ -740,7 +818,7 @@ const dilute = {
         steps, units: '$\\mathrm{mol/L}\\times\\mathrm L=\\mathrm{mol}$。体積は L にそろえる。',
         result: [{ label: '混合後の濃度', tex: qTeX(c, sig, 'mol/L'), value: c, unit: 'mol/L', sig }],
         notes: ['溶質どうし・溶質と相手が反応するとき（酸と塩基など）は、このツールではなく反応の量的関係で考える。'],
-        warnings: ['体積は正確には足し算にならない（水とエタノールを混ぜると体積は減る）。薄い水溶液どうしでは、高校化学では足し算で近似するのがふつう。', ambiguousNote([C1, V1, C2, V2], ctx)].filter(Boolean),
+        warnings: ['体積は正確には足し算にならない（水とエタノールを混ぜると体積は減る）。薄い水溶液どうしでは、高校化学では足し算で近似するのがふつう。', ambiguousNote([C1, V1, C2, V2], ctx), lowConcNote(c)].filter(Boolean),
         chart: { type: 'line', x: { label: '溶液 2 の体積', unit: 'mL', min: 0 }, y: { label: '混合後の濃度', unit: 'mol/L', min: 0 },
           series: [{ name: '溶液 2 を加える量を変えたとき', pts: Array.from({ length: 21 }, (_, k) => { const w = V2.value * 2 * k / 20; return [w * 1000, (n1 + C2.value * w) / (V1.value + w)]; }) }],
           hlines: [{ y: C1.value, label: '溶液 1' }, { y: C2.value, label: '溶液 2' }], marks: [{ x: V2.value * 1000, y: c }] },
@@ -782,7 +860,7 @@ const dilute = {
         `実験では、もとの溶液をホールピペットで ${fmt(V1.value * 1000, 3)} mL とり、${fmt(v2 * 1000, 3)} mL のメスフラスコに入れて標線まで水を加える。`,
         `加える水はおよそ ${fmt((v2 - V1.value) * 1000, 2)} mL だが、体積は正確には足し算にならないので「水を何 mL 加える」ではなく「全体を何 mL にする」で考える。`,
       ],
-      warnings: [ambiguousNote([C1, V1, V2, C2], ctx)].filter(Boolean),
+      warnings: [ambiguousNote([C1, V1, V2, C2], ctx), lowConcNote(c2)].filter(Boolean),
       chart: { type: 'line', x: { label: '薄めた後の全体積', unit: 'mL', min: 0 }, y: { label: 'モル濃度', unit: 'mol/L', min: 0 },
         series: [{ name: `溶質 ${Number(n1.toPrecision(3))} mol を含む溶液（c = n / V）`, pts: Array.from({ length: 40 }, (_, k) => { const vv = V1.value * (1 + k * (Math.max(3, 1.5 * factor) - 1) / 39); return [vv * 1000, n1 / vv]; }) }],
         marks: [{ x: V1.value * 1000, y: C1.value, label: '希釈前' }, { x: v2 * 1000, y: c2, label: '希釈後' }],

@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.3'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.4'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -449,6 +449,14 @@ try {
     ok((await W.inputValue('#wb-eq')) === '2H2 + O2 -> 2H2O' && await W.locator('.wb-final').count() === 1, '係数を自動で求めて計算できる');
     await W.selectOption('[data-preset="eq"]', { index: 1 }); await W.waitForTimeout(800);
     ok((await W.inputValue('#wb-eq')).includes('->'), '図鑑の反応式から選べる');
+    // v0.5.4（G1・G2）：量の種類を選ぶ。水溶液は濃度 × 体積、反応する量を結果に出す
+    await W.fill('#wb-eq', 'H2SO4 + 2NaOH -> Na2SO4 + 2H2O'); await W.waitForTimeout(600);
+    ok(await W.locator('[data-key="a0k"][data-opt="mass"].on').count() === 1 && await W.locator('#wb-a0c').count() === 0, '量の種類：初めは質量（濃度の欄はない）');
+    await W.fill('#wb-a0', '9.8'); await W.click('[data-key="a0k"][data-opt="soln"]'); await W.waitForTimeout(500);
+    ok(await W.locator('#wb-a0c').count() === 1 && (await W.inputValue('#wb-a0')) === '', '水溶液を選ぶと濃度の欄が出て、質量で入れた値は消える');
+    await W.fill('#wb-a0c', '0.10'); await W.fill('#wb-a0', '10.0'); await W.waitForTimeout(800);
+    const g12 = await W.locator('.wb-final').innerText();
+    ok(g12.includes('NaOH（反応する）') && (/2\.0\s*×\s*10/.test(g12.replace(/\n/g, ' ')) || g12.includes('0.0020')), `水溶液 0.10 mol/L × 10.0 mL から、反応する NaOH 2.0 mmol（${g12.slice(0, 80).replace(/\n/g, ' ')}）`);
     await W.goto(U + '#calc=mole'); await W.waitForTimeout(1500);
     await W.fill('#wb-formula', 'O2'); await W.click('[data-key="kind"][data-opt="volume"]'); await W.waitForTimeout(400);
     await W.fill('#wb-q', '560'); await W.selectOption('[data-k="q@u"]', 'mL'); await W.waitForTimeout(800);

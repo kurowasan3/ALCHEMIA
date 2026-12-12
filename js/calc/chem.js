@@ -2,7 +2,7 @@
 //   化学式を読む（括弧・水和物・イオンの電荷）、モル質量（内訳つき）、反応式を読む・つり合いを確かめる・係数を求める
 // 原子量は図鑑の元素データ（data/zukan.json の elements。exam が高校化学で使う値）を渡して使う。
 // Python 側の tools/chemlib.py（データの検査）と同じ読み方をする。両者の一致は tests/calc.test.mjs で確かめる。
-export const FILE_VERSION = '0.5.3';
+export const FILE_VERSION = '0.5.4';
 
 // 原子量の表：{ 記号: { m: 計算に使う値, exam: 高校の慣例の値があるか, ja } }
 export function massTable(elements) {

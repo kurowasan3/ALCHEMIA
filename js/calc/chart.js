@@ -1,7 +1,7 @@
 // 計算ワークベンチのグラフ（SVG の文字列を作るだけ。軸・目盛り・単位・凡例を必ず付ける）
 //   lineChart：条件を変えたときの量の変化（線）と、今の条件の点
 //   barTable：反応前・変化量・反応後の物質量（物質ごとの棒）
-export const FILE_VERSION = '0.5.3';
+export const FILE_VERSION = '0.5.4';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

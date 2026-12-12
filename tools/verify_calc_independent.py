@@ -336,6 +336,41 @@ for t, u, dim, v, sig in QTY:
     cases.append({'family': 'qty', 'text': t, 'unit': u, 'dim': dim, 'expect': v, 'sig': sig,
                   'why': f'{t} {u} → 基準の単位で {v}' + (f'（有効数字 {sig} 桁）' if sig else '')})
 
+# ---------------------------------------------------------------- 10. 水溶液の物質量（G1）と反応する量・残る量（G2）（v0.5.4）
+# 既存の 337 件を変えないよう、別の乱数列を使う
+rng2 = random.Random(20261213)
+CU = {'mol/L': 1.0, 'mmol/L': 1e-3}
+VU = {'mL': 1e-3, 'L': 1.0}
+# 中和の反応式と係数（JS の反応式の読み取りとは別に、ここで係数を書く）
+NEUT = [('HCl + NaOH -> NaCl + H2O', [1, 1]), ('H2SO4 + 2NaOH -> Na2SO4 + 2H2O', [1, 2]), ('2HCl + Ca(OH)2 -> CaCl2 + 2H2O', [2, 1]),
+        ('CH3COOH + NaOH -> CH3COONa + H2O', [1, 1]), ('H2SO4 + 2NH3 -> (NH4)2SO4', [1, 2]), ('(COOH)2 + 2NaOH -> (COONa)2 + 2H2O', [1, 2]),
+        ('H3PO4 + 3NaOH -> Na3PO4 + 3H2O', [1, 3]), ('Na2CO3 + 2HCl -> 2NaCl + H2O + CO2', [1, 2])]
+for k in range(24):
+    eq, nu = NEUT[k % len(NEUT)]
+    cu, vu = rng2.choice(list(CU)), rng2.choice(list(VU))
+    c = rng2.choice([0.0500, 0.100, 0.125, 0.200, 0.500, 1.00]) / CU[cu]
+    ml = rng2.choice([10.0, 12.5, 20.0, 25.0, 50.0])
+    vol = ml if vu == 'mL' else ml / 1000   # 同じ量を mL か L で入れる
+    cs, vs = num(c, 3), num(vol, 3)
+    n = val(cs) * CU[cu] * val(vs) * VU[vu]
+    vals = {'eq': eq, 'a0k': 'soln', 'a0c': cs, 'a0c@u': cu, 'a0': vs, 'a0@u': vu}
+    add('soln', 'stoich', dict(vals), {'ask': 'n0'}, n, f'{eq}：{cs} {cu} × {vs} {vu} の物質量 n = cV')
+    if k % 2 == 0:   # 一方だけ：相手の反応する量 = 係数の比
+        add('react', 'stoich', dict(vals), {'ask': 'c1'}, n / nu[0] * nu[1], f'{eq}：反応する {eq.split(" + ")[1].split(" ->")[0]} の量（係数の比 {nu[0]}:{nu[1]}）')
+    else:            # 両方：限定反応物から反応する量、残る量
+        m = n / nu[0] * nu[1] * rng2.choice([0.5, 0.8, 1.25, 2.0])
+        ms = num(m * 1e3, 3)
+        v2 = dict(vals, a1k='amount', a1=ms, **{'a1@u': 'mmol'})
+        mm = val(ms) * 1e-3
+        xi = min(n / nu[0], mm / nu[1])
+        add('react', 'stoich', dict(v2), {'ask': 'c0'}, xi * nu[0], f'{eq}：両方の量から、反応する酸の量')
+        add('react', 'stoich', dict(v2), {'ask': 'c1'}, xi * nu[1], f'{eq}：両方の量から、反応する塩基の量')
+        rest = (0, n - xi * nu[0]) if n / nu[0] > mm / nu[1] else (1, mm - xi * nu[1])
+        if rest[1] > 1e-12: add('react', 'stoich', dict(v2), {'ask': f'r{rest[0]}'}, rest[1], f'{eq}：残る量 = はじめ − 反応する量')
+for f, cs, cu, vs, vu in [('NaCl', '0.200', 'mol/L', '500', 'mL'), ('NaOH', '0.100', 'mol/L', '250.0', 'mL'), ('CuSO4', '50.0', 'mmol/L', '2.00', 'L'), ('HCl', '1.00', 'mol/L', '22.4', 'mL')]:
+    n = val(cs) * CU[cu] * val(vs) * VU[vu]
+    add('soln', 'mole', {'formula': f, 'kind': 'soln', 'c': cs, 'c@u': cu, 'q': vs, 'q@u': vu}, {'ask': 'm'}, n * M(f), f'{f} {cs} {cu} × {vs} {vu} の溶質の質量 = cV × M')
+
 OUT.write_text(json.dumps({'generator': 'tools/verify_calc_independent.py', 'seed': 20261212, 'cases': cases}, ensure_ascii=False, indent=1), encoding='utf-8')
 from collections import Counter
 print(f'{len(cases)} 件を {OUT.relative_to(ROOT)} に書きました', dict(Counter(c['family'] for c in cases)))

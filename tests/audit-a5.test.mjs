@@ -60,20 +60,19 @@ for (const p of A.problems.filter(x => x.check)) {
   ok(!res.error && agrees(res.value, p.check.expect), `${p.id}（${p.check.kind === 'reproduce' ? '再現' : '検証'}）：${res.error || res.value} と ${p.check.expect}`);
 }
 
-// 3. 見つけた性質（H1・H2・G2）
-const st = toolById.get('stoich'), mole = toolById.get('mole'), dil = toolById.get('dilute');
+// 3. 見つけた性質（H1・H2・G2）。v0.5.4 で対処した後の状態（詳しくは tests/g1-g2.test.mjs）
+const st = toolById.get('stoich'), dil = toolById.get('dilute');
 const h1 = st.compute({ eq: 'HCl + NaOH -> NaCl + H2O', a0: '10.0', 'a0@u': 'mL' }, ctx);
-const n0 = h1.steps.find(s => s.ask && s.ask.key === 'n0');
-ok(h1.ok && n0 && Math.abs(n0.ask.value - 0.0100 / 22.4) < 1e-9 && !(h1.warnings || []).some(w => /気体ではない/.test(w)), 'H1：stoich は HCl 10.0 mL を気体として 0.446 mmol にし、警告を出さない');
-const h1b = st.compute({ eq: 'H2SO4 + 2NaOH -> Na2SO4 + 2H2O', a0: '10.0', 'a0@u': 'mL' }, ctx);
-ok(h1b.ok && (h1b.warnings || []).some(w => /気体ではない/.test(w)), 'H1：気体でない溶質（H2SO4）には警告が出るが、計算は気体として進む');
-const h1c = mole.compute({ formula: 'NaCl', kind: 'volume', q: '500', 'q@u': 'mL' }, ctx);
-ok(h1c.ok && (h1c.warnings || []).some(w => /気体ではない/.test(w)), 'H1：mole も溶液の体積を気体の体積として扱う（警告あり）');
+ok(h1.ok && (h1.warnings || []).some(w => /塩酸/.test(w) && /水溶液/.test(w)), 'H1（v0.5.4）：種類を指定しない HCl 10.0 mL は気体として計算するが、警告が出る');
+const h1s = st.compute({ eq: 'HCl + NaOH -> NaCl + H2O', a0k: 'soln', a0c: '0.10', 'a0c@u': 'mol/L', a0: '10.0', 'a0@u': 'mL' }, ctx);
+const n0 = h1s.steps.find(s => s.ask && s.ask.key === 'n0');
+ok(h1s.ok && n0 && Math.abs(n0.ask.value - 1.0e-3) < 1e-12, 'H1（v0.5.4）：水溶液として入れれば 1.0 mmol');
 const h2 = dil.compute({ mode: 'dilute', c1: '1.0e-3', 'c1@u': 'mol/L', v1: '1.0', 'v1@u': 'mL', know: 'v2', v2: '100000', 'v2@u': 'mL' }, ctx);
-const c2 = h2.ok && h2.result.find(x => /濃度/.test(x.label));
-ok(c2 && Math.abs(c2.value - 1.0e-8) < 1e-15, 'H2：希釈のツールは 1.0×10⁻⁸ mol/L まで比例で下げる（水の電離を含まない。pH に読みかえると 8 になる）');
+ok(h2.ok && h2.warnings.some(w => /pH/.test(w)), 'H2（v0.5.4）：薄い濃度では pH を求めないよう注意する（濃度の計算は変えない）');
 const g2 = st.compute({ eq: 'H2SO4 + 2NaOH -> Na2SO4 + 2H2O', a0: '1.00', 'a0@u': 'mmol' }, ctx);
-ok(g2.ok && !g2.steps.some(s => s.ask && /NaOH/.test(s.ask.label)) && !g2.result.some(x => /NaOH/.test(x.label)), 'G2：反応物を 1 つだけ与えると、消費されるほかの反応物（NaOH）の量は出ない');
+const c1 = g2.steps.find(s => s.ask && s.ask.key === 'c1');
+ok(g2.ok && c1 && Math.abs(c1.ask.value - 2.0e-3) < 1e-12, 'G2（v0.5.4）：反応する NaOH 2.00 mmol が出る');
+ok(A.hazards_status && ['H1', 'H2', 'G2'].every(k => A.hazards_status[k]), 'A5 の記録に、対処の状態がある');
 
 // 4. 集計（報告と一致させる）
 const cnt = {}; for (const p of A.problems) cnt[p.support] = (cnt[p.support] || 0) + 1;

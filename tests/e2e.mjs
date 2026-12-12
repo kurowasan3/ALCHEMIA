@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.0'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.1'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -532,12 +532,14 @@ try {
     // 練習：何が一定かから法則を選ぶ（選択の段）→ 値を入れる。記録
     await W.goto(U + '#calc=gas-state/gaslaw/practice?lv=3'); await W.waitForTimeout(1800);
     ok(await W.locator('.wb-choice').count() === 5, '練習：法則を選ぶ段（5 つの法則）');
-    let wrongSeen = false;
-    for (let k = 0; k < 5; k++) {
-      if (await W.locator('.wb-choice').count() === 0) break;
-      await W.locator('.wb-choice').nth(k).click(); await W.waitForTimeout(350);
-      if (await W.locator('.wb-choice').count() && (await W.locator('#wbhint').innerText()).includes('一定')) wrongSeen = true;
-    }
+    // 問題文の状況から正しい法則を決め、まずわざと違う法則を選ぶ（乱数の問題でも必ず誤答の場合を確かめる）
+    const lp = await W.locator('.wb-prompt').innerText();
+    const right = /温度を保った/.test(lp) ? 'ボイル' : /体積は変わらない/.test(lp) ? '体積一定' : /大気圧のもと/.test(lp) ? 'シャルル' : /同じ温度・圧力/.test(lp) ? 'アボガドロ' : 'ボイル・シャルル';
+    const opts = await W.locator('.wb-choice').allInnerTexts();
+    const wrongIdx = opts.findIndex(o => !o.startsWith(right));
+    await W.locator('.wb-choice').nth(wrongIdx).click(); await W.waitForTimeout(350);
+    const wrongSeen = await W.locator('.wb-choice').count() === 5 && (await W.locator('#wbhint').innerText()).includes('一定');
+    await W.locator('.wb-choice').nth(opts.findIndex(o => o.startsWith(right))).click(); await W.waitForTimeout(350);
     ok(wrongSeen && await W.locator('.wb-choice').count() === 0 && await W.locator('#wbans').count() === 1, '誤った法則には理由を示し、正しい法則を選ぶと次の段へ');
     await W.click('#wbshow').catch(async () => { await W.fill('#wbans', '1'); await W.click('#wbcheck'); await W.waitForTimeout(300); await W.click('#wbshow'); });
     await W.waitForTimeout(300);
@@ -563,6 +565,25 @@ try {
     await W.click('.calc-open'); await W.waitForTimeout(2000);
     for (let k = 0; k < 5; k++) { await W.locator('[data-from]').nth(k).click(); await W.waitForTimeout(400); }
     ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111'), 'THE-THC-002 の式と ΔH を入れると −111 kJ（ヘスの法則）');
+    // v0.5.1：温度差（ΔT）の受け渡し・対応表（接続不要の問題）・ヘスの判断の 7 段
+    await W.evaluate("__alchemia.open(['THE-THC-005'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
+    await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
+    await W.click('.calc-open'); await W.waitForTimeout(2000);
+    await W.click('[data-key="mode"][data-opt="rxn"]').catch(() => {}); await W.waitForTimeout(400);
+    const chipsT = await W.locator('[data-from]').allInnerTexts();
+    const dtIdx = chipsT.findIndex(t => t.includes('ΔT'));
+    ok(dtIdx >= 0, `「6.7 K 上がった」を温度差 ΔT として並べる ${chipsT.join(' / ')}`);
+    for (const [k, t] of chipsT.entries()) if (/100\s*g|4\.2|ΔT/.test(t)) { await W.locator('[data-from]').nth(k).click(); await W.waitForTimeout(400); }
+    await W.fill('#wb-n', '0.050'); await W.selectOption('[data-k="n@u"]', 'mol'); await W.waitForTimeout(800);
+    ok((await W.inputValue('#wb-dT')) === '6.7' && await W.locator('#wb-t1').count() === 0 && (await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-56'), 'ΔT は温度変化の欄へ（温度の欄には入れない）→ −56 kJ/mol');
+    await W.evaluate("__alchemia.open(['THE-GAS-007'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal').catch(() => {}); await W.waitForTimeout(500);
+    await W.locator('#self [data-g="full"], #check').first().click().catch(() => {}); await W.waitForTimeout(1200);
+    ok(await W.locator('.calc-open').count() === 0, '接続不要に分類した問題（理想気体に近づく条件）には計算ボタンを出さない');
+    await W.goto(U + '#calc=thermo-eq/hess'); await W.waitForTimeout(1800);
+    const hn = await W.locator('#wbout').innerText();
+    ok(['①', '④', '⑤', '⑦'].every(k => hn.includes(k)) && hn.includes('一致'), 'ヘスの法則：判断の 7 段（照合まで）');
     // PC・スマートフォン × ライト・ダーク：はみ出し・グラフ・数式
     for (const [w, h] of [[1280, 900], [390, 844]]) for (const scheme of ['light', 'dark']) {
       await W.setViewportSize({ width: w, height: h }); await W.emulateMedia({ colorScheme: scheme });

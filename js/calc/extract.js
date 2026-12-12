@@ -1,7 +1,7 @@
 // 問題文 → 計算ワークベンチへ：問題文（q）から数値・単位・反応式・条件を取り出す（画面を持たない純粋な関数）
 // 使うのは問題文だけ。解答（a）・解説（s）は読まない（答えを見せないため）。
 // 取り出したものは「候補」。どの入力欄に入れるかは学習者が選ぶ（自動で計算はしない）。
-export const FILE_VERSION = '0.5.0';
+export const FILE_VERSION = '0.5.1';
 
 // 問題文の単位の書き方 → 計算エンジンの単位
 const UNIT_MAP = [
@@ -37,14 +37,19 @@ function unitOf(t) {
 export function extractProblem(qHTML) {
   const src = unescapeHTML(String(qHTML ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' '));
   const quantities = [], equations = [], seen = new Set();
-  const push = (value, unit, text, at) => {
+  // conf：high＝数式の中で単位つき、mid＝地の文、low＝前後に「倍・約・以上・以下・〜」があり、そのまま使う値ではないかもしれない
+  const push = (value, unit, text, at, conf, end) => {
     const key = `${value}|${unit}|${at}`;
     if (seen.has(key)) return;
     seen.add(key);
+    const after = src.slice(end ?? at, (end ?? at) + 10), around = src.slice(Math.max(0, at - 4), at) + after;
+    // 温度差：「6.7 K 上がった」「5.0 ℃ 上昇」→ 温度ではなく温度変化（dK）。温度の欄に入れない
+    if ((unit === 'K' || unit === 'C') && /^[\s$}]*(だけ)?(上が|下が|上昇|低下|高く|低く|変化)/.test(after)) { unit = 'dK'; }
+    if (/倍|約|以上|以下|未満|〜|～|程度/.test(around)) conf = 'low';
     // 直前の語を見出しにする（「水温」「大気圧」など。最大 8 文字）
     const before = src.slice(Math.max(0, at - 16), at).replace(/\$[^$]*\$/g, ' ').replace(/[\s，,．。、（）()をのでにはとが]+$/, '');
     const label = (before.match(/[ぁ-んァ-ヶ一-龠ー]{2,8}$/) || [''])[0];
-    quantities.push({ value, unit, dim: DIM[unit], text, label, at });
+    quantities.push({ value, unit, dim: DIM[unit] || (unit === 'dK' ? 'tempDiff' : undefined), text, label, at, conf });
   };
   // a) 数式の中：$1.0\times10^{5}\,\mathrm{Pa}$、$-394\,\mathrm{kJ/mol}$、$\Delta H_1=-394\,\mathrm{kJ}$
   const reMath = /\$([^$]+)\$/g;
@@ -57,7 +62,7 @@ export function extractProblem(qHTML) {
       continue;
     }
     const qm = body.match(/(?:=|^)\s*([−-]?\d+(?:\.\d+)?(?:\\times\s*10\^\{?[−-]?\d+\}?)?)\s*(?:\\,|\\ |\\;|~)?\s*(\\mathrm\{.+\}|\\mathrm\s*[A-Za-z]+|\\text\{.+\}|[A-Za-z%][A-Za-z/%]*|\\%|\{\}\^\\circ\\mathrm\{?C\}?)\s*$/);
-    if (qm) { const v = texNum(qm[1]); const u = unitOf(qm[2]); if (v && u) push(v, u, `$${body}$`, m.index); }
+    if (qm) { const v = texNum(qm[1]); const u = unitOf(qm[2]); if (v && u) push(v, u, `$${body}$`, m.index, 'high', m.index + m[0].length); }
   }
   // b) 地の文：27 ℃、101.3 kPa、500 mL、H−H 436
   const plain = src.replace(/\$[^$]*\$/g, (s) => ' '.repeat(s.length));
@@ -67,7 +72,7 @@ export function extractProblem(qHTML) {
     const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
     num = num.replace(/×10\^?([⁰¹²³⁴⁵⁶⁷⁸⁹⁻\d-]+)/, (_, e) => `×10^${[...e].map(c => sup[c] ?? c).join('')}`);
     const u = unitOf(m[2]);
-    if (u) push(num, u, m[0].trim(), m.index);
+    if (u) push(num, u, m[0].trim(), m.index, 'mid', m.index + m[0].length);
   }
   // c) 結合エネルギーの並び：「H−H 436，Cl−Cl 243」→ 結合エネルギーの指定欄の書式
   const bonds = [];
@@ -83,10 +88,30 @@ export function extractProblem(qHTML) {
   return { quantities, equations, bonds: bonds.join(', '), conditions };
 }
 
+// 求める量の手がかり：「何 L になるか」「何 kJ か」→ 単位、「〜を求めよ」の直前の語。確信度はいつも低い（推測）
+export function guessTarget(qHTML) {
+  const src = unescapeHTML(String(qHTML ?? '').replace(/<[^>]+>/g, ' ')).replace(/\$[^$]*\$/g, ' ');
+  const u = src.match(/何\s*(kPa|Pa|atm|mL|L|kJ|J|g|mol|K|℃|%)/);
+  const w = src.match(/([^\s，、。．]{2,14})を求めよ/);
+  if (!u && !w) return null;
+  return { unit: u ? (unitOf(u[1]) || u[1]) : null, text: w ? w[1] : null, conf: 'low' };
+}
+// 問題とワークベンチの共通の形（v0.5.1）：問題 ID・反応式・与えられた量・求める量・条件・使えるツール・難易度
+//   ここで作るのは「候補」。値は学習者がタップして入れる（自動で入力・計算はしない）。確信度の低いものは画面で区別する
+export function problemRecord(entry, qHTML, link) {
+  const X = extractProblem(qHTML);
+  return {
+    id: entry.id, level: entry.lv, unit: entry.f,
+    equations: X.equations, given: X.quantities, bonds: X.bonds, conditions: X.conditions,
+    target: link && link.target ? { text: link.target, conf: 'curated' } : guessTarget(qHTML),
+    tool: link ? link.tool : null, theme: link ? link.theme.id : null, scope: link ? link.scope : null, category: link ? link.category : null, note: link ? link.note : null,
+  };
+}
+
 // 取り出した量が入れられる入力欄か（ツールの inputs() の qty の単位リストと次元で判断）
 export function fitsInput(item, input) {
   if (!input) return false;
   if (input.type === 'number') return !!input.unit && input.unit === item.unit;
   if (input.type !== 'qty') return false;
-  return (input.units || []).includes(item.unit);
+  return (input.units || []).includes(item.unit);   // 温度差（dK）は温度の欄（℃・K）には入らない
 }

@@ -415,7 +415,7 @@ const __p10 = pass;
   const ent = (id) => idx.find(x => x.id === id);
   const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
   ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
-  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.0'), '計算エンジンのすべてのファイルが同じ版');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.1'), '計算エンジンのすべてのファイルが同じ版');
   // ---- 新しいテーマ（気体・熱化学）
   for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
     const t = data.themes.find(x => x.id === id);
@@ -435,6 +435,67 @@ const __p10 = pass;
     const rr = run('stoich', g.vals);
     ok(rr.ok && g.asks.every(key => stepAsk(rr, key)), `化学量論の練習 段階 ${lv}（${k}）：計算でき、問う段がそろう`);
   }
+}
+
+// ---------------------------------------------------------------- 11. v0.5.1：品質監査で見つけた誤りの回帰テストと、受け渡し・有効数字・単位
+{
+  const stepAsk = (r, key) => (r.steps.find(st => st.ask && st.ask.key === key) || {}).ask;
+  // A. kJ/mol は「選んだ物質 1 mol あたり」（式 1 組あたりではない）
+  let r = run('rxnheat', { eq: '2H2(g) + O2(g) -> 2H2O(l)', dH: '-286', 'dH@u': 'kJ/mol', trans: 'none', sp: '2', amt: '1.0', 'amt@u': 'mol' });
+  ok(r.ok && near(stepAsk(r, 'q').value, -286), 'kJ/mol：H2O 1 mol あたり −286 → H2O 1.0 mol で −286 kJ（v0.5.0 は −143 と誤っていた）');
+  r = run('rxnheat', { eq: '2H2(g) + O2(g) -> 2H2O(l)', dH: '-286', 'dH@u': 'kJ/mol', trans: 'none', sp: '2', amt: '' });
+  ok(r.ok && near(res(r, '式の ΔH'), -572), 'kJ/mol から式 1 組あたりへ：−286×2 = −572 kJ');
+  // B. ヘス：必要な倍数が用意した選択肢にないとき（3/2 倍）も正解の選択肢がある
+  r = run('hess', { mode: 'eqs', target: '3/2H2(g) + 3/4O2(g) -> 3/2H2O(l)', e1: 'H2(g) + 1/2O2(g) -> H2O(l)', h1: '-286', e2: '', h2: '' });
+  const c1 = stepAsk(r, 'c1');
+  ok(r.ok && c1.value >= 0 && c1.options[c1.value].includes('3/2') && near(res(r, 'ΔH'), -286 * 1.5), 'ヘス：3/2 倍も選べる（−286×3/2 = −429 kJ）');
+  // C. ヘスの判断過程 7 段
+  r = run('hess', { ...toolById.get('hess').defaults });
+  const notes = r.steps.map(st => st.note || '').join('|');
+  ok(['①', '②', '③', '④', '⑤', '⑥', '⑦'].every(k => notes.includes(k)) && notes.includes('一致'), 'ヘス：目的の式 → 対応 → 向きと倍数 → 加算 → 整理 → ΔH → 照合の 7 段');
+  ok(/CO\(g\) は目的の式の右辺に 1 mol、式 2 では左辺/.test(notes), '向きと倍数の根拠（その式にだけ出てくる物質の位置と量）を示す');
+  // D. 気体の法則の名前（日本の高校ではゲイ＝リュサックの法則 = 気体反応の法則）
+  ok(!toolById.get('gaslaw').inputs({ law: 'gaylussac' })[0].options.some(o => /ゲイ/.test(o[1])) && !/ゲイ/.test(run('gaslaw', { law: 'gaylussac', unk: 'P', P1: '1.0×10^5', 'P1@u': 'Pa', T1: '27', 'T1@u': 'C', T2: '87', 'T2@u': 'C' }).laws[0].name), '体積一定の変化にゲイ＝リュサックの名を付けない');
+  // E. 同温・同圧で水を気体として数えるときの注意
+  ok(run('gasvol', { eq: '2H2 + O2 -> 2H2O', water: 'g', cond: 'same', v0: '30', 'v0@u': 'mL', v1: '20', 'v1@u': 'mL' }).warnings.some(w => /100 ℃/.test(w)), '水を気体として数える条件の注意');
+  // F. 温度変化 ΔT を直接（THE-THC-005 の「6.7 K 上がった」）
+  r = run('heat', { mode: 'rxn', tmode: 'dT', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', dT: '6.7', 'dT@u': 'dK', formula: '', n: '0.050', 'n@u': 'mol' });
+  ok(r.ok && near(res(r, '反応エンタルピー'), -100 * 4.2 * 6.7 / 1000 / 0.050), 'ΔT = 6.7 K から中和エンタルピー −56 kJ/mol');
+  r = run('heat', { mode: 'q', cmode: 'c', tmode: 'dT', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', dT: '-5.0', 'dT@u': 'dK' });
+  ok(r.ok && near(res(r, '熱量'), -2100), '負の ΔT（冷えた）：Q = 100×4.2×(−5.0) = −2100 J');
+  ok(!run('heat', { mode: 'q', cmode: 'c', tmode: 'dT', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', dT: '0', 'dT@u': 'dK' }).ok, 'ΔT = 0 は計算しない');
+  // ---- 単位と有効数字（⑤）
+  const Q = (t, u, dim) => Core.readQty(t, u, { label: 'x', dim, positive: false });
+  ok(Q('101.3', 'kPa', 'pressure').value === 101300 && near(Q('1.5', 'MPa', 'pressure').value, 1.5e6) && near(Q('760', 'mmHg', 'pressure').value, 1.013e5, 2e-3), 'kPa・MPa・mmHg → Pa');
+  ok(Q('2.5', 'kJ', 'energy').value === 2500 && near(Q('250', 'mmol', 'amount').value, 0.25) && near(Q('500', 'mL', 'volume').value, 0.5), 'kJ → J、mmol → mol、mL → L');
+  const dk = Q('6.7', 'dK', 'tempDiff'), ab = Q('6.7', 'C', 'temp');
+  ok(dk.value === 6.7 && near(ab.value, 279.7), '温度差（6.7 K のまま）と温度（6.7 ℃ = 279.7 K）を区別する');
+  ok(Q('25.0', 'C', 'temp').sig === 3 && Q('-23', 'C', 'temp').sig === 3, '℃ → K の桁：25.0 ℃ → 298 K、−23 ℃ → 250 K（273 の一の位で決まる）');
+  ok(Core.parseNum('200').ambiguous && Core.parseNum('2.0×10^2').sig === 2 && !Core.parseNum('2.0×10^2').ambiguous, '整数末尾の 0 はあいまい・指数で書けば明確');
+  r = run('idealgas', { unk: 'V', sys: 'PaL', P: '1.013×10^5', 'P@u': 'Pa', nmode: 'mol', n: '0.123', 'n@u': 'mol', T: '298.15', 'T@u': 'K' });
+  ok(r.ok && Math.abs(res(r, '体積') - 0.123 * 8.31e3 * 298.15 / 1.013e5) < 1e-12, '途中で丸めない（結果は式どおりの値で、表示だけを丸める）');
+  const R5 = await import('../js/calc/refdata.js');
+  ok(near(R5.waterVaporPressure(37).P, 6279.5, 2e-3), '水蒸気圧の補間：37 ℃ は CRC の 6.2795 kPa と 0.2 % 以内');
+  // ---- 問題との対応表（②）と共通の形（④）
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'data/calc.json'), 'utf8'));
+  const R2 = await import('../js/calc/registry.js');
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems;
+  const gt = idx.filter(e => ['THE-08', 'THE-10'].includes(e.f));
+  const undecided = gt.filter(e => !R2.linkForEntry(e, data) && !(data.links[e.id] && data.links[e.id].category === 'none'));
+  ok(gt.length === 148 && undecided.length === 0, `気体・熱化学の 148 問すべてに、つなぐかつながないかの判断がある（未判断 ${undecided.map(e => e.id)}）`);
+  ok(Object.values(data.links).every(x => x.category === 'none' ? !x.tool : toolById.has(x.tool) && ['full', 'part'].includes(x.scope)), '対応表のツールと範囲が正しい');
+  const ent = (id) => idx.find(x => x.id === id);
+  const l1 = R2.linkForEntry(ent('THE-THC-001'), data), l2 = R2.linkForEntry(ent('THE-GAS-007'), data), l3 = R2.linkForEntry(ent('THE-GAS-001'), data);
+  ok(l1 && l1.tool === 'rxnheat' && l1.scope === 'full' && l2 === null && l3.scope === 'auto', '対応表を優先（THE-THC-001 → 反応エンタルピー、THE-GAS-007 は接続不要）、ほかは自動（範囲は未確認の auto）');
+  const X = await import('../js/calc/extract.js');
+  const t10 = JSON.parse(fs.readFileSync(path.join(root, 'data/f-THE-10.json'), 'utf8')), g8 = JSON.parse(fs.readFileSync(path.join(root, 'data/f-THE-08.json'), 'utf8'));
+  const e5 = X.extractProblem(t10['THE-THC-005'].q).quantities.find(q => q.value === '6.7');
+  ok(e5 && e5.unit === 'dK' && !X.fitsInput(e5, { type: 'qty', units: ['C', 'K'] }) && X.fitsInput(e5, { type: 'qty', units: ['dK'] }), '「6.7 K 上がった」は温度差：温度の欄には入らない');
+  ok(X.extractProblem('約 $2.0\\,\\mathrm L$ の気体').quantities[0].conf === 'low' && X.extractProblem('$2.0\\,\\mathrm L$ の気体').quantities[0].conf === 'high' && X.extractProblem('27 ℃ で').quantities[0].conf === 'mid', '確信度：数式の中は high、地の文は mid、「約・倍・以上」があれば low');
+  const rec = X.problemRecord(ent('THE-GAS-001'), g8['THE-GAS-001'].q, l3);
+  ok(rec.id === 'THE-GAS-001' && rec.level === 0 && rec.given.length === 3 && rec.tool === 'gaslaw' && rec.target.unit === 'L' && rec.target.conf === 'low' && rec.conditions.includes('温度一定'), '共通の形：ID・難易度・与えられた量・求める量（推測）・条件・ツール');
+  const rec1 = X.problemRecord(ent('THE-THC-001'), t10['THE-THC-001'].q, l1);
+  ok(rec1.target.conf === 'curated' && rec1.scope === 'full', '対応表で決めた求める量は推測と区別する');
 }
 
 if (process.env.SEC10) console.log('sec10', pass - __p10);

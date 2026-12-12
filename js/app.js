@@ -17,7 +17,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -1345,7 +1345,7 @@ async function renderCalcTab(arg) {
     const fm = String(arg || '').match(/[?&]from=([^&]+)/);
     if (fm) {
       const pid = decodeURIComponent(fm[1]);
-      if (entryById.has(pid)) { await ensureBodies([pid]); const b = getBody(pid); if (b && b.q) from = { id: pid, q: b.q }; }
+      if (entryById.has(pid)) { await ensureBodies([pid]); const b = getBody(pid); if (b && b.q) from = { id: pid, q: b.q, link: C.R.linkForEntry(entryById.get(pid), C.data), entry: entryById.get(pid) }; }
     }
     M.renderWorkbench(view, { ...C.data, elements: Z.elements.elements, reactions: rx }, arg, {
       from,
@@ -1368,13 +1368,14 @@ async function calcTeaser(host) {
 function calcButton(host, e) {
   if (!host || host.querySelector('.calc-open')) return;
   loadCalc().then(C => {
-    const t = C.R.themesForEntry(e, C.data.themes)[0];
-    if (!t || host.querySelector('.calc-open')) return;
+    const L = C.R.linkForEntry(e, C.data);
+    if (!L || host.querySelector('.calc-open')) return;
+    const t = L.theme;
     const a = document.createElement('a');
     a.className = 'btn ghost block calc-open';
     // 問題の数値・単位・反応式を計算ワークベンチに渡す（答えは渡さない：ワークベンチは問題文だけを読む）
-    a.href = `#calc=${t.id}/${C.R.toolForEntry(e, t)}?from=${encodeURIComponent(e.id)}`;
-    a.textContent = `計算ワークベンチで確かめる：${t.name}（この問題の数値を使う）`;
+    a.href = `#calc=${t.id}/${L.tool}?from=${encodeURIComponent(e.id)}`;
+    a.textContent = L.scope === 'part' ? `計算ワークベンチで一部の段階を確かめる：${L.target || t.name}` : `計算ワークベンチで確かめる：${t.name}（この問題の数値を使う）`;
     a.addEventListener('click', () => { session = null; });
     host.appendChild(a);
   }).catch(() => {});

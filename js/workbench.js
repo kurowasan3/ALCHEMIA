@@ -7,11 +7,11 @@
 import { checkAnswer, rng, unitLabel, parseNum } from './calc/core.js';
 import { massTable, molarMass, parseFormula } from './calc/chem.js';
 import { lineChart, barTable, stackBar, energyDiagram } from './calc/chart.js';
-import { extractProblem, fitsInput } from './calc/extract.js';
+import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.5.0';
+export const FILE_VERSION = '0.5.1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -139,7 +139,9 @@ function renderCalc(host, S, ctx) {
   // 問題から来たときは、入力欄を空にして問題の数値を選んで入れる（初期値の数値と混ざらないように）
   const fresh = () => { const v = { ...tool.defaults }; if (from) for (const i of tool.inputs(v)) if (i.type !== 'select') v[i.key] = ''; return v; };
   const vals = memo[mkey] || (memo[mkey] = fresh());
-  const X = from ? extractProblem(from.q) : null;
+  // 問題とワークベンチの共通の形（問題文だけから作る。値は候補で、学習者がタップして入れる）
+  const X = from ? problemRecord(from.entry || { id: from.id }, from.q, from.link) : null;
+  if (X) { X.quantities = X.given; }
   let lastFocus = null;
   const sigSetting = () => (state.settings.calcSig === 2 || state.settings.calcSig === 3 ? state.settings.calcSig : 'auto');
   host.innerHTML = `<div class="wb-grid">
@@ -166,12 +168,14 @@ function renderCalc(host, S, ctx) {
     if (!box) return;
     const ins = tool.inputs(vals);
     const chips = [
-      ...X.quantities.map((q, k) => ({ k: `q${k}`, html: `${q.label ? `<small>${ctx.esc(q.label)}</small>` : ''}${ctx.esc(q.value.replace(/×10\^(-?\d+)/, '×10^$1'))} ${ctx.esc(unitLabel(q.unit))}`, ok: ins.some(i => fitsInput(q, i)) })),
+      ...X.quantities.map((q, k) => ({ k: `q${k}`, conf: q.conf, html: `${q.label ? `<small>${ctx.esc(q.label)}</small>` : ''}${q.unit === 'dK' ? 'ΔT = ' : ''}${ctx.esc(q.value.replace(/×10\^(-?\d+)/, '×10^$1'))} ${ctx.esc(unitLabel(q.unit))}${q.conf === 'low' ? ' <small>（要確認）</small>' : ''}`, ok: ins.some(i => fitsInput(q, i)) || (q.unit === 'dK' && tool.inputs({ ...vals, tmode: 'dT' }).some(i => fitsInput(q, i))) })),
       ...X.equations.map((e, k) => ({ k: `e${k}`, html: `$\\ce{${attr(e.eq.replace(/[{}\\$]/g, ''))}}$`, ok: ins.some(i => i.type === 'equation') })),
       ...(X.bonds ? [{ k: 'b', html: `結合エネルギー：${ctx.esc(X.bonds)}`, ok: ins.some(i => i.key === 'ov') }] : []),
     ];
-    box.innerHTML = `<div class="wb-fromh"><b>問題の数値（${ctx.esc(from.id)}）</b><span class="muted small">問題文から取り出した数値です。入れたい欄を選んでから（または上から順に）タップすると入ります。答えは表示しません。</span></div>
-      <div class="wb-from">${chips.map(c => `<button class="chip plain${c.ok ? '' : ' dim'}" data-from="${c.k}" ${c.ok ? '' : 'disabled title="この計算の入力欄には入りません"'}>${c.html}</button>`).join('') || '<span class="muted small">取り出せる数値がありませんでした。</span>'}</div>
+    box.innerHTML = `<div class="wb-fromh"><b>問題の数値（${ctx.esc(from.id)}）</b><span class="muted small">問題文から取り出した数値の候補です。入れたい欄を選んでから（または上から順に）タップすると入ります。点線の「要確認」は、そのまま使う値ではないかもしれません。答えは表示しません。</span></div>
+      ${X.target ? `<div class="small wb-target"><b>${X.target.conf === 'curated' ? '求める量' : '求める量（推測）'}</b>：${ctx.esc([X.target.text, X.target.unit ? `単位 ${unitLabel(X.target.unit)}` : ''].filter(Boolean).join('・'))}</div>` : ''}
+      ${X.scope === 'part' ? `<div class="small wb-part">このツールで確かめられるのは問題の一部の段階です${X.note ? `（${ctx.esc(X.note)}）` : ''}。</div>` : ''}
+      <div class="wb-from">${chips.map(c => `<button class="chip plain${c.ok ? '' : ' dim'}${c.conf === 'low' ? ' low' : ''}" data-from="${c.k}" ${c.ok ? '' : 'disabled title="この計算の入力欄には入りません"'}>${c.html}</button>`).join('') || '<span class="muted small">取り出せる数値がありませんでした。</span>'}</div>
       ${X.conditions.length ? `<div class="muted small">問題文の条件：${X.conditions.map(ctx.esc).join('・')}</div>` : ''}`;
     ctx.math(box);
     $$('[data-from]', box).forEach(b => b.addEventListener('click', () => {
@@ -180,6 +184,8 @@ function renderCalc(host, S, ctx) {
       let tgt = null;
       if (k[0] === 'q') {
         const q = X.quantities[+k.slice(1)];
+        // 温度差は「温度変化 ΔT」の入力に切りかえてから入れる（温度の欄には入れない）
+        if (q.unit === 'dK' && !ins2.some(i => fitsInput(q, i)) && tool.inputs({ ...vals, tmode: 'dT' }).some(i => fitsInput(q, i))) { vals.tmode = 'dT'; ins2.splice(0, ins2.length, ...tool.inputs(vals)); }
         const fit = ins2.filter(i => fitsInput(q, i));
         tgt = fit.find(i => i.key === lastFocus) || fit.find(free) || fit[0];
         if (tgt) { vals[tgt.key] = q.value; if (tgt.type === 'qty') vals[tgt.key + '@u'] = q.unit; }

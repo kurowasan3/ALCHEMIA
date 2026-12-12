@@ -1,0 +1,319 @@
+{
+ "schema": "alchemia.calc-links/1",
+ "categories": {
+  "explicit": "数値・単位が明記",
+  "prose": "物質名と数値が文章中",
+  "table": "表・グラフから読む",
+  "equation": "反応式から情報を得る",
+  "multi": "複数段階（ツールは一部の段階）",
+  "none": "ツールとの接続が教育的に不要"
+ },
+ "note": "問題 → 計算ワークベンチの対応。単元・タグ・法則からの自動の対応より優先する。v0.5.1 の監査で THE-08・THE-10 のうち自動でつながらなかった 56 問を 1 問ずつ分類した（人の確認はまだ）。scope：full＝ツールで最後まで計算できる、part＝一部の段階だけ。",
+ "problems": {
+  "THE-GAS-006": {
+   "category": "multi",
+   "tool": "idealgas",
+   "scope": "part",
+   "target": "(1) の「すべて気体と仮定した圧力」",
+   "note": "凝縮の判定（飽和蒸気圧との比較）はツールにない"
+  },
+  "THE-GAS-007": {
+   "category": "none",
+   "note": "理想気体に近づく条件の判断（計算なし）"
+  },
+  "THE-GAS-008": {
+   "category": "none",
+   "note": "℃→K の一問一答（ツールを開くまでもない）"
+  },
+  "THE-GAS-009": {
+   "category": "equation",
+   "tool": "stoich",
+   "scope": "part",
+   "target": "(1) 反応後の各気体の物質量",
+   "note": "(2) の全圧は状態方程式のツールで"
+  },
+  "THE-GAS-011": {
+   "category": "multi",
+   "tool": "heat",
+   "scope": "part",
+   "target": "液体の水の温度上昇の熱量",
+   "note": "融解・蒸発の熱（状態変化）はツールにない"
+  },
+  "THE-GAS-013": {
+   "category": "none",
+   "note": "状態図の読み取り（計算なし）"
+  },
+  "THE-GAS-017": {
+   "category": "multi",
+   "tool": "partial",
+   "scope": "part",
+   "target": "混合後の分圧",
+   "note": "燃焼後は気体の反応と体積のツールで"
+  },
+  "THE-GAS-033": {
+   "category": "prose",
+   "tool": "idealgas",
+   "scope": "part",
+   "target": "気体の密度からモル質量",
+   "note": "空気中の未知成分の判定は考察"
+  },
+  "THE-GAS-034": {
+   "category": "none",
+   "note": "蒸気圧降下・吸収冷凍の考察（ツールの範囲外）"
+  },
+  "THE-GAS-035": {
+   "category": "none",
+   "note": "クラペイロンの式（発展・ツールの範囲外）"
+  },
+  "THE-GAS-036": {
+   "category": "table",
+   "tool": "heat",
+   "scope": "part",
+   "target": "加熱曲線の傾きから比熱",
+   "note": "グラフの読み取りは問題で"
+  },
+  "THE-GAS-039": {
+   "category": "multi",
+   "tool": "heat",
+   "scope": "part",
+   "target": "温度変化に使われる熱量",
+   "note": "融解熱・蒸発熱の場合分けはツールにない"
+  },
+  "THE-GAS-042": {
+   "category": "none",
+   "note": "液柱の気圧計（ツールの範囲外）"
+  },
+  "THE-GAS-043": {
+   "category": "none",
+   "note": "密閉容器の加熱曲線の考察（ツールの範囲外）"
+  },
+  "THE-GAS-045": {
+   "category": "multi",
+   "tool": "idealgas",
+   "scope": "part",
+   "target": "分子量（状態方程式）",
+   "note": "水蒸気圧の補正・誤差の向きは考察"
+  },
+  "THE-GAS-052": {
+   "category": "none",
+   "note": "昇華圧曲線の読み取り（ツールの範囲外）"
+  },
+  "THE-GAS-056": {
+   "category": "multi",
+   "tool": "gaslaw",
+   "scope": "part",
+   "target": "ボイルの法則での圧力変化",
+   "note": "吸着等温式はツールにない"
+  },
+  "THE-GAS-057": {
+   "category": "none",
+   "note": "蒸発熱と融解熱の収支（状態変化はツールの範囲外）"
+  },
+  "THE-GAS-062": {
+   "category": "none",
+   "note": "飽和蒸気圧曲線の凸性の考察"
+  },
+  "THE-GAS-063": {
+   "category": "multi",
+   "tool": "gasvol",
+   "scope": "part",
+   "target": "燃焼前後の気体の体積",
+   "note": "分子式の決定は問題で"
+  },
+  "THE-GAS-066": {
+   "category": "none",
+   "note": "臨界点・超臨界（ツールの範囲外）"
+  },
+  "THE-GAS-068": {
+   "category": "none",
+   "note": "臨界密度・てこの関係（ツールの範囲外）"
+  },
+  "THE-GAS-069": {
+   "category": "none",
+   "note": "ランベルト・ベールの法則が中心（ツールの範囲外）"
+  },
+  "THE-GAS-071": {
+   "category": "explicit",
+   "tool": "idealgas",
+   "scope": "part",
+   "target": "数密度・物質量",
+   "note": "ppm・ppb の換算は問題で"
+  },
+  "THE-GAS-072": {
+   "category": "none",
+   "note": "クラウジウス・クラペイロンの式（発展）"
+  },
+  "THE-GAS-073": {
+   "category": "none",
+   "note": "分子運動・衝突頻度（ツールの範囲外）"
+  },
+  "THE-GAS-074": {
+   "category": "none",
+   "note": "2 次元の状態方程式（ツールの範囲外）"
+  },
+  "THE-THC-001": {
+   "category": "explicit",
+   "tool": "rxnheat",
+   "scope": "full",
+   "target": "発生する熱量"
+  },
+  "THE-THC-006": {
+   "category": "none",
+   "note": "発熱・吸熱の判断（計算なし）"
+  },
+  "THE-THC-007": {
+   "category": "none",
+   "note": "光とエネルギーの一問一答"
+  },
+  "THE-THC-014": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "溶解エンタルピー（サイクルの和）",
+   "note": "格子エネルギー・水和の意味は考察"
+  },
+  "THE-THC-017": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "共鳴エネルギー（水素化エンタルピーの差）",
+   "note": "置換反応の起こりやすさは考察"
+  },
+  "THE-THC-018": {
+   "category": "multi",
+   "tool": "hess",
+   "scope": "part",
+   "target": "ボルン・ハーバーサイクルの和",
+   "note": "価数の判断は考察"
+  },
+  "THE-THC-020": {
+   "category": "multi",
+   "tool": "gasvol",
+   "scope": "part",
+   "target": "燃焼後の気体の体積",
+   "note": "水の凝縮と解の一意性は場合分け（ツールにない）"
+  },
+  "THE-THC-026": {
+   "category": "none",
+   "note": "光合成のエネルギー収支・光子（ツールの範囲外）"
+  },
+  "THE-THC-032": {
+   "category": "none",
+   "note": "イオン半径のモデル（ツールの範囲外）"
+  },
+  "THE-THC-033": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "シフト反応などの ΔH",
+   "note": "原料ごとの比の比較は考察"
+  },
+  "THE-THC-035": {
+   "category": "none",
+   "note": "エネルギーと乱雑さ（参考・発展。計算なし）"
+  },
+  "THE-THC-038": {
+   "category": "multi",
+   "tool": "hess",
+   "scope": "part",
+   "target": "水蒸気改質の ΔH",
+   "note": "発電効率の比較は考察"
+  },
+  "THE-THC-039": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "サイクルからの結合エネルギー",
+   "note": "光子のエネルギーは問題で"
+  },
+  "THE-THC-041": {
+   "category": "none",
+   "note": "乱雑さ・エリンガム図（発展）"
+  },
+  "THE-THC-042": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "置換反応の ΔH の分解",
+   "note": "イオン化傾向との関係は考察"
+  },
+  "THE-THC-047": {
+   "category": "none",
+   "note": "イオン半径のモデル（ツールの範囲外）"
+  },
+  "THE-THC-050": {
+   "category": "multi",
+   "tool": "rxnheat",
+   "scope": "part",
+   "target": "各段階の中和の熱量",
+   "note": "終状態で熱量が決まることは考察"
+  },
+  "THE-THC-051": {
+   "category": "multi",
+   "tool": "hess",
+   "scope": "part",
+   "target": "生成エンタルピーからの水素化の ΔH",
+   "note": "密度・圧力変化からの反応量は状態方程式のツールで"
+  },
+  "THE-THC-056": {
+   "category": "multi",
+   "tool": "rxnheat",
+   "scope": "part",
+   "target": "燃料ごとの発熱量",
+   "note": "組み合わせの最適化は問題で"
+  },
+  "THE-THC-057": {
+   "category": "multi",
+   "tool": "heat",
+   "scope": "part",
+   "target": "溶液の温度変化の熱量",
+   "note": "溶解度で止まる点は考察"
+  },
+  "THE-THC-059": {
+   "category": "multi",
+   "tool": "heat",
+   "scope": "part",
+   "target": "溶液の温度変化の熱量",
+   "note": "溶解度との連成・場合分けはツールにない"
+  },
+  "THE-THC-060": {
+   "category": "multi",
+   "tool": "heat",
+   "scope": "part",
+   "target": "定積モル比熱での温度上昇",
+   "note": "圧力は状態方程式のツールで"
+  },
+  "THE-THC-061": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "気体中の解離と水和のサイクル"
+  },
+  "THE-THC-063": {
+   "category": "equation",
+   "tool": "hess",
+   "scope": "part",
+   "target": "水素化熱の差（安定化エネルギー）"
+  },
+  "THE-THC-064": {
+   "category": "none",
+   "note": "原子化エネルギーと配位数（固体の結合はツールの範囲外）"
+  },
+  "THE-THC-070": {
+   "category": "none",
+   "note": "光子のエネルギーと太陽電池（ツールの範囲外）"
+  },
+  "THE-THC-072": {
+   "category": "none",
+   "note": "光解離・量子収率（ツールの範囲外）"
+  },
+  "THE-THC-073": {
+   "category": "none",
+   "note": "ギブズエネルギー・エリンガム図（発展）"
+  },
+  "THE-THC-074": {
+   "category": "none",
+   "note": "環状硫黄イミドの結合（ツールの分子の一覧にない）"
+  }
+ }
+}

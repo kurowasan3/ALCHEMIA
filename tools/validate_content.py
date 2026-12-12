@@ -408,6 +408,27 @@ def check_calc(K, R):
         for g in t.get('goals', []):
             if g['tool'] not in t['tools']:
                 R.err(w, f"目的「{g['text']}」のツール {g['tool']} が tools にありません")
+    # 問題 → ツールの対応表（content/calc/links.json）
+    lf = CONTENT / 'calc' / 'links.json'
+    if lf.exists():
+        L = json.loads(lf.read_text(encoding='utf-8'))
+        cats = set(L['categories'])
+        tools = {x for t in d['themes'] for x in t['tools']}
+        pids = set(GOLDEN.read_text(encoding='utf-8').split()) if GOLDEN.exists() else set()
+        for pid, x in L['problems'].items():
+            w = f'計算の対応 {pid}'
+            if pids and pid not in pids:
+                R.err(w, '問題がありません')
+            if x.get('category') not in cats:
+                R.err(w, f"分類 {x.get('category')} がありません")
+            if x.get('category') == 'none':
+                if x.get('tool'):
+                    R.err(w, '「接続不要」にツールが書かれています')
+            else:
+                if x.get('tool') not in tools:
+                    R.err(w, f"ツール {x.get('tool')} がどのテーマにもありません")
+                if x.get('scope') not in ('full', 'part'):
+                    R.err(w, 'scope は full か part です')
     return len(seen)
 
 

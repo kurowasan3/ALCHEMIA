@@ -140,6 +140,8 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 
 問題 → ワークベンチ（v0.5）：解いたあとのボタンは `#calc=テーマ/ツール?from=問題ID`。テーマは単元・タグ・法則から（`themesForEntry`）、ツールは法則・タグから（`toolForEntry`）選ぶ。ワークベンチは問題の本文のうち `q`（問題文）だけを `js/calc/extract.js` に渡し、`$…\,\mathrm{単位}$` の数値・地の文の「27 ℃」などの数値・`\ce{…}` の反応式・「H−H 436」のような結合エネルギーの並び・条件のことばを取り出す。解答 `a`・解説 `s` は読まない。データの形は変えていない（取り出しは表示のときに行う）。
 
+問題 → ツールの対応表（v0.5.1、`content/calc/links.json` → `data/calc.json` の `links`）：`problems.{問題ID}: { category, tool?, scope?, target?, note? }`。`category` は `explicit`（数値・単位が明記）・`prose`（物質名と数値が文章中）・`table`（表・グラフ）・`equation`（反応式から）・`multi`（複数段階）・`none`（接続が教育的に不要。計算ボタンを出さない）。`scope` は `full`（最後まで計算できる）か `part`（一部の段階）。対応表にある問題は自動の対応より優先する（`linkForEntry`）。検査：問題 ID・分類・ツールがあること、`none` にツールを書かないこと。
+
 参照データ（`js/calc/refdata.js`）：`SOURCES`（出典）、`WATER_VP`（水の飽和蒸気圧 kPa、0〜100 ℃・5 ℃ ごと）、`FORMATION`（標準生成エンタルピー kJ/mol、物質は `化学式(状態)`）、`BOND`（平均結合エネルギー kJ/mol と出典）、`MOLECULE_BONDS`（分子 1 個の結合の内訳）。値を足すときは出典も足す。
 
 学習記録 `state.calc`（schema 3）：`{ ツールID: { n（練習の回数）, ok（1 回で正解した回数）, u（計算に使った回数）, last, g: [最近 10 回の評価 1〜4], st?（復習状態。js/scheduler.js）, mark?（復習に追加した印） } }`。同期ではツールごとに `last` の新しい方を採り、回数は多い方。

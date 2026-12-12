@@ -10,7 +10,7 @@ import { parseFormula, parseEquation, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, q, blank, isGas, toMol } from './stoich.js';
 import { FORMATION, BOND, MOLECULE_BONDS, SOURCES, bondTeX } from './refdata.js';
 
-export const FILE_VERSION = '0.5.0';
+export const FILE_VERSION = '0.5.1';
 
 const T_UNITS = ['C', 'K'];
 const kJ = (j) => j / 1000;
@@ -87,7 +87,10 @@ const heat = {
       else L.push({ key: 'm', type: 'qty', label: '質量 m', units: ['g', 'kg'] }, { key: 'c', type: 'qty', label: '比熱 c', units: ['J/(g·K)', 'J/(kg·K)'], help: '水は 4.2 J/(g·K)（4.18 とする問題もある）' });
       return L;
     };
-    if (m === 'q') return [...out, ...cfield(), { key: 't1', type: 'qty', label: 'はじめの温度', units: T_UNITS }, { key: 't2', type: 'qty', label: 'あとの温度', units: T_UNITS }];
+    // 温度の与え方：前後の温度か、温度変化 ΔT か（問題文が「6.7 K 上がった」のように温度差で与えるとき）
+    const tfield = (l1, l2) => [{ key: 'tmode', type: 'select', label: '温度の与え方', options: [['tt', '前後の温度'], ['dT', '温度変化 ΔT']] },
+      ...(v.tmode === 'dT' ? [{ key: 'dT', type: 'qty', label: '温度変化 ΔT（上がれば正、下がれば負）', units: ['dK'] }] : [{ key: 't1', type: 'qty', label: l1, units: T_UNITS }, { key: 't2', type: 'qty', label: l2, units: T_UNITS }])];
+    if (m === 'q') return [...out, ...cfield(), ...tfield('はじめの温度', 'あとの温度')];
     if (m === 'dT') return [...out, ...cfield(), { key: 'Q', type: 'qty', label: '受け取った熱量（放出なら負）', units: ['J', 'kJ'] }, { key: 't1', type: 'qty', label: 'はじめの温度', units: T_UNITS }];
     if (m === 'mix') return [...out,
       { key: 'm1', type: 'qty', label: '物体 1 の質量', units: ['g', 'kg'] }, { key: 'c1', type: 'qty', label: '物体 1 の比熱', units: ['J/(g·K)'] }, { key: 't1', type: 'qty', label: '物体 1 の温度', units: T_UNITS },
@@ -95,7 +98,7 @@ const heat = {
     return [...out,
       { key: 'm', type: 'qty', label: '溶液（水）の質量', units: ['g', 'kg'], help: '溶液の質量で計算するか、水だけの質量で近似するかは問題文に従う' },
       { key: 'c', type: 'qty', label: '溶液の比熱', units: ['J/(g·K)'] },
-      { key: 't1', type: 'qty', label: '反応前の温度', units: T_UNITS }, { key: 't2', type: 'qty', label: '反応後の温度（最高・最低）', units: T_UNITS },
+      ...tfield('反応前の温度', '反応後の温度（最高・最低）'),
       { key: 'formula', type: 'formula', label: '反応した物質（化学式）', optional: true },
       { key: 'n', type: 'qty', label: '反応した量', units: ['mol', 'g', 'mmol'] }];
   },
@@ -131,19 +134,29 @@ const heat = {
       steps.push({ tex: `\\Delta T=${fmt(B.raw, B.rawSig)}-${fmt(A.raw, A.rawSig)}${A.unit !== B.unit ? '\\ (\\text{K にそろえて})' : ''}=${fmt(d, sd)}\\ \\mathrm K`, note: '温度差は ℃ でも K でも同じ数値。引き算なので、有効数字は位で決まる（20.0 → 26.6 なら 6.6 で 2 桁）', ask: { key: 'dT', label: '温度差 ΔT', value: d, unit: 'K' } });
       return { d, sd };
     };
+    // 温度変化：前後の温度から引き算するか、ΔT を直接読む。{ d, sd, A, B }（ΔT を直接読んだときは A・B は null）
+    const getDT = (l1, l2) => {
+      if (v.tmode === 'dT') {
+        const D = q(v, 'dT', { label: '温度変化 ΔT', dim: 'tempDiff', unit: 'dK', positive: false }); if (D.error) return D;
+        if (D.value === 0) return { error: '温度変化が 0 では、熱の出入りを測れません' };
+        given.push({ label: '温度変化', tex: `\\Delta T=${pm(D.raw, D.rawSig)}\\ \\mathrm K` });
+        return { d: D.value, sd: D.sig, A: null, B: null };
+      }
+      const A = T('t1', l1); if (A.error) return A;
+      const B = T('t2', l2); if (B.error) return B;
+      given.push({ label: l1, tex: qTeX(A.raw, A.rawSig, A.unit) }, { label: l2, tex: qTeX(B.raw, B.rawSig, B.unit) });
+      return { ...dTstep(A, B), A, B };
+    };
     const law = { name: '熱量', tex: 'Q=mc\\Delta T' };
     const conds = ['比熱は温度によらず一定とみなす。容器・温度計・空気への熱の出入りは無視する（断熱）。', '$Q>0$ は受け取った熱（温度が上がる）、$Q<0$ は放出した熱。', '比熱 c は 1 g あたり、熱容量 C は物体全体（$C=mc$）、モル比熱は 1 mol あたり。どれを与えられたかで式が変わる。'];
     if (mode === 'q' || mode === 'dT') {
       const K = capacity(); if (K.error) return fail(K.error);
-      const A = T('t1', 'はじめの温度'); if (A.error) return fail(A.error);
-      given.push({ label: 'はじめの温度', tex: qTeX(A.raw, A.rawSig, A.unit) });
       if (mode === 'q') {
-        const B = T('t2', 'あとの温度'); if (B.error) return fail(B.error);
-        given.push({ label: 'あとの温度', tex: qTeX(B.raw, B.rawSig, B.unit) });
-        const { d, sd } = dTstep(A, B);
+        const G = getDT('はじめの温度', 'あとの温度'); if (G.error) return fail(G.error);
+        const { d, sd, A, B } = G;
         const sig = Math.min(sigFor(ctx, K.parts), Math.max(1, sd));
         const Q = K.cap * d;
-        steps.push({ tex: `Q=${K.form.replace('\\Delta T', '')}\\,\\Delta T=${K.tex}\\times${fmtMid(d, sd)}=${fmtMid(Q, sig)}\\ \\mathrm J`, ask: { key: 'Q', label: '熱量 Q（J）', value: Q, unit: 'J', alts: [{ value: K.cap * (B.value), why: '温度差ではなく、あとの温度を使った' }, { value: K.cap * (B.value + A.value - 2 * 273) / 1, why: '温度を引かずに足した' }], signHint: '符号が逆です（温度が上がれば Q は正＝熱を受け取った）' } });
+        steps.push({ tex: `Q=${K.form.replace('\\Delta T', '')}\\,\\Delta T=${K.tex}\\times${fmtMid(d, sd)}=${fmtMid(Q, sig)}\\ \\mathrm J`, ask: { key: 'Q', label: '熱量 Q（J）', value: Q, unit: 'J', alts: B ? [{ value: K.cap * B.raw, why: '温度差ではなく、あとの温度を使った' }, { value: K.cap * (B.value + A.value - 2 * 273), why: '温度を引かずに足した' }] : [], signHint: '符号が逆です（温度が上がれば Q は正＝熱を受け取った）' } });
         return report({ given, target: '熱量 Q', laws: [law], conditions: conds, setup: [{ tex: `Q=${K.form}` }],
           why: '温度を 1 K 上げるのに必要な熱が熱容量。比熱はその 1 g あたりの値なので、熱容量は $mc$。温度変化に比例して熱が必要になる。',
           steps, units: '$\\mathrm g\\times\\mathrm{J/(g\\cdot K)}\\times\\mathrm K=\\mathrm J$。kJ にするには 1000 で割る。',
@@ -151,6 +164,8 @@ const heat = {
           notes: [`答えの桁は、温度差（${fmt(d, sd)} K、${sd} 桁）で決まることが多い。測定の温度は小数第 1 位まで読もう。`],
           warnings: [...warnings, ...[ambiguousNote(K.parts, ctx)].filter(Boolean)] });
       }
+      const A = T('t1', 'はじめの温度'); if (A.error) return fail(A.error);
+      given.push({ label: 'はじめの温度', tex: qTeX(A.raw, A.rawSig, A.unit) });
       const Qv = q(v, 'Q', { label: '熱量', dim: 'energy', unit: 'J', positive: false }); if (Qv.error) return fail(Qv.error);
       given.push({ label: '熱量', tex: qTeX(Qv.raw, Qv.rawSig, Qv.unit) });
       if (Qv.unit !== 'J') steps.push({ tex: `Q=${fmt(Qv.raw, Qv.rawSig)}\\,\\mathrm{kJ}=${fmtMid(Qv.value, Qv.sig)}\\ \\mathrm J`, conv: true });
@@ -193,13 +208,12 @@ const heat = {
     const m = q(v, 'm', { label: '溶液の質量', dim: 'mass', unit: 'g' }); if (m.error) return fail(m.error);
     const c = q(v, 'c', { label: '比熱', dim: 'specHeat', unit: 'J/(g·K)' }); if (c.error) return fail(c.error);
     cCheck(c);
-    const A = T('t1', '反応前の温度'); if (A.error) return fail(A.error);
-    const B = T('t2', '反応後の温度'); if (B.error) return fail(B.error);
     const N = q(v, 'n', { label: '反応した量', dims: ['amount', 'mass'], unit: 'mol' }); if (N.error) return fail(N.error);
     let nv = N.value, M = null;
     if (N.dim === 'mass') { if (blank(v, 'formula')) return fail('反応した量を質量で入れたときは、化学式も入れてください'); M = molar(v.formula, ctx); if (M.error) return fail(M.error); nv = N.value / M.M; }
-    given.push({ label: '溶液', tex: `${qTeX(m.raw, m.rawSig, m.unit)},\\ ${qTeX(c.raw, c.rawSig, c.unit)}` }, { label: '温度', tex: `${qTeX(A.raw, A.rawSig, A.unit)}\\to${qTeX(B.raw, B.rawSig, B.unit)}` }, { label: '反応した量', tex: `${blank(v, 'formula') ? '' : ceTeX(v.formula) + '\\ '}${qTeX(N.raw, N.rawSig, N.unit)}` });
-    const { d, sd } = dTstep(A, B);
+    given.push({ label: '溶液', tex: `${qTeX(m.raw, m.rawSig, m.unit)},\\ ${qTeX(c.raw, c.rawSig, c.unit)}` }, { label: '反応した量', tex: `${blank(v, 'formula') ? '' : ceTeX(v.formula) + '\\ '}${qTeX(N.raw, N.rawSig, N.unit)}` });
+    const G = getDT('反応前の温度', '反応後の温度'); if (G.error) return fail(G.error);
+    const { d, sd } = G;
     const sig = Math.min(sigFor(ctx, [m, c, N]), Math.max(1, sd));
     const qs = m.value * c.value * d;
     steps.push({ tex: `q_{\\text{溶液}}=mc\\Delta T=${fmtMid(m.value, sig)}\\times${fmtMid(c.value, sig)}\\times${fmtMid(d, sd)}=${fmtMid(qs, sig)}\\ \\mathrm J`, note: '溶液（まわり）が受け取った熱', ask: { key: 'q', label: '溶液が受け取った熱（J）', value: qs, unit: 'J' } });
@@ -240,7 +254,7 @@ const rxnheat = {
   inputs(v) {
     const r = parseThermo(v.eq || '');
     const out = [{ key: 'eq', type: 'equation', label: '熱化学反応式（状態を書く：H2O(l) など）', help: '例：CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)' },
-      { key: 'dH', type: 'qty', label: 'この式の ΔH（発熱なら負）', units: ['kJ', 'kJ/mol'], help: 'kJ/mol（燃焼エンタルピーなど）は、係数 1 の物質 1 mol あたりの値として、式 1 組の ΔH に使う' },
+      { key: 'dH', type: 'qty', label: 'この式の ΔH（発熱なら負）', units: ['kJ', 'kJ/mol'], help: 'kJ/mol（燃焼エンタルピー・生成エンタルピーなど）は、下で選ぶ「量のわかっている物質」1 mol あたりの値として読む' },
       { key: 'trans', type: 'select', label: '式の変え方', options: Object.entries(TRANS) }];
     if (v.trans === 'scale' || v.trans === 'both') out.push({ key: 'k', type: 'number', label: 'k（何倍にするか。1/2 も可）' });
     if (r.ok) out.push({ key: 'sp', type: 'select', label: '量のわかっている物質', options: r.terms.map((t, i) => [String(i), `${t.formula}${t.phase ? `(${t.phase})` : ''}`]) }, { key: 'amt', type: 'qty', label: 'その物質の量（空欄なら式の変形だけ）', units: ['mol', 'g', 'L', 'mmol'], optional: true });
@@ -251,8 +265,15 @@ const rxnheat = {
     const du = v['dH@u'] === 'kJ/mol' ? 'kJ/mol' : 'kJ';
     const D = readQty(v.dH, du, { label: 'ΔH', dim: du === 'kJ' ? 'energy' : 'molarEnergy', positive: false }); if (D.error) return fail(D.error);
     if (D.raw === 0) return fail('ΔH が 0 では計算する意味がありません');
-    const dH = D.raw;
-    const steps = [], given = [{ label: '熱化学反応式', tex: `${thermoTeX(r.terms)}\\quad \\Delta H=${pm(dH, D.rawSig)}\\ \\mathrm{kJ}` }];
+    const steps = [];
+    // kJ/mol は「選んだ物質 1 mol あたり」（燃焼エンタルピー・生成エンタルピーと同じ読み方）。式 1 組あたりに直す：係数をかける
+    let dH = D.raw;
+    const ref = r.terms[Number(v.sp ?? 0)] || r.terms[0];
+    if (du === 'kJ/mol') {
+      dH = D.raw * ref.coef;
+      if (ref.coef !== 1) steps.push({ tex: `\\Delta H=${pm(D.raw, D.rawSig)}\\ \\mathrm{kJ/mol}\\times${frac(ref.coef)}\\ \\mathrm{mol}=${pm(dH, D.rawSig)}\\ \\mathrm{kJ}`, note: `与えた値は ${ref.formula} 1 mol あたり。式には ${ref.formula} が ${frac(ref.coef)} mol あるので、式 1 組あたりは係数倍`, conv: true });
+    }
+    const given = [{ label: '熱化学反応式', tex: `${thermoTeX(r.terms)}\\quad \\Delta H=${pm(D.raw, D.rawSig)}\\ ${du === 'kJ' ? '\\mathrm{kJ}' : `\\mathrm{kJ/mol}\\ (\\ce{${ref.formula}}\\ 1\\,\\mathrm{mol}\\ \\text{あたり})`}` }];
     const trans = v.trans in TRANS ? v.trans : 'none';
     let k = 1;
     if (trans === 'scale' || trans === 'both') { const kk = String(v.k ?? '').includes('/') ? String(v.k).split('/').map(Number).reduce((a, b) => a / b) : parseNum(v.k).value; if (!(kk > 0) || !Number.isFinite(kk)) return fail('k は正の数で入れてください（逆向きは「逆向きにする」で選ぶ）'); k = kk; }
@@ -346,6 +367,7 @@ function solveLinear(cols, b) {
   return { ok: true, c: sol.map(x => Math.round(x * 1e9) / 1e9), unique: true };
 }
 const COEF_OPTS = [1, -1, 2, -2, 0.5, -0.5, 3, -3, 0];
+const coefAct = (c) => (c === 0 ? '使わない' : c > 0 ? (Math.abs(c) === 1 ? 'そのまま使う' : `${frac(c)} 倍する`) : (Math.abs(c) === 1 ? '逆向きにする' : `逆向きにして ${frac(-c)} 倍する`));
 const coefWord = (c) => (c === 0 ? '使わない' : `${c < 0 ? '逆向きにして' : 'そのまま'}${Math.abs(c) !== 1 ? ` ${frac(Math.abs(c))} 倍` : ''}`);
 const hess = {
   id: 'hess', theme: 'thermo-eq', name: 'ヘスの法則',
@@ -409,21 +431,53 @@ const hess = {
       return fail(`これらの式を組み合わせても目的の式になりません。${miss.length ? `目的の式の ${miss.join('・')} を含む式がありません（状態 (g)・(l) の違いも別の物質として扱います）。` : '式が足りないか、状態が合っていない可能性があります。'}`);
     }
     const c = sol.c;
+    // ---- 判断の過程を 7 段で示す（計算だけでなく、なぜその向き・倍数にするか）
+    const ceK = (k) => `\\ce{${k}}`;
+    const mapTeX = (m) => {   // 物質→係数（生成物 +、反応物 −）を反応式に
+      const L = Object.entries(m).filter(([, x]) => x < -1e-9), Rr = Object.entries(m).filter(([, x]) => x > 1e-9);
+      const one = ([k, x]) => `${Math.abs(Math.abs(x) - 1) < 1e-9 ? '' : frac(Math.abs(x))}${k}`;
+      return `\\ce{${L.map(one).join(' + ') || '0'} -> ${Rr.map(one).join(' + ') || '0'}}`;
+    };
+    const sideOf = (x) => (x < 0 ? '左辺' : '右辺');
+    // 1. 目的の式を確かめる
+    steps.push({ tex: thermoTeX(T.terms), note: `① 目的の式を確かめる：左辺に ${T.terms.filter(t => t.side === 'L').map(t => `${t.key} ${frac(t.coef)} mol`).join('・')}、右辺に ${T.terms.filter(t => t.side === 'R').map(t => `${t.key} ${frac(t.coef)} mol`).join('・')}。この形と係数をつくるのが目標` });
+    // 2. 与えられた式との対応
+    const where = Object.keys(tv).map(k => ({ k, in: eqs.map((x, i) => ({ i, v: vec(x.e.terms)[k] || 0 })).filter(o => o.v) }));
+    steps.push({ tex: `\\begin{array}{ll}${where.map(w => `${ceK(w.k)} & \\text{${w.in.length ? w.in.map(o => `式 ${eqs[o.i].k}（${sideOf(o.v)}）`).join('、') : 'どの式にもない'}}`).join('\\\\')}\\end{array}`, note: '② 目的の式の物質が、与えられた式のどこにあるかを見る。1 つの式にしか出てこない物質があれば、その式の向きと倍数はそれだけで決まる' });
     if (!sol.unique) steps.push({ tex: '\\text{（組み合わせ方が複数ある：使わない式を 0 倍とした）}' });
-    // どの式をどうするか（練習で問う）
+    // 3. 向きと倍数を選ぶ（練習で問う）。根拠：その式にだけ出てくる目的の物質、無ければ消すべき途中の物質
     eqs.forEach((x, i) => {
-      const ci = c[i];
-      const opts = COEF_OPTS.map(o => coefWord(o));
+      const ci = c[i], ev = vec(x.e.terms);
+      const list = COEF_OPTS.includes(ci) ? COEF_OPTS : [...COEF_OPTS.slice(0, -1), ci, 0];   // 3/2 倍・7/2 倍なども選べるように
+      const only = Object.keys(ev).find(k => tv[k] && where.find(w => w.k === k).in.length === 1);
+      const why = ci === 0 ? `式 ${x.k} を使わなくても目的の式がつくれる`
+        : only ? `${only} は目的の式の${sideOf(tv[only])}に ${frac(Math.abs(tv[only]))} mol、式 ${x.k} では${sideOf(ev[only])}に ${frac(Math.abs(ev[only]))} mol。だから式 ${x.k} は${coefAct(ci)}`
+          : `目的の式にない ${Object.keys(ev).filter(k => !tv[k]).join('・') || '物質'} を、ほかの式と打ち消し合わせるため、式 ${x.k} は${coefAct(ci)}`;
       steps.push({ tex: ci === 0 ? `\\text{式 ${x.k}：使わない}` : `${ci < 0 ? '-' : ''}${Math.abs(ci) !== 1 ? frac(Math.abs(ci)) : ''}\\times(\\text{式 ${x.k}})：\\ ${thermoTeX(x.e.terms, ci)}\\quad ${pm(ci * x.h, 4)}\\ \\mathrm{kJ}`,
-        note: ci === 0 ? '' : `目的の式で ${x.e.terms.map(t => t.key).filter(k => tv[k]).join('・') || '途中の物質'} の位置と係数を合わせるため、式 ${x.k} を${coefWord(ci)}にする`,
-        ask: { kind: 'choice', key: `c${x.k}`, label: `式 ${x.k} をどうする？`, options: opts, value: COEF_OPTS.indexOf(ci) >= 0 ? COEF_OPTS.indexOf(ci) : -1, whyWrong: Object.fromEntries(COEF_OPTS.map((o, j) => [j, '目的の式で左辺・右辺のどちらに、いくつあるべき物質かを見て、向きと倍数を決めよう'])) } });
+        note: `③ 向きと倍数を選ぶ：${why}${ci < 0 ? '（逆向きなので ΔH の符号も変わる）' : ''}`,
+        ask: { kind: 'choice', key: `c${x.k}`, label: `式 ${x.k} をどうする？`, options: list.map(o => coefWord(o)), value: list.indexOf(ci), whyWrong: Object.fromEntries(list.map((o, j) => [j, only ? `${only} が目的の式で左辺・右辺のどちらに何 mol あるかを見て、向きと倍数を決めよう` : '目的の式にない物質が、ほかの式と打ち消し合うように向きと倍数を決めよう'])) } });
     });
+    // 4. 足し合わせる（打ち消す前）
+    const lhs = {}, rhs = {};
+    eqs.forEach((x, i) => { if (!c[i]) return; for (const t of x.e.terms) { const toL = (t.side === 'L') === (c[i] > 0); const box = toL ? lhs : rhs; box[t.key] = (box[t.key] || 0) + Math.abs(c[i]) * t.coef; } });
+    const sumTeX = (b) => Object.entries(b).map(([k, x]) => `${Math.abs(x - 1) < 1e-9 ? '' : frac(x)}${k}`).join(' + ');
+    steps.push({ tex: `\\ce{${sumTeX(lhs)} -> ${sumTeX(rhs)}}`, note: '④ 向きと倍数を変えた式を、左辺どうし・右辺どうし足す' });
+    // 5. 両辺に出てくる物質を整理する
+    const net = {};
+    for (const [k, x] of Object.entries(lhs)) net[k] = (net[k] || 0) - x;
+    for (const [k, x] of Object.entries(rhs)) net[k] = (net[k] || 0) + x;
+    const gone = Object.keys(lhs).filter(k => rhs[k]);
+    steps.push({ tex: `\\text{${gone.length ? `両辺から消す：${gone.map(k => `${k} ${frac(Math.min(lhs[k], rhs[k]))} mol`).join('・')}` : '両辺に共通の物質はない'}}\\quad\\Rightarrow\\quad ${mapTeX(net)}`, note: '⑤ 両辺に同じ物質があれば打ち消す（途中の物質は消える）' });
+    // 6. ΔH を足す
     const dH = eqs.reduce((a, x, i) => a + c[i] * x.h, 0);
     const used = eqs.filter((_, i) => c[i] !== 0);
-    const dpS = used.map((x, i) => x.dp + Math.floor(Math.log10(Math.abs(c[eqs.indexOf(x)]) || 1)));
     const sig = sigAfterAdd(dH, used.map(x => x.dp)) || 3;
-    steps.push({ tex: `\\Delta H=${eqs.map((x, i) => c[i] === 0 ? null : `${c[i] === 1 ? '' : c[i] === -1 ? '-' : `${c[i] < 0 ? '-' : ''}${frac(Math.abs(c[i]))}\\times`}(${pm(x.h, x.sig)})`).filter(Boolean).join('+').replace(/\+-/g, '-')}=${pm(dH, sig)}\\ \\mathrm{kJ}`, note: '式を足したのと同じように、ΔH も（逆向きは符号を変え、倍数をかけて）足す。途中の物質は消える',
+    steps.push({ tex: `\\Delta H=${eqs.map((x, i) => c[i] === 0 ? null : `${c[i] === 1 ? '' : c[i] === -1 ? '-' : `${c[i] < 0 ? '-' : ''}${frac(Math.abs(c[i]))}\\times`}(${pm(x.h, x.sig)})`).filter(Boolean).join('+').replace(/\+-/g, '-')}=${pm(dH, sig)}\\ \\mathrm{kJ}`, note: '⑥ 式を足したのと同じように、ΔH も足す（逆向きは符号を変え、倍数をかける）',
       ask: { key: 'dH', label: '目的の式の ΔH（kJ）', value: dH, unit: 'kJ', signHint: '符号が逆です（考えられる原因：逆向きにした式の符号を変えていない）', alts: [{ value: eqs.reduce((a, x, i) => a + Math.abs(c[i]) * x.h, 0), why: '逆向きにした式の ΔH の符号を変えていない' }, { value: eqs.reduce((a, x, i) => a + Math.sign(c[i]) * x.h, 0), why: '式を何倍かしたのに ΔH をその倍にしていない' }] } });
+    // 7. 元の式と照合する
+    const keys = new Set([...Object.keys(net), ...Object.keys(tv)]);
+    const match = [...keys].every(k => Math.abs((net[k] || 0) - (tv[k] || 0)) < 1e-9);
+    steps.push({ tex: `${mapTeX(net)}\\ ${match ? '=' : '\\neq'}\\ ${thermoTeX(T.terms)}`, note: `⑦ 足してできた式を目的の式と照らし合わせる：${match ? '物質・状態・係数がすべて一致（組み合わせは正しい）' : '一致しない（向きか倍数を見直す）'}` });
     // 反応した量での熱量（任意）
     return report({ given, target: '目的の式の ΔH（どの式をどう組み合わせるか）',
       laws: [{ name: 'ヘスの法則（総熱量保存の法則）', tex: '\\Delta H=\\sum_k c_k\\,\\Delta H_k', law: 'hess' }],

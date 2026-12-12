@@ -1,5 +1,5 @@
 :root {
-  --alchemia-version: '0.5.0';
+  --alchemia-version: '0.5.1';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -1098,3 +1098,7 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .wb-basics dt { font-weight: 700; margin-top: 10px; }
 .wb-basics dd { margin: 2px 0 0; color: var(--ink-2); }
 .chip.adv { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+/* v0.5.1：問題からの受け渡しの確信度 */
+.wb-from .chip.low { border-style: dashed; }
+.wb-target, .wb-part { margin: 4px 0; }
+.wb-part { color: var(--warn); }

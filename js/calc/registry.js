@@ -10,7 +10,7 @@ import { FILE_VERSION as V_CHEM } from './chem.js';
 export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
 import { review, dueAt } from '../scheduler.js';
 
-export const FILE_VERSION = '0.5.0';
+export const FILE_VERSION = '0.5.1';
 
 // 実装したツール（Phase 2：物質量・化学量論）。後の Phase で気体・熱化学・酸塩基・平衡・電気化学を足す
 export const TOOLS = [...STOICH, ...GAS, ...THERMO];
@@ -47,6 +47,18 @@ export function toolForEntry(e, theme) {
   const L = new Set([...(e.l || []), ...(e.laws || [])]), T = new Set(e.tg || []);
   for (const [id, laws, tags] of TOOL_HINT) if (theme.tools.includes(id) && (laws.some(x => L.has(x)) || tags.some(x => T.has(x)))) return id;
   return theme.tools[0];
+}
+// 問題 → { theme, tool, scope, category, target, note }。対応表（data/calc.json の links。人が分類した）を優先し、
+// 無ければ単元・タグ・法則から自動で選ぶ。「接続不要」に分類した問題と、どこにもつながらない問題は null
+export function linkForEntry(e, data) {
+  const L = data.links && data.links[e.id];
+  if (L) {
+    if (L.category === 'none' || !L.tool) return null;
+    const theme = data.themes.find(t => t.tools.includes(L.tool));
+    return theme ? { theme, tool: L.tool, scope: L.scope || 'part', category: L.category, target: L.target || null, note: L.note || null, curated: true } : null;
+  }
+  const t = themesForEntry(e, data.themes)[0];
+  return t ? { theme: t, tool: toolForEntry(e, t), scope: 'auto', category: 'auto', target: null, note: null, curated: false } : null;
 }
 // 法則 → テーマ（法則のページから「この法則を使う計算」へ）
 export const themesForLaw = (lawId, themes) => themes.filter(t => (t.laws || []).includes(lawId));

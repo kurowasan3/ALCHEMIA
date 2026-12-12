@@ -1,6 +1,6 @@
 // Phase 3（前半）：気体の計算ツール（画面を持たない純粋な関数）
 //   idealgas  気体の状態方程式 PV = nRT（P・V・n・T・モル質量のどれかを求める。R の単位系を切りかえる）
-//   gaslaw    気体の状態変化（ボイル・シャルル・ゲイ＝リュサック・ボイル・シャルル・アボガドロ）
+//   gaslaw    気体の状態変化（ボイル・シャルル・体積一定・ボイル・シャルル・アボガドロ）
 //   partial   混合気体と分圧（ドルトンの法則）・分圧からの逆算・水上置換
 //   gasvol    気体の反応と体積（同温・同圧での体積比、反応後の気体、温度・圧力の変化）
 // 化学量論の部分（反応式・物質量・反応表）は stoich.js を使う（同じ計算を二重に書かない）。
@@ -9,7 +9,7 @@ import { molarMass, eqTeX, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, approxNote, convStep, q, blank, isGas, readEquation, mTeX, iceTeX } from './stoich.js';
 import { waterVaporPressure, WATER_VP, SOURCES } from './refdata.js';
 
-export const FILE_VERSION = '0.5.0';
+export const FILE_VERSION = '0.5.1';
 
 const P_UNITS = ['Pa', 'kPa', 'hPa', 'MPa', 'atm', 'mmHg'];
 const V_UNITS = ['L', 'mL', 'm3', 'cm3'];
@@ -172,7 +172,7 @@ const idealgas = {
 const LAWS = {
   boyle: { name: 'ボイルの法則', keep: '温度 T と物質量 n', vars: ['P', 'V'], tex: 'P_1V_1=P_2V_2', law: 'boyle' },
   charles: { name: 'シャルルの法則', keep: '圧力 P と物質量 n', vars: ['V', 'T'], tex: '\\dfrac{V_1}{T_1}=\\dfrac{V_2}{T_2}', law: 'charles' },
-  gaylussac: { name: '圧力と温度の比例（ゲイ＝リュサックの法則）', keep: '体積 V と物質量 n', vars: ['P', 'T'], tex: '\\dfrac{P_1}{T_1}=\\dfrac{P_2}{T_2}', law: 'boyle-charles' },
+  gaylussac: { name: '体積一定の変化（圧力 ∝ 絶対温度）', keep: '体積 V と物質量 n', vars: ['P', 'T'], tex: '\\dfrac{P_1}{T_1}=\\dfrac{P_2}{T_2}', law: 'boyle-charles' },
   combined: { name: 'ボイル・シャルルの法則', keep: '物質量 n', vars: ['P', 'V', 'T'], tex: '\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}', law: 'boyle-charles' },
   avogadro: { name: 'アボガドロの法則', keep: '温度 T と圧力 P', vars: ['V', 'n'], tex: '\\dfrac{V_1}{n_1}=\\dfrac{V_2}{n_2}', law: 'avogadro' },
 };
@@ -546,10 +546,11 @@ const gasvol = {
       if (water === 'l' && T2.value >= 373) warnings.push('反応後が 100 ℃ 以上なら、水は気体として数えるのがふつうです（「反応後の水」を気体にする）。');
       if (water === 'g' && T2.value < 373) warnings.push(`反応後の温度 ${fmt(T2.value - 273, 3)} ℃ では水の一部が凝縮します（水蒸気の分圧は飽和蒸気圧まで）。ここでは水をすべて気体として計算しています（発展：飽和蒸気圧で場合分け）。`);
     }
+    if (water === 'g' && v.cond !== 'change' && sp.some(x => x.formula === 'H2O')) warnings.push('水を気体として数えるのは、比べる温度で水がすべて気体のとき（100 ℃ 以上、または水蒸気の分圧が飽和蒸気圧以下のとき）だけです。常温に戻すなら「液体」を選びます。');
     if (water === 'l' && sp.some(x => x.formula === 'H2O')) warnings.push('液体の水の体積は気体に比べて無視できる。ただし実際には、その温度の飽和蒸気圧の分だけ水蒸気が残る（発展。問題文に指定があればそれに従う）。');
     return report({
       given, target: '反応後に残る気体・生じる気体の体積と、気体の合計',
-      laws: [{ name: '気体反応の法則（アボガドロの法則）', tex: 'V_{\\mathrm A}:V_{\\mathrm B}=a:b\\quad(\\text{同温・同圧})', law: 'gas-reaction' }, ...(v.cond === 'change' ? [{ name: 'ボイル・シャルルの法則', tex: '\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}', law: 'boyle-charles' }] : [])],
+      laws: [{ name: '気体反応の法則（ゲイ＝リュサック。アボガドロの法則で説明される）', tex: 'V_{\\mathrm A}:V_{\\mathrm B}=a:b\\quad(\\text{同温・同圧})', law: 'gas-reaction' }, ...(v.cond === 'change' ? [{ name: 'ボイル・シャルルの法則', tex: '\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}', law: 'boyle-charles' }] : [])],
       conditions: ['体積比 = 係数比 は、反応に関わる気体を同温・同圧で比べたときだけ成り立つ。', '液体・固体（ここでは ' + (sp.filter((x, i) => !gas[i]).map(x => x.formula).join('・') || 'なし') + '）は体積に入れない。', '理想気体とみなす。温度・圧力が違えば、状態方程式（またはボイル・シャルルの法則）で直す。'],
       setup: [{ tex: 'V_{\\text{反応した}}=\\text{係数}\\times\\xi,\\quad \\xi=\\min\\dfrac{V_{\\text{反応前}}}{\\text{係数}}' }],
       why: '同温・同圧では、気体の体積は物質量に比例する（アボガドロの法則）。だから反応式の係数の比は、反応する気体の体積の比でもある。物質量に直してから計算しても同じ答えになるが、体積のまま進めれば 22.4 L/mol も状態方程式も要らない。',

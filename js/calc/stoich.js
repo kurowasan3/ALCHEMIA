@@ -9,11 +9,11 @@
 import { readQty, report, fail, fmt, fmtMid, qTeX, sigOfInputs, CONST, uTeX, convTeX, rng, strSig, unitLabel, cleanFloat, parseNum } from './core.js';
 import { molarMass, parseFormula, parseEquation, balanceCheck, balance, eqTeX, ceTeX } from './chem.js';
 
-export const FILE_VERSION = '0.4.0';
+export const FILE_VERSION = '0.5.0';
 
 // 標準状態で気体の物質（高校化学で出るもの）。これ以外で体積を求めたときは注意を出す
 export const GASES = new Set(['H2', 'O2', 'N2', 'Cl2', 'F2', 'CO2', 'CO', 'NH3', 'CH4', 'C2H6', 'C3H8', 'C4H10', 'C2H4', 'C3H6', 'C2H2', 'HCl', 'HF', 'H2S', 'SO2', 'NO', 'NO2', 'N2O', 'He', 'Ne', 'Ar', 'Kr', 'O3', 'HCHO', 'CH3Cl']);
-const isGas = (f) => GASES.has(String(f).replace(/\s|\((g)\)/g, ''));
+export const isGas = (f) => GASES.has(String(f).replace(/\s|\((g)\)/g, ''));
 
 // 有効数字：設定（2・3）か、与えられた数値の桁数の最小（auto）
 export function sigFor(ctx, given) {
@@ -22,7 +22,7 @@ export function sigFor(ctx, given) {
   return s.length ? sigOfInputs(...s) : 3;
 }
 // 「200」のように桁数があいまいな入力への注意。あいまいな入力が答えの桁数を決めているときだけ出す
-function ambiguousNote(given, ctx) {
+export function ambiguousNote(given, ctx) {
   if (ctx && Number.isInteger(ctx.sig)) return null;
   const g = given.filter(x => x && Number.isFinite(x.sig));
   const amb = g.filter(x => x.ambiguous);
@@ -32,7 +32,7 @@ function ambiguousNote(given, ctx) {
   if (clear.length && sigOfInputs(...clear.map(x => x.sig)) === all) return null;
   return `「${amb.map(x => `${x.raw}`).join('」「')}」は小数点がないので有効数字の桁数があいまいです（ここでは書いた数字をすべて有効として ${all} 桁で答えています）。問題文の指定があれば、上の「有効数字」で選んでください。`;
 }
-const molar = (f, ctx) => {
+export const molar = (f, ctx) => {
   const r = molarMass(f, ctx.table);
   if (!r.ok) return { error: `化学式「${f}」：${r.error}` };
   return r;
@@ -42,7 +42,7 @@ export function mTeX(r) {
   const terms = r.parts.map(p => (p.n === 1 ? `${p.m}` : `${p.m}\\times${p.n}`)).join('+');
   return `${terms}=${cleanFloat(r.M)}`;
 }
-const approxNote = (r) => (r.approx && r.approx.length ? `${r.approx.join('・')} は高校の原子量の表にないので、図鑑の原子量を小数第1位で使いました。` : null);
+export const approxNote = (r) => (r.approx && r.approx.length ? `${r.approx.join('・')} は高校の原子量の表にないので、図鑑の原子量を小数第1位で使いました。` : null);
 
 // 量（質量・物質量・粒子数・標準状態の気体の体積）を物質量にする。{ n, tex, why }
 export function toMol(q, M, formula) {
@@ -57,22 +57,22 @@ const KIND_UNITS = { mass: ['g', 'mg', 'kg'], amount: ['mol', 'mmol'], count: ['
 const KIND_NAME = { mass: '質量', amount: '物質量', count: '粒子の数', volume: '気体の体積（標準状態）' };
 
 // 単位の換算を計算過程に入れる（入力が mL なら L に直す一行）
-function convStep(steps, q, base) {
+export function convStep(steps, q, base) {
   if (!q || !q.unit || q.unit === base) return;
-  const c = convTeX(q.raw, q.unit, base, q.sig);
+  const c = convTeX(q.raw, q.unit, base, q.rawSig ?? q.sig, q.sig);
   if (c) steps.push({ tex: c.tex, note: `単位をそろえる（${unitLabel(q.unit)} → ${unitLabel(base)}：$${c.note}$）`, conv: true });
 }
-const BASE_OF = { mass: 'g', amount: 'mol', volume: 'L', count: '個', conc: 'mol/L', density: 'g/mL', ratio: 'frac', molal: 'mol/kg' };
+export const BASE_OF = { mass: 'g', amount: 'mol', volume: 'L', count: '個', conc: 'mol/L', density: 'g/mL', ratio: 'frac', molal: 'mol/kg', pressure: 'Pa', temp: 'K', energy: 'J', specHeat: 'J/(g·K)', molarHeat: 'J/(mol·K)', heatCap: 'J/K', molarEnergy: 'kJ/mol', tempDiff: 'dK' };
 
 // 入力を読む（qty）：vals[key] と vals[key+'@u']。dims を渡すと、単位から量の種類を決める
-function q(vals, key, spec) {
+export function q(vals, key, spec) {
   const u = vals[key + '@u'] || spec.unit;
   const dim = spec.dims ? (spec.dims.find(d => KIND_UNITS[d] && KIND_UNITS[d].includes(u)) || spec.dims[0]) : spec.dim;
   const r = readQty(vals[key], u, { ...spec, dim });
   if (r.error) return r;
   return { ...r, dim, key };
 }
-const blank = (vals, key) => !String(vals[key] ?? '').trim();
+export const blank = (vals, key) => !String(vals[key] ?? '').trim();
 
 // =====================================================================================
 // mole：質量・物質量・粒子数・気体の体積
@@ -179,7 +179,7 @@ export function readEquation(text) {
   return { eq };
 }
 // 反応表（反応前・変化量・反応後）の TeX
-function iceTeX(eq, rows, sig, unknownText = '\\text{十分}') {
+export function iceTeX(eq, rows, sig, unknownText = '\\text{十分}') {
   const head = rows.map(r => `\\ce{${r.formula}}`).join(' & ');
   const cell = (v) => (v == null ? unknownText : fmtMid(v, sig));
   const ch = rows.map(r => (r.change == null ? '' : `${r.side === 'L' ? '-' : '+'}${fmtMid(Math.abs(r.change), sig)}`)).join(' & ');
@@ -230,7 +230,7 @@ const stoich = {
       convStep(steps, g, BASE_OF[g.dim]);
       const c = toMol(g, Ms[i].M, x.formula);
       n0[i] = c.n;
-      if (g.dim === 'mass') steps.push({ tex: `\\ce{${x.formula}}:\\ M=${cleanFloat(Ms[i].M)}\\,\\mathrm{g/mol},\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, note: '質量・体積は、まず物質量に直す（係数の比は物質量の比）', ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol' } });
+      if (g.dim === 'mass') steps.push({ tex: `\\ce{${x.formula}}:\\ M=${cleanFloat(Ms[i].M)}\\,\\mathrm{g/mol},\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, note: '質量・体積は、まず物質量に直す（係数の比は物質量の比）', ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol', alts: [{ value: g.value, why: '質量（g）をそのまま物質量として使った（モル質量で割っていない）' }, { value: g.value * Ms[i].M, why: 'モル質量で割るところをかけた' }] } });
       else if (g.dim === 'volume') { steps.push({ tex: `\\ce{${x.formula}}:\\ ${c.tex}=${fmtMid(c.n, sig)}\\ \\mathrm{mol}`, ask: { key: `n${i}`, label: `${x.formula} の物質量`, value: c.n, unit: 'mol' } }); if (c.gasOnly) warnings.push(`${x.formula} は標準状態で気体ではないので、体積から物質量は求められません（仮に気体として計算）。`); }
     }
     const reactGiven = gl.filter(i => sp[i].side === 'L');
@@ -245,8 +245,14 @@ const stoich = {
       xi = ratios[0].r;
       if (reactGiven.length > 1) {
         limiting = ratios[0].i;
-        steps.push({ tex: ratios.map(({ i, r }) => `\\dfrac{n_{\\ce{${sp[i].formula}}}}{${nu[i]}}=${fmtMid(r, sig)}`).join(',\\quad '), note: `係数で割った値が最も小さい ${sp[limiting].formula} が先になくなる（限定反応物）。${ratios.length > 1 && Math.abs(ratios[0].r - ratios[1].r) / ratios[1].r < 1e-9 ? 'ちょうど過不足なく反応する。' : 'ほかは余る（過剰反応物）。'}` });
         if (Math.abs(ratios[0].r - ratios[ratios.length - 1].r) / Math.max(ratios[ratios.length - 1].r, 1e-300) < 1e-9) limiting = null;
+        const exact = limiting == null;
+        // 質量で比べたときに「使い切る」ように見える物質（考えられる誤り）
+        const byMass = reactGiven.map(i => ({ i, m: n0[i] * Ms[i].M })).sort((a, b) => a.m - b.m)[0].i;
+        const byMol = reactGiven.map(i => ({ i, n: n0[i] })).sort((a, b) => a.n - b.n)[0].i;
+        steps.push({ tex: ratios.map(({ i, r }) => `\\dfrac{n_{\\ce{${sp[i].formula}}}}{${nu[i]}}=${fmtMid(r, sig)}`).join(',\\quad '), note: exact ? '係数で割った値がすべて等しいので、ちょうど過不足なく反応する。' : `係数で割った値が最も小さい ${sp[ratios[0].i].formula} が先になくなる（限定反応物）。ほかは余る（過剰反応物）。`,
+          ask: { kind: 'choice', key: 'lim', label: '使い切る物質（限定反応物）は？', options: [...reactGiven.map(i => `$\\ce{${sp[i].formula}}$`), 'ちょうど過不足なく反応する'], value: exact ? reactGiven.length : reactGiven.indexOf(ratios[0].i),
+            whyWrong: Object.fromEntries(reactGiven.map((i, k) => [k, i === byMass && i !== byMol ? '考えられる原因：質量（g）の小さい方を選んだ。比べるのは「物質量 ÷ 係数」' : i === byMol ? '考えられる原因：物質量の小さい方を選んだ。係数で割ってから比べる' : '「物質量 ÷ 係数」がいちばん小さい物質を選ぶ'])) } });
       } else {
         steps.push({ tex: `\\dfrac{n_{\\ce{${sp[reactGiven[0]].formula}}}}{${nu[reactGiven[0]]}}=${fmtMid(xi, sig)}\\ \\mathrm{mol}`, note: 'ほかの反応物は十分にあるとして、この物質がすべて反応する' });
       }
@@ -274,7 +280,10 @@ const stoich = {
     rows.forEach((r, i) => {
       if (r.side === 'R') {
         const m = r.after * r.M;
-        const ask = mode === 'forward' ? { key: `p${i}`, label: `${r.formula} の生じる物質量`, value: r.after, unit: 'mol' } : null;
+        const base = reactGiven.length ? (limiting ?? reactGiven[0]) : null;
+        const ex = reactGiven.length > 1 ? reactGiven.find(j => j !== base) : null;
+        const alts = base == null ? [] : [{ value: n0[base] * nu[base] / nu[i] * yv, why: `係数の比を逆にした（${sp[base].formula} : ${r.formula} = ${nu[base]} : ${nu[i]}）` }, ...(ex != null && limiting != null ? [{ value: n0[ex] * nu[i] / nu[ex] * yv, why: '余る方（過剰反応物）から生成物を計算した' }] : [])];
+        const ask = mode === 'forward' ? { key: `p${i}`, label: `${r.formula} の生じる物質量`, value: r.after, unit: 'mol', alts } : null;
         steps.push({ tex: `\\ce{${r.formula}}:\\ ${fmtMid(r.after, sig)}\\,\\mathrm{mol}\\times${cleanFloat(r.M)}\\,\\mathrm{g/mol}=${fmtMid(m, sig)}\\ \\mathrm g${isGas(r.formula) ? `,\\quad ${fmtMid(r.after, sig)}\\times22.4=${fmtMid(r.after * 22.4, sig)}\\ \\mathrm L` : ''}`, ask: ask && i !== actual ? ask : null });
         if (mode === 'forward' && i !== actual) result.push({ label: `${r.formula}（生じる）`, tex: `${qTeX(r.after, sig, 'mol')} = ${qTeX(m, sig, 'g')}${isGas(r.formula) ? ` = ${qTeX(r.after * 22.4, sig, 'L')}（標準状態）` : ''}`, value: m, unit: 'g', sig });
       } else if (mode === 'forward' && r.before != null && i !== limiting && reactGiven.length > 1 && r.after > 0) {
@@ -323,7 +332,7 @@ const stoich = {
     });
   },
   practice: {
-    levels: [0, 1, 2],
+    levels: [0, 1, 2, 3, 4],
     genGas(eqs, ri, n, Mof) {
       const eq = parseEquation(eqs);
       const sp = [...eq.left, ...eq.right];
@@ -359,6 +368,30 @@ const stoich = {
         const [e1, r1, , ns1] = R.pick(gset);
         return this.genGas(e1, r1, R.pick(ns1), Mof);
       }
+      if (level === 3) {
+        // 3：逆算（ほしい生成物の量と収率から、必要な原料）
+        const [e3, ri3, pi3, Mp, Mr] = R.pick([['CaCO3 -> CaO + CO2', 0, 1, 56, 100], ['2NaHCO3 -> Na2CO3 + H2O + CO2', 0, 1, 106, 84], ['2Mg + O2 -> 2MgO', 0, 2, 40, 24]]);
+        const e = parseEquation(e3), s3 = [...e.left, ...e.right];
+        const v3 = { eq: e3 };
+        s3.forEach((_, i) => { v3[`a${i}`] = ''; v3[`a${i}@u`] = 'g'; });
+        const np = R.pick([0.10, 0.20, 0.50]), yp = R.pick(['80', '90', '75']);
+        v3[`a${pi3}`] = strSig(np * Mp, 2); v3.yield = yp;
+        return { vals: v3, prompt: `${e3.replace('->', '→')} で、${s3[pi3].formula} を ${v3[`a${pi3}`]} g 得たい。収率が ${yp} % のとき、必要な ${s3[ri3].formula} は何 g か（収率で割るのか、かけるのかを考えよう）。`, asks: [`n${pi3}`, `q${ri3}`] };
+      }
+      if (level === 4) {
+        // 4：過不足 + 実際に得た量から収率（複数の条件）
+        const [e4, Ms4] = R.pick([['2H2 + O2 -> 2H2O', [2, 32, 18]], ['2Mg + O2 -> 2MgO', [24, 32, 40]], ['Zn + 2HCl -> ZnCl2 + H2', [65, 36.5, 136, 2]]]);
+        const e = parseEquation(e4), s4 = [...e.left, ...e.right];
+        const v4 = { eq: e4, yield: '' };
+        s4.forEach((_, i) => { v4[`a${i}`] = ''; v4[`a${i}@u`] = 'g'; });
+        const nA = R.pick([0.20, 0.40]), ratio = R.pick([0.5, 0.75, 1.5]);
+        const nB = nA * e.left[1].coef / e.left[0].coef * ratio;
+        v4.a0 = strSig(nA * Ms4[0], 2); v4.a1 = strSig(nB * Ms4[1], 2);
+        const xi = Math.min(nA / e.left[0].coef, nB / e.left[1].coef);
+        const pi = e.left.length, yy = R.pick([0.80, 0.90]);
+        v4[`a${pi}`] = strSig(xi * e.right[0].coef * yy * Ms4[2], 2);
+        return { vals: v4, prompt: `${e4.replace('->', '→')} で、${s4[0].formula} ${v4.a0} g と ${s4[1].formula} ${v4.a1} g を反応させたところ、${s4[pi].formula} が ${v4[`a${pi}`]} g 得られた。限定反応物を決め、収率を求めよ。`, asks: ['n0', 'n1', 'lim', 'Y'] };
+      }
       // 2：過不足（2 種類の反応物）
       const two = R.pick([['2H2 + O2 -> 2H2O', [2, 32]], ['CH4 + 2O2 -> CO2 + 2H2O', [16, 32]], ['2Mg + O2 -> 2MgO', [24, 32]], ['Zn + 2HCl -> ZnCl2 + H2', [65, 36.5]]]);
       const e2 = parseEquation(two[0]);
@@ -368,7 +401,7 @@ const stoich = {
       const nB = nA * e2.left[1].coef / e2.left[0].coef * ratio;
       v2.a0 = strSig(nA * two[1][0], 2); v2.a1 = strSig(nB * two[1][1], 2);
       const lim = ratio < 1 ? 1 : 0;
-      return { vals: v2, prompt: `${two[0].replace('->', '→')} で、${e2.left[0].formula} ${v2.a0} g と ${e2.left[1].formula} ${v2.a1} g を反応させた。どちらが余るか考え、余る物質の物質量と、生じる ${e2.right[0].formula} の物質量を求めよ。`, asks: ['n0', 'n1', `r${1 - lim}`, `p${e2.left.length}`] };
+      return { vals: v2, prompt: `${two[0].replace('->', '→')} で、${e2.left[0].formula} ${v2.a0} g と ${e2.left[1].formula} ${v2.a1} g を反応させた。どちらが余るか考え、余る物質の物質量と、生じる ${e2.right[0].formula} の物質量を求めよ。`, asks: ['n0', 'n1', 'lim', `r${1 - lim}`, `p${e2.left.length}`] };
     },
   },
 };

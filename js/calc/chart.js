@@ -1,7 +1,7 @@
 // 計算ワークベンチのグラフ（SVG の文字列を作るだけ。軸・目盛り・単位・凡例を必ず付ける）
 //   lineChart：条件を変えたときの量の変化（線）と、今の条件の点
 //   barTable：反応前・変化量・反応後の物質量（物質ごとの棒）
-export const FILE_VERSION = '0.4.0';
+export const FILE_VERSION = '0.5.0';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -50,13 +50,13 @@ export function lineChart({ x, y, series, marks = [], vlines = [], hlines = [], 
 }
 
 // 反応前・変化量・反応後（物質量）を物質ごとの棒で。rows: [{ name（TeX 不可・表示用の文字）, before, change, after }]
-export function barTable({ rows, unit = 'mol', aria = '反応前と反応後の物質量' }) {
+export function barTable({ rows, unit = 'mol', quantity = '物質量', aria = `反応前と反応後の${quantity}` }) {
   const W = 560, rowH = 30, L = 96, R = 70, T = 26;
   const H = T + rows.length * rowH + 30;
   const max = Math.max(...rows.flatMap(r => [r.before, r.after]), 1e-12);
   const S = (v) => (W - L - R) * v / max;
   return `<figure class="cchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">
-    <text x="${L}" y="16" class="axl">物質量 [${esc(unit)}]（上の細い棒：反応前、下の太い棒：反応後）</text>
+    <text x="${L}" y="16" class="axl">${esc(quantity)} [${esc(unit)}]（上の細い棒：反応前、下の太い棒：反応後）</text>
     ${rows.map((r, i) => {
       const y = T + i * rowH;
       return `<text x="${L - 8}" y="${y + 18}" class="ax" text-anchor="end">${esc(r.name)}</text>
@@ -66,4 +66,48 @@ export function barTable({ rows, unit = 'mol', aria = '反応前と反応後の�
     }).join('')}
     <line x1="${L}" x2="${L}" y1="${T}" y2="${H - 26}" class="axis"/>
   </svg><figcaption class="legend"><span><i class="bar-b"></i>反応前</span><span><i class="bar-a"></i>反応後（反応物）</span><span><i class="bar-p"></i>反応後（生成物）</span><span><i class="bar-l"></i>使い切る物質（限定反応物）</span></figcaption></figure>`;
+}
+
+// 全体を成分に分けた横長の帯（分圧・熱の収支など）。segments: [{ name, value }]、total（帯の長さの基準）
+export function stackBar({ segments, total, unit, aria = '全体と成分の内訳', title = '全圧と分圧' }) {
+  const W = 560, H = 92, L = 10, R = 10, y = 30, h = 26;
+  const sum = total || segments.reduce((a, s) => a + s.value, 0);
+  let x = L;
+  const cls = ['sa', 'sb', 'sc', 'sd'];
+  const parts = segments.map((sg, i) => {
+    const w = (W - L - R) * Math.max(0, sg.value) / sum;
+    const out = `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" class="seg ${cls[i % 4]}"/>
+      ${w > 60 ? `<text x="${(x + w / 2).toFixed(1)}" y="${y + 17}" class="seglab" text-anchor="middle">${esc(sg.name)}</text>` : ''}
+      <text x="${(x + w / 2).toFixed(1)}" y="${y + h + 16}" class="ax" text-anchor="middle">${esc(Number(sg.value.toPrecision(3)))}</text>`;
+    x += w;
+    return out;
+  }).join('');
+  return `<figure class="cchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">
+    <text x="${L}" y="18" class="axl">${esc(title)} [${esc(unit)}]：全体 ${esc(Number(sum.toPrecision(4)))}</text>${parts}</svg>
+    <figcaption class="legend">${segments.map((sg, i) => `<span><i class="${cls[i % 4]} box"></i>${esc(sg.name)} ${esc(Number(sg.value.toPrecision(3)))} ${esc(unit)}</span>`).join('')}</figcaption></figure>`;
+}
+
+// エンタルピー図：levels [{ name, h }]（h は kJ。0 を基準）。dH があれば反応物→生成物の矢印
+export function energyDiagram({ levels, unit = 'kJ', dH = null, aria = 'エンタルピー図' }) {
+  const W = 560, H = 240, T = 28, B = 26, L = 70;
+  const hs = levels.map(l => l.h), lo = Math.min(...hs), hi = Math.max(...hs);
+  const span = hi - lo || 1;
+  const y = (h) => T + (hi - h) / span * (H - T - B);
+  const n = levels.length, slot = (W - L - 20) / n;
+  const bars = levels.map((l, i) => {
+    const x0 = L + i * slot + 10, x1 = x0 + slot - 20, yy = y(l.h);
+    return `<line x1="${x0.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${yy.toFixed(1)}" class="lvl"/>
+      <text x="${((x0 + x1) / 2).toFixed(1)}" y="${(yy - 6).toFixed(1)}" class="ax" text-anchor="middle">${esc(l.name)}</text>
+      <text x="${((x0 + x1) / 2).toFixed(1)}" y="${(yy + 15).toFixed(1)}" class="ax" text-anchor="middle">${esc(Number(l.h.toPrecision(4)))} ${esc(unit)}</text>`;
+  }).join('');
+  let arrow = '';
+  if (dH != null && n >= 2) {
+    const r = levels[0], p = levels.find(l => /生成物/.test(l.name)) || levels[1];
+    const x = L - 30, y0 = y(r.h), y1 = y(p.h);
+    arrow = `<line x1="${x}" y1="${y0.toFixed(1)}" x2="${x}" y2="${y1.toFixed(1)}" class="arr" marker-end="url(#eh)"/>
+      <text x="${x - 4}" y="${((y0 + y1) / 2 + 4).toFixed(1)}" class="axl" text-anchor="end" transform="rotate(-90 ${x - 4} ${((y0 + y1) / 2).toFixed(1)})">ΔH</text>`;
+  }
+  return `<figure class="cchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">
+    <defs><marker id="eh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrh"/></marker></defs>
+    <text x="8" y="16" class="axl">エンタルピー（上ほど大きい）${dH != null ? `：ΔH = ${esc(Number(dH.toPrecision(4)))} ${esc(unit)}（${dH < 0 ? '下向き＝発熱' : dH > 0 ? '上向き＝吸熱' : '変化なし'}）` : ''}</text>${arrow}${bars}</svg></figure>`;
 }

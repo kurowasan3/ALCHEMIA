@@ -6,10 +6,12 @@
 // 計算そのものは js/calc/（画面を持たない純粋な関数）。ここは入力・表示・記録・ほかの機能へのつながりだけ。
 import { checkAnswer, rng, unitLabel, parseNum } from './calc/core.js';
 import { massTable, molarMass, parseFormula } from './calc/chem.js';
-import { lineChart, barTable } from './calc/chart.js';
+import { lineChart, barTable, stackBar, energyDiagram } from './calc/chart.js';
+import { extractProblem, fitsInput } from './calc/extract.js';
+const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.4.0';
+export const FILE_VERSION = '0.5.0';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -26,7 +28,7 @@ export function renderWorkbench(view, data, arg, ctx) {
   if (!theme) return renderHome(view, data, ctx);
   const tool = toolById.get(toolId && theme.tools.includes(toolId) ? toolId : theme.tools[0]);
   if (!tool) { view.innerHTML = `<p class="muted">このテーマのツールはまだありません。</p>`; return; }
-  return renderTheme(view, { data, theme, tool, mode: mode === 'practice' ? 'practice' : 'calc', table }, ctx);
+  return renderTheme(view, { data, theme, tool, mode: mode === 'practice' ? 'practice' : 'calc', table, from: ctx.from || null }, ctx);
 }
 
 // ---------------------------------------------------------------- ホーム：目的から選ぶ
@@ -110,11 +112,12 @@ function renderTheme(view, S, ctx) {
   else renderCalc($('#wbmain'), S, ctx);
 }
 
-const TECH = [['fastest', '最短で解く方法'], ['standard', '標準的な解法'], ['simplify', '計算を簡単にするテクニック'], ['mental', '暗算できる条件'], ['mistakes', '典型的な計算ミス'], ['approx', '近似の使いどころ'], ['alt', '別解'], ['patterns', '入試での出題パターン']];
+const TECH = [['fastest', '最短で解く方法'], ['standard', '標準的な解法'], ['derive', '公式の導出から解く'], ['ratio', '比例関係で解く'], ['system', '連立方程式で解く'], ['simplify', '計算を簡単にするテクニック'], ['mental', '暗算できる条件'], ['mistakes', '典型的な計算ミス'], ['check', '検算の方法'], ['approx', '近似の使いどころ'], ['alt', '別解'], ['patterns', '入試での出題パターン']];
 function techHTML(theme, esc) {
   const t = theme.tech;
   const body = (v) => (Array.isArray(v) ? `<ul>${v.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${v}</p>`);
-  return `<h2>解き方とテクニック</h2><div class="wb-tech">${TECH.map(([k, name], i) => `<details ${i < 2 ? 'open' : ''}><summary>${esc(name)}</summary><div class="qhtml">${body(t[k])}</div></details>`).join('')}
+  const basics = theme.basics && theme.basics.length ? `<h2>基本の考え方</h2><dl class="wb-basics qhtml">${theme.basics.map(b => `<dt>${esc(b.term)}${b.adv ? ' <span class="chip adv">発展</span>' : ''}</dt><dd>${b.text}</dd>`).join('')}</dl>${theme.basics.some(b => b.adv) ? '<p class="muted small">「発展」は高校の教科書の範囲を超える内容です（入試の発展問題や大学で扱う）。</p>' : ''}` : '';
+  return `${basics}<h2>解き方とテクニック</h2><div class="wb-tech">${TECH.filter(([k]) => t[k]).map(([k, name], i) => `<details ${i < 2 ? 'open' : ''}><summary>${esc(name)}</summary><div class="qhtml">${body(t[k])}</div></details>`).join('')}
     <p class="muted small">なぜその方法が使えるのかは、上の「計算」の「公式が成り立つ理由」と、法則のページの導出で確かめられます。</p></div>`;
 }
 function levelsHTML(theme, probs, LEVELS, esc) {
@@ -131,10 +134,17 @@ function levelsHTML(theme, probs, LEVELS, esc) {
 function renderCalc(host, S, ctx) {
   const { esc, state } = ctx;
   const { tool } = S;
-  const vals = memo[tool.id] || (memo[tool.id] = { ...tool.defaults });
+  const from = S.from && S.from.q ? S.from : null;
+  const mkey = from ? `${tool.id}@${from.id}` : tool.id;
+  // 問題から来たときは、入力欄を空にして問題の数値を選んで入れる（初期値の数値と混ざらないように）
+  const fresh = () => { const v = { ...tool.defaults }; if (from) for (const i of tool.inputs(v)) if (i.type !== 'select') v[i.key] = ''; return v; };
+  const vals = memo[mkey] || (memo[mkey] = fresh());
+  const X = from ? extractProblem(from.q) : null;
+  let lastFocus = null;
   const sigSetting = () => (state.settings.calcSig === 2 || state.settings.calcSig === 3 ? state.settings.calcSig : 'auto');
   host.innerHTML = `<div class="wb-grid">
       <div class="wb-left">
+        ${X ? `<div class="panel wb-fromp" id="wbfrom"></div>` : ''}
         <div class="panel wb-in" id="wbin"></div>
         <div id="wbchart"></div>
       </div>
@@ -149,8 +159,46 @@ function renderCalc(host, S, ctx) {
       <span class="muted small">自動：与えられた数値の桁数のうち最も少ないもの</span></div>`;
     ctx.math($('#wbin', host));
     bindInputs();
+    if (X) drawFrom();
+  };
+  const drawFrom = () => {
+    const box = $('#wbfrom', host);
+    if (!box) return;
+    const ins = tool.inputs(vals);
+    const chips = [
+      ...X.quantities.map((q, k) => ({ k: `q${k}`, html: `${q.label ? `<small>${ctx.esc(q.label)}</small>` : ''}${ctx.esc(q.value.replace(/×10\^(-?\d+)/, '×10^$1'))} ${ctx.esc(unitLabel(q.unit))}`, ok: ins.some(i => fitsInput(q, i)) })),
+      ...X.equations.map((e, k) => ({ k: `e${k}`, html: `$\\ce{${attr(e.eq.replace(/[{}\\$]/g, ''))}}$`, ok: ins.some(i => i.type === 'equation') })),
+      ...(X.bonds ? [{ k: 'b', html: `結合エネルギー：${ctx.esc(X.bonds)}`, ok: ins.some(i => i.key === 'ov') }] : []),
+    ];
+    box.innerHTML = `<div class="wb-fromh"><b>問題の数値（${ctx.esc(from.id)}）</b><span class="muted small">問題文から取り出した数値です。入れたい欄を選んでから（または上から順に）タップすると入ります。答えは表示しません。</span></div>
+      <div class="wb-from">${chips.map(c => `<button class="chip plain${c.ok ? '' : ' dim'}" data-from="${c.k}" ${c.ok ? '' : 'disabled title="この計算の入力欄には入りません"'}>${c.html}</button>`).join('') || '<span class="muted small">取り出せる数値がありませんでした。</span>'}</div>
+      ${X.conditions.length ? `<div class="muted small">問題文の条件：${X.conditions.map(ctx.esc).join('・')}</div>` : ''}`;
+    ctx.math(box);
+    $$('[data-from]', box).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.from, ins2 = tool.inputs(vals);
+      const free = (i) => !String(vals[i.key] ?? '').trim();
+      let tgt = null;
+      if (k[0] === 'q') {
+        const q = X.quantities[+k.slice(1)];
+        const fit = ins2.filter(i => fitsInput(q, i));
+        tgt = fit.find(i => i.key === lastFocus) || fit.find(free) || fit[0];
+        if (tgt) { vals[tgt.key] = q.value; if (tgt.type === 'qty') vals[tgt.key + '@u'] = q.unit; }
+      } else if (k[0] === 'e') {
+        const fit = ins2.filter(i => i.type === 'equation');
+        tgt = fit.find(i => i.key === lastFocus) || fit.find(free) || fit[0];
+        // 化学量論のツールは状態の書き方（(黒鉛) など）を読まないので外す。熱化学のツールは状態を使う
+        if (tgt) vals[tgt.key] = THERMO_TOOLS.has(tool.id) ? X.equations[+k.slice(1)].eq : X.equations[+k.slice(1)].eq.replace(/\((s|l|g|aq|黒鉛|固|液|気)\)/g, '');
+      } else if (k === 'b') { tgt = ins2.find(i => i.key === 'ov'); if (tgt) vals.ov = X.bonds; }
+      if (!tgt) return;
+      ctx.play && ctx.play('tap');
+      lastFocus = null;
+      drawInputs(); update(true);
+      const el = $(`#wbin [data-k="${tgt.key}"]`, host);
+      if (el) { el.classList.add('wb-filled'); setTimeout(() => el.classList.remove('wb-filled'), 900); }
+    }));
   };
   const bindInputs = () => {
+    $$('#wbin [data-k]', host).forEach(el => el.addEventListener('focus', () => { lastFocus = el.dataset.k.replace(/@u$/, ''); }));
     $$('#wbin [data-k]', host).forEach(el => {
       const ev = el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(ev, () => { vals[el.dataset.k] = el.value; onChange(el); });
@@ -210,6 +258,9 @@ function inputHTML(i, vals, ctx, S) {
       <div class="wb-prev" id="prev-${i.key}"></div>
       ${rx.length ? `<select data-preset="${i.key}" aria-label="図鑑の反応式から選ぶ"><option value="">図鑑の反応式から選ぶ…</option>${rx.map(r => `<option value="${attr(r.eq)}">${esc(r.title)}：${esc(r.eq.replace(/->/, '→').replace(/<=>/, '⇄'))}</option>`).join('')}</select>` : ''}${help}</div>`;
   }
+  if (i.type === 'text') {
+    return `<div class="wb-field"><label for="${id}">${esc(i.label)}${i.optional ? '<small class="muted">（任意）</small>' : ''}</label><input id="${id}" data-k="${i.key}" value="${attr(vals[i.key] ?? '')}" autocomplete="off" autocapitalize="off" spellcheck="false">${help}</div>`;
+  }
   if (i.type === 'number') {
     return `<div class="wb-field"><label for="${id}">${esc(i.label)}</label><input id="${id}" data-k="${i.key}" value="${attr(vals[i.key] ?? '')}" inputmode="decimal" autocomplete="off">${help}</div>`;
   }
@@ -231,7 +282,9 @@ function previewHTML(kind, text, table, esc) {
 }
 
 function chartHTML(c) {
-  if (c.type === 'bars') return barTable({ rows: c.rows });
+  if (c.type === 'bars') return barTable({ rows: c.rows, unit: c.unit || 'mol', quantity: c.unit && c.unit !== 'mol' ? '体積' : '物質量' });
+  if (c.type === 'stack') return stackBar(c);
+  if (c.type === 'energy') return energyDiagram(c);
   return lineChart(c);
 }
 
@@ -249,9 +302,10 @@ function reportHTML(r, ctx, tool) {
   return `<div class="panel wb-report">
     ${sec(1, '与えられた条件', `<ul class="wb-given">${r.given.map(g => `<li><span>${esc(g.label)}</span> $${T(g.tex)}$</li>`).join('')}</ul>`)}
     ${sec(2, '求める量', `<p class="qhtml">${T(r.target)}</p>`)}
-    ${sec(3, '使う法則・公式', `<ul class="wb-laws">${r.laws.map(l => `<li><span>${l.law && ctx.lawName(l.law) ? `<a href="#law=${l.law}">${esc(l.name)}</a>` : esc(l.name)}</span> $\\displaystyle ${T(l.tex)}$</li>`).join('')}</ul>`)}
+    ${sec(3, '使う法則・公式と適用条件', `<ul class="wb-laws">${r.laws.map(l => `<li><span>${l.law && ctx.lawName(l.law) ? `<a href="#law=${l.law}">${esc(l.name)}</a>` : esc(l.name)}</span> $\\displaystyle ${T(l.tex)}$</li>`).join('')}</ul>
+      ${(r.conditions || []).length ? `<div class="wb-cond"><b>適用条件</b><ul>${r.conditions.map(c => `<li class="qhtml">${T(c)}</li>`).join('')}</ul></div>` : ''}`)}
     ${sec(4, '公式が成り立つ理由', `<p class="qhtml">${T(r.why)}</p>`)}
-    ${sec(5, '数値の代入（単位をそろえる）', conv.length ? stepList(conv) : '<p>与えられた値は、公式の単位（g・mol・L など）のまま代入できる。</p>')}
+    ${sec(5, '立式と代入（単位をそろえる）', `${(r.setup || []).length ? `<div class="wb-setup"><b class="muted small">立式</b>${stepList(r.setup)}</div>` : ''}${conv.length ? `<b class="muted small">単位をそろえる</b>${stepList(conv)}` : '<p>与えられた値は、公式の単位のまま代入できる。</p>'}`)}
     ${sec(6, '計算過程', stepList(calc))}
     ${sec(7, '単位の確認', `<p class="qhtml">${T(r.units)}</p>`)}
     ${sec(8, '最終結果', `<div class="wb-results">${r.result.map(x => `<div class="wb-res"><span>${esc(x.label)}</span><b>$${T(x.tex)}$</b></div>`).join('')}</div>
@@ -284,14 +338,31 @@ function renderPractice(host, S, ctx) {
         <div class="panel wb-prompt"><p class="qhtml" style="margin:0">${esc(g.prompt)}</p>
           <p class="muted small" style="margin:8px 0 0">原子量・定数は高校化学の値（上の「計算する」と同じ）。途中の値は有効数字 3 桁程度で入れる（丸めの違いは許す）。${g.sig ? `答えは有効数字 ${g.sig} 桁。` : ''}</p></div>
         <ol class="wb-asks">${asks.map((a, i) => `<li class="${a.done ? (a.shown ? 'ng' : a.tries > 1 ? 'mid' : 'ok') : i === cur ? 'cur' : 'wait'}">
-          <div class="wb-aq"><b>${esc(a.label)}</b>${a.unit ? `<span class="muted small">［${esc(unitLabel(a.unit))}］</span>` : ''}</div>
-          ${a.done ? `<div class="wb-tex">\\[${attr(a.step.tex)}\\]</div>${a.step.note ? `<p class="muted small qhtml">${attr(a.step.note)}</p>` : ''}<p class="small wb-amark">${a.shown ? '× 答えを見た' : a.tries > 1 ? `△ ${a.tries}回目で正解` : '○ 1回で正解'}</p>`
-            : i === cur ? `<div class="wb-qty"><input id="wbans" inputmode="decimal" autocomplete="off" placeholder="数値（例：0.25、1.2×10^-3）"><button class="btn primary small" id="wbcheck">確かめる</button></div>
-              <p class="wb-hint small" id="wbhint"></p>${a.tries >= 1 ? '<button class="btn ghost small" id="wbshow">答えと計算を見る</button>' : ''}` : ''}
+          <div class="wb-aq"><b class="qhtml">${esc(a.label)}</b>${a.unit ? `<span class="muted small">［${esc(unitLabel(a.unit))}］</span>` : ''}${a.kind === 'choice' ? '<span class="chip plain">選ぶ</span>' : ''}</div>
+          ${a.done ? `${a.kind === 'choice' ? `<p class="qhtml" style="margin:2px 0">${attr(a.options[a.value])}</p>` : ''}<div class="wb-tex">\\[${attr(a.step.tex)}\\]</div>${a.step.note ? `<p class="muted small qhtml">${attr(a.step.note)}</p>` : ''}<p class="small wb-amark">${a.shown ? '× 答えを見た' : a.tries > 1 ? `△ ${a.tries}回目で正解` : '○ 1回で正解'}</p>`
+            : i === cur ? `${a.kind === 'choice' ? `<div class="wb-choices">${a.options.map((o, k) => `<button class="opt wb-choice" data-c="${k}"><span class="qhtml">${attr(o)}</span></button>`).join('')}</div>`
+              : `<div class="wb-qty"><input id="wbans" inputmode="decimal" autocomplete="off" placeholder="数値（例：0.25、1.2×10^-3）"><button class="btn primary small" id="wbcheck">確かめる</button></div>`}
+              <p class="wb-hint small qhtml" id="wbhint"></p>${a.tries >= 1 ? '<button class="btn ghost small" id="wbshow">答えと計算を見る</button>' : ''}` : ''}
         </li>`).join('')}</ol>
         <div id="wbpend"></div>`;
       ctx.math(host);
       $$('.wb-plv [data-lv]', host).forEach(b => b.addEventListener('click', () => { lv = +b.dataset.lv; S.lv = lv; start(); }));
+      const wrongMsg = (a, res) => {
+        a.last = res;
+        if (res.causes) (a.causes ||= new Set()), res.causes.forEach(c => a.causes.add(c));
+        draw();
+        $('#wbhint', host).textContent = `ちがいます。${res.hint || 'どの値を使ったか、計算の順番を確かめよう。'}`;
+        ctx.math($('#wbhint', host));
+      };
+      $$('.wb-choice', host).forEach(b => b.addEventListener('click', () => {
+        const a = asks[cur];
+        a.tries++;
+        if (+b.dataset.c === a.value) { a.done = true; ctx.play && ctx.play('correct'); next(); return; }
+        ctx.play && ctx.play('wrong');
+        const why = (a.whyWrong || {})[b.dataset.c];
+        wrongMsg(a, { hint: why || '' , causes: why ? [why] : null });
+      }));
+      $('#wbshow', host)?.addEventListener('click', () => { const a = asks[cur]; a.done = true; a.shown = true; next(); });
       const inp = $('#wbans', host);
       if (inp) {
         inp.focus({ preventScroll: true });
@@ -302,13 +373,12 @@ function renderPractice(host, S, ctx) {
           a.tries++;
           if (res.ok) { a.done = true; ctx.play && ctx.play('correct'); next(); return; }
           ctx.play && ctx.play('wrong');
-          draw();
-          $('#wbhint', host).textContent = `ちがいます。${res.hint || 'どの値を使ったか、計算の順番を確かめよう。'}`;
-          $('#wbans', host).value = inp.value;
+          const val = inp.value;
+          wrongMsg(a, res);
+          $('#wbans', host).value = val;
         };
         $('#wbcheck', host).addEventListener('click', check);
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
-        $('#wbshow', host)?.addEventListener('click', () => { const a = asks[cur]; a.done = true; a.shown = true; next(); });
       }
     };
     const next = () => {
@@ -319,9 +389,11 @@ function renderPractice(host, S, ctx) {
       const grade = shown ? 1 : retry ? 2 : (Date.now() - t0 < asks.length * 40000 ? 4 : 3);
       const r2 = recordPractice(state, tool.id, grade); ctx.save();
       const firstNg = asks.find(a => a.shown || a.tries > 1);
+      const ngs = asks.filter(a => a.shown || a.tries > 1);
       $('#wbpend', host).innerHTML = `<div class="panel wb-pdone">
         <b>${grade >= 3 ? 'すべて 1 回で正解しました。' : grade === 2 ? '最後まで解けました。' : '答えを見た段階がありました。'}</b>
-        ${firstNg ? `<p style="margin:6px 0 0">つまずいた段階：<b>${esc(firstNg.label)}</b>。下の「典型的な計算ミス」と、計算モードの手順で確かめよう。</p>` : ''}
+        ${firstNg ? `<p style="margin:6px 0 0">つまずいた段階：<b>${esc(firstNg.label)}</b>。下の「典型的な計算ミス」と、計算モードの手順で確かめよう。</p>
+          ${ngs.some(a => a.causes && a.causes.size) ? `<ul class="small wb-causes">${ngs.filter(a => a.causes && a.causes.size).map(a => `<li><b>${esc(a.label)}</b>：考えられる原因 ${[...a.causes].map(c => esc(c)).join('／')}</li>`).join('')}</ul><p class="muted small" style="margin:4px 0 0">原因は入力した値から推定したもので、ほかの理由も考えられます。</p>` : ''}` : ''}
         <p class="muted small" style="margin:6px 0 0">このツールの練習 ${r2.n}回（1回で正解 ${r2.ok}回）。${grade <= 2 ? '近いうちに復習に出します。' : '間をあけて復習に出します。'}</p>
         <div class="btn-row"><button class="btn primary" id="wbagain">次の問題</button><button class="btn" id="wbtocalc">この条件を計算モードで変えてみる</button></div></div>`;
       $('#wbagain', host).addEventListener('click', start);

@@ -1,11 +1,19 @@
 // 計算ワークベンチの目次：ツールの一覧・テーマと問題のつながり・練習の記録（画面を持たない純粋な関数）
-import { TOOLS as STOICH } from './stoich.js';
+import { TOOLS as STOICH, FILE_VERSION as V_STOICH } from './stoich.js';
+import { TOOLS as GAS, FILE_VERSION as V_GAS } from './gas.js';
+import { TOOLS as THERMO, FILE_VERSION as V_THERMO } from './thermo.js';
+import { FILE_VERSION as V_REF } from './refdata.js';
+import { FILE_VERSION as V_EXT } from './extract.js';
+import { FILE_VERSION as V_CHART } from './chart.js';
+import { FILE_VERSION as V_CHEM } from './chem.js';
+// 計算エンジンの各ファイルの版（古いファイルが混ざっていないかをアプリが確かめる）
+export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
 import { review, dueAt } from '../scheduler.js';
 
-export const FILE_VERSION = '0.4.0';
+export const FILE_VERSION = '0.5.0';
 
 // 実装したツール（Phase 2：物質量・化学量論）。後の Phase で気体・熱化学・酸塩基・平衡・電気化学を足す
-export const TOOLS = [...STOICH];
+export const TOOLS = [...STOICH, ...GAS, ...THERMO];
 export const toolById = new Map(TOOLS.map(t => [t.id, t]));
 
 // ---------------------------------------------------------------- 問題とのつながり
@@ -31,6 +39,14 @@ export function themesForEntry(e, themes) {
     if (tg >= 2 || (tg >= 1 && lw >= 1)) res.push({ t, score: 2 * tg + lw });
   }
   return res.sort((a, b) => b.score - a.score).map(x => x.t);
+}
+// 問題 → テーマの中のツール（テーマに複数のツールがあるとき、問題の法則・タグで選ぶ）
+const TOOL_HINT = [['hess', ['hess', 'formation-enthalpy'], ['ヘスの法則', '生成エンタルピー']], ['bond', ['bond-energy'], ['結合エネルギー']], ['idealgas', ['ideal-gas-law'], ['気体の状態方程式', '分子量の決定']], ['gaslaw', ['boyle', 'charles', 'boyle-charles'], ['ボイルの法則', 'シャルルの法則', 'ボイル・シャルルの法則']], ['prep', [], ['溶液の調製', '水和物']]];
+export function toolForEntry(e, theme) {
+  if (!theme || theme.tools.length < 2) return theme ? theme.tools[0] : null;
+  const L = new Set([...(e.l || []), ...(e.laws || [])]), T = new Set(e.tg || []);
+  for (const [id, laws, tags] of TOOL_HINT) if (theme.tools.includes(id) && (laws.some(x => L.has(x)) || tags.some(x => T.has(x)))) return id;
+  return theme.tools[0];
 }
 // 法則 → テーマ（法則のページから「この法則を使う計算」へ）
 export const themesForLaw = (lawId, themes) => themes.filter(t => (t.laws || []).includes(lawId));

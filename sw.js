@@ -5,7 +5,7 @@
 // キャッシュ名は必ず alchemia- で始める。同じドメイン（github.io）の Lemma・ぶつりば・CELESTIA と
 // キャッシュ置き場を共有しているので、消すときは自分の接頭辞のものだけを消す。
 const PREFIX = 'alchemia-';
-const VERSION = PREFIX + 'v0.4.0';
+const VERSION = PREFIX + 'v0.5.0';
 const FILES = [
   "./",
   "index.html",
@@ -29,6 +29,10 @@ const FILES = [
   "js/calc/chart.js",
   "js/calc/stoich.js",
   "js/calc/registry.js",
+  "js/calc/refdata.js",
+  "js/calc/gas.js",
+  "js/calc/thermo.js",
+  "js/calc/extract.js",
   "privacy.html",
   "terms.html",
   "vendor/katex.min.js",

@@ -1,5 +1,5 @@
 :root {
-  --alchemia-version: '0.4.0';
+  --alchemia-version: '0.5.0';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -1074,3 +1074,27 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .wb-laws li { margin: 10px 0; line-height: 1.6; }
 .wb-laws .katex { line-height: 1.25; }
 @media (max-width: 520px) { .wb-tex .katex-display { font-size: .9em; } .cchart .ax { font-size: 13px; } .cchart .axl, .cchart .lab { font-size: 14px; } }
+/* v0.5：適用条件・立式・選ぶ練習・考えられる原因・問題の数値 */
+.wb-cond { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--accent-soft) 60%, transparent); }
+.wb-cond b, .wb-setup b { font-size: 12px; color: var(--ink-2); }
+.wb-cond ul { margin: 4px 0 0; padding-left: 1.1em; line-height: 1.8; }
+.wb-choices { display: grid; gap: 6px; margin: 4px 0; }
+.wb-choice { text-align: left; }
+.wb-causes { margin: 6px 0 0; padding-left: 1.1em; line-height: 1.7; }
+.wb-err { border-left: 4px solid var(--bad); }
+.wb-warn { list-style: none; margin-left: -1.1em; padding: 6px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); border-left: 3px solid var(--warn); margin-top: 6px; }
+.wb-warn::before { content: '注意　'; font-weight: 700; color: var(--warn); }
+.wb-from { margin: 8px 0 0; }
+.wb-from .chip { margin: 4px 6px 0 0; cursor: pointer; font: inherit; font-size: 13px; }
+.wb-from .chip.used { opacity: .5; }
+.cchart .seg.sa { fill: var(--accent); } .cchart .seg.sb { fill: var(--warn); } .cchart .seg.sc { fill: var(--good); } .cchart .seg.sd { fill: var(--bad); }
+.cchart .seglab { fill: #fff; font-size: 12px; font-weight: 700; }
+.cchart .legend i.box { width: 10px; height: 10px; }
+.cchart .legend i.sd { background: var(--bad); }
+.cchart .lvl { stroke: var(--ink); stroke-width: 3; }
+.cchart .arr { stroke: var(--accent); stroke-width: 2; }
+.cchart .arrh { fill: var(--accent); }
+.wb-basics { margin: 0 0 8px; }
+.wb-basics dt { font-weight: 700; margin-top: 10px; }
+.wb-basics dd { margin: 2px 0 0; color: var(--ink-2); }
+.chip.adv { background: var(--warn-soft); color: var(--warn); border-color: transparent; }

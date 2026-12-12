@@ -239,5 +239,204 @@ const res = (r, label) => (r.result.find(x => x.label.startsWith(label)) || {}).
   ok(old.state.schema === 3 && old.state.calc && old.applied.includes('schema 2→3'), 'schema 2 → 3 の移行で練習の記録を足す');
 }
 
+
+const __p10 = pass;
+// ---------------------------------------------------------------- 10. v0.5：気体・熱化学・問題からの受け渡し
+// 期待値はすべて手計算（コメントの式）。関数の出力から逆算していない。
+{
+  const stepAsk = (r, key) => (r.steps.find(st => st.ask && st.ask.key === key) || {}).ask;
+  // ---- 気体の状態方程式（R = 8.31×10³ Pa·L/(K·mol)）
+  let r = run('idealgas', { unk: 'P', sys: 'PaL', V: '10', 'V@u': 'L', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' });
+  ok(r.ok && near(res(r, '圧力'), 0.50 * 8.31e3 * 300 / 10), 'PV=nRT：P = 0.50×8.31e3×300/10 = 1.2465e5 Pa');
+  r = run('idealgas', { ...toolById.get('idealgas').defaults });
+  ok(r.ok && near(res(r, '体積'), 0.50 * 8.31e3 * 300 / 1.0e5), 'PV=nRT：27 ℃ → 300 K、V = 12.465 L');
+  const rSI = run('idealgas', { unk: 'V', sys: 'SI', P: '1.0×10^5', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '27', 'T@u': 'C' });
+  ok(rSI.ok && near(res(rSI, '体積'), 12.465), 'R の単位系を SI（m³）にしても同じ体積（L に直して 12.465）');
+  const rAtm = run('idealgas', { unk: 'V', sys: 'atmL', P: '1.0', 'P@u': 'atm', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' });
+  ok(rAtm.ok && near(res(rAtm, '体積'), 0.5 * 300 * 8310 / 101300), 'atm·L の R：V = 0.5×300×8310/101300 = 12.305 L');
+  r = run('idealgas', { unk: 'M', sys: 'PaL', P: '1.0×10^5', 'P@u': 'Pa', V: '0.83', 'V@u': 'L', m: '1.0', 'm@u': 'g', T: '27', 'T@u': 'C' });
+  ok(r.ok && near(res(r, 'モル質量'), 1.0 * 8.31e3 * 300 / (1.0e5 * 0.83)), '分子量の決定：M = 1.0×8.31e3×300/(1.0e5×0.83) = 30.0（THE-GAS-004）');
+  r = run('idealgas', { unk: 'P', sys: 'PaL', V: '10', 'V@u': 'L', nmode: 'mass', formula: 'CO2', m: '4.4', 'm@u': 'g', T: '300', 'T@u': 'K' });
+  ok(r.ok && near(stepAsk(r, 'n').value, 4.4 / 44.0) && near(res(r, '圧力'), 0.10 * 8.31e3 * 300 / 10), '質量から：CO2 4.4 g = 0.10 mol');
+  ok(stepAsk(run('idealgas', { ...toolById.get('idealgas').defaults }), 'V').alts.some(a => near(a.value, 0.5 * 8.31e3 * 27 / 1e5)), '℃ のまま代入した値を「考えられる原因」に持つ');
+  // ---- 気体の法則
+  r = run('gaslaw', { law: 'boyle', unk: 'V', P1: '1.0×10^5', 'P1@u': 'Pa', V1: '2.0', 'V1@u': 'L', P2: '4.0×10^5', 'P2@u': 'Pa' });
+  ok(r.ok && near(res(r, '変化後'), 1.0e5 * 2.0 / 4.0e5), 'ボイル：1.0e5×2.0/4.0e5 = 0.50 L（THE-GAS-001）');
+  r = run('gaslaw', { law: 'charles', unk: 'V', V1: '3.0', 'V1@u': 'L', T1: '27', 'T1@u': 'C', T2: '127', 'T2@u': 'C' });
+  ok(r.ok && near(res(r, '変化後'), 3.0 * 400 / 300), 'シャルル：3.0×400/300 = 4.0 L（THE-GAS-002）');
+  const ch = stepAsk(r, 'x2');
+  ok(ch.alts.some(a => near(a.value, 3.0 * 127 / 27) && /℃/.test(a.why)) && Core.checkAnswer('14', ch).causes?.some(c => /℃/.test(c)), '℃ の比（3.0×127/27 = 14）は「考えられる原因：℃ のまま」');
+  r = run('gaslaw', { ...toolById.get('gaslaw').defaults });
+  ok(r.ok && near(res(r, '変化後'), 2.0 * (1.0e5 / 2.0e5) * (400 / 300)), 'ボイル・シャルル：2.0×(1/2)×(400/300) = 1.33 L');
+  r = run('gaslaw', { law: 'gaylussac', unk: 'P', P1: '1.0×10^5', 'P1@u': 'Pa', T1: '27', 'T1@u': 'C', T2: '87', 'T2@u': 'C' });
+  ok(r.ok && near(res(r, '変化後'), 1.0e5 * 360 / 300), '体積一定：1.0e5×360/300 = 1.2e5 Pa');
+  r = run('gaslaw', { law: 'avogadro', unk: 'V', V1: '2.0', 'V1@u': 'L', n1: '0.10', 'n1@u': 'mol', n2: '0.25', 'n2@u': 'mol' });
+  ok(r.ok && near(res(r, '変化後'), 5.0), 'アボガドロ：2.0×0.25/0.10 = 5.0 L');
+  r = run('gaslaw', { law: 'combined', unk: 'T', P1: '101.3', 'P1@u': 'kPa', V1: '400', 'V1@u': 'mL', T1: '27', 'T1@u': 'C', P2: '2.0×10^5', 'P2@u': 'Pa', V2: '0.30', 'V2@u': 'L' });
+  ok(r.ok && near(res(r, '変化後'), 300 * (200 * 300) / (101.3 * 400)), '単位のそろっていない変化前後：T2 = 300×(200 kPa×300 mL)/(101.3×400) = 444 K');
+  const law = stepAsk(run('gaslaw', { law: 'charles', unk: 'V', V1: '3.0', 'V1@u': 'L', T1: '27', 'T1@u': 'C', T2: '127', 'T2@u': 'C' }), 'law');
+  ok(law && law.kind === 'choice' && law.options[law.value].startsWith('シャルル') && law.whyWrong[0], '練習：何が一定かから法則を選ぶ（選択の段）');
+  // ---- 水蒸気圧の表・分圧・水上置換
+  const R5 = await import('../js/calc/refdata.js');
+  ok(R5.waterVaporPressure(25).exact && near(R5.waterVaporPressure(25).P, 3169.0), '水蒸気圧 25 ℃ = 3.1690 kPa（CRC 表の値）');
+  ok(near(R5.waterVaporPressure(27).P, 3567, 3e-3) && !R5.waterVaporPressure(27).exact, '27 ℃ は補間：CRC の 3.567 kPa と 0.3 % 以内');
+  ok(R5.waterVaporPressure(120) === null && R5.waterVaporPressure(-5) === null, '表の範囲外（0〜100 ℃ の外）は値を出さない');
+  ok(R5.WATER_VP.source && R5.SOURCES[R5.WATER_VP.source] && R5.FORMATION.source && R5.SOURCES[R5.FORMATION.source], '表の出典がある');
+  r = run('partial', { mode: 'water', formula: 'H2', Pt: '101.3', 'Pt@u': 'kPa', t: '25', 't@u': 'C', V: '415', 'V@u': 'mL', pw: '' });
+  const Pg = 101300 - 3169.0;
+  ok(r.ok && near(res(r, '気体の分圧'), Pg) && near(res(r, '物質量'), Pg * 0.415 / (8.31e3 * 298)), '水上置換：P = 101300 − 3169 = 98131 Pa、n = 98131×0.415/(8.31e3×298) = 0.01645 mol');
+  ok((r.result.find(x => x.label === '気体の分圧') || {}).sig === 3, '引き算の有効数字：101.3 kPa − 3.169 kPa は位で 3 桁');
+  ok(stepAsk(r, 'Pg').alts.some(a => a.value === 101300) && Core.checkAnswer('101300', stepAsk(r, 'Pg')).causes?.[0].includes('水蒸気圧'), '水蒸気圧を引き忘れた値を見分ける');
+  r = run('partial', { mode: 'water', formula: 'O2', Pt: '101.3', 'Pt@u': 'kPa', t: '25', 't@u': 'C', V: '415', 'V@u': 'mL', pw: '3.2', 'pw@u': 'kPa' });
+  ok(r.ok && near(res(r, '気体の分圧'), 98100), '問題文の水蒸気圧（3.2 kPa）を優先：98100 Pa');
+  ok(!run('partial', { mode: 'water', Pt: '50', 'Pt@u': 'kPa', t: '100', 't@u': 'C', V: '100', 'V@u': 'mL', pw: '' }).ok, '水蒸気圧 ≥ 大気圧（沸騰）は計算しない');
+  ok(!run('partial', { mode: 'water', Pt: '101.3', 'Pt@u': 'kPa', t: '120', 't@u': 'C', V: '100', 'V@u': 'mL', pw: '' }).ok, '表の範囲外の水温で水蒸気圧がないときは計算しない');
+  ok(run('partial', { mode: 'water', formula: 'NH3', Pt: '101.3', 'Pt@u': 'kPa', t: '25', 't@u': 'C', V: '100', 'V@u': 'mL', pw: '' }).warnings.some(w => /溶ける/.test(w)), '水に溶ける気体の水上置換に注意');
+  r = run('partial', { mode: 'mix', fA: 'N2', nA: '0.40', 'nA@u': 'mol', fB: 'O2', nB: '0.10', 'nB@u': 'mol', know: 'Pt', Pt: '1.0×10^5', 'Pt@u': 'Pa' });
+  ok(r.ok && near(res(r, 'N2 の分圧'), 1.0e5 * 0.40 / 0.50), '分圧 = 全圧×モル分率：1.0e5×0.40/0.50 = 8.0e4 Pa');
+  r = run('partial', { mode: 'mix', fA: 'N2', nA: '5.6', 'nA@u': 'g', fB: 'O2', nB: '3.2', 'nB@u': 'g', know: 'VT', V: '10', 'V@u': 'L', t: '27', 't@u': 'C' });
+  ok(r.ok && near(res(r, '全圧'), 0.30 * 8.31e3 * 300 / 10) && near(res(r, 'N2 の分圧'), 0.20 * 8.31e3 * 300 / 10), '質量から：N2 0.20 mol・O2 0.10 mol、P全 = 0.30×8.31e3×300/10 = 74790 Pa');
+  ok(stepAsk(r, 'P1').alts.some(a => /質量/.test(a.why)), '質量の割合で分けた誤りを見分ける');
+  r = run('partial', { mode: 'back', Pi: '2.0×10^4', 'Pi@u': 'Pa', V: '10', 'V@u': 'L', t: '300', 't@u': 'K', Pt: '1.0×10^5', 'Pt@u': 'Pa' });
+  ok(r.ok && near(res(r, '成分の物質量'), 2.0e4 * 10 / (8.31e3 * 300)) && near(res(r, 'モル分率'), 0.20), '分圧からの逆算：n = 2.0e4×10/(8.31e3×300) = 0.0802 mol、x = 0.20');
+  ok(!run('partial', { mode: 'back', Pi: '2.0×10^5', 'Pi@u': 'Pa', V: '10', 'V@u': 'L', t: '300', 't@u': 'K', Pt: '1.0×10^5', 'Pt@u': 'Pa' }).ok, '分圧 > 全圧は拒否');
+  // ---- 気体の反応と体積
+  r = run('gasvol', { ...toolById.get('gasvol').defaults });
+  ok(r.ok && near(res(r, 'O2（残る）'), 20 - 30 / 2), 'H2 30 mL + O2 20 mL：O2 が 20 − 30/2 = 5 mL 残る');
+  ok(near(res(r, '反応後の気体の合計'), 5), '水は液体なので反応後の気体は 5 mL');
+  const lim = stepAsk(r, 'lim');
+  ok(lim.kind === 'choice' && /H2/.test(lim.options[lim.value]), '限定反応物を選ぶ段（H2）');
+  ok(stepAsk(r, 'Vafter').alts.some(a => near(a.value, 5 + 30) && /液体の水/.test(a.why)), '液体の水を気体に数えた値（35 mL）を見分ける');
+  r = run('gasvol', { eq: 'CH4 + 2O2 -> CO2 + 2H2O', water: 'l', cond: 'same', v0: '10', 'v0@u': 'mL', v1: '30', 'v1@u': 'mL' });
+  ok(r.ok && near(res(r, '反応後の気体の合計'), 10 + 10), 'CH4 10 + O2 30：O2 残り 10、CO2 10、合計 20 mL');
+  r = run('gasvol', { eq: 'CH4 + 2O2 -> CO2 + 2H2O', water: 'g', cond: 'change', v0: '10', 'v0@u': 'mL', v1: '30', 'v1@u': 'mL', T1: '27', 'T1@u': 'C', P1: '1.0×10^5', 'P1@u': 'Pa', T2: '127', 'T2@u': 'C', P2: '1.0×10^5', 'P2@u': 'Pa' });
+  ok(r.ok && near(res(r, '反応後の気体の合計'), 40) && near(res(r, '反応後の条件'), 40 * 400 / 300), '水が気体：合計 40 mL、127 ℃ で 40×400/300 = 53.3 mL');
+  r = run('gasvol', { eq: '2CO + O2 -> 2CO2', cond: 'same', v0: '20', 'v0@u': 'mL', v1: '20', 'v1@u': 'mL' });
+  ok(r.ok && near(res(r, '反応後の気体の合計'), 10 + 20), '2CO + O2：CO 20 + O2 20 → O2 10 + CO2 20 = 30 mL');
+  ok(!run('gasvol', { eq: '2CO + O2 -> 2CO2', cond: 'same' }).ok, '体積が 1 つもないときは計算しない');
+  // ---- 熱量
+  r = run('heat', { mode: 'q', cmode: 'c', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', t1: '20.0', 't1@u': 'C', t2: '30.0', 't2@u': 'C' });
+  ok(r.ok && near(res(r, '熱量'), 100 * 4.2 * 10.0), 'Q = mcΔT = 100×4.2×10.0 = 4200 J');
+  r = run('heat', { mode: 'q', cmode: 'C', C: '500', 'C@u': 'J/K', t1: '25.0', 't1@u': 'C', t2: '20.0', 't2@u': 'C' });
+  ok(r.ok && near(res(r, '熱量'), -2500), '熱容量：Q = CΔT = 500×(−5.0) = −2500 J（放出）');
+  r = run('heat', { mode: 'q', cmode: 'Cm', n: '2.0', 'n@u': 'mol', Cm: '75', 'Cm@u': 'J/(mol·K)', t1: '20', 't1@u': 'C', t2: '30', 't2@u': 'C' });
+  ok(r.ok && near(res(r, '熱量'), 2.0 * 75 * 10), 'モル比熱：Q = nCmΔT = 2.0×75×10 = 1500 J');
+  r = run('heat', { mode: 'dT', cmode: 'c', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', Q: '4.2', 'Q@u': 'kJ', t1: '20.0', 't1@u': 'C' });
+  ok(r.ok && near(res(r, 'あとの温度'), 273 + 30.0), 'Q = 4.2 kJ を 100 g の水へ：ΔT = 4200/420 = 10 K → 30.0 ℃');
+  r = run('heat', { mode: 'mix', m1: '50', 'm1@u': 'g', c1: '4.2', 'c1@u': 'J/(g·K)', t1: '90.0', 't1@u': 'C', m2: '150', 'm2@u': 'g', c2: '4.2', 'c2@u': 'J/(g·K)', t2: '10.0', 't2@u': 'C' });
+  ok(r.ok && near(res(r, '混ぜた後'), (50 * 90 + 150 * 10) / 200), '熱の収支：(50×90 + 150×10)/200 = 30.0 ℃');
+  r = run('heat', { ...toolById.get('heat').defaults });
+  ok(r.ok && near(res(r, '反応エンタルピー'), -(50 * 4.2 * 6.6) / 1000 / (2.0 / 40.0)), '溶解エンタルピー：−(50×4.2×6.6)/1000/(2.0/40.0) = −27.7 kJ/mol');
+  ok((r.result.find(x => x.label === '反応エンタルピー') || {}).sig === 2, '温度差 6.6 K（2 桁）で答えは 2 桁');
+  ok(Core.checkAnswer('27.7', stepAsk(r, 'dH')).hint.includes('符号'), '符号が逆の答えに「符号」のヒント');
+  r = run('heat', { mode: 'rxn', m: '100', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', t1: '20.0', 't1@u': 'C', t2: '26.7', 't2@u': 'C', formula: '', n: '0.050', 'n@u': 'mol' });
+  ok(r.ok && near(res(r, '反応エンタルピー'), -100 * 4.2 * 6.7 / 1000 / 0.050), '中和エンタルピー：−100×4.2×6.7/1000/0.050 = −56 kJ/mol（THE-THC-005）');
+  ok(run('heat', { mode: 'q', cmode: 'c', m: '100', 'm@u': 'g', c: '4200', 'c@u': 'J/(g·K)', t1: '20', 't1@u': 'C', t2: '30', 't2@u': 'C' }).warnings.some(w => /比熱/.test(w)), 'ありえない比熱（4200 J/(g·K)）に注意');
+  ok(!run('heat', { mode: 'q', cmode: 'c', m: '100', 'm@u': 'g', c: '-4.2', 'c@u': 'J/(g·K)', t1: '20', 't1@u': 'C', t2: '30', 't2@u': 'C' }).ok, '負の比熱は拒否');
+  ok(!run('heat', { mode: 'dT', cmode: 'c', m: '1.0', 'm@u': 'g', c: '4.2', 'c@u': 'J/(g·K)', Q: '-5', 'Q@u': 'kJ', t1: '20', 't1@u': 'C' }).ok, '0 K 以下になる熱量は拒否');
+  // ---- 反応エンタルピーと反応量
+  const CH4 = 'CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)';
+  r = run('rxnheat', { eq: CH4, dH: '-891', 'dH@u': 'kJ', trans: 'reverse', k: '1', amt: '' });
+  ok(r.ok && near(res(r, '式の ΔH'), 891), '逆向き：ΔH の符号が変わる（+891 kJ）');
+  r = run('rxnheat', { eq: CH4, dH: '-891', 'dH@u': 'kJ', trans: 'both', k: '1/2', amt: '' });
+  ok(r.ok && near(res(r, '式の ΔH'), 891 / 2), '逆向き・1/2 倍：+445.5 kJ');
+  ok(stepAsk(r, 'dH2').alts.some(a => near(a.value, -891 / 2)), '符号を変え忘れた値を見分ける');
+  r = run('rxnheat', { eq: CH4, dH: '-891', 'dH@u': 'kJ', trans: 'none', k: '1', sp: '0', amt: '4.0', 'amt@u': 'g' });
+  ok(r.ok && near(stepAsk(r, 'q').value, -891 * 4.0 / 16.0), 'CH4 4.0 g（0.25 mol）：−891×0.25 = −223 kJ');
+  r = run('rxnheat', { eq: 'C(黒鉛) + O2(g) -> CO2(g)', dH: '-394', 'dH@u': 'kJ/mol', trans: 'none', k: '1', sp: '0', amt: '6.0', 'amt@u': 'g' });
+  ok(r.ok && near(stepAsk(r, 'q').value, -394 * 0.50), '黒鉛 6.0 g：−394×0.50 = −197 kJ（THE-THC-001。C(黒鉛) を読める）');
+  r = run('rxnheat', { eq: '2H2(g) + O2(g) -> 2H2O(l)', dH: '-572', 'dH@u': 'kJ', trans: 'none', k: '1', sp: '0', amt: '11.2', 'amt@u': 'L' });
+  ok(r.ok && near(stepAsk(r, 'q').value, -572 * 0.50 / 2), 'H2 11.2 L（0.50 mol、係数 2）：−572×0.50/2 = −143 kJ');
+  ok(stepAsk(r, 'q').alts.some(a => near(a.value, -572 * 0.50) && /係数/.test(a.why)), '係数で割り忘れた値を見分ける');
+  ok(!run('rxnheat', { eq: CH4, dH: '-891', 'dH@u': 'kJ', trans: 'scale', k: '-2' }).ok && !run('rxnheat', { eq: CH4, dH: '-891', 'dH@u': 'kJ', trans: 'scale', k: 'abc' }).ok, '倍数 k が負・数でないときは拒否');
+  ok(!run('rxnheat', { eq: 'CH4(g) + O2(g) -> CO2(g) + H2O(l)', dH: '-891', 'dH@u': 'kJ', trans: 'none' }).ok, 'つり合っていない熱化学反応式は拒否');
+  // ---- ヘスの法則
+  r = run('hess', { ...toolById.get('hess').defaults });
+  ok(r.ok && near(res(r, 'ΔH'), -394 - (-283)), 'CO の生成：−394 − (−283) = −111 kJ（THE-THC-002）');
+  ok(stepAsk(r, 'c1').options[stepAsk(r, 'c1').value] === 'そのまま' && /逆向き/.test(stepAsk(r, 'c2').options[stepAsk(r, 'c2').value]), '式 1 はそのまま、式 2 は逆向き');
+  r = run('hess', { mode: 'eqs', target: 'C(s) + 2H2(g) -> CH4(g)', e1: 'C(s) + O2(g) -> CO2(g)', h1: '-394', e2: 'H2(g) + 1/2O2(g) -> H2O(l)', h2: '-286', e3: 'CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)', h3: '-891', e4: '', h4: '' });
+  ok(r.ok && near(res(r, 'ΔH'), -394 + 2 * -286 - -891), 'CH4 の生成：−394 + 2×(−286) + 891 = −75 kJ');
+  r = run('hess', { mode: 'eqs', target: '2C(s) + 3H2(g) -> C2H6(g)', e1: 'C(s) + O2(g) -> CO2(g)', h1: '-394', e2: 'H2(g) + 1/2O2(g) -> H2O(l)', h2: '-286', e3: 'C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)', h3: '-1561', e4: '', h4: '' });
+  ok(r.ok && near(res(r, 'ΔH'), 2 * -394 + 3 * -286 + 1561), 'C2H6 の生成：2×(−394) + 3×(−286) + 1561 = −85 kJ');
+  r = run('hess', { mode: 'eqs', target: 'C2H4(g) + H2(g) -> C2H6(g)', e1: 'C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)', h1: '-1411', e2: 'H2(g) + 1/2O2(g) -> H2O(l)', h2: '-286', e3: 'C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)', h3: '-1561', e4: '', h4: '' });
+  ok(r.ok && near(res(r, 'ΔH'), -1411 - 286 + 1561), '水素付加：−1411 − 286 + 1561 = −136 kJ');
+  ok(!run('hess', { mode: 'eqs', target: 'H2(g) + 1/2O2(g) -> H2O(g)', e1: 'H2(g) + 1/2O2(g) -> H2O(l)', h1: '-286', e2: '', h2: '' }).ok, '状態（H2O(g) と H2O(l)）が合わない組み合わせは拒否');
+  r = run('hess', { mode: 'formation', target: CH4, ov: 'CH4(g)=-75, CO2(g)=-394, H2O(l)=-286' });
+  ok(r.ok && near(res(r, 'ΔH'), -394 + 2 * -286 - -75), '生成エンタルピーから：(−394 + 2×(−286)) − (−75) = −891 kJ（THE-THC-004）');
+  ok(stepAsk(r, 'dH').alts.some(a => near(a.value, 891) && /反応物 − 生成物/.test(a.why)), '引く順を逆にした値を見分ける');
+  r = run('hess', { mode: 'formation', target: CH4, ov: '' });
+  ok(r.ok && near(res(r, 'ΔH'), -393.51 + 2 * -285.83 + 74.6), '表の生成エンタルピー（OpenStax）：−393.51 + 2×(−285.83) + 74.6 = −890.57 kJ');
+  ok(!run('hess', { mode: 'formation', target: 'XeF2(g) -> Xe(g) + F2(g)', ov: '' }).ok, '表にない物質は指定を求める');
+  // ---- 結合エネルギー
+  r = run('bond', { eq: 'H2(g) + Cl2(g) -> 2HCl(g)', ov: 'H-H=436, Cl-Cl=243, H-Cl=432' });
+  ok(r.ok && near(res(r, 'ΔH'), 436 + 243 - 2 * 432), '結合エネルギー：436 + 243 − 2×432 = −185 kJ（THE-THC-003）');
+  r = run('bond', { eq: 'N2(g) + 3H2(g) -> 2NH3(g)', ov: 'N#N=945, H-H=436, N-H=391' });
+  ok(r.ok && near(res(r, 'ΔH'), 945 + 3 * 436 - 6 * 391), 'NH3：945 + 3×436 − 6×391 = −93 kJ（N–H は 1 分子に 3 本）');
+  ok(stepAsk(r, 'sf').alts.some(a => near(a.value, 391)), '結合の数をかけ忘れた値を見分ける');
+  r = run('bond', { eq: 'N2(g) + 3H2(g) -> 2NH3(g)', ov: '' });
+  ok(r.ok && near(res(r, 'ΔH'), 945 + 3 * 436 - 6 * 390), '表の値：945 + 3×436 − 6×390 = −87 kJ');
+  r = run('bond', { eq: 'CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)', ov: 'C-H=416, O=O=498, C=O(CO2)=804, O-H=463' });
+  ok(r.ok && near(res(r, 'ΔH'), 4 * 416 + 2 * 498 - (2 * 804 + 4 * 463)), 'メタンの燃焼：4×416 + 2×498 − (2×804 + 4×463) = −800 kJ');
+  ok(run('bond', { eq: 'CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)', ov: '' }).warnings.some(w => /気体/.test(w)), '液体を含む反応には注意（結合エネルギーは気体の値）');
+  ok(!run('bond', { eq: 'H2(g) + Cl2(g) -> 2HCl(g)', ov: 'H-H=-436' }).ok, '負の結合エネルギーは拒否');
+  // ---- 異常値（共通）
+  ok(!run('idealgas', { unk: 'V', sys: 'PaL', P: '1.0×10^5', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '-300', 'T@u': 'C' }).ok, '0 K より低い温度は拒否');
+  ok(!run('idealgas', { unk: 'V', sys: 'PaL', P: '0', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' }).ok && !run('idealgas', { unk: 'V', sys: 'PaL', P: '-1', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' }).ok, '圧力 0・負は拒否');
+  ok(!run('idealgas', { unk: 'V', sys: 'PaL', P: '', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' }).ok && !run('idealgas', { unk: 'V', sys: 'PaL', P: 'abc', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '300', 'T@u': 'K' }).ok, '空欄・数でない入力は拒否');
+  ok(!run('gaslaw', { law: 'boyle', unk: 'V', P1: '1.0', 'P1@u': 'mol', V1: '2.0', 'V1@u': 'L', P2: '2.0', 'P2@u': 'Pa' }).ok, '量に合わない単位は拒否');
+  ok(run('idealgas', { unk: 'V', sys: 'PaL', P: '5.0×10^7', 'P@u': 'Pa', nmode: 'mol', n: '1.0', 'n@u': 'mol', T: '300', 'T@u': 'K' }).warnings.some(w => /ずれ/.test(w)), '高圧では理想気体からのずれに注意（拒否はしない）');
+  ok(run('idealgas', { unk: 'V', sys: 'PaL', P: '100000', 'P@u': 'Pa', nmode: 'mol', n: '0.50000000', 'n@u': 'mol', T: '300.00000', 'T@u': 'K' }).warnings.some(w => /100000|あいまい|桁/.test(w)), 'あいまいな有効数字（100000）が桁数を決めるときは注意');
+  ok(run('idealgas', { unk: 'V', sys: 'PaL', P: '1.0×10^5', 'P@u': 'Pa', nmode: 'mol', n: '0.50', 'n@u': 'mol', T: '1.0×10^9', 'T@u': 'K' }).ok, '極端な値でも計算は止まらない');
+  // ---- 有効数字：℃ → K は足し算
+  const T27 = Core.readQty('27', 'C', { label: 't', dim: 'temp' }), T250 = Core.readQty('25.0', 'C', { label: 't', dim: 'temp' });
+  ok(T27.value === 300 && T27.sig === 3 && T27.rawSig === 2 && T250.sig === 3, '27 ℃ → 300 K（3 桁）、25.0 ℃ → 298 K（273 の位で 3 桁）');
+  ok(Core.sigAfterAdd(101300 - 3169, [2, 1]) === 3 && Core.sigAfterAdd(6.6, [-1, -1]) === 2, '足し算・引き算は位で決まる');
+  // ---- 問題文からの取り出し（解答・解説は読まない）
+  const X = await import('../js/calc/extract.js');
+  const B = (f) => JSON.parse(fs.readFileSync(path.join(root, `data/f-${f}.json`), 'utf8'));
+  const g8 = B('THE-08'), t10 = B('THE-10');
+  let e = X.extractProblem(g8['THE-GAS-001'].q);
+  ok(e.quantities.map(q => `${q.value} ${q.unit}`).join(',') === '1.0×10^5 Pa,2.0 L,4.0×10^5 Pa' && e.conditions.includes('温度一定'), 'THE-GAS-001：1.0×10⁵ Pa・2.0 L・4.0×10⁵ Pa、温度一定');
+  e = X.extractProblem(g8['THE-GAS-002'].q);
+  ok(e.quantities.map(q => `${q.value} ${q.unit}`).join(',') === '27 C,3.0 L,127 C', 'THE-GAS-002：27 ℃・3.0 L・127 ℃');
+  e = X.extractProblem(t10['THE-THC-002'].q);
+  ok(e.equations.length === 3 && e.equations[1].eq === 'C(黒鉛) + O2 -> CO2' && e.quantities.map(q => q.value).join(',') === '-394,-283', 'THE-THC-002：&gt; を戻した反応式 3 つと ΔH');
+  e = X.extractProblem(t10['THE-THC-003'].q);
+  ok(e.bonds === 'H-H=436, Cl-Cl=243, H-Cl=432', 'THE-THC-003：結合エネルギーの並び');
+  ok(run('bond', { eq: X.extractProblem(t10['THE-THC-003'].q).equations[0].eq, ov: e.bonds }).ok, '取り出した値でそのまま計算できる');
+  const ansLeak = Object.entries({ ...g8, ...t10 }).filter(([k]) => k !== '_meta').filter(([, p]) => { const a = X.extractProblem(p.q).quantities.map(q => q.value); const ansNum = (String(p.a).match(/-?\d+(?:\.\d+)?/) || [])[0]; return ansNum && !String(p.q).includes(ansNum) && a.includes(ansNum); });
+  ok(ansLeak.length === 0, `問題文にない解答の数値を取り出さない（${ansLeak.map(x => x[0]).join(',')}）`);
+  ok(X.fitsInput({ unit: 'kPa' }, { type: 'qty', units: ['Pa', 'kPa'] }) && !X.fitsInput({ unit: 'g' }, { type: 'qty', units: ['Pa'] }) && X.fitsInput({ unit: 'kJ' }, { type: 'number', unit: 'kJ' }), '入れられる入力欄の判定');
+  ok(X.extractProblem('').quantities.length === 0 && X.extractProblem(null).equations.length === 0, '空の問題文');
+  // ---- 問題 → ツールの選択
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'data/calc.json'), 'utf8'));
+  const R2 = await import('../js/calc/registry.js');
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems;
+  const ent = (id) => idx.find(x => x.id === id);
+  const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
+  ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.0'), '計算エンジンのすべてのファイルが同じ版');
+  // ---- 新しいテーマ（気体・熱化学）
+  for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
+    const t = data.themes.find(x => x.id === id);
+    ok(t && t.tools.every(x => toolById.has(x)) && t.levels.length === 6, `テーマ ${id}：ツールがある・難易度 6 段階`);
+  }
+  ok(data.domains.filter(d => ['E', 'F'].includes(d.id)).every(d => d.ready), '気体・熱化学の領域を公開');
+  ok(data.themes.find(x => x.id === 'thermo-eq').basics.some(b => b.adv), '高校範囲外は「発展」と明示');
+  // ---- 化学量論（Phase 2 の残り）：限定反応物の選択・誤りの原因
+  r = run('stoich', { eq: '2H2 + O2 -> 2H2O', a0: '4.0', 'a0@u': 'g', a1: '16', 'a1@u': 'g', a2: '', 'a2@u': 'g', yield: '' });
+  const l2 = stepAsk(r, 'lim');
+  ok(l2 && /O2/.test(l2.options[l2.value]), 'H2 2.0 mol・O2 0.50 mol → O2 が限定反応物（2.0/2 > 0.50/1）');
+  ok(/質量|物質量/.test(l2.whyWrong[0]), '限定反応物の取り違えに考えられる原因');
+  ok(stepAsk(r, 'n0').alts.some(a => a.value === 4.0), '質量をそのまま物質量にした誤りを見分ける');
+  ok(stepAsk(r, 'p2').alts.some(a => /逆/.test(a.why)), '係数の比を逆にした誤りを見分ける');
+  for (const lv of [3, 4]) for (let k = 0; k < 8; k++) {
+    const g = toolById.get('stoich').practice.gen(lv, Core.rng(k * 7 + lv));
+    const rr = run('stoich', g.vals);
+    ok(rr.ok && g.asks.every(key => stepAsk(rr, key)), `化学量論の練習 段階 ${lv}（${k}）：計算でき、問う段がそろう`);
+  }
+}
+
+if (process.env.SEC10) console.log('sec10', pass - __p10);
 console.log(`calc.test: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
 process.exit(fail ? 1 : 0);

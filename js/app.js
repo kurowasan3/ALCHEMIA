@@ -17,7 +17,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -1328,7 +1328,7 @@ async function renderCalcTab(arg) {
   try {
     const [M, C, Z, K] = await Promise.all([import('./workbench.js'), loadCalc(), loadZukan(), loadKnowledge().catch(() => null)]);
     if (K) knowledgeCache = K;
-    const old = [['js/workbench.js', M.FILE_VERSION], ['js/calc/registry.js', C.R.FILE_VERSION]].filter(([, v]) => v !== VERSION);
+    const old = [['js/workbench.js', M.FILE_VERSION], ['js/calc/registry.js', C.R.FILE_VERSION], ...Object.entries(C.R.MODULE_VERSIONS ? C.R.MODULE_VERSIONS() : {})].filter(([, v]) => v !== VERSION);
     if (old.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${old.map(x => x[0]).join('・')} が更新されていません。`);
     dataWarn();
     if (!state.calc) state.calc = {};
@@ -1340,7 +1340,15 @@ async function renderCalcTab(arg) {
       if (r.total) rx.push({ title: `${r.title}（全体）`, eq: r.total });
     }
     const unitNames = Object.fromEntries(FIELDS.map(f => [f.key, f.name]));
+    // #calc=テーマ/ツール?from=問題ID：その問題の「問題文」だけを渡す（解答・解説は渡さない）
+    let from = null;
+    const fm = String(arg || '').match(/[?&]from=([^&]+)/);
+    if (fm) {
+      const pid = decodeURIComponent(fm[1]);
+      if (entryById.has(pid)) { await ensureBodies([pid]); const b = getBody(pid); if (b && b.q) from = { id: pid, q: b.q }; }
+    }
     M.renderWorkbench(view, { ...C.data, elements: Z.elements.elements, reactions: rx }, arg, {
+      from,
       esc, math, toast, play, state, save, openIds, ENTRIES, entryById, LEVELS, unitNames,
       lawName: (id) => (knowledgeCache && knowledgeCache.law[id] ? knowledgeCache.law[id].name : null),
     });
@@ -1364,8 +1372,9 @@ function calcButton(host, e) {
     if (!t || host.querySelector('.calc-open')) return;
     const a = document.createElement('a');
     a.className = 'btn ghost block calc-open';
-    a.href = `#calc=${t.id}`;
-    a.textContent = `計算ワークベンチで確かめる：${t.name}`;
+    // 問題の数値・単位・反応式を計算ワークベンチに渡す（答えは渡さない：ワークベンチは問題文だけを読む）
+    a.href = `#calc=${t.id}/${C.R.toolForEntry(e, t)}?from=${encodeURIComponent(e.id)}`;
+    a.textContent = `計算ワークベンチで確かめる：${t.name}（この問題の数値を使う）`;
     a.addEventListener('click', () => { session = null; });
     host.appendChild(a);
   }).catch(() => {});

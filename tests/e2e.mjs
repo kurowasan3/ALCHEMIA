@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.4.0'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -318,6 +318,8 @@ try {
     ok(await page.locator('#odetail .struct svg').count() === 1, 'オフラインでも図鑑（構造式）が使える');
     await page.goto(U + '#calc=stoich'); await page.waitForTimeout(1500);
     ok(await page.locator('.wb-final').count() === 1, 'オフラインでも計算ワークベンチが使える（一度開いたあと）');
+    await page.goto(U + '#calc=thermo-eq/hess'); await page.waitForTimeout(1500);
+    ok((await page.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111'), 'オフラインでも v0.5 の熱化学のツール（ヘスの法則）が使える（Service Worker が先に保存）');
     await page.context().setOffline(false);
     fakeDataVersion = 'e2enewversion';
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
@@ -435,7 +437,7 @@ try {
   {
     const W = await newPage();
     await W.goto(U + '#calc'); await W.waitForTimeout(1800);
-    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 6 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（6 テーマ）');
+    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 12 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（12 テーマ：物質量・気体・熱化学）');
     await W.goto(U + '#calc=stoich'); await W.waitForTimeout(1800);
     ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-sec h3').allInnerTexts()).join('|').includes('公式が成り立つ理由'), '計算過程：条件・求める量・法則・理由・代入・計算・単位・結果・注意の 9 段');
     ok((await W.locator('.wb-final').innerText()).includes('限定反応物') && await W.locator('#wbchart svg').count() === 1 && await W.locator('.wb-tex .katex').count() >= 4, '過不足：限定反応物・反応表・グラフ');
@@ -482,7 +484,7 @@ try {
     await W.evaluate("__alchemia.open(['THE-MOL-004'])"); await W.waitForTimeout(1500);
     await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
     await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
-    ok(await W.locator('.calc-open[href="#calc=stoich"]').count() === 1, '問題を解いたあと、対応する計算テーマへ移れる');
+    ok(await W.locator('.calc-open[href="#calc=stoich/stoich?from=THE-MOL-004"]').count() === 1, '問題を解いたあと、対応する計算テーマへ（問題の数値を渡して）移れる');
     // PC の広い画面：入力とグラフ（左）・計算過程（右）の 2 段組
     await W.setViewportSize({ width: 1280, height: 900 });
     await W.goto(U + '#calc=dilute'); await W.waitForTimeout(1500);
@@ -493,6 +495,87 @@ try {
     const cols2 = await W.evaluate(() => getComputedStyle(document.querySelector('.wb-grid')).gridTemplateColumns.split(' ').length);
     const over = await W.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     ok(cols2 === 1 && !over, 'スマートフォンでは 1 段・横にはみ出さない');
+    ok(W.errors.length === 0, `ページのエラーなし ${W.errors}`);
+  }
+  // 10. v0.5：気体・熱化学・問題の数値の受け渡し・選択の段・PC/スマートフォン・ライト/ダーク
+  {
+    const W = await newPage();
+    await W.goto(U + '#calc'); await W.waitForTimeout(1800);
+    const h2 = (await W.locator('.wb h2').allInnerTexts()).join('|');
+    ok(h2.includes('気体') && h2.includes('熱化学') && !(await W.locator('.wb-later').innerText().catch(() => '')).includes('気体'), 'ホームに気体・熱化学の領域（「これから追加」から外れる）');
+    // 気体の状態方程式：R の単位系を変えても同じ体積
+    await W.goto(U + '#calc=gas-state/idealgas'); await W.waitForTimeout(1800);
+    const v1 = await W.locator('.wb-final').innerText();
+    await W.click('[data-key="sys"][data-opt="SI"]'); await W.waitForTimeout(800);
+    const v2 = await W.locator('.wb-final').innerText();
+    ok(v1.includes('12') && v2.includes('12') && (await W.locator('.wb-sec').nth(6).innerText()).includes('m³'), 'PV=nRT：R を SI（m³）にしても 12 L（単位の確認に m³）');
+    ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-cond').innerText()).includes('理想気体'), '9 段の計算過程と適用条件（理想気体）');
+    await W.fill('#wb-T', '-300'); await W.waitForTimeout(800);
+    ok((await W.locator('.wb-err').innerText()).includes('0 K'), '0 K より低い温度は計算せずに理由を出す');
+    // 水上置換：水蒸気圧の表と出典、帯グラフ
+    await W.goto(U + '#calc=gas-mix'); await W.waitForTimeout(1800);
+    const wt = await W.locator('#wbout').innerText();
+    ok(wt.includes('CRC') && wt.includes('補間') && await W.locator('#wbchart .seg').count() === 2, '水上置換：水蒸気圧（CRC の表・補間）と全圧の内訳のグラフ');
+    ok((await W.locator('.wb-basics').innerText()).includes('飽和蒸気圧'), '基本の考え方');
+    // 気体の反応と体積：体積の棒グラフ
+    await W.goto(U + '#calc=gas-rxn'); await W.waitForTimeout(1800);
+    ok((await W.locator('.wb-final').innerText()).includes('5.0') && (await W.locator('#wbchart').innerText()).includes('体積') && (await W.locator('.wb-warn').innerText()).includes('液体の水'), '体積比：反応後 5.0 mL・体積のグラフ・液体の水の注意');
+    // ヘスの法則：エンタルピー図・発展の印・解き方の観点（導出・連立・検算）
+    await W.goto(U + '#calc=thermo-eq/hess'); await W.waitForTimeout(1800);
+    ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111') && await W.locator('#wbchart .lvl').count() === 2, 'ヘスの法則：−111 kJ とエンタルピー図');
+    ok(await W.locator('.wb-basics .chip.adv').count() >= 1 && (await W.locator('.wb-tech summary').allInnerTexts()).join('|').includes('連立方程式で解く'), '発展の印・連立方程式の解き方');
+    // 熱量：比熱の単位を誤ったときの注意（エラーと注意を分ける）
+    await W.goto(U + '#calc=heat'); await W.waitForTimeout(1800);
+    ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-28'), '溶解エンタルピー −28 kJ/mol');
+    await W.fill('#wb-c', '4200'); await W.waitForTimeout(800);
+    ok(await W.locator('.wb-warn').count() >= 1 && await W.locator('.wb-err').count() === 0 && (await W.locator('.wb-warn').first().innerText()).includes('比熱'), 'ありえない比熱は「注意」（計算は止めない）');
+    // 練習：何が一定かから法則を選ぶ（選択の段）→ 値を入れる。記録
+    await W.goto(U + '#calc=gas-state/gaslaw/practice?lv=3'); await W.waitForTimeout(1800);
+    ok(await W.locator('.wb-choice').count() === 5, '練習：法則を選ぶ段（5 つの法則）');
+    let wrongSeen = false;
+    for (let k = 0; k < 5; k++) {
+      if (await W.locator('.wb-choice').count() === 0) break;
+      await W.locator('.wb-choice').nth(k).click(); await W.waitForTimeout(350);
+      if (await W.locator('.wb-choice').count() && (await W.locator('#wbhint').innerText()).includes('一定')) wrongSeen = true;
+    }
+    ok(wrongSeen && await W.locator('.wb-choice').count() === 0 && await W.locator('#wbans').count() === 1, '誤った法則には理由を示し、正しい法則を選ぶと次の段へ');
+    await W.click('#wbshow').catch(async () => { await W.fill('#wbans', '1'); await W.click('#wbcheck'); await W.waitForTimeout(300); await W.click('#wbshow'); });
+    await W.waitForTimeout(300);
+    if (await W.locator('#wbshow').count()) { await W.fill('#wbans', '1'); await W.click('#wbcheck'); await W.waitForTimeout(300); await W.click('#wbshow'); await W.waitForTimeout(400); }
+    ok((await LS(W)).calc.gaslaw && (await LS(W)).calc.gaslaw.n === 1, '気体の法則の練習を記録する');
+    // 問題の数値の受け渡し：答えは渡さない
+    await W.goto(U + '#settings'); await W.waitForTimeout(600); await W.click('#amode [data-m="self"]'); await W.waitForTimeout(300);
+    await W.evaluate("__alchemia.open(['THE-GAS-001'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
+    await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
+    const href = await W.locator('.calc-open').getAttribute('href');
+    ok(href === '#calc=gas-state/gaslaw?from=THE-GAS-001', `問題 → 計算ワークベンチ（気体の法則・問題 ID）${href}`);
+    await W.click('.calc-open'); await W.waitForTimeout(2000);
+    const fromTxt = await W.locator('#wbfrom').innerText();
+    ok(await W.locator('[data-from]').count() === 3 && fromTxt.includes('温度一定') && !fromTxt.includes('0.50'), '問題文の数値 3 つと条件（答えの 0.50 L は出さない）');
+    ok((await W.inputValue('#wb-P1')) === '' && await W.locator('.wb-final').count() === 0, '入力欄は空から（初期値の数値と混ざらない）');
+    await W.click('[data-key="law"][data-opt="boyle"]'); await W.waitForTimeout(500);
+    for (const k of [0, 1, 2]) { await W.locator('[data-from]').nth(k).click(); await W.waitForTimeout(400); }
+    ok((await W.inputValue('#wb-P1')) === '1.0×10^5' && (await W.inputValue('#wb-V1')) === '2.0' && (await W.inputValue('#wb-P2')) === '4.0×10^5' && (await W.locator('.wb-final').innerText()).includes('0.50'), '数値を上から順に入れて計算できる（0.50 L）');
+    await W.evaluate("__alchemia.open(['THE-THC-002'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
+    await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
+    await W.click('.calc-open'); await W.waitForTimeout(2000);
+    for (let k = 0; k < 5; k++) { await W.locator('[data-from]').nth(k).click(); await W.waitForTimeout(400); }
+    ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111'), 'THE-THC-002 の式と ΔH を入れると −111 kJ（ヘスの法則）');
+    // PC・スマートフォン × ライト・ダーク：はみ出し・グラフ・数式
+    for (const [w, h] of [[1280, 900], [390, 844]]) for (const scheme of ['light', 'dark']) {
+      await W.setViewportSize({ width: w, height: h }); await W.emulateMedia({ colorScheme: scheme });
+      for (const t of ['gas-mix', 'thermo-eq/hess', 'bond', 'gas-state/gaslaw']) {
+        await W.goto(U + '#calc=' + t); await W.waitForTimeout(1100);
+        const over = await W.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        const bad = await W.locator('#wbout .katex-error').count();
+        ok(!over && bad === 0 && await W.locator('#wbchart svg').count() === 1, `${w}px・${scheme}：${t} がはみ出さず、数式とグラフが描ける`);
+      }
+      const bg = await W.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      ok(scheme === 'dark' ? !/255, 255, 255/.test(bg) : true, `${scheme} の背景 ${bg}`);
+    }
+    await W.emulateMedia({ colorScheme: 'light' });
     ok(W.errors.length === 0, `ページのエラーなし ${W.errors}`);
   }
 } finally {

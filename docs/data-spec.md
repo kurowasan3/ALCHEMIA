@@ -135,7 +135,12 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | `units` `tags` `concepts` `laws` | 関連する問題を探す手がかり（単元が合い、タグが 1 つ以上重なる問題）。法則は法則のページへのリンクにも使う |
 | `cards[{deck, label}]` `zukan[{href, label}]` | 暗記カードのデッキ・図鑑へのリンク |
 | `levels[{lv, text}]` | 難易度 0〜5 の段階で、このテーマで何ができればよいか（6 つそろえる） |
-| `tech` | `fastest` 最短 `standard` 標準 `simplify` 簡略化 `mental` 暗算 `mistakes[]` 典型的なミス `approx` 近似 `alt` 別解 `patterns[]` 出題パターン（すべて必須。`$…$` で数式） |
+| `tech` | `fastest` 最短 `standard` 標準 `simplify` 簡略化 `mental` 暗算 `mistakes[]` 典型的なミス `approx` 近似 `alt` 別解 `patterns[]` 出題パターン（すべて必須。`$…$` で数式）。v0.5 から任意で `derive` 導出から解く・`ratio` 比例関係で解く・`system` 連立方程式で解く・`check` 検算（あるものだけ表示） |
+| `basics[{term, text, adv?}]` | 任意（v0.5）。「基本の考え方」に出す用語と説明。`adv: true` は高校の範囲を超える内容として「発展」の印を付ける |
+
+問題 → ワークベンチ（v0.5）：解いたあとのボタンは `#calc=テーマ/ツール?from=問題ID`。テーマは単元・タグ・法則から（`themesForEntry`）、ツールは法則・タグから（`toolForEntry`）選ぶ。ワークベンチは問題の本文のうち `q`（問題文）だけを `js/calc/extract.js` に渡し、`$…\,\mathrm{単位}$` の数値・地の文の「27 ℃」などの数値・`\ce{…}` の反応式・「H−H 436」のような結合エネルギーの並び・条件のことばを取り出す。解答 `a`・解説 `s` は読まない。データの形は変えていない（取り出しは表示のときに行う）。
+
+参照データ（`js/calc/refdata.js`）：`SOURCES`（出典）、`WATER_VP`（水の飽和蒸気圧 kPa、0〜100 ℃・5 ℃ ごと）、`FORMATION`（標準生成エンタルピー kJ/mol、物質は `化学式(状態)`）、`BOND`（平均結合エネルギー kJ/mol と出典）、`MOLECULE_BONDS`（分子 1 個の結合の内訳）。値を足すときは出典も足す。
 
 学習記録 `state.calc`（schema 3）：`{ ツールID: { n（練習の回数）, ok（1 回で正解した回数）, u（計算に使った回数）, last, g: [最近 10 回の評価 1〜4], st?（復習状態。js/scheduler.js）, mark?（復習に追加した印） } }`。同期ではツールごとに `last` の新しい方を採り、回数は多い方。
 

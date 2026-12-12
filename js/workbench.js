@@ -11,7 +11,7 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.5.4';
+export const FILE_VERSION = '0.5.5';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -218,8 +218,8 @@ function renderCalc(host, S, ctx) {
     $$('#wbin .segment [data-opt]', host).forEach(b => b.addEventListener('click', () => {
       const d = tool.inputs(vals).find(i => i.key === b.dataset.key);
       const before = String(vals[b.dataset.key] ?? (d && d.value) ?? '');
-      // 量の種類などを切りかえたら、前の種類で入れた値は消す（g で入れた数を mL として使わない）
-      if (d && d.clears && before !== b.dataset.opt) for (const k of d.clears) { delete vals[k]; delete vals[k + '@u']; }
+      // 量の種類などを切りかえたら、前の種類で入れた値は消す（g で入れた数を mL として使わない）。まだ選んでいない（体積の意味が未選択の）ときは値を残す
+      if (d && d.clears && before && before !== b.dataset.opt) for (const k of d.clears) { delete vals[k]; delete vals[k + '@u']; }
       vals[b.dataset.key] = b.dataset.opt; ctx.play && ctx.play('tap'); drawInputs(); update();
     }));
     $$('#wbin [data-sig]', host).forEach(b => b.addEventListener('click', () => {

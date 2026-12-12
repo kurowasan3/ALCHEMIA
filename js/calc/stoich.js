@@ -9,7 +9,7 @@
 import { readQty, report, fail, fmt, fmtMid, qTeX, sigOfInputs, CONST, uTeX, convTeX, rng, strSig, unitLabel, cleanFloat, parseNum } from './core.js';
 import { molarMass, parseFormula, parseEquation, balanceCheck, balance, eqTeX, ceTeX } from './chem.js';
 
-export const FILE_VERSION = '0.5.4';
+export const FILE_VERSION = '0.5.5';
 
 // 標準状態で気体の物質（高校化学で出るもの）。これ以外で体積を求めたときは注意を出す
 export const GASES = new Set(['H2', 'O2', 'N2', 'Cl2', 'F2', 'CO2', 'CO', 'NH3', 'CH4', 'C2H6', 'C3H8', 'C4H10', 'C2H4', 'C3H6', 'C2H2', 'HCl', 'HF', 'H2S', 'SO2', 'NO', 'NO2', 'N2O', 'He', 'Ne', 'Ar', 'Kr', 'O3', 'HCHO', 'CH3Cl']);
@@ -181,10 +181,11 @@ export function speciesKind(v, i) {
   const k = v[`a${i}k`];
   if (k in SP_KIND) return k;
   const u = v[`a${i}@u`];
-  if (u === 'L' || u === 'mL') return 'gas';
+  if (u === 'L' || u === 'mL') return null;   // 体積の意味（気体か水溶液か）は推定しない。選ぶまで計算しない（v0.5.4 の見直し）
   if (u === 'mol' || u === 'mmol') return 'amount';
   return 'mass';
 }
+const VOL_UNSET = ['L', 'mL'];
 function speciesInputs(eq, v = {}) {
   return [...eq.left.map((x, i) => ({ x, i, side: 'L' })), ...eq.right.map((x, i) => ({ x, i: eq.left.length + i, side: 'R' }))]
     .flatMap(({ x, i, side }) => {
@@ -192,6 +193,7 @@ function speciesInputs(eq, v = {}) {
       const who = `${side === 'L' ? '反応物' : '生成物'} ${x.formula}`;
       const help = side === 'L' ? '反応前の量（わかるものだけ）' : (eq.left.length ? '生じた量（実際に得た量を入れると収率を計算）' : '');
       const sel = { key: `a${i}k`, type: 'select', label: `${who}：量の種類`, options: Object.entries(SP_KIND), value: k, clears: [`a${i}`, `a${i}c`] };
+      if (k == null) return [sel, { key: `a${i}`, type: 'qty', label: who, ce: x.formula, units: VOL_UNSET, optional: true, help: '体積の意味を選んでください：「気体の体積（標準状態）」か「水溶液（モル濃度×体積）」か。選ぶまで計算しません' }];
       if (k === 'soln') return [sel,
         { key: `a${i}c`, type: 'qty', label: `${who} のモル濃度`, ce: x.formula, units: CONC_UNITS, optional: true, help: '水溶液のモル濃度（体積とあわせて n = cV）' },
         { key: `a${i}`, type: 'qty', label: `${who} の水溶液の体積`, ce: x.formula, units: SP_UNITS.soln, optional: true, help }];
@@ -212,6 +214,7 @@ function readSpecies(v, i, x) {
     return { g: { dim: 'soln', value: n, sig: Math.min(C.sig, V.sig), raw: null, unit: 'mol', C, V, ambiguous: C.ambiguous || V.ambiguous, parts: [C, V] } };
   }
   if (blank(v, `a${i}`)) return null;
+  if (k == null) return { error: `${x.formula}：体積 ${v[`a${i}`]} ${unitLabel(v[`a${i}@u`])} が気体の体積（標準状態）か水溶液の体積かを、量の種類で選んでください（気体なら 22.4 L/mol、水溶液ならモル濃度 × 体積で物質量にします）` };
   const u = v[`a${i}@u`] || SP_UNITS[k][0];
   if (!SP_UNITS[k].includes(u)) return { error: `${x.formula}：単位 ${unitLabel(u)} は「${SP_KIND[k]}」の単位ではありません` };
   const g = q(v, `a${i}`, { label: x.formula, dim: k === 'gas' ? 'volume' : k, unit: u, allowZero: x.side === 'L' });
@@ -357,16 +360,40 @@ const stoich = {
         result.push({ label: `${r.formula}（必要）`, tex: `${qTeX(r.before, sig, 'mol')} = ${qTeX(r.before * r.M, sig, 'g')}`, value: r.before * r.M, unit: 'g', sig });
       }
     });
-    // v0.5.4（G2）：反応物ごとに、はじめの量・反応する量・残る量を分けて示す（量を与えていない反応物も、反応する量は出す）
-    if (mode === 'forward') rows.forEach((r, i) => {
-      if (r.side !== 'L') return;
-      const known = r.before != null;
-      steps.push({ tex: `\\ce{${r.formula}}:\\ \\text{反応する量}=${nu[i]}\\times${fmtMid(xi, sig)}=${fmtMid(r.change, sig)}\\ \\mathrm{mol}${known ? `,\\quad ${fmtMid(r.before, sig)}-${fmtMid(r.change, sig)}=${fmtMid(r.after, sig)}\\ \\mathrm{mol}\\ \\text{残る}` : ''}`,
-        note: known ? 'はじめの量 − 反応する量 = 残る量' : `${r.formula} は量を入れていないので、十分にあるとして反応する量だけを求める`,
-        ask: { key: `c${i}`, label: `反応する ${r.formula} の物質量`, value: r.change, unit: 'mol', alts: [{ value: r.change / nu[i] / nu[i], why: '係数でかけるところを割った' }] } });
-      result.push({ label: `${r.formula}（反応する）`, value: r.change, unit: 'mol', sig,
-        tex: known ? `はじめ ${qTeX(r.before, sig, 'mol')} − 反応 ${qTeX(r.change, sig, 'mol')} = 残り ${qTeX(r.after, sig, 'mol')}` : `${qTeX(r.change, sig, 'mol')} = ${qTeX(r.change * r.M, sig, 'g')}（十分にあるとして）` });
-    });
+    // v0.5.4（G2）：「必要量」と「実際に反応する量」を分ける
+    //   量を与えていない反応物 → 必要量（与えた反応物がすべて反応するのに必要な量。問い d{i}）
+    //   量を与えた反応物     → 実際に反応する量（はじめ − 反応 = 残り。問い c{i}）
+    //   反応物を 2 つ与えて過不足があるとき → 過剰分（= 残る量）と、不足分（過不足なく反応させるのにあと必要な量。問い s{i}）
+    if (mode === 'forward') {
+      const exact = reactGiven.length > 1 && limiting == null;
+      const givenNames = reactGiven.map(j => sp[j].formula).join('・');
+      rows.forEach((r, i) => {
+        if (r.side !== 'L') return;
+        if (r.before == null) {
+          steps.push({ tex: `\\ce{${r.formula}}:\\ \\text{必要量}=${nu[i]}\\times${fmtMid(xi, sig)}=${fmtMid(r.change, sig)}\\ \\mathrm{mol}`,
+            note: `${r.formula} は量を入れていない。${limiting != null ? `限定反応物 ${sp[limiting].formula}` : givenNames} がすべて反応するのに必要な量（実際に加えた量ではない）`,
+            ask: { key: `d${i}`, label: `必要な ${r.formula} の物質量`, value: r.change, unit: 'mol', alts: [{ value: r.change / nu[i] / nu[i], why: '係数でかけるところを割った' }] } });
+          result.push({ label: `${r.formula}（必要量）`, value: r.change, unit: 'mol', sig,
+            tex: `${qTeX(r.change, sig, 'mol')} = ${qTeX(r.change * r.M, sig, 'g')}（${givenNames} がすべて反応するのに必要な量）` });
+          return;
+        }
+        const role = reactGiven.length === 1 ? 'すべて反応する（ほかの反応物は十分にあるとして）' : exact ? '過不足なし' : i === limiting ? '不足（使い切る）' : '過剰（残る）';
+        steps.push({ tex: `\\ce{${r.formula}}:\\ \\text{反応する量}=${nu[i]}\\times${fmtMid(xi, sig)}=${fmtMid(r.change, sig)}\\ \\mathrm{mol},\\quad ${fmtMid(r.before, sig)}-${fmtMid(r.change, sig)}=${fmtMid(r.after, sig)}\\ \\mathrm{mol}\\ \\text{残る}`,
+          note: `はじめの量 − 実際に反応する量 = 残る量（${role}）`,
+          ask: { key: `c${i}`, label: `実際に反応する ${r.formula} の物質量`, value: r.change, unit: 'mol', alts: [{ value: r.before, why: 'はじめの量をそのまま反応した量とした（過剰な物質はすべては反応しない）' }].filter(a => Math.abs(a.value - r.change) > 1e-12 * Math.max(1, r.change)) } });
+        result.push({ label: `${r.formula}（反応量）`, value: r.change, unit: 'mol', sig,
+          tex: `はじめ ${qTeX(r.before, sig, 'mol')} − 反応 ${qTeX(r.change, sig, 'mol')} = 残り ${qTeX(r.after, sig, 'mol')}（${role}）` });
+      });
+      if (reactGiven.length === 2 && limiting != null) {
+        const ex = reactGiven.find(j => j !== limiting);
+        const need = n0[ex] / nu[ex] * nu[limiting], short = need - n0[limiting];
+        steps.push({ tex: `\\ce{${sp[limiting].formula}}\\ \\text{の不足分}=\\dfrac{${fmtMid(n0[ex], sig)}}{${nu[ex]}}\\times${nu[limiting]}-${fmtMid(n0[limiting], sig)}=${fmtMid(short, sig)}\\ \\mathrm{mol}`,
+          note: `過剰な ${sp[ex].formula} がすべて反応するには、${sp[limiting].formula} があと ${fmt(short, sig)} mol 必要（過剰分は ${sp[ex].formula} の残る量）`,
+          ask: { key: `s${limiting}`, label: `${sp[limiting].formula} の不足分`, value: short, unit: 'mol' } });
+        result.push({ label: `${sp[limiting].formula}（不足分）`, value: short, unit: 'mol', sig, tex: `${qTeX(short, sig, 'mol')}（過不足なく反応させるのに、あと必要な量）` });
+        result.push({ label: `${sp[ex].formula}（過剰分）`, value: rows[ex].after, unit: 'mol', sig, tex: `${qTeX(rows[ex].after, sig, 'mol')}（反応せずに残る量）` });
+      }
+    }
     if (limiting != null) result.unshift({ label: '限定反応物', tex: `\\ce{${sp[limiting].formula}}`, value: null });
     // 実際に得た生成物の量から収率
     if (actual != null) {
@@ -751,7 +778,7 @@ const prep = {
 // v0.5.4（H2）：希釈・混合のツールは溶質の濃度だけを計算し、水の電離を含まない。
 // 濃度が 1.0×10⁻⁶ mol/L 以下では、酸・塩基の水溶液の [H⁺]・[OH⁻] は水の電離（1.0×10⁻⁷ mol/L）を無視できない（1 % 以上ずれる）
 export const LOW_CONC = 1.0e-6;
-export const lowConcNote = (c) => (Number.isFinite(c) && c <= LOW_CONC ? `濃度が $${fmt(c, 2)}$ mol/L と、水の電離で生じる H⁺・OH⁻（25 ℃ で 1.0×10⁻⁷ mol/L）に近いか下回ります。溶質の濃度としてはこの値でよいが、酸・塩基の水溶液では [H⁺] や pH をこの濃度から求めてはいけません（水の電離を無視できない。酸をいくら薄めても pH は 7 をこえない）。` : null);
+export const lowConcNote = (c) => (Number.isFinite(c) && c <= LOW_CONC ? `濃度が $${fmt(c, 2)}$ mol/L と、水の電離で生じる H⁺・OH⁻（25 ℃ で 1.0×10⁻⁷ mol/L）に近いか下回ります。溶質の濃度としてはこの値でよいが、酸・塩基の水溶液では [H⁺] や pH をこの濃度から求めてはいけません（強酸・強塩基では水の電離を無視できず、酸をいくら薄めても pH は 7 をこえない）。このツールは溶質の種類を知らないので、弱酸・弱塩基かどうかは判定しません（弱酸・弱塩基では生じる H⁺・OH⁻ が濃度よりずっと少ないので、もっと濃いところから水の電離が効きます）。` : null);
 const DMODE = { dilute: '希釈（水で薄める）', mix: '混合（同じ溶質の 2 つの溶液）', mixpct: '混合（質量パーセント濃度）' };
 const dilute = {
   id: 'dilute', theme: 'dilute', name: '希釈・混合',

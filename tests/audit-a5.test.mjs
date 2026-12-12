@@ -63,15 +63,15 @@ for (const p of A.problems.filter(x => x.check)) {
 // 3. 見つけた性質（H1・H2・G2）。v0.5.4 で対処した後の状態（詳しくは tests/g1-g2.test.mjs）
 const st = toolById.get('stoich'), dil = toolById.get('dilute');
 const h1 = st.compute({ eq: 'HCl + NaOH -> NaCl + H2O', a0: '10.0', 'a0@u': 'mL' }, ctx);
-ok(h1.ok && (h1.warnings || []).some(w => /塩酸/.test(w) && /水溶液/.test(w)), 'H1（v0.5.4）：種類を指定しない HCl 10.0 mL は気体として計算するが、警告が出る');
+ok(!h1.ok && (h1.errors || []).some(e => /水溶液/.test(e)), 'H1（v0.5.5）：種類を指定しない HCl 10.0 mL は計算せず、気体か水溶液かを選ばせる');
 const h1s = st.compute({ eq: 'HCl + NaOH -> NaCl + H2O', a0k: 'soln', a0c: '0.10', 'a0c@u': 'mol/L', a0: '10.0', 'a0@u': 'mL' }, ctx);
 const n0 = h1s.steps.find(s => s.ask && s.ask.key === 'n0');
 ok(h1s.ok && n0 && Math.abs(n0.ask.value - 1.0e-3) < 1e-12, 'H1（v0.5.4）：水溶液として入れれば 1.0 mmol');
 const h2 = dil.compute({ mode: 'dilute', c1: '1.0e-3', 'c1@u': 'mol/L', v1: '1.0', 'v1@u': 'mL', know: 'v2', v2: '100000', 'v2@u': 'mL' }, ctx);
 ok(h2.ok && h2.warnings.some(w => /pH/.test(w)), 'H2（v0.5.4）：薄い濃度では pH を求めないよう注意する（濃度の計算は変えない）');
 const g2 = st.compute({ eq: 'H2SO4 + 2NaOH -> Na2SO4 + 2H2O', a0: '1.00', 'a0@u': 'mmol' }, ctx);
-const c1 = g2.steps.find(s => s.ask && s.ask.key === 'c1');
-ok(g2.ok && c1 && Math.abs(c1.ask.value - 2.0e-3) < 1e-12, 'G2（v0.5.4）：反応する NaOH 2.00 mmol が出る');
+const d1 = g2.steps.find(s => s.ask && s.ask.key === 'd1');
+ok(g2.ok && d1 && Math.abs(d1.ask.value - 2.0e-3) < 1e-12, 'G2（v0.5.5）：NaOH の必要量 2.00 mmol が出る（実際の反応量とは区別）');
 ok(A.hazards_status && ['H1', 'H2', 'G2'].every(k => A.hazards_status[k]), 'A5 の記録に、対処の状態がある');
 
 // 4. 集計（報告と一致させる）

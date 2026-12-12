@@ -356,7 +356,7 @@ for k in range(24):
     vals = {'eq': eq, 'a0k': 'soln', 'a0c': cs, 'a0c@u': cu, 'a0': vs, 'a0@u': vu}
     add('soln', 'stoich', dict(vals), {'ask': 'n0'}, n, f'{eq}：{cs} {cu} × {vs} {vu} の物質量 n = cV')
     if k % 2 == 0:   # 一方だけ：相手の反応する量 = 係数の比
-        add('react', 'stoich', dict(vals), {'ask': 'c1'}, n / nu[0] * nu[1], f'{eq}：反応する {eq.split(" + ")[1].split(" ->")[0]} の量（係数の比 {nu[0]}:{nu[1]}）')
+        add('react', 'stoich', dict(vals), {'ask': 'd1'}, n / nu[0] * nu[1], f'{eq}：一方だけ与えたとき、必要な {eq.split(" + ")[1].split(" ->")[0]} の量（係数の比 {nu[0]}:{nu[1]}）')
     else:            # 両方：限定反応物から反応する量、残る量
         m = n / nu[0] * nu[1] * rng2.choice([0.5, 0.8, 1.25, 2.0])
         ms = num(m * 1e3, 3)
@@ -367,6 +367,9 @@ for k in range(24):
         add('react', 'stoich', dict(v2), {'ask': 'c1'}, xi * nu[1], f'{eq}：両方の量から、反応する塩基の量')
         rest = (0, n - xi * nu[0]) if n / nu[0] > mm / nu[1] else (1, mm - xi * nu[1])
         if rest[1] > 1e-12: add('react', 'stoich', dict(v2), {'ask': f'r{rest[0]}'}, rest[1], f'{eq}：残る量 = はじめ − 反応する量')
+        if rest[1] > 1e-12:   # 不足分：過剰な方がすべて反応するのに、限定反応物があと必要な量
+            lim, ex, nl, ne = (1, 0, mm, n) if rest[0] == 0 else (0, 1, n, mm)
+            add('react', 'stoich', dict(v2), {'ask': f's{lim}'}, ne / nu[ex] * nu[lim] - nl, f'{eq}：不足分 = 過剰な方の量 ÷ 係数 × 係数 − 限定反応物の量')
 for f, cs, cu, vs, vu in [('NaCl', '0.200', 'mol/L', '500', 'mL'), ('NaOH', '0.100', 'mol/L', '250.0', 'mL'), ('CuSO4', '50.0', 'mmol/L', '2.00', 'L'), ('HCl', '1.00', 'mol/L', '22.4', 'mL')]:
     n = val(cs) * CU[cu] * val(vs) * VU[vu]
     add('soln', 'mole', {'formula': f, 'kind': 'soln', 'c': cs, 'c@u': cu, 'q': vs, 'q@u': vu}, {'ask': 'm'}, n * M(f), f'{f} {cs} {cu} × {vs} {vu} の溶質の質量 = cV × M')

@@ -10,7 +10,8 @@ import { parseFormula, parseEquation, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, q, blank, isGas, toMol } from './stoich.js';
 import { FORMATION, BOND, MOLECULE_BONDS, SOURCES, bondTeX } from './refdata.js';
 
-export const FILE_VERSION = '0.5.4';
+const AQ_GAS_TH = new Set(['HCl', 'NH3', 'HBr', 'HI', 'H2S']);   // 水溶液としてもよく出る気体
+export const FILE_VERSION = '0.5.5';
 
 const T_UNITS = ['C', 'K'];
 const kJ = (j) => j / 1000;
@@ -293,6 +294,11 @@ const rxnheat = {
       const A = q(v, 'amt', { label: `${t.formula} の量`, dims: ['amount', 'mass', 'volume'], unit: 'mol' }); if (A.error) return fail(A.error);
       given.push({ label: `${t.formula} の量`, tex: qTeX(A.raw, A.rawSig, A.unit) });
       let n = A.value;
+      // v0.5.4（H1）：体積は標準状態の気体の体積としてだけ換算する。(aq)・(l)・(s) の物質や、状態を書いていない HCl・NH3 などは換算しない
+      if (A.dim === 'volume') {
+        if (t.phase && t.phase !== 'g') return fail(`${t.formula}(${t.phase}) の体積は、気体の体積として 22.4 L/mol で換算できません。水溶液なら、モル濃度 × 体積で物質量（mol）に直して入れてください`);
+        if (!t.phase && AQ_GAS_TH.has(t.formula)) return fail(`${t.formula} の状態が書かれていないので、体積が気体の体積か水溶液の体積か決められません。気体なら反応式に (g) をつけ、水溶液ならモル濃度 × 体積で物質量（mol）に直して入れてください`);
+      }
       if (A.dim !== 'amount') {
         const M = molar(t.formula, ctx); if (M.error) return fail(M.error);
         const c = toMol(A, M.M, t.formula); n = c.n;

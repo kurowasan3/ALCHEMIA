@@ -91,9 +91,9 @@ const res = (r, label) => (r.result.find(x => x.label.startsWith(label)) || {}).
   ok(near(res(r, 'CO2'), 13.2) && near(res(r, 'H2O'), 7.2), 'プロパン 4.4 g の燃焼：CO2 13.2 g、H2O 7.2 g');
   r = run('stoich', { eq: 'Zn + 2HCl -> ZnCl2 + H2', a0: '6.5', 'a0@u': 'g' });
   ok(r.result.some(x => x.tex.includes('2.24') || x.tex.includes('2.2')), 'Zn 6.5 g から H2 0.10 mol（2.24 L）');
-  r = run('stoich', { eq: 'CaCO3 -> CaO + CO2', a2: '2.24', 'a2@u': 'L' });
+  r = run('stoich', { eq: 'CaCO3 -> CaO + CO2', a2k: 'gas', a2: '2.24', 'a2@u': 'L' });
   ok(near(res(r, 'CaCO3（必要'), 10), '逆算：CO2 2.24 L を得るには CaCO3 10 g');
-  r = run('stoich', { eq: 'CaCO3 -> CaO + CO2', a2: '2.24', 'a2@u': 'L', yield: '80' });
+  r = run('stoich', { eq: 'CaCO3 -> CaO + CO2', a2k: 'gas', a2: '2.24', 'a2@u': 'L', yield: '80' });
   ok(near(res(r, 'CaCO3（必要'), 12.5), '逆算：収率 80 % なら CaCO3 12.5 g');
   r = run('stoich', { eq: 'N2 + 3H2 -> 2NH3', a0: '28', 'a0@u': 'g', a1: '6.0', 'a1@u': 'g', a2: '17', 'a2@u': 'g' });
   ok(near(res(r, '収率'), 50), 'N2 28 g + H2 6.0 g → NH3 理論 34 g、得た 17 g で収率 50 %');
@@ -415,7 +415,7 @@ const __p10 = pass;
   const ent = (id) => idx.find(x => x.id === id);
   const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
   ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
-  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.4'), '計算エンジンのすべてのファイルが同じ版');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.5'), '計算エンジンのすべてのファイルが同じ版');
   // ---- 新しいテーマ（気体・熱化学）
   for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
     const t = data.themes.find(x => x.id === id);

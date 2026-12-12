@@ -3,7 +3,7 @@
 // 丸め・TeX の数の書き方は、問題の採点（js/answer.js）と同じ関数を使う（表示が食い違わないように）。
 import { roundSig, sciTeX } from '../answer.js';
 
-export const FILE_VERSION = '0.5.4';
+export const FILE_VERSION = '0.5.5';
 export { roundSig, sciTeX };
 
 // ---------------------------------------------------------------- 定数（高校化学の教科書・入試の慣例の値）

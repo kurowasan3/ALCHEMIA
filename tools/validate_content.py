@@ -371,6 +371,46 @@ def check_knowledge(K, problem_ids, R):
             if pid not in problem_ids:
                 R.err('misconceptions.json', f'{m["id"]} の補強問題 {pid} がありません')
 
+# ---------------------------------------------------------------- 計算ワークベンチのテーマ（content/calc/themes.json）
+def check_calc(K, R):
+    f = CONTENT / 'calc' / 'themes.json'
+    if not f.exists():
+        return 0
+    d = json.loads(f.read_text(encoding='utf-8'))
+    units = {u['key'] for u in K['taxonomy']['units']}
+    laws = {x['id'] for x in K['laws']}
+    concepts = {x['id'] for x in K['concepts']}
+    doms = {x['id'] for x in d['domains']}
+    seen = set()
+    TECH = ('fastest', 'standard', 'simplify', 'mental', 'mistakes', 'approx', 'alt', 'patterns')
+    for t in d['themes']:
+        w = f"計算テーマ {t.get('id')}"
+        if t['id'] in seen:
+            R.err(w, 'ID が重複しています')
+        seen.add(t['id'])
+        if t['domain'] not in doms:
+            R.err(w, f"領域 {t['domain']} がありません")
+        for u in t.get('units', []):
+            if u not in units:
+                R.err(w, f'単元 {u} がありません')
+        for x in t.get('laws', []):
+            if x not in laws:
+                R.err(w, f'法則 {x} がありません')
+        for x in t.get('concepts', []):
+            if x not in concepts:
+                R.err(w, f'概念 {x} がありません')
+        lv = sorted(x['lv'] for x in t.get('levels', []))
+        if lv != list(range(6)):
+            R.err(w, '難易度の段階（levels）は 0〜5 を1つずつ書きます')
+        for k in TECH:
+            if not t.get('tech', {}).get(k):
+                R.err(w, f'解き方とテクニックの「{k}」がありません')
+        for g in t.get('goals', []):
+            if g['tool'] not in t['tools']:
+                R.err(w, f"目的「{g['text']}」のツール {g['tool']} が tools にありません")
+    return len(seen)
+
+
 def main():
     R = Report()
     K = load_knowledge()
@@ -380,6 +420,7 @@ def main():
         check_problem(d, p, K, R, ids_seen)
     check_knowledge(K, set(ids_seen), R)
     check_chem_data(R)
+    ncalc = check_calc(K, R)
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)
@@ -392,7 +433,7 @@ def main():
             R.err('台帳', f'問題ID {x} が消えています（ID は消さない。出さないときは quality.status を hidden に）')
     nfig = sum(len(p['figures']) for _, p in probs)
     print(f'問題 {len(probs)}問・図 {nfig}枚・概念 {len(K["concepts"])}・法則 {len(K["laws"])}・誤概念 {len(K["misconceptions"])}・'
-          f'図鑑のデータ を検査：エラー {len(R.errors)}件、警告 {len(R.warnings)}件')
+          f'図鑑のデータ・計算テーマ {ncalc} を検査：エラー {len(R.errors)}件、警告 {len(R.warnings)}件')
     for e in R.errors[:60]:
         print('  ✗', e)
     for w in R.warnings[:30]:

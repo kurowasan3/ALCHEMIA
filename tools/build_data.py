@@ -87,7 +87,7 @@ def plain(tex):
 
 def data_version(content, problem_dirs):
     h = hashlib.sha256()
-    files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json', 'tags.json', 'choices.json')]
+    files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json', 'tags.json', 'choices.json', 'calc/themes.json')]
     files += sorted((content / 'chem').rglob('*.*'))
     files += sorted((content / 'cards').glob('*.json')) if (content / 'cards').exists() else []
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
@@ -220,6 +220,10 @@ def build(content=CONTENT, out=ROOT / 'data'):
     build_zukan(content, out, version)
     decks = build_cards(content)
     dump(out / 'cards.json', {'dataVersion': version, 'decks': decks})
+    # 計算ワークベンチのテーマ（解き方・テクニック・難易度の段階・関連）。計算そのものは js/calc/ にある
+    if (content / 'calc' / 'themes.json').exists():
+        calc = read(content / 'calc' / 'themes.json')
+        dump(out / 'calc.json', {'dataVersion': version, 'domains': calc['domains'], 'themes': calc['themes']})
     dump(out / 'search.json', {'dataVersion': version, 'items': search})
     ids = {e['id'] for e in index}
     cols = []

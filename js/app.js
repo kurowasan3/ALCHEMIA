@@ -7,6 +7,7 @@ import * as M_CAT from './catalog.js';
 import * as M_ANS from './answer.js';
 import * as M_UI from './ui.js';
 import * as M_STORE from './store.js';
+import * as M_CORE from './calc/core.js';
 import { freshState, createStore, audit, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX, fieldAnswerHTML, ceFix, CHEM_KINDS } from './answer.js';
 import { ICON, play, setSound, applyTheme, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
@@ -16,7 +17,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.3.1';
+const VERSION = '0.4.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -288,6 +289,7 @@ function route() {
   window.scrollTo(0, 0);
   $('#mascot')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'zukan') return renderZukanTab(arg);
+  if (tab === 'calc') return renderCalcTab(arg);
   if (tab === 'cards' || tab === 'deck' || tab === 'study') return renderCardsTab(tab, arg);
   if (tab === 'concepts' || tab === 'concept') { if (tab === 'concept') history.replaceState(null, '', '#concepts'); return renderConcepts(); }
   if (tab === 'law') return renderLaw(arg);
@@ -380,6 +382,7 @@ function renderToday() {
         <button class="btn" type="submit">検索</button>
       </form>
       <div id="cardsT"></div>
+      <div id="calcT"></div>
       <div id="sets"></div>
       <h2>形式ごとに演習</h2>
       <div class="fmt-grid">${FORMATS.map(fm => {
@@ -439,6 +442,7 @@ function renderToday() {
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#search=' + encodeURIComponent(q); });
   drawSets();
   cardsTeaser($('#cardsT'));
+  calcTeaser($('#calcT'));
   $('#review')?.addEventListener('click', () => {
     const st = pickReview(state, { size: pr.size });
     if (st.length) startSession(st, { review: true, size: pr.size });
@@ -1219,6 +1223,7 @@ function renderWritten(step, e) {
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     mountFigures(after, b.figs, { allowAnswer: true, onDone: (box) => math(box) });
     if ($('#solbox', after)) zukanButton($('#solbox', after), b.zk);
+    calcButton($('#solbox', after) || after, e);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
       a.feel = +btn.dataset.k;
       $$('#feel button').forEach(x => x.classList.toggle('on', x === btn));
@@ -1307,6 +1312,64 @@ function shuffle(a) {
 // 解いたあとに「図鑑で確かめる」：問題が指す図鑑のページ（イオンの反応表・有機化合物の地図など）へ
 const ZUKAN_NAME = { ions: '沈殿・錯イオン・呈色', reactions: '製法・反応式', organic: '有機化合物の反応経路', tests: '検出反応', polymers: '高分子', elements: '周期表・電子配置', laws: '定義・法則' };
 const ICON_ZUKAN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>';
+// ---------- 計算ワークベンチ（js/workbench.js・js/calc/）----------
+let calcData = null;
+async function loadCalc() {
+  if (!calcData) {
+    calcData = Promise.all([
+      fetch('data/calc.json').then(r => { if (!r.ok) throw new Error(`data/calc.json を読めません（${r.status}）`); return r.json(); }),
+      import('./calc/registry.js'),
+    ]).then(([data, R]) => ({ data, R })).catch(err => { calcData = null; throw err; });
+  }
+  return calcData;
+}
+async function renderCalcTab(arg) {
+  view.innerHTML = '<p class="muted" style="padding:40px 4px">計算ワークベンチを読み込んでいます…</p>';
+  try {
+    const [M, C, Z, K] = await Promise.all([import('./workbench.js'), loadCalc(), loadZukan(), loadKnowledge().catch(() => null)]);
+    if (K) knowledgeCache = K;
+    const old = [['js/workbench.js', M.FILE_VERSION], ['js/calc/registry.js', C.R.FILE_VERSION]].filter(([, v]) => v !== VERSION);
+    if (old.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${old.map(x => x[0]).join('・')} が更新されていません。`);
+    dataWarn();
+    if (!state.calc) state.calc = {};
+    // 図鑑の反応式（反応式の入力欄の「図鑑から選ぶ」）
+    const rx = [];
+    for (const r of Z.reactions.reactions) {
+      if (r.eq) rx.push({ title: r.title, eq: r.eq });
+      for (const st of r.steps || []) if (st.eq) rx.push({ title: r.title, eq: st.eq });
+      if (r.total) rx.push({ title: `${r.title}（全体）`, eq: r.total });
+    }
+    const unitNames = Object.fromEntries(FIELDS.map(f => [f.key, f.name]));
+    M.renderWorkbench(view, { ...C.data, elements: Z.elements.elements, reactions: rx }, arg, {
+      esc, math, toast, play, state, save, openIds, ENTRIES, entryById, LEVELS, unitNames,
+      lawName: (id) => (knowledgeCache && knowledgeCache.law[id] ? knowledgeCache.law[id].name : null),
+    });
+  } catch (e) { view.innerHTML = `<p class="muted">計算ワークベンチを読めませんでした（${esc(e.message)}）。</p>`; }
+}
+// 今日の画面：計算の練習の復習・苦手な計算テーマ
+async function calcTeaser(host) {
+  if (!host) return;
+  try {
+    const C = await loadCalc();
+    const due = C.R.dueTools(state), weak = C.R.weakestTheme(state, C.data.themes);
+    const used = Object.keys(state.calc || {}).length;
+    host.innerHTML = `<a class="calc-teaser" href="#calc"><b>計算ワークベンチ</b><span>${due.length ? `練習の復習 ${due.length}件` : weak ? `苦手：${esc(weak.t.name)}` : used ? '求めたい量から、計算の手順を確かめる' : '物質量・反応量・濃度を、手順つきで計算'}</span><i>›</i></a>`;
+  } catch { host.remove(); }
+}
+// 解いたあと：この問題に関係する計算テーマへ
+function calcButton(host, e) {
+  if (!host || host.querySelector('.calc-open')) return;
+  loadCalc().then(C => {
+    const t = C.R.themesForEntry(e, C.data.themes)[0];
+    if (!t || host.querySelector('.calc-open')) return;
+    const a = document.createElement('a');
+    a.className = 'btn ghost block calc-open';
+    a.href = `#calc=${t.id}`;
+    a.textContent = `計算ワークベンチで確かめる：${t.name}`;
+    a.addEventListener('click', () => { session = null; });
+    host.appendChild(a);
+  }).catch(() => {});
+}
 function zukanButton(host, zk) {
   if (!host || !zk || host.querySelector('.zk-open')) return;
   const a = document.createElement('a');
@@ -1408,9 +1471,15 @@ async function renderLaw(id) {
         <ol class="derivation">${l.steps.map((st, i) => `<li class="${i === 0 ? 'open' : ''}"><div class="qhtml">${st}</div></li>`).join('')}</ol>
         <div class="btn-row"><button class="btn" id="dnext">次の段を見る</button><button class="btn ghost" id="dall">すべて表示</button></div>` : ''}
       ${uses.length ? `<h2>この法則から導かれるもの</h2><div class="laws">${uses.map(lawRow).join('')}</div>` : ''}
+      <div id="lawCalc"></div>
       ${ps.length ? `<button class="btn primary block" id="lprob" style="margin-top:18px">この法則を使う問題を解く（${ps.length}問）</button>` : ''}
     </div>`;
   math(view);
+  loadCalc().then(C => {
+    const ts = C.R.themesForLaw(l.id, C.data.themes);
+    const host = $('#lawCalc');
+    if (host && ts.length) host.innerHTML = `<h2>この法則を使う計算</h2><div class="laws">${ts.map(t => `<a class="law" href="#calc=${t.id}"><b>${esc(t.name)}</b><span>計算ワークベンチで、条件を変えながら計算する</span></a>`).join('')}</div>`;
+  }).catch(() => {});
   const items = $$('.derivation li');
   const reveal = () => { const n = items.find(li => !li.classList.contains('open')); if (n) n.classList.add('open'); if (!items.some(li => !li.classList.contains('open'))) { $('#dnext')?.remove(); $('#dall')?.remove(); } };
   $('#dnext')?.addEventListener('click', reveal);
@@ -1830,7 +1899,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--alchemia-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/calc/core.js': M_CORE.FILE_VERSION, 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

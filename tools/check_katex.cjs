@@ -80,6 +80,22 @@ if (fs.existsSync(cp)) {
     }
   }
 }
+// 計算ワークベンチのテーマ（calc.json）：解き方・テクニック・難易度の段階など、すべての文字列の $…$
+const kc = path.join(dir, 'calc.json');
+if (fs.existsSync(kc)) {
+  const walkC = (v, where) => {
+    if (typeof v === 'string') {
+      v.replace(/\$([^$]+)\$/g, (_, m) => {
+        total++;
+        try { katex.renderToString(m, { throwOnError: true, strict: false }); }
+        catch (e) { bad.push([`calc:${where}`, '', e.message.replace(/^KaTeX parse error: /, '').slice(0, 120), m.slice(0, 100)]); }
+        return ' ';
+      });
+    } else if (Array.isArray(v)) v.forEach((x, i) => walkC(x, `${where}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkC(x, where ? `${where}.${k}` : k);
+  };
+  walkC(JSON.parse(fs.readFileSync(kc, 'utf8')).themes, '');
+}
 console.log(`数式 ${total}個を検査、描画できないもの ${bad.length}個`);
 for (const b of bad.slice(0, 80)) console.log(b.join(' | '));
 process.exitCode = bad.length ? 1 : 0;

@@ -21,7 +21,7 @@
 
 import { parse, compile, freeVars, toTeX, toPlain } from './parser.js';
 
-export const FILE_VERSION = '0.3.1';
+export const FILE_VERSION = '0.4.0';
 
 const SELF_WORDS = /^(証明|図示|記述|略|解答参照)/;
 const UNIT_RE = /(°|個|通り|桁|本|人|回|枚|組|点|色|日|番目|倍|秒|分|円|度|段|列|行|面|辺|頂点|種類)$/;
@@ -147,12 +147,15 @@ export function roundSig(v, sig) {
   const u = sigUnit(v, sig);
   return Math.round(v / u) * u;
 }
-export function sciTeX(v, sig) {
+// strict：有効数字の桁がすべて見えるようにする（1300 を2桁なら 1.3×10^3）。計算ワークベンチで使う。
+//   問題の答えの表示（既定）は、これまでどおり 0.001〜9999 を小数・整数で書く
+export function sciTeX(v, sig, { strict = false } = {}) {
   if (v === 0) return '0';
   const e = Math.floor(Math.log10(Math.abs(roundSig(v, sig))));
   const m = roundSig(v, sig) / 10 ** e;
   const ms = m.toFixed(Math.max(0, sig - 1));
-  if (e >= -2 && e <= 3) return roundSig(v, sig).toFixed(Math.max(0, sig - 1 - e));
+  // 0.001〜 の小数と、有効数字の桁がすべて見える整数（250 を3桁など）はそのまま。1300 を2桁のように末尾の0が紛らわしいときは ×10^n
+  if (e >= -2 && e <= 3 && (!strict || e < sig)) return roundSig(v, sig).toFixed(Math.max(0, sig - 1 - e));
   return `${ms}\\times10^{${e}}`;
 }
 function checkChem(field, input) {

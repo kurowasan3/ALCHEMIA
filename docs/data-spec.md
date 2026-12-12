@@ -122,6 +122,23 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 
 選択式の選択肢は `content/choices.json`（`node tools/make_choices.mjs` が入力用の答えから作る。手で編集しない）。`{問題ID: {spec, f: [[正解, 誤答, 誤答, 誤答] | null, …]}}` で、`spec` が今の入力用の答えと違う問題は使わない。
 
+## 計算ワークベンチ（`content/calc/themes.json` → `data/calc.json`）
+
+計算そのもの（入力の検査・単位・計算・計算過程）は `js/calc/` の純粋な関数で、データにはテーマの説明だけを書く。
+
+| 項目 | 中身 |
+| --- | --- |
+| `domains[{id, name, desc, ready}]` | 領域（A 物質量・化学量論／B 酸・塩基／C 化学平衡／D 酸化還元・電気化学／E 熱化学／F 気体）。`ready: false` はホームに「これから追加する領域」として出るだけ |
+| `themes[].id` `domain` `name` | テーマ |
+| `tools` | このテーマのツールの ID（`js/calc/registry.js` の `TOOLS`。無い ID は tests/calc.test.mjs で失敗） |
+| `goals[{text, tool}]` | 「何を求めたい？」の目的と、開くツール |
+| `units` `tags` `concepts` `laws` | 関連する問題を探す手がかり（単元が合い、タグが 1 つ以上重なる問題）。法則は法則のページへのリンクにも使う |
+| `cards[{deck, label}]` `zukan[{href, label}]` | 暗記カードのデッキ・図鑑へのリンク |
+| `levels[{lv, text}]` | 難易度 0〜5 の段階で、このテーマで何ができればよいか（6 つそろえる） |
+| `tech` | `fastest` 最短 `standard` 標準 `simplify` 簡略化 `mental` 暗算 `mistakes[]` 典型的なミス `approx` 近似 `alt` 別解 `patterns[]` 出題パターン（すべて必須。`$…$` で数式） |
+
+学習記録 `state.calc`（schema 3）：`{ ツールID: { n（練習の回数）, ok（1 回で正解した回数）, u（計算に使った回数）, last, g: [最近 10 回の評価 1〜4], st?（復習状態。js/scheduler.js）, mark?（復習に追加した印） } }`。同期ではツールごとに `last` の新しい方を採り、回数は多い方。
+
 本文の HTML では、図は `<figure class="pfig" data-fig="図ID"></figure>` の空の枠で、`js/problem/figures.js` が中身を入れる。
 
 ## 版は3つを分ける（Lemma と同じ）
@@ -130,4 +147,4 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | --- | --- | --- |
 | コードの版 | 各 JS の `FILE_VERSION`、CSS の `--alchemia-version`、`sw.js` の `VERSION` | アプリを更新したとき（食い違うと赤い警告） |
 | データ形式の版 | `index.json` の `format` | `data/` の項目の意味を変えたとき |
-| 学習記録の版 | localStorage `alchemia.v1` の `schema`（今は 2。`js/store.js` の `MIGRATIONS` に移行を足す） | 学習記録の形を変えたとき |
+| 学習記録の版 | localStorage `alchemia.v1` の `schema`（今は 3。`js/store.js` の `MIGRATIONS` に移行を足す） | 学習記録の形を変えたとき |

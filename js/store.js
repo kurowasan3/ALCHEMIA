@@ -7,11 +7,11 @@
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.3.1';
+export const FILE_VERSION = '0.4.0';
 export const KEY = 'alchemia.v1';                  // 学習記録の本体
 export const SNAP_KEY = 'alchemia.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'alchemia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
-export const SCHEMA = 2;                        // 記録の形の版（変えるときは MIGRATIONS に足す）
+export const SCHEMA = 3;                        // 記録の形の版（変えるときは MIGRATIONS に足す）
 export const MIN_SCHEMA = 1;                    // 読み込める最も古い版（v0.1 の記録）
 export const SNAP_MAX = 2;
 export const BACKUP_FORMAT = 'alchemia-backup';
@@ -21,6 +21,7 @@ export function freshState() {
   return {
     cards: {}, problems: {}, pstat: {}, log: [], explains: {}, bookmarks: {},
     misc: {},                           // 誤概念ごとの検出
+    calc: {},                           // 計算ワークベンチ：ツールごとの練習の記録（v0.4）
     settings: { size: 6, goal: 8, answerMode: 'input' },
     practice: { fields: null, levels: [0, 1, 2, 3, 4, 5], size: 8 },
     schema: SCHEMA,
@@ -32,7 +33,7 @@ export function freshState() {
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
-const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object', misc: 'object' };
+const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object', misc: 'object', calc: 'object' };
 
 // ---------------------------------------------------------------- 構造の確認（安い。保存のたびに使う）
 // 戻り値：致命的な問題の一覧（空なら、アプリが読み書きしてよい形）
@@ -58,6 +59,8 @@ export function structural(st) {
 export const MIGRATIONS = [
   // v0.2（schema 1）→ v0.3（schema 2）：ブックマーク・解答の方式を追加（記録はそのまま）
   { from: 1, up: (s) => ({ ...s, bookmarks: isObj(s.bookmarks) ? s.bookmarks : {}, schema: 2 }) },
+  // v0.3（schema 2）→ v0.4（schema 3）：計算ワークベンチの練習の記録を追加（記録はそのまま）
+  { from: 2, up: (s) => ({ ...s, calc: isObj(s.calc) ? s.calc : {}, schema: 3 }) },
 ];
 export const PATCHES = [];
 
@@ -158,6 +161,15 @@ export function audit(st, ctx = {}) {
   add(errors, 'bookmark_invalid', 'ブックマークの値が正しくありません', badB);
   add(warnings, 'bookmark_unknown_problem', '今の問題データに無い問題のブックマークがあります', unknownB);
 
+  // 計算ワークベンチ：{ ツールID: { n（練習の回数）, ok（1回で正解した回数）, u（使った回数）, last, g: [最近の評価 1〜4], st?（復習状態）, mark? } }
+  const badCalc = [];
+  for (const [k, v] of Object.entries(st.calc || {})) {
+    if (!isObj(v) || !fin(v.last) || !(Number.isInteger(v.n) && v.n >= 0) || !(Number.isInteger(v.ok) && v.ok >= 0 && v.ok <= v.n)
+      || ('u' in v && !(Number.isInteger(v.u) && v.u >= 0)) || !Array.isArray(v.g) || !v.g.every(x => [1, 2, 3, 4].includes(x))
+      || (v.st != null && !(isObj(v.st) && fin(v.st.S) && v.st.S > 0 && fin(v.st.last)))) badCalc.push(k);
+  }
+  add(errors, 'calc_invalid', '計算ワークベンチの練習の記録の値が正しくありません', badCalc);
+
   const badE = [];
   for (const [k, v] of Object.entries(st.explains || {})) if (!Array.isArray(v) || !v.every(e => isObj(e) && fin(e.t) && typeof e.text === 'string')) badE.push(k);
   add(errors, 'explain_invalid', '気づきのメモの形が正しくありません', badE);
@@ -212,7 +224,7 @@ export function hash(text) {   // FNV-1a 32bit（壊れていないかの確認�
 export function counts(st) {
   return { log: (st.log || []).length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length,
     cards: Object.keys(st.cards || {}).length, bookmarks: Object.values(st.bookmarks || {}).filter(b => b && b.on).length,
-    explains: Object.values(st.explains || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) };
+    explains: Object.values(st.explains || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0), calc: Object.keys(st.calc || {}).length };
 }
 export function makeBackup(st, app, now = Date.now()) {
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, app, schema: st.schema || SCHEMA, createdAt: new Date(now).toISOString(),
@@ -248,7 +260,7 @@ function checkEnvelope(d, now) {
 }
 function checkSize(st) {
   if (st.log.length > LIMITS.log) throw new BackupError(`解答の記録が多すぎるファイルです（${st.log.length}件。上限 ${LIMITS.log}）`, 'too_large');
-  for (const k of ['pstat', 'problems', 'cards', 'bookmarks', 'explains']) {
+  for (const k of ['pstat', 'problems', 'cards', 'bookmarks', 'explains', 'calc']) {
     if (isObj(st[k]) && Object.keys(st[k]).length > LIMITS.entries) throw new BackupError(`${k} の件数が多すぎるファイルです`, 'too_large');
   }
   for (const v of Object.values(st.explains || {})) if (Array.isArray(v) && v.some(e => isObj(e) && typeof e.text === 'string' && e.text.length > LIMITS.text)) throw new BackupError('長すぎるメモを含むファイルです', 'too_large');
@@ -527,6 +539,7 @@ function dropBefore(S, at) {
     explains: Object.fromEntries(Object.entries(S.explains || {}).map(([k, v]) => [k, (v || []).filter(e => e.t >= at)]).filter(([, v]) => v.length)),
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
     misc: Object.fromEntries(Object.entries(S.misc || {}).filter(([, v]) => v && (v.last || 0) >= at)),
+    calc: keep(S.calc),
   };
 }
 
@@ -610,6 +623,17 @@ export function mergeState(L, R) {
       if (!a || !b) { out.misc[k] = a || b; continue; }
       const nw = (a.last || 0) >= (b.last || 0) ? a : b;
       out.misc[k] = { ...nw, n: Math.max(a.n || 0, b.n || 0), last: Math.max(a.last || 0, b.last || 0) };
+    }
+  }
+  // 計算ワークベンチ：ツールごとに、最後に使った方（回数は多い方。2台で練習した分の合計は取れないので多い方で近似）
+  if (L.calc || R.calc) {
+    out.calc = {};
+    for (const k of new Set([...Object.keys(L.calc || {}), ...Object.keys(R.calc || {})])) {
+      const a = (L.calc || {})[k], b = (R.calc || {})[k];
+      if (!a || !b) { out.calc[k] = a || b; continue; }
+      const nw = (a.last || 0) >= (b.last || 0) ? a : b;
+      const n = Math.max(a.n || 0, b.n || 0);
+      out.calc[k] = { ...nw, n, ok: Math.min(n, Math.max(a.ok || 0, b.ok || 0)), u: Math.max(a.u || 0, b.u || 0) };
     }
   }
   // 連続日数：最後に解いた日が新しい方（同じ日なら長い方）

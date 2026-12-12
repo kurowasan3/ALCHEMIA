@@ -74,7 +74,7 @@ try {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     const tabs = await page.locator('.tabbar a span').allInnerTexts();
-    ok(tabs.join() === '今日,図鑑,暗記,定着度,設定', `タブが化学版の構成 ${tabs}`);
+    ok(tabs.join() === '今日,図鑑,計算,暗記,定着度,設定', `タブが化学版の構成 ${tabs}`);
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ');
     ok(await page.locator('.fmt-card').count() === 6 && await page.locator('.fmt-card:disabled').count() === 0, '「形式ごとに演習」に6つの形式があり、すべて問題がある');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
@@ -304,9 +304,10 @@ try {
     await page.evaluate("__alchemia.open(['INO-PPT-001'])"); await page.waitForTimeout(1500);
     await page.goto(U + '#zukan=organic'); await page.waitForTimeout(1500);
     await page.locator('.onode[data-c="ethanol"]').click(); await page.waitForTimeout(800);
+    await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.3.1'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.4.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -315,6 +316,8 @@ try {
     await page.goto(U + '#zukan=organic'); await page.waitForTimeout(1500);
     await page.locator('.onode[data-c="ethanol"]').click(); await page.waitForTimeout(800);
     ok(await page.locator('#odetail .struct svg').count() === 1, 'オフラインでも図鑑（構造式）が使える');
+    await page.goto(U + '#calc=stoich'); await page.waitForTimeout(1500);
+    ok(await page.locator('.wb-final').count() === 1, 'オフラインでも計算ワークベンチが使える（一度開いたあと）');
     await page.context().setOffline(false);
     fakeDataVersion = 'e2enewversion';
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
@@ -397,7 +400,7 @@ try {
     // バックアップ：形式つきで書き出し → 別のファイルは断る → 置き換え → 控えから戻す
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'alchemia-backup' && bk.version === 1 && bk.schema === 2 && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === 2, '書き出し：形式・版・確認用の値つきのバックアップ');
+    ok(bk.format === 'alchemia-backup' && bk.version === 1 && bk.schema === 3 && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === 2, '書き出し：形式・版・確認用の値つきのバックアップ');
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
     ok((await P.locator('.toast').innerText()).includes('ALCHEMIA の学習記録のファイルではありません'), '読み込み：別のファイルは断る');
@@ -407,7 +410,7 @@ try {
     ok((await P.locator('.chooser').innerText()).includes('読み込みました'), '読み込み：結果（件数・点検）を表示する');
     await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(400);
     const st = await LS(P);
-    ok(st.log.length === fixture.log.length && st.resetAt > 0 && st.schema === 2, `読み込み：v0.2 の記録を移行して置き換え、消した印が付く（${st.log.length}件）`);
+    ok(st.log.length === fixture.log.length && st.resetAt > 0 && st.schema === 3, `読み込み：v0.2 の記録を移行して置き換え、消した印が付く（${st.log.length}件）`);
     await P.goto(U + '#settings'); await P.waitForTimeout(800);
     ok(await P.locator('.snap-back').count() >= 1 && (await P.locator('.integrity summary').innerText()).includes('記録の点検'), '設定：記録の点検と自動の控えが見える');
     await P.click('.snap-back >> nth=0'); await P.waitForTimeout(300);
@@ -427,6 +430,70 @@ try {
     const q = await Q.newPage();
     await q.goto(U + '#today'); await q.waitForTimeout(1500);
     ok((await q.locator('.banner').innerText()).includes('読めませんでした') && await q.evaluate(() => Object.keys(localStorage).some(k => k.startsWith('alchemia.v1.broken.'))), '読めない記録は退避して知らせる');
+  }
+  // 9. 計算ワークベンチ（v0.4）：目的から選ぶ・9 段の計算過程・条件を変えると更新・係数の自動決定・単位の換算・練習モード・記録・ほかの機能とのつながり
+  {
+    const W = await newPage();
+    await W.goto(U + '#calc'); await W.waitForTimeout(1800);
+    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 6 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（6 テーマ）');
+    await W.goto(U + '#calc=stoich'); await W.waitForTimeout(1800);
+    ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-sec h3').allInnerTexts()).join('|').includes('公式が成り立つ理由'), '計算過程：条件・求める量・法則・理由・代入・計算・単位・結果・注意の 9 段');
+    ok((await W.locator('.wb-final').innerText()).includes('限定反応物') && await W.locator('#wbchart svg').count() === 1 && await W.locator('.wb-tex .katex').count() >= 4, '過不足：限定反応物・反応表・グラフ');
+    await W.fill('#wb-a1', '64'); await W.waitForTimeout(800);
+    ok((await W.locator('.wb-final').innerText()).includes('36'), '条件を変えるとすぐに計算し直す（O2 64 g → H2 が限定、H2O 36 g）');
+    await W.fill('#wb-eq', 'H2 + O2 -> H2O'); await W.waitForTimeout(800);
+    ok((await W.locator('.wb-err').innerText()).includes('つり合っていません'), 'つり合わない反応式は計算せずに理由を出す');
+    await W.click('#wbfix'); await W.waitForTimeout(800);
+    ok((await W.inputValue('#wb-eq')) === '2H2 + O2 -> 2H2O' && await W.locator('.wb-final').count() === 1, '係数を自動で求めて計算できる');
+    await W.selectOption('[data-preset="eq"]', { index: 1 }); await W.waitForTimeout(800);
+    ok((await W.inputValue('#wb-eq')).includes('->'), '図鑑の反応式から選べる');
+    await W.goto(U + '#calc=mole'); await W.waitForTimeout(1500);
+    await W.fill('#wb-formula', 'O2'); await W.click('[data-key="kind"][data-opt="volume"]'); await W.waitForTimeout(400);
+    await W.fill('#wb-q', '560'); await W.selectOption('[data-k="q@u"]', 'mL'); await W.waitForTimeout(800);
+    ok((await W.locator('.wb-final').innerText()).includes('0.0250') && (await W.locator('.wb-sec').nth(4).innerText()).includes('0.560'), '単位の換算：560 mL → 0.560 L → 0.0250 mol');
+    ok((await LS(W)).calc.mole.u >= 1, '使った計算ツールを記録する');
+    await W.fill('#wb-q', '-3'); await W.waitForTimeout(800);
+    ok((await W.locator('.wb-err').innerText()).includes('負'), '負の量は受け付けない');
+    // 練習モード：途中式を 1 段ずつ。正しい値で正解、まちがいはヒント、答えを見た段階を記録
+    await W.goto(U + '#calc=dilute/dilute/practice?lv=0'); await W.waitForTimeout(1800);
+    const pr = await W.locator('.wb-prompt').innerText();
+    const [c1, v1, v2] = pr.match(/([\d.]+) mol\/L の溶液 ([\d.]+) mL に水を加えて ([\d.]+) mL/).slice(1).map(Number);
+    await W.fill('#wbans', String(c1 * v1 / 1000 * 1000)); await W.click('#wbcheck'); await W.waitForTimeout(400);
+    ok((await W.locator('#wbhint').innerText()).includes('10^3'), '練習：1000 倍のずれ（mL のまま）を知らせる');
+    await W.fill('#wbans', String(c1 * v1 / 1000)); await W.click('#wbcheck'); await W.waitForTimeout(400);
+    ok(await W.locator('.wb-asks li.mid').count() === 1, '練習：2 回目で正解した段階');
+    await W.fill('#wbans', String(c1 * v1 / v2)); await W.click('#wbcheck'); await W.waitForTimeout(500);
+    ok((await W.locator('.wb-pdone').innerText()).includes('つまずいた段階') && (await LS(W)).calc.dilute.n === 1 && (await LS(W)).calc.dilute.g[0] === 2, '練習の結果を記録し、つまずいた段階を示す');
+    await W.click('#wbagain'); await W.waitForTimeout(500);
+    await W.fill('#wbans', '999'); await W.click('#wbcheck'); await W.waitForTimeout(300);
+    await W.click('#wbshow'); await W.waitForTimeout(300); await W.fill('#wbans', '999'); await W.click('#wbcheck'); await W.waitForTimeout(300); await W.click('#wbshow'); await W.waitForTimeout(400);
+    ok((await LS(W)).calc.dilute.n === 2 && (await LS(W)).calc.dilute.g[1] === 1 && await W.locator('.wb-asks li.ng').count() === 2, '答えを見たら「解けず」として記録');
+    // つながり：法則・暗記カード・関連問題・復習に追加・今日の画面・問題からワークベンチへ
+    await W.goto(U + '#calc=conc'); await W.waitForTimeout(1500);
+    ok(await W.locator('.wb-links a[href^="#law="]').count() >= 1 && await W.locator('.wb-links a[href^="#deck="]').count() >= 1 && await W.locator('.wb-prob').count() >= 5, 'テーマから法則の説明・暗記カード・関連問題へ');
+    ok(await W.locator('.wb-tools a').count() === 2 && await W.locator('.wb-tech details').count() === 8 && await W.locator('.wb-levels li').count() === 6, '1 テーマに複数のツール・8 つの解き方の観点・6 段階の難易度');
+    await W.click('#wbmark'); await W.waitForTimeout(400);
+    ok((await LS(W)).calc.conc.mark === true, '復習に追加できる');
+    await W.goto(U + '#today'); await W.waitForTimeout(1500);
+    ok((await W.locator('.calc-teaser').innerText()).includes('練習の復習'), '今日の画面に計算練習の復習');
+    await W.goto(U + '#law=mole-def'); await W.waitForTimeout(1500);
+    ok(await W.locator('#lawCalc a[href="#calc=mole"]').count() === 1, '法則のページから、その法則を使う計算へ');
+    await W.goto(U + '#settings'); await W.waitForTimeout(600); await W.click('#amode [data-m="self"]'); await W.waitForTimeout(300);
+    await W.evaluate("__alchemia.open(['THE-MOL-004'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
+    await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
+    ok(await W.locator('.calc-open[href="#calc=stoich"]').count() === 1, '問題を解いたあと、対応する計算テーマへ移れる');
+    // PC の広い画面：入力とグラフ（左）・計算過程（右）の 2 段組
+    await W.setViewportSize({ width: 1280, height: 900 });
+    await W.goto(U + '#calc=dilute'); await W.waitForTimeout(1500);
+    const cols = await W.evaluate(() => getComputedStyle(document.querySelector('.wb-grid')).gridTemplateColumns.split(' ').length);
+    ok(cols === 2, `PC では 2 段組（${cols}）`);
+    await W.setViewportSize({ width: 390, height: 844 });
+    await W.goto(U + '#calc=dilute'); await W.waitForTimeout(1200);
+    const cols2 = await W.evaluate(() => getComputedStyle(document.querySelector('.wb-grid')).gridTemplateColumns.split(' ').length);
+    const over = await W.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    ok(cols2 === 1 && !over, 'スマートフォンでは 1 段・横にはみ出さない');
+    ok(W.errors.length === 0, `ページのエラーなし ${W.errors}`);
   }
 } finally {
   await browser.close();

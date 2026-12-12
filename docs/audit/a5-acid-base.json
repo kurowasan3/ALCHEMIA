@@ -1,0 +1,3316 @@
+{
+ "schema": "alchemia.audit-a5/1",
+ "audit": "A5",
+ "code": "v0.5.3",
+ "date": "2026-12-12",
+ "note": "AI（Claude）による監査。人・化学の専門家の確認ではない。この表は計算ボタンの対応（content/calc/links.json）には反映していない（画面は変更なし）。",
+ "units": {
+  "THE-05": "酸と塩基（THE-ACB）",
+  "THE-12": "電離平衡と溶解平衡（THE-ION）"
+ },
+ "steps": {
+  "N": "中和の量的関係（滴定・逆滴定・二段階滴定）",
+  "PS": "強酸・強塩基の pH（水のイオン積を含む）",
+  "PW": "弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）",
+  "BF": "緩衝液",
+  "HY": "塩の加水分解・中和点の pH",
+  "TC": "滴定曲線・指示薬・滴定誤差",
+  "MP": "多段階の電離・化学種の存在割合",
+  "DL": "混合・希釈と pH",
+  "SP": "溶解度積・沈殿",
+  "CX": "錯イオンの生成",
+  "GL": "気体の溶解（ヘンリーの法則）との連成",
+  "QL": "定性的な判断・定義・分類",
+  "PR": "溶液の調製・濃度の換算",
+  "GV": "気体の量（モル体積）",
+  "OT": "その他（伝導率・吸光度・熱力学・構造など）"
+ },
+ "support": {
+  "full": "問題全体を既存ツールで解ける",
+  "partial": "一部の段階を既存ツールでそのまま出せる",
+  "concept_only": "考え方（係数の比など）を既存ツールで示せるだけ。求める数値は出ない",
+  "unsupported": "既存ツールで確かめられる段階がない、または主題が既存ツールの外"
+ },
+ "hazards": {
+  "H1": "stoich・mole の体積の欄は標準状態の気体の体積として換算される。溶液の体積（mL）を入れると誤る。HCl は気体なので警告も出ない（0.446 mmol として計算）",
+  "H2": "希釈のツールは水の電離を含まない。強酸を大きく薄めると pH 7 をこえる誤った値になる"
+ },
+ "gaps": {
+  "G1": "溶液の体積とモル濃度から物質量 n = cV を入れる欄（溶質の質量と体積からモル濃度を直接出すモードも含む）",
+  "G2": "化学量論で、消費される反応物の量（中和に必要な酸・塩基の量）を結果に出す",
+  "G3": "2 つの溶液を混ぜて目的の濃度にするときの体積（内分）"
+ },
+ "problems": [
+  {
+   "id": "THE-ACB-001",
+   "topic": "ブレンステッド・ローリーの酸・塩基",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "ブレンステッドの定義の判断だけで、数値計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-002",
+   "topic": "強酸・強塩基の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "DL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "pH の計算は既存ツールにない。希釈のツールは水の電離を含まないので、薄い酸で pH 7 をこえる誤った値になる（H2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-003",
+   "topic": "中和滴定",
+   "scope": "酸・塩基",
+   "steps": [
+    "N"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "中和の量的関係（係数の比）。stoich は消費される NaOH の量を出さない（G2）。正答を入れて「ちょうど過不足なく反応する」と出るかを確かめられるだけ",
+   "check": {
+    "kind": "verify",
+    "tool": "stoich",
+    "vals": {
+     "eq": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O",
+     "a0": "1.00",
+     "a0@u": "mmol",
+     "a1": "2.00",
+     "a1@u": "mmol"
+    },
+    "pick": {
+     "ask": "lim"
+    },
+    "expect": "2",
+    "why": "検証型：正答 0.160 mol/L × 12.5 mL = 2.00 mmol を入れると「ちょうど過不足なく反応する」（選択肢 3 番目 = 値 2）。ツールが NaOH の量を出すわけではない（G2）"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-004",
+   "topic": "指示薬の選び方",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "指示薬の選択（定性）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-005",
+   "topic": "塩の水溶液の性質",
+   "scope": "酸・塩基",
+   "steps": [
+    "HY",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "塩の水溶液の液性（定性）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-006",
+   "topic": "弱酸の pH（電離度から）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "[H⁺] = cα と pH。既存ツールにない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-007",
+   "topic": "二段階の中和滴定（NaOH と Na₂CO₃ の混合物）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "二段階滴定。各段の反応の係数の比は stoich で示せるが、求める Na₂CO₃・NaOH の量は消費量なので出ない（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-008",
+   "topic": "酸化物の分類",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "酸化物の分類（定性）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-009",
+   "topic": "酸・塩基の価数",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "価数（一問一答）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-010",
+   "topic": "逆滴定（アンモニアの定量）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "逆滴定。差し引きの考え方はツールにない。係数の比だけ",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-011",
+   "topic": "滴定曲線の特徴から組合せと濃度・電離度を読み取る",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "N",
+    "PW",
+    "HY",
+    "QL"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は滴定曲線の読み取りと電離度。(2) の濃度は 1:1 の中和で補助的",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-012",
+   "topic": "混合・希釈した水溶液の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "DL",
+    "PW"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は混合・希釈後の pH。(2) は中和の過不足を使うが pH が求める量",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-013",
+   "topic": "中和滴定の器具の扱いと誤差",
+   "scope": "酸・塩基",
+   "steps": [
+    "PR",
+    "N",
+    "TC"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "partial",
+   "tool": "prep",
+   "reason": "(1) 標準溶液をつくるシュウ酸二水和物の質量は溶液の調製のツールでそのまま出る。(2) 以降は中和と誤差の判断",
+   "check": {
+    "kind": "reproduce",
+    "tool": "prep",
+    "vals": {
+     "formula": "(COOH)2·2H2O",
+     "c": "0.0500",
+     "c@u": "mol/L",
+     "V": "200",
+     "V@u": "mL"
+    },
+    "pick": {
+     "result": "はかり取る質量"
+    },
+    "expect": "1.26",
+    "why": "(1) シュウ酸二水和物の質量 1.26 g"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-014",
+   "topic": "塩化バリウムを用いる混合塩基の定量",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "塩化バリウム法。主題は滴定による定量。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-015",
+   "topic": "中和点付近の pH の跳躍と濃度",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "PS"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "中和点付近の pH の跳躍",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-016",
+   "topic": "強酸と弱酸の混合溶液の滴定曲線",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "N",
+    "PW",
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は混合酸の滴定曲線の pH。(2) の濃度は補助",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-017",
+   "topic": "実験結果から酸化物を決める",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "実験結果から酸化物を決める（定性）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-018",
+   "topic": "二段階滴定による炭酸塩混合物の組成判定と CO₂ の吸収",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "二段階滴定による組成判定。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-019",
+   "topic": "過剰の水酸化物イオンと塩化バリウムを用いる炭酸水素塩の逆滴定",
+   "scope": "酸・塩基",
+   "steps": [
+    "N"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "過剰の OH⁻ と BaCl₂ を使う逆滴定。差し引きはツールにない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-020",
+   "topic": "弱酸の中和滴定の滴定誤差と定量できる電離定数の下限",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "HY",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "滴定誤差（電荷のつり合い）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-021",
+   "topic": "塩酸とリン酸の混合溶液の滴定で見える段と見えない段",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "N",
+    "MP",
+    "TC",
+    "SP"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題はリン酸の段が見えるかどうか（電離平衡）。(1)(3) の量は補助",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-022",
+   "topic": "リン酸の段階的中和と当量点の pH（近似の破れ）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "MP",
+    "HY"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は第 3 段の加水分解と両性イオンの pH。(1) の濃度は補助",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-023",
+   "topic": "指示薬が変色した時点の中和率と指示薬の選択",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "BF",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "変色時点の中和率（電離定数の式）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-024",
+   "topic": "ケルダール法の逆滴定（指示薬・吸収液の量・非タンパク質窒素）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "ケルダール法の逆滴定。差し引きと窒素の換算は手で",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-025",
+   "topic": "オキソ酸の強さの経験則（ポーリング則）とリンのオキソ酸の構造決定",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "オキソ酸の強さの経験則と構造",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-026",
+   "topic": "炭酸ナトリウムの第2中和点と二酸化炭素の除去（煮沸）",
+   "scope": "酸・塩基",
+   "steps": [
+    "HY",
+    "BF",
+    "TC",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "第 2 中和点の pH と煮沸の効果",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-027",
+   "topic": "中和点と中性点のずれ（pH 7 にする塩基の量）",
+   "scope": "酸・塩基",
+   "steps": [
+    "HY",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "中和点と中性点のずれ",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-028",
+   "topic": "炭酸ナトリウムと塩酸を混ぜる順序と二酸化炭素の発生量",
+   "scope": "酸・塩基",
+   "steps": [
+    "N"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "実験 II（塩酸に炭酸ナトリウムを加える）は 1 段の反応式で限定反応物から CO₂ が出る。実験 I の段階的な反応の順序はツールにない",
+   "check": {
+    "kind": "reproduce",
+    "tool": "stoich",
+    "vals": {
+     "eq": "Na2CO3 + 2HCl -> 2NaCl + H2O + CO2",
+     "a0": "20.0",
+     "a0@u": "mmol",
+     "a1": "30.0",
+     "a1@u": "mmol"
+    },
+    "pick": {
+     "ask": "p4"
+    },
+    "expect": "1.50e-2",
+    "why": "(2) 実験 II：HCl が限定反応物で CO₂ 1.50×10⁻² mol。溶液の量は c×V で mmol に直して入れる（H1）"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-029",
+   "topic": "水酸化バリウムによる空気中の二酸化炭素の定量（逆滴定）と吸収剤の選択",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "GV",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "逆滴定で CO₂ の物質量を出すまでは手で。CO₂ の体積は mole ツールで出る",
+   "check": {
+    "kind": "reproduce",
+    "tool": "mole",
+    "vals": {
+     "formula": "CO2",
+     "kind": "amount",
+     "q": "0.160",
+     "q@u": "mmol"
+    },
+    "pick": {
+     "result": "体積（標準状態）"
+    },
+    "expect": "3.6e-3",
+    "why": "(3) CO₂ 0.160 mmol（逆滴定の差し引きは手で）→ 3.6 mL、空気 10.0 L の 0.036 %"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-030",
+   "topic": "沈殿を生じる中和と沈殿量を決める成分の見きわめ",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "N",
+    "SP"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "実験 2 の沈殿 BaSO₄ の質量から Ba(OH)₂ の物質量は stoich（生成物から逆算）で出る。中和の量（実験 1）は消費量（G2）",
+   "check": {
+    "kind": "reproduce",
+    "tool": "stoich",
+    "vals": {
+     "eq": "Ba(OH)2 + H2SO4 -> BaSO4 + 2H2O",
+     "a2": "0.350",
+     "a2@u": "g"
+    },
+    "pick": {
+     "ask": "n2"
+    },
+    "expect": "1.50e-3",
+    "why": "(2) 沈殿 BaSO₄ 0.350 g は 1.50×10⁻³ mol（= Ba(OH)₂ の物質量。÷ 10.0 mL で 0.150 mol/L は手で）",
+    "aw": "Ba=137"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-031",
+   "topic": "アンモニウム塩の混合物の組成（逆滴定と重量分析の組み合わせ）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "逆滴定と重量分析の組み合わせ。差し引きは手で",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-032",
+   "topic": "ホルモール法によるアンモニウム塩の定量と操作の誤差",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "ホルモール法。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-033",
+   "topic": "食酢の中和滴定（ホールピペットの容量の選び方とビュレットの読み）",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "PR",
+    "DL"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "partial",
+   "tool": "conc",
+   "reason": "(3) モル濃度から質量パーセント濃度への換算は濃度の換算のツールでそのまま出る。滴定と 10 倍希釈は手で",
+   "check": {
+    "kind": "reproduce",
+    "tool": "conc",
+    "vals": {
+     "formula": "CH3COOH",
+     "from": "molar",
+     "c": "0.7205",
+     "c@u": "mol/L",
+     "d": "1.0",
+     "d@u": "g/cm3"
+    },
+    "pick": {
+     "result": "質量パーセント濃度"
+    },
+    "expect": "4.32",
+    "why": "(3) 0.1×14.41/20.0×10 = 0.7205 mol/L（丸める前の値）→ 4.32 %。0.721 を入れると 4.33 になる（丸めの順序に注意）"
+   },
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-034",
+   "topic": "二酸化炭素を吸収した水酸化ナトリウム標準液と指示薬による誤差",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "CO₂ を吸収した NaOH と指示薬による違い。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-035",
+   "topic": "二段階滴定による炭酸塩の複塩（水和物）の組成式と加熱後の滴定量",
+   "scope": "酸・塩基",
+   "steps": [
+    "N"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "二段階滴定による複塩の組成。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-036",
+   "topic": "二段滴定の途中で二酸化炭素が逃げたときの滴下量の配分と組成の誤差",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "CO₂ が逃げたときの滴下量の配分。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-037",
+   "topic": "濃い塩酸の pH（負の値）と強塩基を加え続けたときの pH の上限",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "N"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は濃い塩酸の pH と pH の上限。(3) の 40.0 mL は補助",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-038",
+   "topic": "二段階の中和滴定の滴下量の大小から決める炭酸ナトリウム混合物の組成",
+   "scope": "酸・塩基",
+   "steps": [
+    "N",
+    "TC"
+   ],
+   "aux": [],
+   "support": "concept_only",
+   "tool": "stoich",
+   "reason": "二段階滴定の大小から組成を決める。求める量は消費量（G2）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-039",
+   "topic": "水和した金属イオンの酸としての強さと電荷・イオン半径",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "水和イオンの酸の強さ",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-040",
+   "topic": "ブレンステッドの定義とルイスの定義による酸・塩基の判別",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "ブレンステッドとルイスの定義",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-041",
+   "topic": "ナノメートルの空間に閉じ込めた水溶液の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "ナノ空間の pH（粒子数の考え方）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-042",
+   "topic": "ルイス酸・ルイス塩基の付加物と立体障害（付加物をつくれない組による水素分子の開裂）",
+   "scope": "酸・塩基",
+   "steps": [
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "ルイス酸・塩基の付加物と立体障害",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-043",
+   "topic": "弱塩基の指示薬による酸度関数 H₀ の判定と，変色の有無による固体酸の強さのはさみうち",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "弱塩基の指示薬による酸度関数 H₀ の判定",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ACB-044",
+   "topic": "ハロゲン置換カルボン酸の酸の強さ（誘起効果の大きさ・数・距離）と電離度が大きいときの pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "誘起効果と近似を使わない pH",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-001",
+   "topic": "酢酸の電離平衡",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-002",
+   "topic": "緩衝液の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-003",
+   "topic": "溶解度積と溶解度",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-004",
+   "topic": "沈殿が生じるかの判断",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-005",
+   "topic": "アンモニア水の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-006",
+   "topic": "硫化物の沈殿と pH",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-007",
+   "topic": "塩の加水分解と pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-008",
+   "topic": "溶解度積と溶けやすさ",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-009",
+   "topic": "緩衝液に塩基を加える",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-010",
+   "topic": "酸性塩の水溶液の液性を電離定数から判断する",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "HY",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-011",
+   "topic": "滴定曲線の半中和点から電離定数を求める",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・緩衝液）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-012",
+   "topic": "きわめて薄い強酸の pH と水の電離",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（強酸・強塩基の pH（水のイオン積を含む））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-013",
+   "topic": "2価の弱酸（炭酸）の段階的な電離",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "DL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・混合・希釈と pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-014",
+   "topic": "指示薬の電離定数と変色域",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-015",
+   "topic": "リン酸の電離度と中和に必要な塩基の量",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "PW"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-016",
+   "topic": "モール法と沈殿の生じる順序",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "TC"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-017",
+   "topic": "硫酸の第2段階の電離平衡",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-018",
+   "topic": "両性イオン（炭酸水素イオン）の水溶液の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-019",
+   "topic": "錯イオン形成によるハロゲン化銀の溶解",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-020",
+   "topic": "炭酸の化学種の存在割合と pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-021",
+   "topic": "pH による硫化物の分別沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-022",
+   "topic": "塩化アンモニウムによる水酸化マグネシウムの沈殿の抑制",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "BF",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・緩衝液・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-023",
+   "topic": "グリシンと水酸化ナトリウムによる緩衝液",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-024",
+   "topic": "密閉容器中の二酸化炭素と水酸化ナトリウム水溶液（気体の溶解と炭酸の電離平衡の連成）",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "MP"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-025",
+   "topic": "中和点が未知の滴定データから電離定数を決める",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-026",
+   "topic": "きわめて薄い弱酸の pH と2つの近似の破れ",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-027",
+   "topic": "フォルハルト法で沈殿が移り変わることによる誤差",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "CX",
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成・滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-028",
+   "topic": "吸光度による指示薬の電離定数の決定と指示薬が pH を変える効果",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-029",
+   "topic": "モール法の指示薬濃度・pH と滴定誤差",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-030",
+   "topic": "強酸中での硫酸バリウムの溶解度と重量分析",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-031",
+   "topic": "アンモニア性銀溶液を酸性にしたときの塩化銀の再沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "CX",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-032",
+   "topic": "電離定数の近い2価の弱酸の存在割合と中和点",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-033",
+   "topic": "硫化物の沈殿で生じる水素イオンによる沈殿の自己抑制",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-034",
+   "topic": "両性水酸化物 Al(OH)₃ の溶解度と pH・Mg²⁺ との分離",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-035",
+   "topic": "炭酸カルシウムの溶解と二酸化炭素の分圧（鍾乳洞）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "GL",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・気体の溶解（ヘンリーの法則）との連成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-036",
+   "topic": "クロム酸イオンと二クロム酸イオンの平衡とクロム酸塩の分別沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-037",
+   "topic": "沈殿平衡と錯形成平衡の競合（AgCl・AgI とアンモニア）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-038",
+   "topic": "マレイン酸とフマル酸の2段階電離と中和滴定曲線（近似の破れ）",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-039",
+   "topic": "セッケンの加水分解・析出・カルシウム塩の連立平衡",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "HY",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（塩の加水分解・中和点の pH・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-040",
+   "topic": "純粋なアミノ酸水溶液の pH と等電点（近似の限界）",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-041",
+   "topic": "グリシン緩衝液の近似が破れる条件（低 pH 側と希釈）",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-042",
+   "topic": "イオン交換樹脂による脱イオンの順序と流出液の pH・沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "PS",
+    "PW",
+    "SP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（強酸・強塩基の pH（水のイオン積を含む）・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-043",
+   "topic": "弱酸の濃度と電離度の関係（グラフから電離定数を読む）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-044",
+   "topic": "緩衝液の濃度・成分比と緩衝作用の大きさ",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-045",
+   "topic": "沈殿の洗浄による損失と共通イオン効果（重量分析）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-046",
+   "topic": "1:2 型の難溶性塩と共通イオン効果（クロム酸銀）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-047",
+   "topic": "ホウ酸吸収法によるアンモニアの定量（連立する電離平衡）",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・緩衝液）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-048",
+   "topic": "モル伝導率から求める弱酸の電離度と電離定数",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-049",
+   "topic": "弱酸を弱塩基で滴定するときの中和の不完全さと滴定曲線",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-050",
+   "topic": "鉄イオンとマグネシウムイオンの水酸化物による分離と酸化の必要性（緩衝液の pH の窓）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-051",
+   "topic": "塩化銀の溶解度と塩化物イオン濃度（共通イオン効果と錯形成の競合）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-052",
+   "topic": "塩化銀とジアンミン銀イオンの共存平衡に試薬を加えたときの沈殿量",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-053",
+   "topic": "2種の陽イオンと2種の陰イオンが共存するときの沈殿の順序",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-054",
+   "topic": "2種類の弱酸の混合水溶液の水素イオン濃度と電離の抑制",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-055",
+   "topic": "強酸と弱酸の塩の混合溶液の水素イオン濃度（量の大小による場合分け）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・緩衝液）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-056",
+   "topic": "硫酸の第2段階の電離と硫酸ナトリウムの添加による pH の上昇",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-057",
+   "topic": "目的の pH のリン酸緩衝液をつくるのに必要な塩基の量",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF",
+    "MP"
+   ],
+   "aux": [
+    "PR"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない。補助の段階：溶液の調製・濃度の換算",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-058",
+   "topic": "色の見え方が非対称な指示薬の変色域と電離定数",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-059",
+   "topic": "水のイオン積の温度変化と高温での中性・pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（強酸・強塩基の pH（水のイオン積を含む））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-060",
+   "topic": "伝導度滴定の曲線の形（強酸・弱酸・混合物）",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-061",
+   "topic": "滴定の各段階での化学種の濃度の大小（アンモニアと塩酸）",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-062",
+   "topic": "異なる弱酸どうしのプロトン移動平衡と濃度による近似の切りかえ",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-063",
+   "topic": "開いた系と閉じた系での炭酸水素イオン緩衝液の緩衝作用（血液のモデル）",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF",
+    "GL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液・気体の溶解（ヘンリーの法則）との連成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-064",
+   "topic": "水和アルミニウムイオンの電離と水酸化アルミニウムの沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "PW",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-065",
+   "topic": "飽和食塩水への塩化水素の吹き込みと共通イオン効果",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-066",
+   "topic": "フッ化水素酸の電離と二フッ化水素イオンの生成の連立平衡",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "PW",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-067",
+   "topic": "より溶けやすい沈殿への変換（硫酸バリウムの炭酸塩処理）と処理の回数",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-068",
+   "topic": "フェノールフタレインの強塩基性での退色（連続する2つの平衡と赤色が見えるpH範囲）",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-069",
+   "topic": "膜を通る分子形と電離平衡による薬物の分布（イオントラップ）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-070",
+   "topic": "大気と平衡にある水（雨水）の pH と二酸化炭素の分圧",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-071",
+   "topic": "強酸・弱酸・緩衝液を 10 倍にうすめたときの pH 変化の比較",
+   "scope": "酸・塩基",
+   "steps": [
+    "DL",
+    "BF",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（混合・希釈と pH・緩衝液・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-072",
+   "topic": "金属硫化物の強酸への溶解（平衡定数 Ksp/K₁K₂）と酸化力のある酸による溶解",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-073",
+   "topic": "シリカの溶解度と pH（ケイ酸の電離と水ガラスからのゲルの析出）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-074",
+   "topic": "電離定数の表による多価の弱酸の塩と酸の反応（どの段まで進むか）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "QL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-075",
+   "topic": "一色指示薬の変色 pH が指示薬の濃度で変わることと滴定誤差",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-076",
+   "topic": "強酸と弱酸（硫化水素）の寄与が同程度のときの水素イオン濃度と硫化物の沈殿",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "PS",
+    "PW",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（強酸・強塩基の pH（水のイオン積を含む）・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-077",
+   "topic": "硬水中のセッケンを守るキレート剤（ビルダー）の強さと必要量",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-078",
+   "topic": "沈殿滴定の滴定曲線（当量点での急変と濃度・混合物の効果）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "TC"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-079",
+   "topic": "雨水の pH に対する二酸化硫黄と二酸化炭素の寄与の比較",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-080",
+   "topic": "蒸発濃縮による硫酸カルシウム二水和物（セッコウ）の析出開始と析出量",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-081",
+   "topic": "強酸にアンモニアを吸収させていくときの pH の求め方の切り替え",
+   "scope": "酸・塩基",
+   "steps": [
+    "PS",
+    "BF",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（強酸・強塩基の pH（水のイオン積を含む）・緩衝液・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-082",
+   "topic": "緩衝液に用いる酸の選び方と温度による緩衝液の pH の変化",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-083",
+   "topic": "霧粒・雨粒への二酸化硫黄の取り込み（酸化による全量移動）と硫酸水素イオンの電離平衡による pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "MP"
+   ],
+   "aux": [
+    "GV"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない。補助の段階：気体の量（モル体積）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-084",
+   "topic": "MX₂ 型の塩の飽和溶液どうしの混合で必ず沈殿が生じること（相加平均と溶解度積）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-085",
+   "topic": "フェノールのエステルのけん化後の pH（フェノキシドイオンの加水分解を含む判定）",
+   "scope": "酸・塩基",
+   "steps": [
+    "HY"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-086",
+   "topic": "アンモニアの気液平衡と電離平衡の連成（pH によるアンモニアの放散）",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-087",
+   "topic": "緩衝液の緩衝能（混合比と全濃度の効果）と緩衝作用が破れる条件",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-088",
+   "topic": "緩衝液の濃度・成分比と緩衝能（加えられる酸の量の限界）",
+   "scope": "酸・塩基",
+   "steps": [
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-089",
+   "topic": "大気の二酸化炭素と平衡にある雨に硝酸が加わったときの pH（炭酸の寄与の見積もり）",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "PW",
+    "PS"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・強酸・強塩基の pH（水のイオン積を含む））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-090",
+   "topic": "沈殿剤の濃度と最小添加量（希釈の効果と到達できない目標）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-091",
+   "topic": "1価の弱酸の電離度と電気泳動による分離",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-092",
+   "topic": "金属水酸化物の溶解度と pH の関係（直線の傾きと価数）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-093",
+   "topic": "クロム酸水素イオンの二量化平衡と希釈・pH の効果",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-094",
+   "topic": "微量の二酸化硫黄と二酸化炭素が同時に溶け込む雨の pH（開いた系の気液平衡と電離平衡の連成）",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-095",
+   "topic": "金属イオンを含む酸の滴定曲線にあらわれる沈殿生成の緩衝域と溶解度積",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "TC",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-096",
+   "topic": "リン酸の両性イオン（HPO₄²⁻・H₂PO₄⁻）の水溶液の pH と近似式 (pK+pK)/2 の破れ",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "HY"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・塩の加水分解・中和点の pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-097",
+   "topic": "大気中の二酸化炭素と平衡にあるセッケン水溶液の pH と脂肪酸の析出（場合分け）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "GL",
+    "PW",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-098",
+   "topic": "硫化物の沈殿で生じる H⁺ による沈殿の自己抑制と緩衝液の役割",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-099",
+   "topic": "2価の弱酸の平均電荷数と電気泳動による異性体の分離",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-100",
+   "topic": "硫化物の沈殿とヒドロキシド錯イオンの競合による残留亜鉛濃度の最小 pH",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "CX",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-101",
+   "topic": "炭酸水素ナトリウム水溶液を大気中に放置したときの pH（開放系の炭酸平衡）",
+   "scope": "酸・塩基",
+   "steps": [
+    "GL",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（気体の溶解（ヘンリーの法則）との連成・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-102",
+   "topic": "電離度が小さくない弱酸の電離定数と，電離度を指定するための濃度・混合量",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "DL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・混合・希釈と pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-103",
+   "topic": "中和の途中の pH から弱酸の電離定数を求め，中和点の pH と指示薬を決める",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "BF"
+   ],
+   "aux": [
+    "N"
+   ],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差・緩衝液）。既存ツールに平衡の計算がない。補助の段階：中和の量的関係（滴定・逆滴定・二段階滴定）",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-104",
+   "topic": "共通イオン効果の近似が使えない場合（加えた塩化物イオンがごく薄いとき）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-105",
+   "topic": "電気伝導率から求める塩化銀の溶解度（溶媒の水の寄与の差し引きと測定できる条件）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-106",
+   "topic": "医薬品の弱塩基の電離平衡（pH からの濃度の逆算・生理的 pH での陽イオン形の割合・希釈）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-107",
+   "topic": "弱酸と強酸の pH の濃度依存（log C に対する傾きと無限希釈）",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW",
+    "PS",
+    "DL"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・強酸・強塩基の pH（水のイオン積を含む）・混合・希釈と pH）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-108",
+   "topic": "ヘキサアクア鉄(III)イオンの酸としての電離と，濃度・塩酸による電離度の変化",
+   "scope": "酸・塩基",
+   "steps": [
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-109",
+   "topic": "溶解エンタルピーから求める塩化銀の溶解度積の温度変化と冷却による沈殿",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-110",
+   "topic": "両性水酸化物 Zn(OH)₂ の沈殿が存在する pH の範囲と亜鉛の濃度",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-111",
+   "topic": "二酸化炭素の水和を含めた炭酸の見かけの電離定数と血液の pH",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "BF"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・緩衝液）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-112",
+   "topic": "指示薬の吸収スペクトルの等吸収点と吸光度による pH の決定",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-113",
+   "topic": "ホウ酸のルイス酸としての電離とポリオールの錯形成による見かけの電離定数の増大",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "PW",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定）・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-114",
+   "topic": "ハロゲン化物イオンの分別沈殿の完全さ（溶解度積の比と量の比で決まり濃度によらない）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-115",
+   "topic": "リン酸カルシウムの溶解度の pH 依存性と溶けはじめる臨界 pH（多段階の電離平衡と溶解平衡の連成）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-116",
+   "topic": "標準生成ギブズエネルギーから求める溶解度積と溶解度の比較",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-117",
+   "topic": "石灰ソーダ法で硬度成分を除くのに必要な pH と残留濃度（沈殿平衡と炭酸の電離平衡）",
+   "scope": "酸・塩基と溶解・錯形成の連成",
+   "steps": [
+    "SP",
+    "MP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・多段階の電離・化学種の存在割合）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-118",
+   "topic": "金属イオンの加水分解による二核イオンの生成と水溶液の pH の濃度依存性",
+   "scope": "酸・塩基",
+   "steps": [
+    "MP",
+    "PW"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（多段階の電離・化学種の存在割合・弱酸・弱塩基の電離平衡（電離定数・電離度・近似の判定））。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-119",
+   "topic": "構造の似た指示薬の重ね合わせによる酸度関数の物差しの拡張と濃い酸での pH とのずれ",
+   "scope": "酸・塩基",
+   "steps": [
+    "TC",
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（滴定曲線・指示薬・滴定誤差）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-120",
+   "topic": "半導体の電子・正孔の生成平衡（イオン積）とドナー・アクセプター添加によるキャリア濃度の温度変化",
+   "scope": "その他",
+   "steps": [
+    "OT"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "既存ツールの扱う計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-121",
+   "topic": "定着液へのハロゲン化銀の溶解（配位子の消費と近似の破れ・定着液の処理能力）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "SP",
+    "CX"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（溶解度積・沈殿・錯イオンの生成）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  {
+   "id": "THE-ION-122",
+   "topic": "ヨウ化カリウム水溶液へのヨウ素の溶解（三ヨウ化物イオンの生成と固体が残るかの場合分け）",
+   "scope": "溶解平衡・錯形成",
+   "steps": [
+    "CX",
+    "SP"
+   ],
+   "aux": [],
+   "support": "unsupported",
+   "tool": null,
+   "reason": "主題は平衡（錯イオンの生成・溶解度積・沈殿）。既存ツールに平衡の計算がない",
+   "qa": {
+    "ai_audit": "A5",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  }
+ ]
+}

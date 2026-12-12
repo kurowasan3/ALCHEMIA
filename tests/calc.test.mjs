@@ -415,7 +415,7 @@ const __p10 = pass;
   const ent = (id) => idx.find(x => x.id === id);
   const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
   ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
-  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.2'), '計算エンジンのすべてのファイルが同じ版');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.5.3'), '計算エンジンのすべてのファイルが同じ版');
   // ---- 新しいテーマ（気体・熱化学）
   for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
     const t = data.themes.find(x => x.id === id);
@@ -475,7 +475,7 @@ const __p10 = pass;
   r = run('idealgas', { unk: 'V', sys: 'PaL', P: '1.013×10^5', 'P@u': 'Pa', nmode: 'mol', n: '0.123', 'n@u': 'mol', T: '298.15', 'T@u': 'K' });
   ok(r.ok && Math.abs(res(r, '体積') - 0.123 * 8.31e3 * 298.15 / 1.013e5) < 1e-12, '途中で丸めない（結果は式どおりの値で、表示だけを丸める）');
   const R5 = await import('../js/calc/refdata.js');
-  ok(near(R5.waterVaporPressure(37).P, 6279.5, 2e-3), '水蒸気圧の補間：37 ℃ で 6.28 kPa 前後（比べる値 6.2795 kPa は出典で未確認。補間の大きな誤りを見つけるための目安）');
+  ok(R5.WATER_VP_CHECK.points.length === 23 && R5.WATER_VP_CHECK.points.every(([t, p]) => !R5.waterVaporPressure(t).exact && near(R5.waterVaporPressure(t).P, p * 1000, 5e-4)), '水蒸気圧の補間（ln P と 1/T）：出典の 1 ℃ ごとの値 23 点と 0.05 % 以内（v0.5.3。37 ℃ は 6.2795 kPa）');
   // ---- 問題との対応表（②）と共通の形（④）
   const data = JSON.parse(fs.readFileSync(path.join(root, 'data/calc.json'), 'utf8'));
   const R2 = await import('../js/calc/registry.js');

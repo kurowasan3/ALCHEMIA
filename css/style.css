@@ -1,5 +1,5 @@
 :root {
-  --alchemia-version: '0.5.2';
+  --alchemia-version: '0.5.3';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -1102,3 +1102,5 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .wb-from .chip.low { border-style: dashed; }
 .wb-target, .wb-part { margin: 4px 0; }
 .wb-part { color: var(--warn); }
+.wb-qa { color: var(--ink-3); margin: 4px 0; }
+.wb-qa .on { color: var(--good); }

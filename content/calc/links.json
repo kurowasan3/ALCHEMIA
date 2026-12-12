@@ -1,5 +1,5 @@
 {
- "schema": "alchemia.calc-links/2",
+ "schema": "alchemia.calc-links/3",
  "support": {
   "full": "全工程を計算可能",
   "partial": "一部の工程のみ計算可能",
@@ -14,7 +14,7 @@
   "multi": "複数段階（ツールは一部の段階）",
   "none": "ツールとの接続が教育的に不要"
  },
- "note": "問題 → 計算ワークベンチの対応表。気体・熱化学の 148 問すべて。support はツールでどこまで計算できるか。step はツールで確かめられる工程、expected はその工程の正答の値。check はツールで正答を再現する入力（tests/calc-links.test.mjs が実行する）。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類したもの。review：ai-audit-v0.5.2＝AI による監査（人による確認はまだ）。",
+ "note": "問題 → 計算ワークベンチの対応表。気体・熱化学（THE-08・THE-10）148 問と物質量・化学量論（THE-04）53 問、計 201 問。support はツールでどこまで計算できるか、step はツールで確かめられる工程、expected はその工程の正答の値、check はツールで正答を再現する入力。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類、audit-v0.5.3＝v0.5.3 で分類。qa は互いに独立した確認項目（AI 監査・計算の再現・人の確認・専門家の確認）。タグ・法則からの自動の対応は、この表にない問題の候補を出すだけで、ここに載せるには 1 問ずつの判定が要る。",
  "problems": {
   "THE-GAS-001": {
    "support": "full",
@@ -22,7 +22,6 @@
    "step": "ボイル：1.0e5×2.0/4.0e5",
    "expected": "0.50 L",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "gaslaw",
     "vals": {
@@ -39,6 +38,12 @@
      "result": "変化後"
     },
     "expect": "0.50"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-002": {
@@ -47,7 +52,6 @@
    "step": "シャルル：3.0×400/300",
    "expected": "4.0 L",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "gaslaw",
     "vals": {
@@ -64,6 +68,12 @@
      "result": "変化後"
     },
     "expect": "4.0"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-003": {
@@ -73,7 +83,6 @@
    "expected": "0.33 mol",
    "note": "問題は R = 8.3×10³、ツールは 8.31×10³（2 桁では同じ）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -91,6 +100,12 @@
      "result": "物質量"
     },
     "expect": "0.33"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-004": {
@@ -100,7 +115,6 @@
    "expected": "30",
    "note": "R の違い（同上）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -120,6 +134,12 @@
      "result": "モル質量"
     },
     "expect": "30"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-005": {
@@ -128,7 +148,6 @@
    "step": "分圧 = 全圧 × モル分率",
    "expected": "2.0×10⁴ Pa",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -149,6 +168,12 @@
      "result": "O2 の分圧"
     },
     "expect": "2.0×10^4"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-006": {
@@ -159,7 +184,6 @@
    "expected": "(1) 2.5×10⁴ Pa (3) 0.014 mol",
    "note": "(2) 凝縮の判定はツールにない",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -179,6 +203,12 @@
     },
     "expect": "2.5×10^4",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-007": {
@@ -189,7 +219,12 @@
    "expected": "—",
    "note": "理想気体に近づく条件の判断（計算なし）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-008": {
    "support": "concept_only",
@@ -199,7 +234,12 @@
    "expected": "—",
    "note": "℃→K の一問一答（ツールを開くまでもない）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-009": {
    "support": "partial",
@@ -209,7 +249,6 @@
    "expected": "(1) H2 0.10 mol・H2O 0.10 mol",
    "note": "(2) の全圧は idealgas。水を気体として 2 つのツールをつなぐ",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "stoich",
     "vals": {
@@ -227,6 +266,12 @@
     },
     "expect": "0.10",
     "why": "(1) 残る H2"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-010": {
@@ -236,7 +281,12 @@
    "expected": "並べかえ",
    "note": "計算ツールで求める量がない（分子量の大小の判断）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-011": {
    "support": "partial",
@@ -246,7 +296,6 @@
    "expected": "7.5 kJ（→ 75 秒）",
    "note": "融解・蒸発・時間はツールにない",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -265,6 +314,12 @@
     },
     "expect": "7.5×10^3",
     "why": "(1) 0→100 ℃ の熱量（÷100 J/s で 75 秒）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-012": {
@@ -273,7 +328,12 @@
    "expected": "—",
    "note": "等温線の水平部分・液体の量はツールにない（自動の対応が誤り）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-013": {
    "support": "unsupported",
@@ -282,7 +342,12 @@
    "expected": "—",
    "note": "状態図の読み取り（計算なし）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-014": {
    "support": "partial",
@@ -291,7 +356,6 @@
    "expected": "83 cm³（途中の値）",
    "note": "自動の対応は partial（分圧）だったが、使えるのは状態方程式。水銀柱のつり合いはツールにない。問題文の換算（760 mmHg = 1.0×10⁵ Pa）とツールの mmHg（1.013×10⁵ Pa）が違う",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -311,6 +375,12 @@
     },
     "expect": "0.083",
     "why": "(2) 途中の値。問題は 760 mmHg = 1.0×10⁵ Pa と定める（ツールの mmHg は 1.013×10⁵/760）。228 mmHg をツールの mmHg で入れると 0.082 L になるので、問題の約束どおり 3.0×10⁴ Pa として入れる"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-015": {
@@ -320,7 +390,6 @@
    "expected": "n = 0.0387 mol（→ 平均分子量 29）",
    "note": "平均分子量・組成・空気量は問題で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -341,6 +410,12 @@
     },
     "expect": "0.0387",
     "why": "(1) 途中の値（1.12 g ÷ n = 29）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-016": {
@@ -350,7 +425,6 @@
    "expected": "83",
    "note": "(2) 蒸気圧の補正はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -371,6 +445,12 @@
     },
     "expect": "83",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-017": {
@@ -381,7 +461,12 @@
    "expected": "(2) 7.2×10⁴ Pa",
    "note": "燃焼後は gasvol。物質量比 1:1 などの与え方は手で物質量にする",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-018": {
    "support": "partial",
@@ -390,7 +475,12 @@
    "expected": "—",
    "note": "水柱の補正（水面がそろっていない）はツールにない。水上置換モードは水面をそろえた前提なので (2) の分圧は一致しない（9.74×10⁴ vs 9.6×10⁴）→ 物質量は「分圧から逆算」に補正後の分圧を入れて使う",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-019": {
    "support": "partial",
@@ -399,7 +489,6 @@
    "expected": "n ≈ 2.0×10⁴ mol（→ 5.8×10² kg）",
    "note": "平均分子量 29 は化学式で入れられないので、質量は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -418,6 +507,12 @@
     },
     "expect": "2.0×10^4",
     "why": "(1) 途中の値（× 29 g/mol で 5.8×10² kg）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-020": {
@@ -427,7 +522,6 @@
    "expected": "2.5×10⁴ Pa",
    "note": "凝縮の始まる温度は表から判断",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -452,6 +546,12 @@
     },
     "expect": "2.5×10^4",
     "why": "(1) 実験 I"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-021": {
@@ -461,7 +561,6 @@
    "expected": "5.0×10⁴ Pa",
    "note": "温度の異なる連結容器はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -481,6 +580,12 @@
     },
     "expect": "5.0×10^4",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-022": {
@@ -490,7 +595,6 @@
    "expected": "2.8 L",
    "note": "P が飽和蒸気圧になる判断はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -510,6 +614,12 @@
     },
     "expect": "2.8",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-023": {
@@ -519,7 +629,12 @@
    "expected": "—",
    "note": "表の Z から気体を見分ける考察",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-024": {
    "support": "partial",
@@ -528,7 +643,6 @@
    "expected": "3.1×10⁴ Pa（→ 約 70 ℃）",
    "note": "凝縮温度は表から判断",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -551,6 +665,12 @@
     },
     "expect": "3.1×10^4",
     "why": "(1) 途中の値（表で 70 ℃）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-025": {
@@ -560,7 +680,6 @@
    "expected": "5.0×10⁶ Pa",
    "note": "ファンデルワールスの式はツールにない（説明だけ）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -580,6 +699,12 @@
     },
     "expect": "5.0×10^6",
     "why": "(1) 理想気体"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-026": {
@@ -589,7 +714,12 @@
    "expected": "—",
    "note": "式の導出と引き算が中心。ツールの水上置換・分圧のモードは当てはまらない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-027": {
    "support": "concept_only",
@@ -598,7 +728,12 @@
    "expected": "—",
    "note": "測定値の PV の比較。ツールは一定の条件での変化を計算するだけ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-028": {
    "support": "unsupported",
@@ -606,7 +741,12 @@
    "expected": "—",
    "note": "発展。ツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-029": {
    "support": "concept_only",
@@ -615,7 +755,12 @@
    "expected": "—",
    "note": "表の読み取りと物質収支",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-030": {
    "support": "partial",
@@ -624,7 +769,6 @@
    "expected": "2.0e5×2.0/1.0e5 = 4.0 L（→ 合計 5.0 L）",
    "note": "連結と分圧は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "gaslaw",
     "vals": {
@@ -642,6 +786,12 @@
     },
     "expect": "4.0",
     "why": "(1) 窒素の体積（+ アルゴン 3.0 L − … で 5.0 L）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-031": {
@@ -651,7 +801,6 @@
    "expected": "2.4×10⁻² mol",
    "note": "分解の進み具合は反応表と組み合わせる",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -669,6 +818,12 @@
     },
     "expect": "2.4×10^-2",
     "why": "(2)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-032": {
@@ -678,7 +833,6 @@
    "expected": "0.12 L",
    "note": "圧縮因子 Z の補正はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -697,6 +851,12 @@
     },
     "expect": "0.12",
     "why": "(1) 理想気体"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-033": {
@@ -706,7 +866,12 @@
    "expected": "—",
    "note": "混合物のツールは理想気体のモル体積と原子量で計算するので、この問題の要点（実測の密度の 0.5 % の差）を再現できない。ツールに渡すと誤った値になる",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-034": {
    "support": "unsupported",
@@ -715,7 +880,12 @@
    "expected": "—",
    "note": "蒸気圧降下・吸収冷凍の考察（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-035": {
    "support": "unsupported",
@@ -724,7 +894,12 @@
    "expected": "—",
    "note": "クラペイロンの式（発展・ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-036": {
    "support": "concept_only",
@@ -734,7 +909,12 @@
    "expected": "—",
    "note": "熱量のツールに「熱量と温度変化から比熱を求める」モードがない。Q = mcΔT の関係の確認だけ",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-037": {
    "support": "partial",
@@ -743,7 +923,6 @@
    "expected": "1.7×10⁻⁵ mol",
    "note": "自動の対応は partial（分圧）だったが、使えるのは状態方程式。沸騰の判断はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -761,6 +940,12 @@
     },
     "expect": "1.7×10^-5",
     "why": "(2)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-038": {
@@ -769,7 +954,12 @@
    "expected": "—",
    "note": "発展（ツールにない）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-039": {
    "support": "partial",
@@ -779,7 +969,6 @@
    "expected": "A 0.38 kJ・C 3.8 kJ",
    "note": "融解・蒸発（状態変化）はツールにない",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -798,6 +987,12 @@
     },
     "expect": "3.8×10^2",
     "why": "(1) 段階 A（0.38 kJ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-040": {
@@ -807,7 +1002,6 @@
    "expected": "30 cm × 360/300 = 36 cm（6.0 cm 動く）",
    "note": "体積を長さで代用する（断面積一定なので比は同じ）。2 室のつり合いは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "gaslaw",
     "vals": {
@@ -825,6 +1019,12 @@
     },
     "expect": "36",
     "why": "(1) 長さで代用（30 cm → 36 cm、6.0 cm 動く）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-041": {
@@ -834,7 +1034,12 @@
    "expected": "—",
    "note": "グラフの読み取りと比",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-042": {
    "support": "unsupported",
@@ -843,7 +1048,12 @@
    "expected": "—",
    "note": "液柱の気圧計（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-043": {
    "support": "unsupported",
@@ -852,7 +1062,12 @@
    "expected": "—",
    "note": "密閉容器の加熱曲線の考察（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-044": {
    "support": "unsupported",
@@ -860,7 +1075,12 @@
    "expected": "—",
    "note": "飽和蒸気圧と体積配分の連立。ツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-045": {
    "support": "partial",
@@ -870,7 +1090,6 @@
    "expected": "n = 1.26×10⁻³ mol（R = 8.3×10³ で 分子量 119）",
    "note": "R を 8.31×10³ に固定すると分子量は 120 になり、正答（119）と 3 桁目が食い違う → R を問題文の値に変えられるようにした（v0.5.2）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -891,6 +1110,12 @@
     },
     "expect": "1.26×10^-3",
     "why": "(2) 途中の値（0.150 g ÷ n = 119）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-046": {
@@ -900,7 +1125,12 @@
    "expected": "—",
    "note": "反応管の校正の論理は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-047": {
    "support": "partial",
@@ -909,7 +1139,6 @@
    "expected": "1.00×10⁻² mol",
    "note": "分子式の決定・凝縮の判定は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -928,6 +1157,12 @@
     },
     "expect": "1.00×10^-2",
     "why": "(1) 問題文の R = 8.3×10³ を使う（監査の最初の入力は 8.31×10³ で、3 桁目が 9.99×10⁻³ と食い違った）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-048": {
@@ -937,7 +1172,12 @@
    "expected": "—",
    "note": "正誤の判断。気体の法則のグラフ（0 K への外挿）と比べる",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-049": {
    "support": "partial",
@@ -946,7 +1186,6 @@
    "expected": "0.14 L",
    "note": "見かけの密度は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -965,6 +1204,12 @@
     },
     "expect": "0.14",
     "why": "(1) n = 2.50×10³ g × 0.50 % ÷ 18.0"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-050": {
@@ -974,7 +1219,12 @@
    "expected": "—",
    "note": "液体になる水深・臨界温度の判断は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-051": {
    "support": "unsupported",
@@ -982,7 +1232,12 @@
    "expected": "—",
    "note": "ツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-052": {
    "support": "unsupported",
@@ -991,7 +1246,12 @@
    "expected": "—",
    "note": "昇華圧曲線の読み取り（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-053": {
    "support": "partial",
@@ -1000,7 +1260,6 @@
    "expected": "4.3×10⁻³ mol",
    "note": "排気のくり返しは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -1019,6 +1278,12 @@
     },
     "expect": "4.3×10^-3",
     "why": "(2)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-054": {
@@ -1028,7 +1293,6 @@
    "expected": "9.77×10⁴ Pa",
    "note": "電気分解の量（ファラデー）はツールにない（Phase 6）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -1048,6 +1312,12 @@
     },
     "expect": "9.77×10^4",
     "why": "(2)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-055": {
@@ -1056,7 +1326,12 @@
    "expected": "—",
    "note": "ツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-056": {
    "support": "partial",
@@ -1066,7 +1341,12 @@
    "expected": "(1) 0.060 L",
    "note": "吸着等温式（ラングミュア型）はツールにない",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-057": {
    "support": "unsupported",
@@ -1075,7 +1355,12 @@
    "expected": "—",
    "note": "蒸発熱と融解熱の収支（状態変化はツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-058": {
    "support": "partial",
@@ -1084,7 +1369,12 @@
    "expected": "—",
    "note": "凝縮する水の量の場合分けは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-059": {
    "support": "partial",
@@ -1093,7 +1383,6 @@
    "expected": "30.0 hPa",
    "note": "凝縮の高さは表から判断",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -1115,6 +1404,12 @@
     },
     "expect": "3.00×10^3",
     "why": "(1) 30.0 hPa（窒素と酸素をまとめて N2 として入れる）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-060": {
@@ -1124,7 +1419,12 @@
    "expected": "—",
    "note": "分圧と飽和蒸気圧の比、表の内挿",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-061": {
    "support": "unsupported",
@@ -1132,7 +1432,12 @@
    "expected": "—",
    "note": "ツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-062": {
    "support": "unsupported",
@@ -1141,7 +1446,12 @@
    "expected": "—",
    "note": "飽和蒸気圧曲線の凸性の考察",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-063": {
    "support": "concept_only",
@@ -1151,7 +1461,12 @@
    "expected": "—",
    "note": "未知数 n を含む式を立てる問題。分子式が決まった後なら気体の反応と体積のツールで確かめられる（v0.5.1 の対応表では part としていた）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-064": {
    "support": "partial",
@@ -1160,7 +1475,6 @@
    "expected": "ヘリウム 0.186 mol",
    "note": "風船のつり合いは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "partial",
     "vals": {
@@ -1180,6 +1494,12 @@
     },
     "expect": "0.186",
     "why": "(1) ヘリウム"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-065": {
@@ -1189,7 +1509,6 @@
    "expected": "5.5×10² mL",
    "note": "電気分解の量・凝縮の判定は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -1208,6 +1527,12 @@
     },
     "expect": "0.55",
     "why": "(2) H2 + O2 + Ar = 2.00×10⁻² mol（5.5×10² mL）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-066": {
@@ -1217,7 +1542,12 @@
    "expected": "—",
    "note": "臨界点・超臨界（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-067": {
    "support": "partial",
@@ -1226,7 +1556,12 @@
    "expected": "3.4 L",
    "note": "液体の量（飽和蒸気圧）は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-068": {
    "support": "unsupported",
@@ -1235,7 +1570,12 @@
    "expected": "—",
    "note": "臨界密度・てこの関係（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-069": {
    "support": "unsupported",
@@ -1244,7 +1584,12 @@
    "expected": "—",
    "note": "ランベルト・ベールの法則が中心（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-070": {
    "support": "partial",
@@ -1253,7 +1598,12 @@
    "expected": "6.06×10⁻⁴ mol",
    "note": "ピストンの力のつり合いは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-071": {
    "support": "partial",
@@ -1263,7 +1613,6 @@
    "expected": "n = 4.46×10⁻⁵ mol（× NA で 2.69×10¹⁹ cm⁻³）",
    "note": "数密度・ppm の換算は手で",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "idealgas",
     "vals": {
@@ -1281,6 +1630,12 @@
     },
     "expect": "4.47×10^-5",
     "why": "(1) 途中の値（× NA で 2.69×10¹⁹）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-GAS-072": {
@@ -1290,7 +1645,12 @@
    "expected": "—",
    "note": "クラウジウス・クラペイロンの式（発展）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-073": {
    "support": "unsupported",
@@ -1299,7 +1659,12 @@
    "expected": "—",
    "note": "分子運動・衝突頻度（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-GAS-074": {
    "support": "unsupported",
@@ -1308,7 +1673,12 @@
    "expected": "—",
    "note": "2 次元の状態方程式（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-001": {
    "support": "full",
@@ -1317,7 +1687,6 @@
    "step": "ΔH × n",
    "expected": "197 kJ（発熱）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "rxnheat",
     "vals": {
@@ -1335,6 +1704,12 @@
     },
     "expect": "-197",
     "why": "正答「197 kJ の発熱」= ΔH −197 kJ"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-002": {
@@ -1343,7 +1718,6 @@
    "step": "ΔH1 − ΔH2",
    "expected": "−111 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1363,6 +1737,12 @@
     },
     "expect": "-111",
     "why": "問題文の式をそのまま（状態の書き方なし・(黒鉛)）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-003": {
@@ -1371,7 +1751,6 @@
    "step": "436 + 243 − 2×432",
    "expected": "−185 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "bond",
     "vals": {
@@ -1382,6 +1761,12 @@
      "result": "ΔH"
     },
     "expect": "-185"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-004": {
@@ -1390,7 +1775,6 @@
    "step": "生成エンタルピーから（ΔH = Σ生成物 − Σ反応物）",
    "expected": "−891 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1402,6 +1786,12 @@
      "result": "ΔH"
     },
     "expect": "-891"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-005": {
@@ -1410,7 +1800,6 @@
    "step": "ΔT から中和エンタルピー",
    "expected": "−56 kJ/mol",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -1430,6 +1819,12 @@
      "result": "反応エンタルピー"
     },
     "expect": "-56"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-006": {
@@ -1440,7 +1835,12 @@
    "expected": "—",
    "note": "発熱・吸熱の判断（計算なし）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-007": {
    "support": "unsupported",
@@ -1449,7 +1849,12 @@
    "expected": "—",
    "note": "光とエネルギーの一問一答",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-008": {
    "support": "full",
@@ -1457,7 +1862,6 @@
    "step": "生成エンタルピーから",
    "expected": "−1369 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1469,6 +1873,12 @@
      "result": "ΔH"
     },
     "expect": "-1369"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-009": {
@@ -1478,7 +1888,6 @@
    "expected": "(1) −2221 kJ (2) −2045 kJ",
    "note": "(3) 混合気体の組成は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1491,6 +1900,12 @@
     },
     "expect": "-2045",
     "why": "(2) H2O(g) = −286 + 44 = −242 として入れる"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-010": {
@@ -1500,7 +1915,6 @@
    "expected": "−1.29×10³ kJ",
    "note": "(1) の物質量は C・O の収支で手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1513,6 +1927,12 @@
     },
     "expect": "-1.29×10^3",
     "why": "(2)（(1) の物質量を使った式）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-011": {
@@ -1522,7 +1942,12 @@
    "expected": "—",
    "note": "溶解と中和の分離（ヘス）は手で。熱容量は「1 mL あたり 4.2 J」",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-012": {
    "support": "partial",
@@ -1531,7 +1956,12 @@
    "expected": "—",
    "note": "凝縮の判定・蒸発エンタルピーの補正は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-013": {
    "support": "partial",
@@ -1540,7 +1970,6 @@
    "expected": "−103 kJ",
    "note": "(1) の結合エネルギーは図から読む。(3)(4) の状態の違いは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "bond",
     "vals": {
@@ -1552,6 +1981,12 @@
     },
     "expect": "-103",
     "why": "(2)（(1) の値を使う）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-014": {
@@ -1562,7 +1997,12 @@
    "expected": "+17.5 kJ/mol",
    "note": "格子エネルギー・水和の意味は考察",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-015": {
    "support": "partial",
@@ -1571,7 +2011,6 @@
    "expected": "1-ブテン −3 kJ/mol",
    "note": "環のひずみ（結合エネルギー）は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1591,6 +2030,12 @@
     },
     "expect": "-3",
     "why": "(1) 1-ブテン"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-016": {
@@ -1599,7 +2044,12 @@
    "expected": "—",
    "note": "結合エネルギーのツールは気体分子だけ。黒鉛・ダイヤモンド・C60 の結合の数はツールにない（自動の対応が誤り）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-017": {
    "support": "partial",
@@ -1608,7 +2058,12 @@
    "step": "共鳴エネルギー",
    "expected": "152 kJ/mol",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-018": {
    "support": "partial",
@@ -1617,7 +2072,12 @@
    "step": "ボルン・ハーバーサイクルの和",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-019": {
    "support": "partial",
@@ -1626,7 +2086,12 @@
    "expected": "—",
    "note": "温度滴定の読み取り・電離エンタルピーは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-020": {
    "support": "partial",
@@ -1636,7 +2101,12 @@
    "expected": "—",
    "note": "v0.5.1 の対応表は gasvol（気体の反応と体積）だったが、体積比ではなく圧力から物質量を出す問題なので状態方程式に変更。解の一意性の場合分けは手で",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-021": {
    "support": "partial",
@@ -1645,7 +2115,6 @@
    "expected": "−892 kJ/mol・−838 kJ",
    "note": "密度・体積あたりの比較は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1658,6 +2127,12 @@
     },
     "expect": "-892",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-022": {
@@ -1666,7 +2141,12 @@
    "step": "原子化エンタルピーのサイクル",
    "expected": "—",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-023": {
    "support": "partial",
@@ -1675,7 +2155,6 @@
    "expected": "−468 kJ/mol",
    "note": "(2) のヘスは別のツールで",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -1697,6 +2176,12 @@
     "expect": "-468",
     "why": "(1) 実験 A。問題文の原子量 Mg = 24.3 を使う（ツールの既定の Mg = 24 では −462 kJ/mol になり、正答と食い違う → v0.5.2 で原子量を問題文に合わせる欄を追加）",
     "aw": "Mg=24.3, O=16.0"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-024": {
@@ -1706,7 +2191,12 @@
    "expected": "—",
    "note": "データの選択（状態）が問題の中心",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-025": {
    "support": "partial",
@@ -1714,7 +2204,6 @@
    "step": "(1) 燃焼エンタルピーから生成エンタルピー",
    "expected": "アセチレン +227 kJ/mol",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1734,6 +2223,12 @@
     },
     "expect": "227",
     "why": "(1) アセチレン"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-026": {
@@ -1743,7 +2238,12 @@
    "expected": "—",
    "note": "光合成のエネルギー収支・光子（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-027": {
    "support": "concept_only",
@@ -1752,7 +2252,12 @@
    "expected": "—",
    "note": "x・y の連立方程式が中心。ツールでは組めない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-028": {
    "support": "partial",
@@ -1761,7 +2266,6 @@
    "expected": "−55 kJ/mol",
    "note": "(1) 熱量計の熱容量は混合のモードに容器を入れられないので手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -1784,6 +2288,12 @@
     },
     "expect": "-55",
     "why": "(3) 容器の熱容量を無視"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-029": {
@@ -1793,7 +2303,12 @@
    "expected": "—",
    "note": "網目構造（SiO2 など）は結合エネルギーのツールの分子にない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-030": {
    "support": "partial",
@@ -1802,7 +2317,6 @@
    "expected": "アルコール発酵 −60 kJ",
    "note": "ATP の効率は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1822,6 +2336,12 @@
     },
     "expect": "-60",
     "why": "(1) アルコール発酵"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-031": {
@@ -1831,7 +2351,6 @@
    "expected": "+2340 kJ/mol",
    "note": "オイラーの定理・ひずみのモデルは手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1851,6 +2370,12 @@
     },
     "expect": "2340",
     "why": "(2)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-032": {
@@ -1860,7 +2385,12 @@
    "expected": "—",
    "note": "イオン半径のモデル（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-033": {
    "support": "partial",
@@ -1869,7 +2399,12 @@
    "step": "反応の組み合わせの ΔH",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-034": {
    "support": "concept_only",
@@ -1878,7 +2413,12 @@
    "expected": "—",
    "note": "重合体（n の式）は結合エネルギーのツールで扱えない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-035": {
    "support": "unsupported",
@@ -1887,7 +2427,12 @@
    "expected": "—",
    "note": "エネルギーと乱雑さ（参考・発展。計算なし）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-036": {
    "support": "partial",
@@ -1896,7 +2441,6 @@
    "expected": "−67 kJ/mol",
    "note": "(2) Q（ヘス）は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "heat",
     "vals": {
@@ -1917,6 +2461,12 @@
     },
     "expect": "-67",
     "why": "(1) 溶液 200 + 16.0 g"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-037": {
@@ -1926,7 +2476,12 @@
    "expected": "—",
    "note": "エネルギーと乱雑さの兼ね合い（参考）。計算ではない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-038": {
    "support": "partial",
@@ -1935,7 +2490,6 @@
    "step": "(1) 水蒸気改質の ΔH",
    "expected": "+166 kJ",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1955,6 +2509,12 @@
     },
     "expect": "166",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-039": {
@@ -1964,7 +2524,12 @@
    "step": "サイクルからの結合エネルギー",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-040": {
    "support": "partial",
@@ -1972,7 +2537,6 @@
    "step": "(1) 生成エンタルピーから各反応の ΔH",
    "expected": "(b) +206 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -1985,6 +2549,12 @@
     },
     "expect": "206",
     "why": "(1) (b)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-041": {
@@ -1994,7 +2564,12 @@
    "expected": "—",
    "note": "乱雑さ・エリンガム図（発展）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-042": {
    "support": "partial",
@@ -2003,7 +2578,12 @@
    "step": "置換反応の ΔH の分解",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-043": {
    "support": "unsupported",
@@ -2011,7 +2591,12 @@
    "expected": "—",
    "note": "融解による体積変化で熱を測る。熱量のツールにない（自動の対応が誤り）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-044": {
    "support": "partial",
@@ -2019,7 +2604,12 @@
    "step": "(2) 熱分解の ΔH（燃焼エンタルピーの差）",
    "expected": "+123 kJ/mol",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-045": {
    "support": "partial",
@@ -2027,7 +2617,6 @@
    "step": "(1) プロパンの燃焼（生成エンタルピー）",
    "expected": "−2221 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2040,6 +2629,12 @@
     },
     "expect": "-2221",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-046": {
@@ -2048,7 +2643,12 @@
    "expected": "—",
    "note": "状態変化を含む熱量はツールにない",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-047": {
    "support": "unsupported",
@@ -2057,7 +2657,12 @@
    "expected": "—",
    "note": "イオン半径のモデル（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-048": {
    "support": "partial",
@@ -2065,7 +2670,12 @@
    "step": "全体の反応式の ΔH",
    "expected": "—",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-049": {
    "support": "partial",
@@ -2073,7 +2683,6 @@
    "step": "(1) 水素付加の ΔH（燃焼エンタルピー）",
    "expected": "−125 kJ",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2093,6 +2702,12 @@
     },
     "expect": "-125",
     "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-050": {
@@ -2103,7 +2718,12 @@
    "expected": "—",
    "note": "v0.5.1 の対応表は rxnheat だったが、熱量の測定なので熱量のツールに変更",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-051": {
    "support": "partial",
@@ -2113,7 +2733,12 @@
    "expected": "—",
    "note": "密度・圧力からの反応量は状態方程式のツールで",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-052": {
    "support": "partial",
@@ -2121,7 +2746,6 @@
    "step": "(1) 生成エンタルピーから（式 1 組）",
    "expected": "−908 kJ（NH3 1 mol あたり −227 kJ）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2134,6 +2758,12 @@
     },
     "expect": "-908",
     "why": "(1) 式 1 組（NH3 1 mol あたり −227 kJ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-053": {
@@ -2142,7 +2772,12 @@
    "step": "加水分解を経由する燃焼エンタルピー",
    "expected": "—",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-054": {
    "support": "partial",
@@ -2151,7 +2786,12 @@
    "expected": "—",
    "note": "(2) の組成は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-055": {
    "support": "partial",
@@ -2160,7 +2800,12 @@
    "expected": "—",
    "note": "物質量の収支は手で",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-056": {
    "support": "partial",
@@ -2170,7 +2815,12 @@
    "expected": "—",
    "note": "組み合わせの最適化は手で",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-057": {
    "support": "partial",
@@ -2180,7 +2830,12 @@
    "expected": "−9.6 kJ（→ +24.0 kJ/mol）",
    "note": "測定のモードには熱容量の入力がないので、熱量のモードで求めてから物質量で割る",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-058": {
    "support": "partial",
@@ -2189,7 +2844,12 @@
    "expected": "2880 kJ/mol（旧来の「燃焼熱」は正の値）",
    "note": "問題は旧来の「生成熱・燃焼熱」（発熱を正）で書かれている。ツールでは符号を変えて ΔH として入れる",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-059": {
    "support": "partial",
@@ -2199,7 +2859,12 @@
    "expected": "—",
    "note": "溶解度との連成は手で",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-060": {
    "support": "partial",
@@ -2209,7 +2874,6 @@
    "expected": "−1417 kJ/mol",
    "note": "温度上昇は熱量のツール（モル比熱）で",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2222,6 +2886,12 @@
     },
     "expect": "-5668",
     "why": "(2) 式 1 組（1 mol あたり −1417 kJ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-061": {
@@ -2231,7 +2901,12 @@
    "step": "サイクル",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-062": {
    "support": "partial",
@@ -2239,7 +2914,6 @@
    "step": "(2) Fe(OH)3 の生成（Fe 1 mol あたり）",
    "expected": "−394 kJ/mol",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2252,6 +2926,12 @@
     },
     "expect": "-1576",
     "why": "(2) 式 1 組（Fe 1 mol あたり −394 kJ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-063": {
@@ -2261,7 +2941,12 @@
    "step": "水素化熱の差",
    "expected": "—",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-064": {
    "support": "unsupported",
@@ -2270,7 +2955,12 @@
    "expected": "—",
    "note": "原子化エネルギーと配位数（固体の結合はツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-065": {
    "support": "partial",
@@ -2279,7 +2969,6 @@
    "expected": "+286 kJ",
    "note": "結合エネルギーのツールの分子の一覧に O3 がないので、原子化の式を使うヘスの法則で（自動の対応は bond だった）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2299,6 +2988,12 @@
     },
     "expect": "286",
     "why": "(1) 原子化の式を使う"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-066": {
@@ -2307,7 +3002,6 @@
    "step": "(1) 分解の ΔH",
    "expected": "−1.48×10³ kJ（1 kg）",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2",
    "check": {
     "tool": "hess",
     "vals": {
@@ -2320,6 +3014,12 @@
     },
     "expect": "-236",
     "why": "(1) 式 1 組（1 kg = 12.5 mol で −1.48×10³ kJ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": true,
+    "human": null,
+    "expert": null
    }
   },
   "THE-THC-067": {
@@ -2328,7 +3028,12 @@
    "step": "合成経路の ΔH",
    "expected": "−23 kJ/mol",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-068": {
    "support": "concept_only",
@@ -2337,7 +3042,12 @@
    "expected": "—",
    "note": "表の差から考える",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-069": {
    "support": "concept_only",
@@ -2346,7 +3056,12 @@
    "expected": "—",
    "note": "単体の燃焼の和と実測値の差の考察",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-070": {
    "support": "unsupported",
@@ -2355,7 +3070,12 @@
    "expected": "—",
    "note": "光子のエネルギーと太陽電池（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-071": {
    "support": "partial",
@@ -2363,7 +3083,12 @@
    "step": "(2) 反応エンタルピー",
    "expected": "—",
    "origin": "auto",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-072": {
    "support": "unsupported",
@@ -2372,7 +3097,12 @@
    "expected": "—",
    "note": "光解離・量子収率（ツールの範囲外）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-073": {
    "support": "unsupported",
@@ -2381,7 +3111,12 @@
    "expected": "—",
    "note": "ギブズエネルギー・エリンガム図（発展）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   },
   "THE-THC-074": {
    "support": "unsupported",
@@ -2390,7 +3125,1194 @@
    "expected": "—",
    "note": "環状硫黄イミドの結合（ツールの分子の一覧にない）",
    "origin": "curated-v0.5.1",
-   "review": "ai-audit-v0.5.2"
+   "qa": {
+    "ai_audit": "v0.5.2",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-001": {
+   "support": "full",
+   "tool": "mole",
+   "step": "物質量・分子の数・標準状態の体積",
+   "expected": "0.10 mol・6.0×10²² 個・2.24 L",
+   "note": "アボガドロ定数は問題 6.0×10²³、ツール 6.02×10²³（2 桁では同じ）",
+   "origin": "auto",
+   "check": {
+    "tool": "mole",
+    "vals": {
+     "formula": "CO2",
+     "kind": "mass",
+     "q": "4.4",
+     "q@u": "g"
+    },
+    "pick": {
+     "result": "物質量"
+    },
+    "expect": "0.10",
+    "also": [
+     {
+      "pick": {
+       "result": "粒子の数"
+      },
+      "expect": "6.0×10^22"
+     },
+     {
+      "pick": {
+       "result": "体積"
+      },
+      "expect": "2.24"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-002": {
+   "support": "partial",
+   "tool": "mole",
+   "step": "溶質の物質量",
+   "expected": "0.100 mol（÷ 0.500 L で 0.200 mol/L）",
+   "note": "質量と体積からモル濃度を直接出すモードがない（溶液の調製のツールで逆向きに確かめられる）",
+   "origin": "auto",
+   "check": {
+    "tool": "mole",
+    "vals": {
+     "formula": "NaCl",
+     "kind": "mass",
+     "q": "5.85",
+     "q@u": "g"
+    },
+    "pick": {
+     "result": "物質量"
+    },
+    "expect": "0.100"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "conc"
+  },
+  "THE-MOL-003": {
+   "support": "partial",
+   "tool": "conc",
+   "step": "(1) 質量パーセント → モル濃度",
+   "expected": "18.4 mol/L",
+   "note": "(2) は希釈のツールで（2 つのツールにまたがる）",
+   "origin": "auto",
+   "check": {
+    "tool": "conc",
+    "vals": {
+     "formula": "H2SO4",
+     "from": "pct",
+     "c": "98",
+     "c@u": "%",
+     "d": "1.84",
+     "d@u": "g/cm3"
+    },
+    "pick": {
+     "result": "モル濃度"
+    },
+    "expect": "18.4"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "conc"
+  },
+  "THE-MOL-004": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "(1)(3) 生じる CO2・H2O の質量",
+   "expected": "4.4 g・3.6 g",
+   "note": "(2) 必要な O2 は反応表の変化量（物質量）には出るが、結果の欄に質量では出ない",
+   "origin": "auto",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "1.6",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "CH4 + 2O2 -> CO2 + 2H2O"
+    },
+    "pick": {
+     "result": "CO2"
+    },
+    "expect": "4.4",
+    "also": [
+     {
+      "pick": {
+       "result": "H2O"
+      },
+      "expect": "3.6"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-005": {
+   "support": "full",
+   "tool": "stoich",
+   "step": "限定反応物・生じる水・残る気体",
+   "expected": "O2・18 g・H2 2.0 g",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "4.0",
+     "a0@u": "g",
+     "a1": "16",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "2H2 + O2 -> 2H2O"
+    },
+    "pick": {
+     "result": "H2O"
+    },
+    "expect": "18",
+    "also": [
+     {
+      "pick": {
+       "result": "H2（残る）"
+      },
+      "expect": "2.0"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-006": {
+   "support": "full",
+   "tool": "stoich",
+   "step": "係数の自動決定",
+   "expected": "1, 5, 3, 4",
+   "origin": "auto",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "C3H8 + O2 -> CO2 + H2O"
+    },
+    "pick": null,
+    "expect": null,
+    "why": "つり合わない式から係数を求める（反応式補完の問題）",
+    "fix": "C3H8 + 5O2 -> 3CO2 + 4H2O"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-007": {
+   "support": "full",
+   "tool": "stoich",
+   "step": "係数の自動決定",
+   "expected": "4, 3, 2",
+   "origin": "auto",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "Al + O2 -> Al2O3"
+    },
+    "pick": null,
+    "expect": null,
+    "fix": "4Al + 3O2 -> 2Al2O3"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-008": {
+   "support": "full",
+   "tool": "stoich",
+   "step": "係数の自動決定",
+   "expected": "2, 7, 4, 6",
+   "origin": "auto",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "C2H6 + O2 -> CO2 + H2O"
+    },
+    "pick": null,
+    "expect": null,
+    "fix": "2C2H6 + 7O2 -> 4CO2 + 6H2O"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-009": {
+   "support": "full",
+   "tool": "stoich",
+   "step": "係数の自動決定",
+   "expected": "4, 11, 2, 8",
+   "origin": "auto",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "FeS2 + O2 -> Fe2O3 + SO2"
+    },
+    "pick": null,
+    "expect": null,
+    "fix": "4FeS2 + 11O2 -> 2Fe2O3 + 8SO2"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-010": {
+   "support": "full",
+   "tool": "partial",
+   "step": "平均分子量（物質量の比 4 : 1）",
+   "expected": "28.8",
+   "note": "自動の対応はなかった。混合気体のツール（分圧）で平均分子量が出る",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "partial",
+    "vals": {
+     "mode": "mix",
+     "fA": "N2",
+     "nA": "4",
+     "nA@u": "mol",
+     "fB": "O2",
+     "nB": "1",
+     "nB@u": "mol",
+     "fC": "",
+     "nC": "",
+     "know": "Pt",
+     "Pt": "1.0×10^5",
+     "Pt@u": "Pa"
+    },
+    "pick": {
+     "result": "平均分子量"
+    },
+    "expect": "28.8",
+    "why": "体積比 = 物質量比として 4 mol と 1 mol を入れる（全圧はどの値でもよい）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-011": {
+   "support": "unsupported",
+   "step": "法則の名称",
+   "expected": "—",
+   "note": "一問一答",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-012": {
+   "support": "full",
+   "tool": "prep",
+   "step": "五水和物のはかり取る質量",
+   "expected": "12.5 g",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "prep",
+    "vals": {
+     "formula": "CuSO4·5H2O",
+     "c": "0.100",
+     "c@u": "mol/L",
+     "V": "500",
+     "V@u": "mL"
+    },
+    "pick": {
+     "result": "はかり取る質量"
+    },
+    "expect": "12.5"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-013": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "(2) 各成分の燃焼に必要な O2（(1) の後）",
+   "expected": "メタン 0.20 mol → O2 0.40 mol（エタン分 0.35 と合わせて 0.75）",
+   "note": "(1) の連立方程式はツールにない",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "0.20",
+     "a0@u": "mol",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "CH4 + 2O2 -> CO2 + 2H2O"
+    },
+    "pick": {
+     "ask": "p2"
+    },
+    "expect": "0.20",
+    "why": "途中の確認（CO2 0.20 mol）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-014": {
+   "support": "concept_only",
+   "tool": "mole",
+   "step": "物質量の定義",
+   "expected": "—",
+   "note": "単位の定義を変えたときの考察。計算ツールの対象ではない",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-015": {
+   "support": "partial",
+   "tool": "mixture",
+   "step": "(2) 塩酸との反応で生じた水素から組成",
+   "expected": "Mg 53 %",
+   "note": "(3)(4) の水酸化ナトリウムとの反応は手で（Al だけが溶ける）",
+   "origin": "auto",
+   "check": {
+    "tool": "mixture",
+    "vals": {
+     "A": "Mg",
+     "B": "Al",
+     "mode": "product",
+     "m": "2.28",
+     "m@u": "g",
+     "n": "0.110",
+     "n@u": "mol",
+     "kA": "1",
+     "kB": "1.5"
+    },
+    "pick": {
+     "result": "質量の割合（A）"
+    },
+    "expect": "53"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mixture"
+  },
+  "THE-MOL-016": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "(1) 過酸化水素の分解で生じる酸素",
+   "expected": "2.50×10⁻² mol",
+   "note": "オゾン化・ヨウ化カリウムとの反応は手で",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "1.70",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "2H2O2 -> 2H2O + O2"
+    },
+    "pick": {
+     "ask": "p2"
+    },
+    "expect": "2.50×10^-2",
+    "why": "3.4 % × 50.0 g = 1.70 g"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-017": {
+   "support": "concept_only",
+   "tool": "gasvol",
+   "step": "気体の燃焼と体積の変化",
+   "expected": "—",
+   "note": "3 成分の連立方程式。気体の反応と体積のツールは組成が決まった後の確かめに使える",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mixture"
+  },
+  "THE-MOL-018": {
+   "support": "partial",
+   "tool": "mole",
+   "step": "(1) AgCl の物質量",
+   "expected": "1.85×10⁻² mol",
+   "note": "価数と原子量の推定は手で",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "mole",
+    "vals": {
+     "formula": "AgCl",
+     "kind": "mass",
+     "q": "2.65",
+     "q@u": "g"
+    },
+    "pick": {
+     "result": "物質量"
+    },
+    "expect": "1.85×10^-2",
+    "why": "問題は Ag = 108・Cl = 35.5（アプリの既定値と同じ）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-019": {
+   "support": "partial",
+   "tool": "idealgas",
+   "step": "(3) 結合している O2 の体積",
+   "expected": "0.50 mL",
+   "note": "分子量・銅原子の数は手で",
+   "origin": "auto",
+   "check": {
+    "tool": "idealgas",
+    "vals": {
+     "unk": "V",
+     "sys": "custom",
+     "Rc": "8.3×10^3",
+     "P": "1.0×10^5",
+     "P@u": "Pa",
+     "nmode": "mol",
+     "n": "2.0×10^-5",
+     "n@u": "mol",
+     "T": "27",
+     "T@u": "C"
+    },
+    "pick": {
+     "result": "体積"
+    },
+    "expect": "5.0×10^-4",
+    "why": "X 1.0×10⁻⁵ mol × O2 2 個（銅 4 個に O2 2 分子）。問題文の圧力 1.0×10⁵ Pa"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-020": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "連続反応の原子の保存",
+   "expected": "—",
+   "note": "2 つの反応の連立。ツールは 1 つの反応式だけ",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-021": {
+   "support": "concept_only",
+   "tool": "mole",
+   "step": "熱重量分析",
+   "expected": "—",
+   "note": "質量減少から化学式を決める推論",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-022": {
+   "support": "unsupported",
+   "step": "倍数比例の法則・分子説",
+   "expected": "—",
+   "note": "法則の考察",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-023": {
+   "support": "partial",
+   "tool": "mole",
+   "step": "(1) 滴下したパルミチン酸の物質量",
+   "expected": "1.0×10⁻⁷ mol",
+   "note": "分子の占める面積は手で",
+   "origin": "auto",
+   "check": {
+    "tool": "mole",
+    "vals": {
+     "formula": "C15H31COOH",
+     "kind": "mass",
+     "q": "2.56×10^-5",
+     "q@u": "g"
+    },
+    "pick": {
+     "result": "物質量"
+    },
+    "expect": "1.0×10^-7",
+    "why": "0.0128 g × 0.20/100"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-024": {
+   "support": "unsupported",
+   "step": "競合する分解と沈殿滴定",
+   "expected": "—",
+   "note": "ツールにない（滴定は今後の Phase）",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-025": {
+   "support": "unsupported",
+   "step": "熱重量分析と仮説の検証",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-026": {
+   "support": "unsupported",
+   "step": "化学の基本法則の見分け",
+   "expected": "—",
+   "note": "法則の考察",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-027": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "当量・差量",
+   "expected": "—",
+   "note": "未知の金属 M を含む式。化学式が決まらないのでツールに入れられない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-028": {
+   "support": "unsupported",
+   "step": "カニッツァーロの方法",
+   "expected": "—",
+   "note": "原子量・分子式の推論",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-029": {
+   "support": "partial",
+   "tool": "dilute",
+   "step": "(1) A と B を混ぜた濃度の確かめ",
+   "expected": "0.50 mol/L",
+   "note": "必要な体積を求める逆向きの計算（内分）はツールにない。求めた体積を入れて確かめる",
+   "origin": "auto",
+   "check": {
+    "tool": "dilute",
+    "vals": {
+     "mode": "mix",
+     "c1": "0.20",
+     "c1@u": "mol/L",
+     "v1": "250",
+     "v1@u": "mL",
+     "c2": "1.00",
+     "c2@u": "mol/L",
+     "v2": "150",
+     "v2@u": "mL"
+    },
+    "pick": {
+     "ask": "c"
+    },
+    "expect": "0.50"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "dilute"
+  },
+  "THE-MOL-030": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "過不足のグラフ",
+   "expected": "—",
+   "note": "グラフの傾き・折れ曲がりの読み取り",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-031": {
+   "support": "unsupported",
+   "step": "組成式の決定",
+   "expected": "—",
+   "note": "質量パーセントから組成式を決めるツールはない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-032": {
+   "support": "partial",
+   "tool": "gasvol",
+   "step": "実験 1 の分解（NH3）の体積の確かめ",
+   "expected": "N2 10 mL・H2 30 mL（合計 40 mL）",
+   "note": "分子式の推論・混合物の連立は手で",
+   "origin": "auto",
+   "check": {
+    "tool": "gasvol",
+    "vals": {
+     "eq": "2NH3 -> N2 + 3H2",
+     "cond": "same",
+     "v0": "20",
+     "v0@u": "mL"
+    },
+    "pick": {
+     "result": "反応後の気体の合計"
+    },
+    "expect": "40"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "gasvol"
+  },
+  "THE-MOL-033": {
+   "support": "concept_only",
+   "tool": "mole",
+   "step": "熱分解の各段階の質量の割合",
+   "expected": "—",
+   "note": "モル質量の比。考察が中心",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-034": {
+   "support": "partial",
+   "tool": "mixture",
+   "step": "(1) 混合気体の密度から物質量の比",
+   "expected": "CH4 : C3H8 = 4 : 3（CH4 の割合 57 %）",
+   "note": "(2)(3) の組み合わせの判断は手で",
+   "origin": "auto",
+   "check": {
+    "tool": "mixture",
+    "vals": {
+     "A": "CH4",
+     "B": "C3H8",
+     "mode": "gas",
+     "m": "1.25",
+     "m@u": "g",
+     "n": "1.00",
+     "n@u": "L",
+     "kA": "1",
+     "kB": "1"
+    },
+    "pick": {
+     "result": "物質量の割合（A）"
+    },
+    "expect": "57",
+    "why": "標準状態 1.00 L の質量 1.25 g"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-035": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "(1)〜(3) イオンを含む反応式の係数",
+   "expected": "(2) 3, 8, 2, 3, 2, 4",
+   "note": "(4) の電荷の考察は手で",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "",
+     "a0@u": "g",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "Cu + H+ + NO3- -> Cu^2+ + NO + H2O"
+    },
+    "pick": null,
+    "expect": null,
+    "why": "電荷のつり合いも含めて係数を求める",
+    "fix": "3Cu + 8H+ + 2NO3- -> 3Cu^2+ + 2NO + 4H2O"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-036": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "一般式と燃焼",
+   "expected": "—",
+   "note": "一般式による関係の証明が中心",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-037": {
+   "support": "concept_only",
+   "tool": "mole",
+   "step": "包接化合物の物質量と体積",
+   "expected": "—",
+   "note": "式量・体積比の比較が中心",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-038": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "CO と CO2 の比と炭素の消費量",
+   "expected": "—",
+   "note": "原子の保存の連立。問題は Cu = 64（アプリの既定は 63.5。使うときは原子量の欄に入れる）",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-039": {
+   "support": "unsupported",
+   "step": "キレート滴定・沈殿滴定",
+   "expected": "—",
+   "note": "滴定は今後の Phase",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-040": {
+   "support": "unsupported",
+   "step": "当量とデュロン・プティの法則",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-041": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "燃焼前後の圧力と酸化物",
+   "expected": "—",
+   "note": "気体の物質量の変化からの推論",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mole"
+  },
+  "THE-MOL-042": {
+   "support": "unsupported",
+   "step": "単位の定義と平衡定数・pH",
+   "expected": "—",
+   "note": "単位の考察。pH・平衡は今後の Phase",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-043": {
+   "support": "concept_only",
+   "tool": "stoich",
+   "step": "燃料の燃焼と排ガスの組成",
+   "expected": "—",
+   "note": "元素ごとの燃焼をまとめる問題。ツールは 1 つの反応式だけ",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-044": {
+   "support": "unsupported",
+   "step": "酸化被膜の体積比",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-045": {
+   "support": "partial",
+   "tool": "idealgas",
+   "step": "(1) 圧縮した水素の体積",
+   "expected": "35 L",
+   "note": "液体・有機ハイドライド・水素化物は手で",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "idealgas",
+    "vals": {
+     "unk": "V",
+     "sys": "PaL",
+     "P": "3.5×10^7",
+     "P@u": "Pa",
+     "nmode": "mol",
+     "n": "500",
+     "n@u": "mol",
+     "T": "25",
+     "T@u": "C"
+    },
+    "pick": {
+     "result": "体積"
+    },
+    "expect": "35",
+    "why": "H2 1.0 kg = 500 mol（H = 1.0）"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-046": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "Co3O4 の分解で失われた O2 から Co3O4 の量",
+   "expected": "—",
+   "note": "原子量は問題文（切れていて確認できず）。工程の値は再現していない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-047": {
+   "support": "unsupported",
+   "step": "多段の還元工程の原子の収支",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-048": {
+   "support": "concept_only",
+   "tool": "gasvol",
+   "step": "NO を加えたときの体積変化",
+   "expected": "—",
+   "note": "生じた NO2 が水に吸収される。気体の反応と体積のツールは吸収を扱わない",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "stoich"
+  },
+  "THE-MOL-049": {
+   "support": "partial",
+   "tool": "stoich",
+   "step": "(2) 還元で生じる Fe の質量",
+   "expected": "33.6 g",
+   "note": "水素の量・時間の選び方は手で",
+   "origin": "audit-v0.5.3",
+   "check": {
+    "tool": "stoich",
+    "vals": {
+     "a0": "0.200",
+     "a0@u": "mol",
+     "a1": "",
+     "a1@u": "g",
+     "a2": "",
+     "a2@u": "g",
+     "a3": "",
+     "a3@u": "g",
+     "yield": "",
+     "eq": "Fe3O4 + CH4 -> 3Fe + CO2 + 2H2O"
+    },
+    "pick": {
+     "result": "Fe"
+    },
+    "expect": "33.6"
+   },
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-050": {
+   "support": "concept_only",
+   "tool": "mixture",
+   "step": "同時に進む 2 つの酸化",
+   "expected": "—",
+   "note": "2 つの反応の連立。混合物のツールの形に合わない",
+   "origin": "auto",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   },
+   "auto_tool": "mixture"
+  },
+  "THE-MOL-051": {
+   "support": "unsupported",
+   "step": "単分子膜・累積膜の厚さ",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-052": {
+   "support": "unsupported",
+   "step": "水素化ホウ素の構造",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-053": {
+   "support": "unsupported",
+   "step": "競合する熱分解の組成",
+   "expected": "—",
+   "note": "ツールにない",
+   "origin": "audit-v0.5.3",
+   "qa": {
+    "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
   }
+ },
+ "qa": {
+  "ai_audit": "AI（Claude）が問題文・正答を読んで個別に点検した版（null は未監査）",
+  "reproduced": "計算ツールで正答（または工程の値）を再現した（check があり、tests/calc-links.test.mjs が毎回確かめる）",
+  "human": "人による内容の確認（確認した人・日付。まだ誰も確認していないので null）",
+  "expert": "化学の専門家による確認（null）"
  }
 }

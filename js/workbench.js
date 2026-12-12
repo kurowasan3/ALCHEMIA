@@ -11,7 +11,7 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.5.2';
+export const FILE_VERSION = '0.5.3';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -177,6 +177,7 @@ function renderCalc(host, S, ctx) {
     ];
     box.innerHTML = `<div class="wb-fromh"><b>問題の数値（${ctx.esc(from.id)}）</b><span class="muted small">問題文から取り出した数値の候補です。入れたい欄を選んでから（または上から順に）タップすると入ります。点線の「要確認」は、そのまま使う値ではないかもしれません。答えは表示しません。</span></div>
       ${X.target ? `<div class="small wb-target"><b>${X.target.conf === 'curated' ? '求める量' : '求める量（推測）'}</b>：${ctx.esc([X.target.text, X.target.unit ? `単位 ${unitLabel(X.target.unit)}` : ''].filter(Boolean).join('・'))}</div>` : ''}
+      ${X.qa ? `<div class="small wb-qa" title="互いに独立した確認項目">この問題とツールの対応：<span class="${X.qa.ai_audit ? 'on' : ''}">AI の点検 ${X.qa.ai_audit ? '済み' : 'まだ'}</span>・<span class="${X.qa.reproduced ? 'on' : ''}">ツールで正答を再現 ${X.qa.reproduced ? '済み' : 'まだ'}</span>・<span class="${X.qa.human ? 'on' : ''}">人の確認 ${X.qa.human ? '済み' : 'まだ'}</span>・<span class="${X.qa.expert ? 'on' : ''}">専門家の確認 ${X.qa.expert ? '済み' : 'まだ'}</span></div>` : ''}
       ${X.scope === 'part' ? `<div class="small wb-part">このツールで確かめられるのは問題の一部の段階です${X.note ? `（${ctx.esc(X.note)}）` : ''}。</div>` : ''}
       <div class="wb-from">${chips.map(c => `<button class="chip plain${c.ok ? '' : ' dim'}${c.conf === 'low' ? ' low' : ''}" data-from="${c.k}" ${c.ok ? '' : 'disabled title="この計算の入力欄には入りません"'}>${c.html}</button>`).join('') || '<span class="muted small">取り出せる数値がありませんでした。</span>'}</div>
       ${X.conditions.length ? `<div class="muted small">問題文の条件：${X.conditions.map(ctx.esc).join('・')}</div>` : ''}`;

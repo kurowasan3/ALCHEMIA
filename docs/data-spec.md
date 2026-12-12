@@ -140,7 +140,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 
 問題 → ワークベンチ（v0.5）：解いたあとのボタンは `#calc=テーマ/ツール?from=問題ID`。テーマは単元・タグ・法則から（`themesForEntry`）、ツールは法則・タグから（`toolForEntry`）選ぶ。ワークベンチは問題の本文のうち `q`（問題文）だけを `js/calc/extract.js` に渡し、`$…\,\mathrm{単位}$` の数値・地の文の「27 ℃」などの数値・`\ce{…}` の反応式・「H−H 436」のような結合エネルギーの並び・条件のことばを取り出す。解答 `a`・解説 `s` は読まない。データの形は変えていない（取り出しは表示のときに行う）。
 
-問題 → ツールの対応表（v0.5.1、`content/calc/links.json` → `data/calc.json` の `links`）：`problems.{問題ID}: { category, tool?, scope?, target?, note? }`。`category` は `explicit`（数値・単位が明記）・`prose`（物質名と数値が文章中）・`table`（表・グラフ）・`equation`（反応式から）・`multi`（複数段階）・`none`（接続が教育的に不要。計算ボタンを出さない）。`scope` は `full`（最後まで計算できる）か `part`（一部の段階）。対応表にある問題は自動の対応より優先する（`linkForEntry`）。検査：問題 ID・分類・ツールがあること、`none` にツールを書かないこと。
+問題 → ツールの対応表（schema `alchemia.calc-links/3`、v0.5.3、`content/calc/links.json` → `data/calc.json` の `links`）：`problems.{問題ID}: { support, tool?, category?, step?, expected?, note?, origin, auto_tool?, check?, qa }`。`support` は `full`（問題全体をツールで解ける）・`partial`（一部の段階だけ）・`concept_only`（考え方の確認だけ。ボタンは問題の数値を渡さない）・`unsupported`（ボタンを出さない。`tool` を書かない）。`origin` は `auto`・`curated-v0.5.1`・`audit-v0.5.3` など判断した版。`check` は正答の再現条件 `{ tool, vals, pick: {result|ask}, expect, why?, aw?, also?, fix? }`（tests/calc-links.test.mjs が有効数字で丸めて比べる）。`qa` は互いに独立した確認項目 `{ ai_audit: 版|null, reproduced: bool（= check がある）, human: null|記録, expert: null|記録 }`。AI は `human`・`expert` を埋めない。対応表にある問題（THE-04/08/10 の 201 問）は自動の対応を使わない（`linkForEntry`）。検査：`support` の値、`unsupported` にツールがないこと、`full` に `check` があること。
 
 参照データ（`js/calc/refdata.js`）：`SOURCES`（出典）、`WATER_VP`（水の飽和蒸気圧 kPa、0〜100 ℃・5 ℃ ごと）、`FORMATION`（標準生成エンタルピー kJ/mol、物質は `化学式(状態)`）、`BOND`（平均結合エネルギー kJ/mol と出典）、`MOLECULE_BONDS`（分子 1 個の結合の内訳）。値を足すときは出典も足す。
 

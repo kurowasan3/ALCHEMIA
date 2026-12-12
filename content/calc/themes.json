@@ -887,7 +887,7 @@
     },
     {
      "term": "表の出典",
-     "text": "このアプリの水蒸気圧の表は CRC Handbook of Chemistry and Physics（84 版）の値（0〜100 ℃、5 ℃ ごと）。あいだの温度は対数で補間した近似値。"
+     "text": "このアプリの水蒸気圧の表は CRC Handbook of Chemistry and Physics（84 版）の値（0〜100 ℃、5 ℃ ごと）。あいだの温度は ln P を 1/T について直線で補間した近似値で、1 ℃ ごとの表（NBS/NRC Steam Tables による）と比べて 0.03 % 以内（3 桁目が丸めの境目で 1 違うことがある）。問題文に値があればそちらを使う。"
     }
    ]
   },

@@ -9,7 +9,7 @@ import { molarMass, eqTeX, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, approxNote, convStep, q, blank, isGas, readEquation, mTeX, iceTeX } from './stoich.js';
 import { waterVaporPressure, WATER_VP, SOURCES } from './refdata.js';
 
-export const FILE_VERSION = '0.5.2';
+export const FILE_VERSION = '0.5.3';
 
 const P_UNITS = ['Pa', 'kPa', 'hPa', 'MPa', 'atm', 'mmHg'];
 const V_UNITS = ['L', 'mL', 'm3', 'cm3'];
@@ -348,7 +348,7 @@ const partial = {
         const r = waterVaporPressure(tC);
         if (!r) return fail(`水温 ${fmt(tC, 3)} ℃ の水蒸気圧は表（0〜100 ℃）にありません。問題文の値を入れてください`);
         Pw = { value: r.P, raw: r.P / 1000, unit: 'kPa', sig: 3, rawSig: 3, dp: Math.floor(Math.log10(r.P)) - 2 };
-        pwFrom = r.exact ? `表の値（${SOURCES[WATER_VP.source]}）` : `表の値を補間（${SOURCES[WATER_VP.source]}。5 ℃ ごとの値のあいだを ln P で直線補間した近似）`;
+        pwFrom = r.exact ? `表の値（${SOURCES[WATER_VP.source]}）` : `表の値を補間（${SOURCES[WATER_VP.source]}。5 ℃ ごとの値のあいだを ln P と 1/T の直線で補間した近似。1 ℃ ごとの表と比べて 0.03 % 以内）`;
       }
       if (Pw.value >= Pt.value) return fail('水蒸気圧が大気圧以上になっています。この温度では水が沸騰していて、水上置換で気体を集められません');
       kelvinStep(steps, T);

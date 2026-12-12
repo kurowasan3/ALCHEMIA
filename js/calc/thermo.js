@@ -10,7 +10,7 @@ import { parseFormula, parseEquation, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, q, blank, isGas, toMol } from './stoich.js';
 import { FORMATION, BOND, MOLECULE_BONDS, SOURCES, bondTeX } from './refdata.js';
 
-export const FILE_VERSION = '0.5.2';
+export const FILE_VERSION = '0.5.3';
 
 const T_UNITS = ['C', 'K'];
 const kJ = (j) => j / 1000;

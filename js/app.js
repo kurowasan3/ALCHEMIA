@@ -17,7 +17,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.5.1';
+const VERSION = '0.5.2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -1374,8 +1374,9 @@ function calcButton(host, e) {
     const a = document.createElement('a');
     a.className = 'btn ghost block calc-open';
     // 問題の数値・単位・反応式を計算ワークベンチに渡す（答えは渡さない：ワークベンチは問題文だけを読む）
-    a.href = `#calc=${t.id}/${L.tool}?from=${encodeURIComponent(e.id)}`;
-    a.textContent = L.scope === 'part' ? `計算ワークベンチで一部の段階を確かめる：${L.target || t.name}` : `計算ワークベンチで確かめる：${t.name}（この問題の数値を使う）`;
+    // concept_only は問題の数値を渡さない（計算には使えない問題なので、ツールの考え方・適用条件を見るだけ）
+    a.href = L.scope === 'concept' ? `#calc=${t.id}/${L.tool}` : `#calc=${t.id}/${L.tool}?from=${encodeURIComponent(e.id)}`;
+    a.textContent = L.scope === 'concept' ? `計算ワークベンチで考え方を確かめる：${t.name}` : L.scope === 'part' ? `計算ワークベンチで一部の段階を確かめる：${L.target || t.name}` : `計算ワークベンチで確かめる：${t.name}（この問題の数値を使う）`;
     a.addEventListener('click', () => { session = null; });
     host.appendChild(a);
   }).catch(() => {});

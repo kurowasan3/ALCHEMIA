@@ -1,0 +1,65 @@
+// 問題 → 計算ワークベンチの対応表（content/calc/links.json）の検証
+//   1. 気体・熱化学の 148 問すべてに support（full / partial / concept_only / unsupported）がある
+//   2. full と分類した問題は、ツールで正答を再現する入力（check）を持ち、ツールの出力を正答の桁で丸めると正答に一致する
+//   3. partial の check（ツールで確かめられる工程）も同じく一致する
+//   node tests/calc-links.test.mjs        （--report で問題ごとの期待結果・実際の結果を表示）
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const Core = await import('../js/calc/core.js');
+const Chem = await import('../js/calc/chem.js');
+const { toolById, linkForEntry } = await import('../js/calc/registry.js');
+const Z = JSON.parse(fs.readFileSync(path.join(root, 'data/zukan.json'), 'utf8'));
+const ctx = { table: Chem.massTable(Z.elements.elements), sig: 'auto' };
+const L = JSON.parse(fs.readFileSync(path.join(root, 'content/calc/links.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'data/calc.json'), 'utf8'));
+const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems;
+const report = process.argv.includes('--report');
+
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+
+// 正答の桁で丸めて比べる（例：正答 0.33 → ツールの値を有効数字 2 桁に丸めて 0.33 か）
+export function agrees(actual, expectText) {
+  const e = Core.parseNum(expectText);
+  if (!e.ok || !Number.isFinite(actual)) return false;
+  if (e.value === 0) return Math.abs(actual) < 1e-12;
+  const sig = Math.max(1, e.sig);
+  const r = Number(actual.toPrecision(sig));
+  return Math.abs(r - e.value) <= 1e-9 * Math.abs(e.value);
+}
+export function runCheck(c) {
+  const tool = toolById.get(c.tool);
+  if (!tool) return { error: `ツール ${c.tool} がない` };
+  const AW = Chem.withAtomicWeights(ctx.table, c.aw || '');   // 問題文が原子量を指定するとき
+  if (!AW.ok) return { error: AW.error };
+  const r = tool.compute({ ...c.vals }, { ...ctx, table: AW.table });
+  if (!r.ok) return { error: (r.errors || []).join('／') };
+  if (c.pick.result) { const x = r.result.find(y => y.label.startsWith(c.pick.result)); return x ? { value: x.value } : { error: `結果「${c.pick.result}」がない` }; }
+  const st = r.steps.find(s => s.ask && s.ask.key === c.pick.ask);
+  return st ? { value: st.ask.value } : { error: `段階 ${c.pick.ask} がない` };
+}
+
+const gt = idx.filter(e => ['THE-08', 'THE-10'].includes(e.f));
+const SUP = Object.keys(L.support);
+ok(gt.length === 148 && gt.every(e => L.problems[e.id] && SUP.includes(L.problems[e.id].support)), '148 問すべてに support がある');
+const rows = [];
+for (const e of gt) {
+  const x = L.problems[e.id];
+  if (x.support === 'unsupported') { ok(!x.tool && linkForEntry(e, data) === null, `${e.id}：unsupported はツールにつながない`); continue; }
+  ok(toolById.has(x.tool), `${e.id}：ツール ${x.tool} がある`);
+  const link = linkForEntry(e, data);
+  ok(link && link.tool === x.tool && link.support === x.support, `${e.id}：計算ボタンのつながりが対応表どおり`);
+  if (x.support === 'full') ok(!!x.check, `${e.id}：full は正答を再現する入力（check）を持つ`);
+  if (!x.check) continue;
+  ok(x.check.tool === x.tool, `${e.id}：check のツールが対応表のツールと同じ`);
+  const r = runCheck(x.check);
+  const good = !r.error && agrees(r.value, x.check.expect);
+  ok(good, `${e.id}：ツールの出力 ${r.error || r.value} が正答 ${x.check.expect} と一致`);
+  rows.push([e.id, x.support, x.tool, x.check.expect, r.error ? `エラー：${r.error}` : Number(r.value.toPrecision(4)), good ? '一致' : '不一致']);
+}
+if (report) for (const r of rows) console.log(r.join('\t'));
+console.log(`calc-links.test: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}（再現した問題 ${rows.length}）`);
+process.exit(fail ? 1 : 0);

@@ -5,13 +5,13 @@
 //   #calc=<テーマ>/<ツール>/practice  練習モード（途中式を 1 段ずつ入力）
 // 計算そのものは js/calc/（画面を持たない純粋な関数）。ここは入力・表示・記録・ほかの機能へのつながりだけ。
 import { checkAnswer, rng, unitLabel, parseNum } from './calc/core.js';
-import { massTable, molarMass, parseFormula } from './calc/chem.js';
+import { massTable, molarMass, parseFormula, withAtomicWeights } from './calc/chem.js';
 import { lineChart, barTable, stackBar, energyDiagram } from './calc/chart.js';
 import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -158,7 +158,8 @@ function renderCalc(host, S, ctx) {
     sig = ins.map(i => `${i.key}:${i.type}:${(i.units || []).join(',')}:${(i.options || []).map(o => o[0]).join(',')}`).join('|');
     $('#wbin', host).innerHTML = ins.map(i => inputHTML(i, vals, ctx, S)).join('') + `
       <div class="wb-field wb-sig"><label>有効数字</label><div class="segment small">${[['auto', '自動'], [2, '2 桁'], [3, '3 桁']].map(([k, n]) => `<button data-sig="${k}" class="${String(sigSetting()) === String(k) ? 'on' : ''}">${n}</button>`).join('')}</div>
-      <span class="muted small">自動：与えられた数値の桁数のうち最も少ないもの</span></div>`;
+      <span class="muted small">自動：与えられた数値の桁数のうち最も少ないもの</span></div>
+      <div class="wb-field wb-aw"><label for="wb-_aw">原子量を問題文に合わせる<small class="muted">（任意）</small></label><input id="wb-_aw" data-k="_aw" value="${attr(vals._aw ?? '')}" placeholder="例：Mg=24.3, O=16.0" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="muted small">空欄なら高校の慣例の値（H = 1.0、C = 12、Mg = 24 など）。問題文が別の値を指定するときに入れる</span></div>`;
     ctx.math($('#wbin', host));
     bindInputs();
     if (X) drawFrom();
@@ -171,6 +172,8 @@ function renderCalc(host, S, ctx) {
       ...X.quantities.map((q, k) => ({ k: `q${k}`, conf: q.conf, html: `${q.label ? `<small>${ctx.esc(q.label)}</small>` : ''}${q.unit === 'dK' ? 'ΔT = ' : ''}${ctx.esc(q.value.replace(/×10\^(-?\d+)/, '×10^$1'))} ${ctx.esc(unitLabel(q.unit))}${q.conf === 'low' ? ' <small>（要確認）</small>' : ''}`, ok: ins.some(i => fitsInput(q, i)) || (q.unit === 'dK' && tool.inputs({ ...vals, tmode: 'dT' }).some(i => fitsInput(q, i))) })),
       ...X.equations.map((e, k) => ({ k: `e${k}`, html: `$\\ce{${attr(e.eq.replace(/[{}\\$]/g, ''))}}$`, ok: ins.some(i => i.type === 'equation') })),
       ...(X.bonds ? [{ k: 'b', html: `結合エネルギー：${ctx.esc(X.bonds)}`, ok: ins.some(i => i.key === 'ov') }] : []),
+      ...(X.atomicWeights ? [{ k: 'aw', html: `原子量：${ctx.esc(X.atomicWeights)}`, ok: true }] : []),
+      ...(X.gasR ? [{ k: 'R', html: `気体定数 R = ${ctx.esc(X.gasR)} Pa·L/(K·mol)`, ok: ins.some(i => i.key === 'sys' || i.key === 'Rc') }] : []),
     ];
     box.innerHTML = `<div class="wb-fromh"><b>問題の数値（${ctx.esc(from.id)}）</b><span class="muted small">問題文から取り出した数値の候補です。入れたい欄を選んでから（または上から順に）タップすると入ります。点線の「要確認」は、そのまま使う値ではないかもしれません。答えは表示しません。</span></div>
       ${X.target ? `<div class="small wb-target"><b>${X.target.conf === 'curated' ? '求める量' : '求める量（推測）'}</b>：${ctx.esc([X.target.text, X.target.unit ? `単位 ${unitLabel(X.target.unit)}` : ''].filter(Boolean).join('・'))}</div>` : ''}
@@ -195,6 +198,8 @@ function renderCalc(host, S, ctx) {
         // 化学量論のツールは状態の書き方（(黒鉛) など）を読まないので外す。熱化学のツールは状態を使う
         if (tgt) vals[tgt.key] = THERMO_TOOLS.has(tool.id) ? X.equations[+k.slice(1)].eq : X.equations[+k.slice(1)].eq.replace(/\((s|l|g|aq|黒鉛|固|液|気)\)/g, '');
       } else if (k === 'b') { tgt = ins2.find(i => i.key === 'ov'); if (tgt) vals.ov = X.bonds; }
+      else if (k === 'aw') { vals._aw = X.atomicWeights; tgt = { key: '_aw' }; }
+      else if (k === 'R') { if (ins2.some(i => i.key === 'sys')) vals.sys = 'custom'; vals.Rc = X.gasR; tgt = { key: 'Rc' }; }
       if (!tgt) return;
       ctx.play && ctx.play('tap');
       lastFocus = null;
@@ -228,12 +233,14 @@ function renderCalc(host, S, ctx) {
   const drawPreview = (el) => {
     const box = $(`#prev-${el.dataset.k}`, host);
     if (!box) return;
-    box.innerHTML = previewHTML(el.dataset.prev, el.value, S.table, ctx.esc);
+    const AW = withAtomicWeights(S.table, vals._aw);
+    box.innerHTML = previewHTML(el.dataset.prev, el.value, AW.ok ? AW.table : S.table, ctx.esc);
     ctx.math(box);
   };
   const update = (byUser = false) => {
     let r;
-    try { r = tool.compute(vals, { table: S.table, sig: sigSetting() }); }
+    const AW = withAtomicWeights(S.table, vals._aw);
+    try { r = AW.ok ? tool.compute(vals, { table: AW.table, sig: sigSetting() }) : { ok: false, errors: [`原子量の指定：${AW.error}`] }; }
     catch (e) { r = { ok: false, errors: [`計算できませんでした（${e.message}）`] }; }
     $('#wbout', host).innerHTML = reportHTML(r, ctx, tool);
     ctx.math($('#wbout', host));

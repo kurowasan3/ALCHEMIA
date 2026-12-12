@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.1'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.2'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -580,7 +580,23 @@ try {
     await W.evaluate("__alchemia.open(['THE-GAS-007'])"); await W.waitForTimeout(1500);
     await W.locator('#conf button').first().click(); await W.click('#reveal').catch(() => {}); await W.waitForTimeout(500);
     await W.locator('#self [data-g="full"], #check').first().click().catch(() => {}); await W.waitForTimeout(1200);
-    ok(await W.locator('.calc-open').count() === 0, '接続不要に分類した問題（理想気体に近づく条件）には計算ボタンを出さない');
+    ok((await W.locator('.calc-open').getAttribute('href')) === '#calc=gas-state/idealgas' && (await W.locator('.calc-open').innerText()).includes('考え方'), '概念の確認だけの問題（concept_only）は、数値を渡さずにツールの考え方へ');
+    await W.evaluate("__alchemia.open(['THE-GAS-012'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal').catch(() => {}); await W.waitForTimeout(500);
+    await W.locator('#self [data-g="full"], #check').first().click().catch(() => {}); await W.waitForTimeout(1200);
+    ok(await W.locator('.calc-open').count() === 0, 'ツールで対応できない問題（unsupported：気液共存の等温線）には計算ボタンを出さない');
+    // v0.5.2：問題文の原子量・R を使う（THE-THC-023：Mg = 24.3 → −468 kJ/mol）
+    await W.goto(U + '#calc=heat/heat?from=THE-THC-023'); await W.waitForTimeout(2000);
+    const c23 = await W.locator('[data-from]').allInnerTexts();
+    ok(c23.some(t => t.includes('Mg=24.3')), `問題文の原子量を候補に並べる ${c23.join(' / ')}`);
+    await W.locator('[data-from]').nth(c23.findIndex(t => t.includes('Mg=24.3'))).click(); await W.waitForTimeout(400);
+    await W.click('[data-key="tmode"][data-opt="dT"]'); await W.waitForTimeout(400);
+    await W.fill('#wb-m', '100'); await W.fill('#wb-c', '4.18'); await W.fill('#wb-dT', '11.2'); await W.fill('#wb-formula', 'Mg'); await W.fill('#wb-n', '0.243'); await W.selectOption('[data-k="n@u"]', 'g'); await W.waitForTimeout(900);
+    ok((await W.inputValue('#wb-_aw')) === 'O=16.0, Mg=24.3' && (await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-468'), '原子量を問題文に合わせると正答（−468 kJ/mol）。既定の Mg = 24 では −462');
+    await W.goto(U + '#calc=gas-state/idealgas?from=THE-GAS-003'); await W.waitForTimeout(2000);
+    const c3 = await W.locator('[data-from]').allInnerTexts();
+    await W.locator('[data-from]').nth(c3.findIndex(t => t.includes('気体定数'))).click(); await W.waitForTimeout(400);
+    ok((await W.inputValue('#wb-Rc')) === '8.3×10^3', '問題文の R（8.3×10³）を候補から入れられる');
     await W.goto(U + '#calc=thermo-eq/hess'); await W.waitForTimeout(1800);
     const hn = await W.locator('#wbout').innerText();
     ok(['①', '④', '⑤', '⑦'].every(k => hn.includes(k)) && hn.includes('一致'), 'ヘスの法則：判断の 7 段（照合まで）');

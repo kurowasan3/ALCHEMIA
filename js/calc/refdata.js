@@ -1,12 +1,12 @@
 // 計算に使う参照データ（出典つき）。値を足す・変えるときは、出典も必ず書く。
 //   問題文に値が与えられているときは、そちらを使う（画面でも、入力欄で問題文の値に書きかえられる）。
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 export const SOURCES = {
   crc84vp: 'CRC Handbook of Chemistry and Physics, 84th ed. (2004)「Vapor pressure of water」（LibreTexts「S3: Vapor Pressure of Water」の転載で確認）',
   openstaxG: 'OpenStax『Chemistry 2e』付録 G「Standard Thermodynamic Properties for Selected Substances」（25 ℃）',
   openstax72: 'OpenStax『Chemistry 2e』7.5 節 表 7.2「Bond Energies」（平均結合エネルギー）',
-  queens9: 'Queen\'s University『Chemistry』付録 9「Table of bond energies」（二原子分子の精密値と、CO₂ 中の C=O の値）',
+  queens9: 'Queen\'s University『First Year General Chemistry』付録 9「Table of bond energies」（CO₂ 中の C=O の値。OpenStax の表にないもの）',
 };
 
 // 水の飽和蒸気圧 [kPa]（5 ℃ ごと）。あいだの温度は ln P を温度について直線で補間する（近似）
@@ -50,7 +50,9 @@ export const BOND = {
     'C-C': [345, 'openstax72'], 'C=C': [611, 'openstax72'], 'C#C': [837, 'openstax72'], 'C-N': [290, 'openstax72'], 'C#N': [891, 'openstax72'],
     'C-O': [350, 'openstax72'], 'C=O': [741, 'openstax72'], 'C#O': [1080, 'openstax72'], 'C-Cl': [330, 'openstax72'],
     'O-O': [140, 'openstax72'], 'O=O': [498, 'openstax72'], 'F-F': [160, 'openstax72'], 'Cl-Cl': [243, 'openstax72'], 'Br-Br': [190, 'openstax72'], 'I-I': [150, 'openstax72'],
-    'N#N': [945, 'queens9'], 'C=O(CO2)': [804, 'queens9'],
+    'N#N': [946, 'openstax72'],
+    // OpenStax の表にない値だけ Queen's University の表から（採用基準：OpenStax にある結合は OpenStax の値に統一する。v0.5.2 で N≡N を 945（Queen's 945.3）から 946（OpenStax）に統一）
+    'C=O(CO2)': [804, 'queens9'],
   },
 };
 // 気体の分子の結合の内訳（結合エネルギーの計算に使う。構造式から数えたもの）

@@ -9,7 +9,7 @@ import { molarMass, eqTeX, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, approxNote, convStep, q, blank, isGas, readEquation, mTeX, iceTeX } from './stoich.js';
 import { waterVaporPressure, WATER_VP, SOURCES } from './refdata.js';
 
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 const P_UNITS = ['Pa', 'kPa', 'hPa', 'MPa', 'atm', 'mmHg'];
 const V_UNITS = ['L', 'mL', 'm3', 'cm3'];
@@ -18,7 +18,17 @@ const R_SYS = {
   PaL: { R: 8.31e3, P: 'Pa', V: 'L', tex: '8.31\\times10^{3}\\ \\mathrm{Pa\\cdot L/(K\\cdot mol)}', name: '8.31×10³ Pa·L/(K·mol)' },
   SI: { R: 8.31, P: 'Pa', V: 'm3', tex: '8.31\\ \\mathrm{Pa\\cdot m^3/(K\\cdot mol)}\\ (=\\mathrm{J/(K\\cdot mol)})', name: '8.31 Pa·m³/(K·mol) = J/(K·mol)' },
   atmL: { R: 8.31e3 / 1.013e5, P: 'atm', V: 'L', tex: '0.0820\\ \\mathrm{atm\\cdot L/(K\\cdot mol)}', name: '0.0820 atm·L/(K·mol)' },
+  custom: { R: null, P: 'Pa', V: 'L', name: '問題文の値（Pa·L/(K·mol)）' },
 };
+// 問題文が R を指定するとき（例：8.3×10³）。指定どおりに計算しないと、3 桁目が正答と食い違うことがある（v0.5.2 の監査）
+function readR(v) {
+  if (v.sys !== 'custom') return { S: R_SYS[v.sys] || R_SYS.PaL };
+  const r = parseNum(v.Rc);
+  if (!r.ok) return { error: r.empty ? '気体定数 R の値を入れてください（Pa·L/(K·mol)。例：8.3×10^3）' : `R：${r.error}` };
+  if (!(r.value > 0)) return { error: '気体定数 R は正の値です' };
+  if (r.value < 1e3 || r.value > 1e4) return { error: `R = ${r.value} は Pa·L/(K·mol) の値として大きさが合いません（8.31×10³ 前後）。単位を確かめてください` };
+  return { S: { R: r.value, P: 'Pa', V: 'L', tex: `${fmt(r.value, r.sig)}\\ \\mathrm{Pa\\cdot L/(K\\cdot mol)}`, name: `${r.value} Pa·L/(K·mol)（問題文の値）`, sig: r.sig, custom: true } };
+}
 const TEMP = (vals, key, label) => q(vals, key, { label, dim: 'temp', unit: 'C' });
 const PRES = (vals, key, label) => q(vals, key, { label, dim: 'pressure', unit: 'kPa' });
 const VOL = (vals, key, label) => q(vals, key, { label, dim: 'volume', unit: 'L' });
@@ -51,6 +61,7 @@ const idealgas = {
     const L = [
       { key: 'unk', type: 'select', label: '求める量', options: Object.entries(UNK) },
       { key: 'sys', type: 'select', label: '気体定数 R の値と単位', options: Object.entries(R_SYS).map(([k, x]) => [k, x.name]) },
+      ...(v.sys === 'custom' ? [{ key: 'Rc', type: 'number', label: '気体定数 R（Pa·L/(K·mol)）', help: '問題文が R を指定するときはその値（例：8.3×10^3）' }] : []),
     ];
     if (u !== 'P') L.push({ key: 'P', type: 'qty', label: '圧力 P', units: P_UNITS });
     if (u !== 'V') L.push({ key: 'V', type: 'qty', label: '体積 V', units: V_UNITS });
@@ -65,7 +76,8 @@ const idealgas = {
   },
   compute(v, ctx) {
     const u = v.unk in UNK ? v.unk : 'V';
-    const S = R_SYS[v.sys] || R_SYS.PaL;
+    const RR = readR(v); if (RR.error) return fail(RR.error);
+    const S = RR.S;
     const steps = [], given = [], warnings = [];
     let P, V, n, T, m, M = null;
     if (u !== 'P') { P = PRES(v, 'P', '圧力'); if (P.error) return fail(P.error); given.push({ label: '圧力', tex: qTeX(P.raw, P.rawSig, P.unit) }); }
@@ -74,7 +86,7 @@ const idealgas = {
     if (u === 'M' || (u !== 'n' && v.nmode === 'mass')) { m = q(v, 'm', { label: '質量', dim: 'mass', unit: 'g' }); if (m.error) return fail(m.error); given.push({ label: '質量', tex: qTeX(m.raw, m.rawSig, m.unit) }); }
     if (u !== 'n' && u !== 'M' && v.nmode !== 'mass') { n = q(v, 'n', { label: '物質量', dim: 'amount', unit: 'mol' }); if (n.error) return fail(n.error); given.push({ label: '物質量', tex: qTeX(n.raw, n.rawSig, n.unit) }); }
     if ((u !== 'n' && u !== 'M' && v.nmode === 'mass') || (u === 'n' && !blank(v, 'formula'))) { M = molar(v.formula, ctx); if (M.error) return fail(M.error); given.push({ label: '気体', tex: ceTeX(v.formula) }); }
-    const sig = sigFor(ctx, [P, V, T, n, m].filter(Boolean));
+    const sig = sigFor(ctx, [P, V, T, n, m, S.custom ? { sig: S.sig } : null].filter(Boolean));
     warnings.push(...[ambiguousNote([P, V, n, m].filter(Boolean), ctx), M && approxNote(M)].filter(Boolean), ...idealWarn(P, T));
     if (M && !isGas(v.formula)) warnings.push(`${v.formula} は常温・常圧で気体でないかもしれません。気体の状態方程式は、その条件で気体として存在するときだけ使えます。`);
     // 単位をそろえる
@@ -85,7 +97,7 @@ const idealgas = {
     if (n && n.unit !== 'mol') steps.push({ tex: `n=${fmt(n.raw, n.rawSig)}\\,\\mathrm{mmol}=${fmtMid(n.value, sig)}\\ \\mathrm{mol}`, conv: true });
     if (m && M) { nv = m.value / M.M; steps.push({ tex: `n=\\dfrac{m}{M}=\\dfrac{${fmtMid(m.value, sig)}}{${cleanFloat(M.M)}}=${fmtMid(nv, sig)}\\ \\mathrm{mol}`, note: `M = ${mTeX(M)}`, ask: { key: 'n', label: '物質量', value: nv, unit: 'mol' } }); }
     const R = S.R, Tv = T ? T.value : null;
-    const RT = `${S === R_SYS.atmL ? '0.0820' : S === R_SYS.SI ? '8.31' : '8.31\\times10^{3}'}`;
+    const RT = S.custom ? fmt(S.R, S.sig) : `${S === R_SYS.atmL ? '0.0820' : S === R_SYS.SI ? '8.31' : '8.31\\times10^{3}'}`;
     const setup = { P: 'P=\\dfrac{nRT}{V}', V: 'V=\\dfrac{nRT}{P}', n: 'n=\\dfrac{PV}{RT}', T: 'T=\\dfrac{PV}{nR}', M: 'M=\\dfrac{mRT}{PV}\\quad\\left(n=\\dfrac{m}{M}\\ \\text{を代入}\\right)' }[u];
     let val, unitOut, alts = [], res = [];
     const Kalt = (f) => (T && T.unit === 'C' ? [{ value: f(T.raw), why: '温度を ℃ のまま代入した（K に直していない）' }] : []);
@@ -291,6 +303,7 @@ const gaslaw = {
 // partial：混合気体・分圧・水上置換
 // =====================================================================================
 const PMODE = { mix: '混合気体の分圧（成分の量から）', back: '分圧から成分の量を求める', water: '水上置換で捕集した気体' };
+const RFIELD = { key: 'Rc', type: 'number', label: '気体定数 R（Pa·L/(K·mol)、問題文にあれば）', optional: true, help: '空欄なら 8.31×10^3' };
 const SOLUBLE = new Set(['NH3', 'HCl', 'HF', 'SO2', 'NO2', 'Cl2', 'H2S', 'CO2']);
 const partial = {
   id: 'partial', theme: 'gas-mix', name: '混合気体・分圧・水上置換',
@@ -304,22 +317,24 @@ const partial = {
       { key: 'Pt', type: 'qty', label: '大気圧（容器内の全圧）', units: P_UNITS, help: '容器の内と外の水面をそろえたとき、容器内の全圧 = 大気圧' },
       { key: 't', type: 'qty', label: '水温（= 気体の温度）', units: T_UNITS },
       { key: 'V', type: 'qty', label: '捕集した気体の体積', units: V_UNITS },
-      { key: 'pw', type: 'qty', label: 'その温度の水蒸気圧（問題文にあれば）', units: ['kPa', 'Pa', 'mmHg', 'hPa'], optional: true, help: '空欄なら CRC Handbook の値（5 ℃ ごと。あいだは補間）を使う' }];
+      { key: 'pw', type: 'qty', label: 'その温度の水蒸気圧（問題文にあれば）', units: ['kPa', 'Pa', 'mmHg', 'hPa'], optional: true, help: '空欄なら CRC Handbook の値（5 ℃ ごと。あいだは補間）を使う' }, RFIELD];
     if (m === 'back') return [...base,
       { key: 'formula', type: 'formula', label: '成分（化学式）', optional: true },
       { key: 'Pi', type: 'qty', label: 'その成分の分圧', units: P_UNITS },
       { key: 'V', type: 'qty', label: '容器の体積', units: V_UNITS },
       { key: 't', type: 'qty', label: '温度', units: T_UNITS },
-      { key: 'Pt', type: 'qty', label: '全圧（わかれば：モル分率も出す）', units: P_UNITS, optional: true }];
+      { key: 'Pt', type: 'qty', label: '全圧（わかれば：モル分率も出す）', units: P_UNITS, optional: true }, RFIELD];
     const comps = ['A', 'B', 'C'].flatMap(k => [{ key: `f${k}`, type: 'formula', label: `成分 ${k}（化学式）`, optional: k === 'C' }, { key: `n${k}`, type: 'qty', label: `成分 ${k} の量`, units: ['mol', 'g', 'mmol'], optional: k === 'C' }]);
     return [...base, ...comps,
       { key: 'know', type: 'select', label: 'わかっている条件', options: [['VT', '容器の体積と温度'], ['Pt', '全圧']] },
-      ...(v.know === 'Pt' ? [{ key: 'Pt', type: 'qty', label: '全圧', units: P_UNITS }] : [{ key: 'V', type: 'qty', label: '容器の体積', units: V_UNITS }, { key: 't', type: 'qty', label: '温度', units: T_UNITS }])];
+      ...(v.know === 'Pt' ? [{ key: 'Pt', type: 'qty', label: '全圧', units: P_UNITS }] : [{ key: 'V', type: 'qty', label: '容器の体積', units: V_UNITS }, { key: 't', type: 'qty', label: '温度', units: T_UNITS }, RFIELD])];
   },
   compute(v, ctx) {
     const mode = v.mode in PMODE ? v.mode : 'water';
     const steps = [], given = [], warnings = [];
-    const R = 8.31e3;
+    // R：空欄なら 8.31×10³ Pa·L/(K·mol)。問題文が指定するとき（8.3×10³ など）はその値（v0.5.2）
+    let R = 8.31e3, RT = '8.31\\times10^{3}', Rsig = null;
+    if (!blank(v, 'Rc')) { const r = readR({ sys: 'custom', Rc: v.Rc }); if (r.error) return fail(r.error); R = r.S.R; RT = fmt(r.S.R, r.S.sig); Rsig = r.S.sig; }
     const laws = [{ name: 'ドルトンの分圧の法則', tex: 'P_{\\text{全}}=P_{\\mathrm A}+P_{\\mathrm B}+\\cdots', law: 'dalton-partial' }, { name: '分圧とモル分率', tex: 'P_{\\mathrm A}=P_{\\text{全}}\\times\\dfrac{n_{\\mathrm A}}{n_{\\text{全}}}', law: 'dalton-partial' }, { name: '気体の状態方程式', tex: 'P_{\\mathrm A}V=n_{\\mathrm A}RT', law: 'ideal-gas-law' }];
     const conds = ['混合気体の各成分は、ほかの成分がないかのように容器全体に広がる（理想気体）。分圧は、その成分だけが同じ体積・温度で示す圧力。'];
     if (mode === 'water') {
@@ -344,7 +359,7 @@ const partial = {
       steps.push({ tex: `P_{\\text{気体}}=P_{\\text{全}}-P_{\\ce{H2O}}=${fmtMid(Pt.value, Pt.sig)}-${fmtMid(Pw.value, 3)}=${fmtMid(Pg, sigP)}\\ \\mathrm{Pa}`, note: `捕集した気体には水蒸気が飽和している。水蒸気圧 ${fmt(Pw.value / 1000, 3)} kPa は${pwFrom}。引き算なので、桁は位でそろえる`, ask: { key: 'Pg', label: '捕集した気体の分圧（Pa）', value: Pg, unit: 'Pa', alts: [{ value: Pt.value, why: '水蒸気圧を差し引いていない' }, { value: Pt.value + Pw.value, why: '水蒸気圧を足した（引くべきところ）' }] } });
       const sig = Math.min(sigFor(ctx, [V, T]), sigP);
       const n = Pg * V.value / (R * T.value);
-      steps.push({ tex: `n=\\dfrac{P_{\\text{気体}}V}{RT}=\\dfrac{${fmtMid(Pg, sig)}\\times${fmtMid(V.value, sig)}}{8.31\\times10^{3}\\times${fmtMid(T.value, sig)}}=${fmtMid(n, sig)}\\ \\mathrm{mol}`, ask: { key: 'n', label: '捕集した気体の物質量', value: n, unit: 'mol', alts: [{ value: Pt.value * V.value / (R * T.value), why: '水蒸気圧を差し引いていない（全圧で計算した）' }, { value: Pg * V.value / (R * tC), why: '温度を ℃ のまま代入した' }] } });
+      steps.push({ tex: `n=\\dfrac{P_{\\text{気体}}V}{RT}=\\dfrac{${fmtMid(Pg, sig)}\\times${fmtMid(V.value, sig)}}{${RT}\\times${fmtMid(T.value, sig)}}=${fmtMid(n, sig)}\\ \\mathrm{mol}`, ask: { key: 'n', label: '捕集した気体の物質量', value: n, unit: 'mol', alts: [{ value: Pt.value * V.value / (R * T.value), why: '水蒸気圧を差し引いていない（全圧で計算した）' }, { value: Pg * V.value / (R * tC), why: '温度を ℃ のまま代入した' }] } });
       const res = [{ label: '気体の分圧', tex: `${qTeX(Pg, sig, 'Pa')} = ${qTeX(Pg / 1000, sig, 'kPa')}`, value: Pg, unit: 'Pa', sig }, { label: '物質量', tex: qTeX(n, sig, 'mol'), value: n, unit: 'mol', sig }];
       let M = null;
       if (!blank(v, 'formula')) {
@@ -362,7 +377,7 @@ const partial = {
         laws, conditions: [...conds, '容器の内と外の水面の高さをそろえると、容器内の全圧 = 大気圧になる（そろえないときは水柱の分を補正する）。', '捕集した気体は、その水温の水蒸気で飽和している。気体は水にほとんど溶けないとする。'],
         setup: [{ tex: 'P_{\\text{気体}}=P_{\\text{全}}-P_{\\ce{H2O}},\\quad n=\\dfrac{P_{\\text{気体}}V}{RT}' }],
         why: '容器の中には、集めた気体と水蒸気が混ざっている。ドルトンの法則で全圧は分圧の和なので、水蒸気の分圧（その温度の飽和蒸気圧）を引いたものが、集めた気体の分圧。状態方程式に使うのはこの分圧。',
-        steps, units: '圧力は Pa、体積は L にそろえて $R=8.31\\times10^{3}$ を使う。水蒸気圧が kPa で与えられたら Pa に直してから引く。',
+        steps, units: `圧力は Pa、体積は L にそろえて $R=${RT}$ を使う。水蒸気圧が kPa で与えられたら Pa に直してから引く。`,
         result: res,
         notes: ['水蒸気圧は温度で大きく変わる（25 ℃ で約 3.2 kPa、50 ℃ で約 12 kPa）。問題文の値があればそれを使う。', '引き算 $P_{\\text{全}}-P_{\\ce{H2O}}$ の答えの桁は、位の粗い方にそろえる。'],
         warnings,
@@ -380,7 +395,7 @@ const partial = {
       for (const [Q, nm] of [[Pi, 'P_{\\mathrm A}'], [Pt, 'P_{\\text{全}}']]) if (Q && Q.unit !== 'Pa') steps.push({ tex: `${nm}=${fmt(Q.raw, Q.rawSig)}\\,${uTeX(Q.unit)}=${fmtMid(Q.value, Q.sig)}\\ \\mathrm{Pa}`, conv: true });
       if (V.unit !== 'L') steps.push({ tex: `V=${fmt(V.raw, V.rawSig)}\\,${uTeX(V.unit)}=${fmtMid(V.value, V.sig)}\\ \\mathrm L`, conv: true });
       const n = Pi.value * V.value / (R * T.value);
-      steps.push({ tex: `n_{\\mathrm A}=\\dfrac{P_{\\mathrm A}V}{RT}=\\dfrac{${fmtMid(Pi.value, sig)}\\times${fmtMid(V.value, sig)}}{8.31\\times10^{3}\\times${fmtMid(T.value, sig)}}=${fmtMid(n, sig)}\\ \\mathrm{mol}`, note: '分圧と容器全体の体積を使う（その成分も容器全体に広がっている）', ask: { key: 'n', label: '成分の物質量', value: n, unit: 'mol', alts: [{ value: Pi.value * V.value / (R * (T.value - 273)), why: '温度を ℃ のまま代入した' }] } });
+      steps.push({ tex: `n_{\\mathrm A}=\\dfrac{P_{\\mathrm A}V}{RT}=\\dfrac{${fmtMid(Pi.value, sig)}\\times${fmtMid(V.value, sig)}}{${RT}\\times${fmtMid(T.value, sig)}}=${fmtMid(n, sig)}\\ \\mathrm{mol}`, note: '分圧と容器全体の体積を使う（その成分も容器全体に広がっている）', ask: { key: 'n', label: '成分の物質量', value: n, unit: 'mol', alts: [{ value: Pi.value * V.value / (R * (T.value - 273)), why: '温度を ℃ のまま代入した' }] } });
       const res = [{ label: '成分の物質量', tex: qTeX(n, sig, 'mol'), value: n, unit: 'mol', sig }];
       if (!blank(v, 'formula')) { const M = molar(v.formula, ctx); if (M.error) return fail(M.error); res.push({ label: '成分の質量', tex: qTeX(n * M.M, sig, 'g'), value: n * M.M, unit: 'g', sig }); }
       if (Pt) { const x = Pi.value / Pt.value; steps.push({ tex: `x_{\\mathrm A}=\\dfrac{P_{\\mathrm A}}{P_{\\text{全}}}=${fmtMid(x, sig)}`, note: 'モル分率 = 分圧 ÷ 全圧', ask: { key: 'x', label: 'モル分率', value: x, unit: '' } }); res.push({ label: 'モル分率', tex: fmt(x, sig), value: x, unit: '', sig }, { label: '全物質量', tex: qTeX(n / x, sig, 'mol'), value: n / x, unit: 'mol', sig }); }
@@ -389,7 +404,7 @@ const partial = {
         target: '成分の物質量（とモル分率）', laws, conditions: conds,
         setup: [{ tex: 'n_{\\mathrm A}=\\dfrac{P_{\\mathrm A}V}{RT}' }],
         why: '分圧は「その成分だけが容器全体を占めたときの圧力」なので、分圧・容器の体積・温度で状態方程式が成り立つ。',
-        steps, units: '圧力は Pa、体積は L、温度は K で $R=8.31\\times10^{3}$。', result: res,
+        steps, units: `圧力は Pa、体積は L、温度は K で $R=${RT}$。`, result: res,
         notes: ['分圧の比 = 物質量の比 = モル分率の比（同じ容器・同じ温度だから）。'], warnings: [ambiguousNote([Pi, V], ctx)].filter(Boolean),
       });
     }
@@ -415,7 +430,7 @@ const partial = {
       kelvinStep(steps, T);
       if (V.unit !== 'L') steps.push({ tex: `V=${fmt(V.raw, V.rawSig)}\\,${uTeX(V.unit)}=${fmtMid(V.value, V.sig)}\\ \\mathrm L`, conv: true });
       Ptot = nt * R * T.value / V.value;
-      steps.push({ tex: `P_{\\text{全}}=\\dfrac{n_{\\text{全}}RT}{V}=\\dfrac{${fmtMid(nt, 3)}\\times8.31\\times10^{3}\\times${fmtMid(T.value, 3)}}{${fmtMid(V.value, 3)}}=${fmtMid(Ptot, 3)}\\ \\mathrm{Pa}`, ask: { key: 'Pt', label: '全圧（Pa）', value: Ptot, unit: 'Pa', alts: [{ value: nt * R * (T.value - 273) / V.value, why: '温度を ℃ のまま代入した' }] } });
+      steps.push({ tex: `P_{\\text{全}}=\\dfrac{n_{\\text{全}}RT}{V}=\\dfrac{${fmtMid(nt, 3)}\\times${RT}\\times${fmtMid(T.value, 3)}}{${fmtMid(V.value, 3)}}=${fmtMid(Ptot, 3)}\\ \\mathrm{Pa}`, ask: { key: 'Pt', label: '全圧（Pa）', value: Ptot, unit: 'Pa', alts: [{ value: nt * R * (T.value - 273) / V.value, why: '温度を ℃ のまま代入した' }] } });
     }
     const sig = sigFor(ctx, [...comps.map(c => c.a), V, T, Ptq].filter(Boolean));
     const massTot = comps.reduce((s, c) => s + c.n * c.M.M, 0);

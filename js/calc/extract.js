@@ -1,7 +1,7 @@
 // 問題文 → 計算ワークベンチへ：問題文（q）から数値・単位・反応式・条件を取り出す（画面を持たない純粋な関数）
 // 使うのは問題文だけ。解答（a）・解説（s）は読まない（答えを見せないため）。
 // 取り出したものは「候補」。どの入力欄に入れるかは学習者が選ぶ（自動で計算はしない）。
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 // 問題文の単位の書き方 → 計算エンジンの単位
 const UNIT_MAP = [
@@ -80,12 +80,20 @@ export function extractProblem(qHTML) {
     const reB = /([A-Z][a-z]?)\s*([−\-=≡#])\s*([A-Z][a-z]?)\s*[:：]?\s*(\d+)/g;
     while ((m = reB.exec(plain))) bonds.push(`${m[1]}${{ '−': '-', '-': '-', '=': '=', '≡': '#', '#': '#' }[m[2]]}${m[3]}=${m[4]}`);
   }
+  // c') 原子量の指定：「原子量は H = 1.0，C = 12，O = 16」「Mg=24.3」→ 'H=1.0, C=12, O=16'
+  const aws = [];
+  const am = src.match(/原子量[^。．]*/g) || [];
+  for (const seg of am) { const re = /([A-Z][a-z]?)\s*[=＝]\s*(\d+(?:\.\d+)?)/g; let k; while ((k = re.exec(seg.replace(/\\mathrm\{([^}]*)\}/g, '$1').replace(/[{}$\\]/g, '')))) aws.push(`${k[1]}=${k[2]}`); }
+  // c'') 気体定数の指定：「$R=8.3\times10^{3}\,\mathrm{Pa\cdot L/(K\cdot mol)}$」「気体定数は $8.31\times10^{3}\,…$」（Pa·L/(K·mol) のときだけ）
+  let gasR = '';
+  const rm = src.match(/(?:R\s*=\s*|気体定数[^$]{0,6}\$\s*)([\d.]+)\s*\\times\s*10\^\{?3\}?\s*\\,?\s*\\mathrm\{\s*Pa\s*\\cdot\s*L/);
+  if (rm) gasR = `${rm[1]}×10^3`;
   // d) 条件のことば
   const conditions = [];
   const C = [[/温度を(変えず|一定)/, '温度一定'], [/圧力を(変えず|一定)/, '圧力一定'], [/体積を(変えず|一定)|密閉/, '体積一定'], [/標準状態/, '標準状態（0 ℃・1.013×10⁵ Pa）'], [/水上置換/, '水上置換'], [/水蒸気圧/, '水蒸気圧が与えられている'], [/液体|\(l\)/, '液体の物質がある'], [/完全燃焼|完全に反応/, '反応は完全に進む'], [/理想気体/, '理想気体とみなす']];
   for (const [re, t] of C) if (re.test(src)) conditions.push(t);
   quantities.sort((a, b) => a.at - b.at);
-  return { quantities, equations, bonds: bonds.join(', '), conditions };
+  return { quantities, equations, bonds: bonds.join(', '), conditions, atomicWeights: [...new Set(aws)].join(', '), gasR };
 }
 
 // 求める量の手がかり：「何 L になるか」「何 kJ か」→ 単位、「〜を求めよ」の直前の語。確信度はいつも低い（推測）
@@ -102,7 +110,7 @@ export function problemRecord(entry, qHTML, link) {
   const X = extractProblem(qHTML);
   return {
     id: entry.id, level: entry.lv, unit: entry.f,
-    equations: X.equations, given: X.quantities, bonds: X.bonds, conditions: X.conditions,
+    equations: X.equations, given: X.quantities, bonds: X.bonds, conditions: X.conditions, atomicWeights: X.atomicWeights, gasR: X.gasR,
     target: link && link.target ? { text: link.target, conf: 'curated' } : guessTarget(qHTML),
     tool: link ? link.tool : null, theme: link ? link.theme.id : null, scope: link ? link.scope : null, category: link ? link.category : null, note: link ? link.note : null,
   };

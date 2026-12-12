@@ -419,16 +419,19 @@ def check_calc(K, R):
             w = f'計算の対応 {pid}'
             if pids and pid not in pids:
                 R.err(w, '問題がありません')
-            if x.get('category') not in cats:
+            if x.get('category') and x['category'] not in cats:
                 R.err(w, f"分類 {x.get('category')} がありません")
-            if x.get('category') == 'none':
+            sup = x.get('support')
+            if sup not in L.get('support', {}):
+                R.err(w, f'support {sup} がありません（full / partial / concept_only / unsupported）')
+            elif sup == 'unsupported':
                 if x.get('tool'):
-                    R.err(w, '「接続不要」にツールが書かれています')
+                    R.err(w, 'unsupported にツールが書かれています')
             else:
                 if x.get('tool') not in tools:
                     R.err(w, f"ツール {x.get('tool')} がどのテーマにもありません")
-                if x.get('scope') not in ('full', 'part'):
-                    R.err(w, 'scope は full か part です')
+                if sup == 'full' and not x.get('check'):
+                    R.err(w, 'full には正答を再現する入力（check）が要ります')
     return len(seen)
 
 

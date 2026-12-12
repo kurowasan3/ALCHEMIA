@@ -10,7 +10,7 @@ import { FILE_VERSION as V_CHEM } from './chem.js';
 export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
 import { review, dueAt } from '../scheduler.js';
 
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 // 実装したツール（Phase 2：物質量・化学量論）。後の Phase で気体・熱化学・酸塩基・平衡・電気化学を足す
 export const TOOLS = [...STOICH, ...GAS, ...THERMO];
@@ -53,12 +53,15 @@ export function toolForEntry(e, theme) {
 export function linkForEntry(e, data) {
   const L = data.links && data.links[e.id];
   if (L) {
-    if (L.category === 'none' || !L.tool) return null;
+    // v0.5.2：support（full 全工程・partial 一部の工程・concept_only 概念の確認だけ・unsupported 対応できない）
+    const support = L.support || (L.category === 'none' ? 'unsupported' : L.scope === 'full' ? 'full' : 'partial');
+    if (support === 'unsupported' || !L.tool) return null;
     const theme = data.themes.find(t => t.tools.includes(L.tool));
-    return theme ? { theme, tool: L.tool, scope: L.scope || 'part', category: L.category, target: L.target || null, note: L.note || null, curated: true } : null;
+    const scope = support === 'full' ? 'full' : support === 'partial' ? 'part' : 'concept';
+    return theme ? { theme, tool: L.tool, support, scope, category: L.category || null, target: L.step || L.target || null, note: L.note || null, curated: true } : null;
   }
   const t = themesForEntry(e, data.themes)[0];
-  return t ? { theme: t, tool: toolForEntry(e, t), scope: 'auto', category: 'auto', target: null, note: null, curated: false } : null;
+  return t ? { theme: t, tool: toolForEntry(e, t), support: 'auto', scope: 'auto', category: 'auto', target: null, note: null, curated: false } : null;
 }
 // 法則 → テーマ（法則のページから「この法則を使う計算」へ）
 export const themesForLaw = (lawId, themes) => themes.filter(t => (t.laws || []).includes(lawId));

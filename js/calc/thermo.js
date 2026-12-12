@@ -10,7 +10,7 @@ import { parseFormula, parseEquation, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, q, blank, isGas, toMol } from './stoich.js';
 import { FORMATION, BOND, MOLECULE_BONDS, SOURCES, bondTeX } from './refdata.js';
 
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 const T_UNITS = ['C', 'K'];
 const kJ = (j) => j / 1000;
@@ -412,7 +412,7 @@ const hess = {
         why: '反応物をいったん単体にばらし（生成の逆：−ΔfH）、単体から生成物をつくる（+ΔfH）と考える。ヘスの法則より、途中の経路によらず ΔH は同じ。',
         steps, units: 'kJ/mol × 係数（mol）= kJ。答えは式 1 組あたりの kJ。',
         result: [{ label: 'ΔH', tex: `${pm(dH, sig)}\\ \\mathrm{kJ}\\ (${signWord(dH)})`, value: dH, unit: 'kJ', sig }],
-        notes: ['引き算・足し算なので、答えの桁は位で決まる（生成エンタルピーの小数の位）。'], warnings: [],
+        notes: ['引き算・足し算なので、答えの桁は位で決まる（生成エンタルピーの小数の位）。', '各物質の生成エンタルピー（kJ/mol）に反応式の係数（mol）をかけてから足す。答えは式 1 組あたりの kJ。', '生成エンタルピーの「標準」は 1×10⁵ Pa（熱化学の標準状態）。気体の体積の「標準状態」（0 ℃・1.013×10⁵ Pa）とは別。'], warnings: [],
         chart: { type: 'energy', levels: [{ name: '反応物', h: Rr }, { name: '生成物', h: P }, { name: '単体', h: 0 }], unit: 'kJ', dH } });
     }
     const eqs = [];
@@ -486,7 +486,7 @@ const hess = {
       why: 'エンタルピーは状態だけで決まる（状態量）。反応物から生成物へ、どの経路を通ってもエンタルピーの差は同じなので、式を足し引きしてつくった経路の ΔH を足せば目的の ΔH になる。',
       steps, units: 'すべて kJ（式 1 組あたり）。',
       result: [{ label: 'ΔH', tex: `${pm(dH, sig)}\\ \\mathrm{kJ}\\ (${signWord(dH)})`, value: dH, unit: 'kJ', sig }, { label: '組み合わせ', tex: `\\text{${eqs.map((x, i) => `式 ${x.k}：${coefWord(c[i])}`).join('、')}}`, value: null }],
-      notes: ['探し方のコツ：目的の式に 1 回しか出てこない物質から、どの式をどの向きで何倍するかを決める。', '検算：組み合わせた式を実際に足すと、途中の物質（CO₂ など）が両辺で消えて目的の式になる。'],
+      notes: ['探し方のコツ：目的の式に 1 回しか出てこない物質から、どの式をどの向きで何倍するかを決める。', '検算：組み合わせた式を実際に足すと、途中の物質（CO₂ など）が両辺で消えて目的の式になる。', 'ΔH は目的の式 1 組あたりの kJ。生成エンタルピー・燃焼エンタルピーのように「物質 1 mol あたり」（kJ/mol）で答えるときは、その物質の係数が 1 の式にしてから答える（係数が 2 なら 2 で割る）。'],
       warnings: [],
       chart: { type: 'energy', levels: [{ name: '目的の反応物', h: 0 }, { name: '目的の生成物', h: dH }], unit: 'kJ', dH } });
   },

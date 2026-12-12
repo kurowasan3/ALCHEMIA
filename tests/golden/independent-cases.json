@@ -1,0 +1,6330 @@
+{
+ "generator": "tools/verify_calc_independent.py",
+ "seed": 20261212,
+ "cases": [
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-740",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -2220.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（CO2 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-740",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -1480.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・CO2 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "3",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -1716.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ（H2 基準）・scale 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3",
+    "sp": "0",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・H2 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 171.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・both 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3",
+    "sp": "1",
+    "amt": "15.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -9.293478260869565,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 15.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 178.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ（CaO 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 44.5,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaO 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -178.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ（CaO 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 44.5,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaO 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -572.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・kJ（H2 基準）・scale 2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "2",
+    "sp": "0",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -572.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・H2 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "1/2",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -28.5,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・scale 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "1",
+    "amt": "5.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -3.0978260869565215,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 5.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "1/2",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 1110.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（H2O 基準）・both 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "3",
+    "amt": "1.50",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -832.5,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・H2O 1.50 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ/mol",
+    "trans": "scale",
+    "k": "3/2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -429.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・kJ/mol（H2 基準）・scale 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "0",
+    "amt": "20.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -2860.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・H2 20.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2220.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（H2O 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "3",
+    "amt": "5.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -154.16666666666669,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・H2O 5.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-46",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -92.0,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・kJ/mol（NH3 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-46",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "1.00",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -2.053571428571429,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・NH3 1.00 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -267.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ/mol（CaCO3 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "0",
+    "amt": "20.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 35.6,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaCO3 20.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-891",
+    "dH@u": "kJ/mol",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 891.0,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・kJ/mol（CH4 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-891",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "0",
+    "amt": "5.00",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -198.88392857142858,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・CH4 5.00 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-446",
+    "dH@u": "kJ/mol",
+    "trans": "scale",
+    "k": "1/2",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -446.0,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・kJ/mol（O2 基準）・scale 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-446",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "1",
+    "amt": "15.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -209.0625,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・O2 15.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -267.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ/mol（CaCO3 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "0",
+    "amt": "1.50",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 267.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaCO3 1.50 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "1/2",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -780.5,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・kJ（CO2 基準）・scale 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "2",
+    "amt": "5.00",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -174.21875,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・CO2 5.00 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ（H2O 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "0.100",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -28.6,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・H2O 0.100 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "1/2",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 89.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ（CaO 基準）・scale 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "1",
+    "amt": "2.50",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 7.946428571428571,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaO 2.50 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2220.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（H2O 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "3",
+    "amt": "1.50",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -832.5,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・H2O 1.50 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2220.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（O2 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "20.0",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -396.42857142857144,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・O2 20.0 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-28",
+    "dH@u": "kJ/mol",
+    "trans": "scale",
+    "k": "3",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -168.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ/mol（NO2 基準）・scale 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-28",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3",
+    "sp": "0",
+    "amt": "15.0",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -18.75,
+   "why": "2NO2(g) -> N2O4(g)・NO2 15.0 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 4683.0,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・kJ（H2O 基準）・both 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3",
+    "sp": "3",
+    "amt": "0.100",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -52.03333333333334,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・H2O 0.100 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "1/2",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 46.0,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・kJ（NH3 基準）・both 1/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1/2",
+    "sp": "2",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -11.5,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・NH3 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "3/2",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -85.5,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・scale 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "1",
+    "amt": "5.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -3.0978260869565215,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 5.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ/mol（H2O 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・H2O 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-2219",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -2219.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ（CO2 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-2219",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "15.0",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -495.31250000000006,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・CO2 15.0 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ（O2 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "15.0",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -383.03571428571433,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・O2 15.0 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "3",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 6660.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（O2 基準）・both 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3",
+    "sp": "1",
+    "amt": "0.100",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -44.4,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・O2 0.100 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ（O2 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "2.50",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -63.839285714285715,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・O2 2.50 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -572.0,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・kJ/mol（O2 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "15.0",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -383.03571428571433,
+   "why": "2H2(g) + O2(g) -> 2H2O(l)・O2 15.0 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 138.0,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・kJ（NH3 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "2",
+    "amt": "1.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -2.7058823529411766,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・NH3 1.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2220.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（O2 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-444",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "0.500",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -222.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・O2 0.500 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 1561.0,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・kJ（C2H6 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "0",
+    "amt": "1.00",
+    "amt@u": "L"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -69.6875,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・C2H6 1.00 L（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -356.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ（CaCO3 基準）・both 2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "2",
+    "sp": "0",
+    "amt": "2.50",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 4.45,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaCO3 2.50 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -57.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "1.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -0.6195652173913043,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 1.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 3330.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・kJ/mol（H2O 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)",
+    "dH": "-555",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "3",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -1110.0,
+   "why": "C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)・H2O 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -57.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "2.50",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -1.5489130434782608,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 2.50 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2341.5,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・kJ（C2H6 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "0",
+    "amt": "1.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -52.03333333333333,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・C2H6 1.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "scale",
+    "k": "3",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 534.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ/mol（CaCO3 基準）・scale 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3",
+    "sp": "0",
+    "amt": "20.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 35.6,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CaCO3 20.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "3/2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -429.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・kJ（H2 基準）・scale 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "dH": "-286",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "0",
+    "amt": "1.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -143.0,
+   "why": "H2(g) + 1/2O2(g) -> H2O(l)・H2 1.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "3",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 2341.5,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・kJ（H2O 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "dH": "-1561",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "3",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -130.08333333333334,
+   "why": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)・H2O 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-891",
+    "dH@u": "kJ",
+    "trans": "reverse",
+    "k": "1",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 891.0,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・kJ（CO2 基準）・reverse 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "dH": "-891",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "2",
+    "amt": "2.00",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -1782.0,
+   "why": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)・CO2 2.00 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 171.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ（NO2 基準）・both 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3",
+    "sp": "0",
+    "amt": "0.100",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -2.85,
+   "why": "2NO2(g) -> N2O4(g)・NO2 0.100 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "2",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -267.0,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・kJ/mol（CO2 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "dH": "178",
+    "dH@u": "kJ/mol",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "2",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": 44.5,
+   "why": "CaCO3(s) -> CaO(s) + CO2(g)・CO2 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 171.0,
+   "why": "2NO2(g) -> N2O4(g)・kJ（NO2 基準）・both 3"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3",
+    "sp": "0",
+    "amt": "5.00",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -3.0978260869565215,
+   "why": "2NO2(g) -> N2O4(g)・NO2 5.00 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "both",
+    "k": "3/2",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": 85.5,
+   "why": "2NO2(g) -> N2O4(g)・kJ（N2O4 基準）・both 3/2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2NO2(g) -> N2O4(g)",
+    "dH": "-57",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "3/2",
+    "sp": "1",
+    "amt": "0.250",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -14.25,
+   "why": "2NO2(g) -> N2O4(g)・N2O4 0.250 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -92.0,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・kJ（H2 基準）・none 1"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "1",
+    "amt": "0.100",
+    "amt@u": "mol"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -3.066666666666667,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・H2 0.100 mol（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "2",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": {
+    "result": "式の ΔH"
+   },
+   "expect": -184.0,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・kJ（N2 基準）・scale 2"
+  },
+  {
+   "family": "rxnheat",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "dH": "-92",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "2",
+    "sp": "0",
+    "amt": "15.0",
+    "amt@u": "g"
+   },
+   "pick": {
+    "ask": "q"
+   },
+   "expect": -49.285714285714285,
+   "why": "N2(g) + 3H2(g) -> 2NH3(g)・N2 15.0 g（式 1 組の ΔH × n ÷ 係数）"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3C(s) + 7/2O2(g) + H2(g) -> 3CO2(g) + H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1381",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "28",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -4115.0,
+   "why": "目的の式 = (3)×C + (1)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "4CO2(g) + 5H2O(l) + H2(g) -> 2C2H6(g) + 13/2O2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "79",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "172",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 14.0,
+   "why": "目的の式 = (-2)×C2H6 + (1)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "2C(s) + 33/4O2(g) + 2C2H6(g) -> 6CO2(g) + 3/2H2(g) + 9/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-2375",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "108",
+    "e3": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h3": "-42"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -4996.0,
+   "why": "目的の式 = (2)×C + (-3/2)×H2 + (2)×C2H6"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "C(s) + 3O2(g) + CH4(g) + H2O(l) -> 2CO2(g) + 3H2O(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1461",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-110",
+    "e3": "H2O(l) -> H2O(g)",
+    "h3": "-1012"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -4607.0,
+   "why": "目的の式 = (1)×C + (1)×CH4 + (3)×vap"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "4H2O(l) + O2(g) + 2C2H2(g) -> 2H2O(g) + 2CH4(g) + 2CO2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "H2O(l) -> H2O(g)",
+    "h1": "-1734",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-1366",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-2406"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -5548.0,
+   "why": "目的の式 = (2)×vap + (-2)×CH4 + (2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "7/2O2(g) + C2H4(g) + 2H2(g) -> CO(g) + CO2(g) + 4H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-606",
+    "e2": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h2": "172",
+    "e3": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h3": "-1560"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -2342.0,
+   "why": "目的の式 = (-1)×CO + (1)×C2H4 + (2)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3H2(g) + 5/2O2(g) + C(s) -> 5/2H2O(l) + CO2(g) + 1/2H2O(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h1": "194",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "-1391",
+    "e3": "H2O(l) -> H2O(g)",
+    "h3": "-48"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -833.0,
+   "why": "目的の式 = (3)×H2 + (1)×C + (1/2)×vap"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2C(s) + 7/4O2(g) + 1/2H2(g) -> 3/2CO2(g) + 1/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1673",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "-2349",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -3684.0,
+   "why": "目的の式 = (3/2)×C + (1/2)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "5/2H2O(l) + 2CO2(g) + 3H2(g) -> 3/2H2O(g) + 2CH4(g) + 5/2O2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "H2O(l) -> H2O(g)",
+    "h1": "-1854",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-403",
+    "e3": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h3": "254"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1213.0,
+   "why": "目的の式 = (3/2)×vap + (-2)×CH4 + (3)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2C(s) + 7/2CO2(g) + 11/2H2O(l) -> 25/4O2(g) + 3/2C2H2(g) + 2CH4(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-419",
+    "e2": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h2": "-1150",
+    "e3": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h3": "-1325"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 3746.5,
+   "why": "目的の式 = (3/2)×C + (-3/2)×C2H2 + (-2)×CH4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2C2H6(g) + 5O2(g) -> 5/2CO2(g) + 9/2H2O(l) + 1/2CO(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "-2450",
+    "e2": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h2": "-308",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -3521.0,
+   "why": "目的の式 = (3/2)×C2H6 + (-1/2)×CO"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3CO2(g) + 1/2H2O(l) -> 2CO(g) + 2O2(g) + C(s) + 1/2H2O(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-1874",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "265",
+    "e3": "H2O(l) -> H2O(g)",
+    "h3": "-211"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 3377.5,
+   "why": "目的の式 = (-2)×CO + (-1)×C + (1/2)×vap"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2C2H4(g) + 6O2(g) + 3H2(g) -> 3CO2(g) + 6H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-1164",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "-614",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -3588.0,
+   "why": "目的の式 = (3/2)×C2H4 + (3)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2CO2(g) + 9/2H2O(l) + C(s) -> 3/2CH4(g) + 15/4O2(g) + 1/2C2H6(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h1": "-727",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "-901",
+    "e3": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h3": "-1905"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 1142.0,
+   "why": "目的の式 = (-3/2)×CH4 + (1)×C + (-1/2)×C2H6"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2C2H4(g) + 1/2CO2(g) + 1/2H2O(l) -> 3/4O2(g) + 3/2C(s) + 3/2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-582",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "-1650",
+    "e3": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h3": "-2016"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 5208.0,
+   "why": "目的の式 = (1/2)×C2H4 + (-3/2)×C + (-3/2)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "4CO2(g) + 3H2O(l) -> 3/2C2H4(g) + 5O2(g) + CO(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-1027",
+    "e2": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h2": "-2304",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 3844.5,
+   "why": "目的の式 = (-3/2)×C2H4 + (-1)×CO"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "CO(g) + 1/2O2(g) + 3/2H2O(g) -> CO2(g) + 3/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-1280",
+    "e2": "H2O(l) -> H2O(g)",
+    "h2": "-2500",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 2470.0,
+   "why": "目的の式 = (1)×CO + (-3/2)×vap"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "6CO2(g) + 8H2O(l) -> 2C2H6(g) + 10O2(g) + C2H4(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "215",
+    "e2": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h2": "-718",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 288.0,
+   "why": "目的の式 = (-2)×C2H6 + (-1)×C2H4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "H2O(l) + 1/2C2H2(g) -> C(s) + 1/2O2(g) + 3/2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-2316",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "-1865",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-785"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 4721.0,
+   "why": "目的の式 = (-1)×C + (-3/2)×H2 + (1/2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "9/4O2(g) + 3/2H2(g) + C2H2(g) -> 2CO(g) + 5/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-915",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "-1790",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-1638"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -2493.0,
+   "why": "目的の式 = (-2)×CO + (3/2)×H2 + (1)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2O2(g) + 3/2CO2(g) + 2CH4(g) -> 3/2C(s) + 2CO(g) + 4H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "156",
+    "e2": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h2": "-864",
+    "e3": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h3": "-843"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -192.0,
+   "why": "目的の式 = (-3/2)×C + (-2)×CO + (2)×CH4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2C(s) + 3/4O2(g) + H2O(l) -> H2O(g) + 3/2CO(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1279",
+    "e2": "H2O(l) -> H2O(g)",
+    "h2": "-931",
+    "e3": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h3": "-770"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1694.5,
+   "why": "目的の式 = (3/2)×C + (1)×vap + (-3/2)×CO"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3C(s) + 1/2O2(g) + 3/2H2O(g) -> CO2(g) + 1/2H2O(l) + C2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1086",
+    "e2": "H2O(l) -> H2O(g)",
+    "h2": "-2095",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-1651"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 1535.5,
+   "why": "目的の式 = (3)×C + (-3/2)×vap + (-1)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2CO2(g) + 5/2H2O(l) + 1/2CH4(g) + 1/2C2H4(g) -> 3/2C2H6(g) + 11/4O2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "-935",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-948",
+    "e3": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h3": "-1746"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 55.5,
+   "why": "目的の式 = (-3/2)×C2H6 + (1/2)×CH4 + (1/2)×C2H4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2CO(g) + 5/2CO2(g) + 7/2H2O(l) -> 9/2O2(g) + C2H6(g) + 1/2C2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-2378",
+    "e2": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h2": "-814",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-302"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -224.0,
+   "why": "目的の式 = (1/2)×CO + (-1)×C2H6 + (-1/2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/4O2(g) + CO2(g) + H2O(l) + 1/2C2H2(g) -> 2CO(g) + 3/2H2O(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-614",
+    "e2": "H2O(l) -> H2O(g)",
+    "h2": "-490",
+    "e3": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h3": "-1406"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -210.0,
+   "why": "目的の式 = (-2)×CO + (3/2)×vap + (1/2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "7/2CO2(g) + 3H2O(l) -> 1/2C(s) + 5O2(g) + 3/2C2H4(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-1761",
+    "e2": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h2": "-1148",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 2602.5,
+   "why": "目的の式 = (-1/2)×C + (-3/2)×C2H4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2CH4(g) + 10O2(g) + 3C2H4(g) -> 13/2CO2(g) + 7H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h1": "172",
+    "e2": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h2": "-60",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -94.0,
+   "why": "目的の式 = (1/2)×CH4 + (3)×C2H4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "11/2O2(g) + 3C2H4(g) -> 3/2CH4(g) + 9/2CO2(g) + 2H2O(l) + H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h1": "-599",
+    "e2": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h2": "-2458",
+    "e3": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h3": "-1813"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -4662.5,
+   "why": "目的の式 = (-3/2)×CH4 + (3)×C2H4 + (-1)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "9/2O2(g) + 3CH4(g) -> CO(g) + CO2(g) + 6H2O(l) + C(s)",
+    "e4": "",
+    "h4": "",
+    "e1": "CO(g) + 1/2O2(g) -> CO2(g)",
+    "h1": "-1959",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-1260",
+    "e3": "C(s) + O2(g) -> CO2(g)",
+    "h3": "-2133"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 312.0,
+   "why": "目的の式 = (-1)×CO + (3)×CH4 + (-1)×C"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "2C(s) + 9O2(g) + 2C2H6(g) -> 6CO2(g) + 6H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-2100",
+    "e2": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h2": "-575",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -5350.0,
+   "why": "目的の式 = (2)×C + (2)×C2H6"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/4O2(g) + 1/2C2H6(g) -> C(s) + 3/2H2O(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-511",
+    "e2": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h2": "-1391",
+    "e3": "H2O(l) -> H2O(g)",
+    "h3": "-2212"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -3502.5,
+   "why": "目的の式 = (-1)×C + (1/2)×C2H6 + (3/2)×vap"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3/2CH4(g) + 33/4O2(g) + 2H2O(g) + 3/2C2H6(g) -> 9/2CO2(g) + 19/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h1": "-2369",
+    "e2": "H2O(l) -> H2O(g)",
+    "h2": "-705",
+    "e3": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h3": "254"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1762.5,
+   "why": "目的の式 = (3/2)×CH4 + (-2)×vap + (3/2)×C2H6"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "C2H4(g) + 27/4O2(g) + 3/2C2H2(g) -> 5CO2(g) + 7/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-983",
+    "e2": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h2": "-475",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1695.5,
+   "why": "目的の式 = (1)×C2H4 + (3/2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2C2H6(g) + CO2(g) + 5/2H2O(l) -> 9/4O2(g) + 2CH4(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "-285",
+    "e2": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h2": "-1698",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 3253.5,
+   "why": "目的の式 = (1/2)×C2H6 + (-2)×CH4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "6CO2(g) + 9/2H2O(l) -> 3/2C2H4(g) + 33/4O2(g) + 3/2C2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-1636",
+    "e2": "C2H2(g) + 5/2O2(g) -> 2CO2(g) + H2O(l)",
+    "h2": "-1879",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 5272.5,
+   "why": "目的の式 = (-3/2)×C2H4 + (-3/2)×C2H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "2CH4(g) + 13/2O2(g) + C2H6(g) -> 3CO2(g) + 7H2O(l) + C(s)",
+    "e4": "",
+    "h4": "",
+    "e1": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h1": "-2292",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "170",
+    "e3": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h3": "5"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -4749.0,
+   "why": "目的の式 = (2)×CH4 + (-1)×C + (1)×C2H6"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2H2O(l) + 1/2C(s) + 1/2O2(g) -> 1/2H2O(g) + 1/2CO2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "H2O(l) -> H2O(g)",
+    "h1": "202",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "287",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 244.5,
+   "why": "目的の式 = (1/2)×vap + (1/2)×C"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "3C2H4(g) + 33/4O2(g) -> 6CO2(g) + 9/2H2O(l) + 3/2H2(g)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H4(g) + 3O2(g) -> 2CO2(g) + 2H2O(l)",
+    "h1": "-2163",
+    "e2": "H2(g) + 1/2O2(g) -> H2O(l)",
+    "h2": "-229",
+    "e3": "",
+    "h3": ""
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -6145.5,
+   "why": "目的の式 = (3)×C2H4 + (-3/2)×H2"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "1/2C2H6(g) + 17/4O2(g) + 3/2C(s) + 1/2CH4(g) -> 3CO2(g) + 5/2H2O(l)",
+    "e4": "",
+    "h4": "",
+    "e1": "C2H6(g) + 7/2O2(g) -> 2CO2(g) + 3H2O(l)",
+    "h1": "183",
+    "e2": "C(s) + O2(g) -> CO2(g)",
+    "h2": "-1153",
+    "e3": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "h3": "-2479"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -2877.5,
+   "why": "目的の式 = (1/2)×C2H6 + (3/2)×C + (1/2)×CH4"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "formation",
+    "target": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+    "ov": "CH4(g)=-75, CO2(g)=-394, H2O(l)=-286"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -891.0,
+   "why": "Σ係数×ΔfH（単体 0）：CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "formation",
+    "target": "C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(g)",
+    "ov": "C2H5OH(l)=-277, CO2(g)=-394, H2O(g)=-242"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1237.0,
+   "why": "Σ係数×ΔfH（単体 0）：C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(g)"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "formation",
+    "target": "4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)",
+    "ov": "NH3(g)=-46, NO(g)=90, H2O(g)=-242"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -908.0,
+   "why": "Σ係数×ΔfH（単体 0）：4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)"
+  },
+  {
+   "family": "hess",
+   "tool": "hess",
+   "vals": {
+    "mode": "formation",
+    "target": "2CO(g) + O2(g) -> 2CO2(g)",
+    "ov": "CO(g)=-111, CO2(g)=-394"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -566.0,
+   "why": "Σ係数×ΔfH（単体 0）：2CO(g) + O2(g) -> 2CO2(g)"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + 2H2(g) -> C2H6(g)",
+    "ov": "C#C=160, C-C=250, C-H=870, H-H=582"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -2406.0,
+   "why": "C2H2 + 2H2 -> C2H6：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + 2H2(g) -> C2H6(g)",
+    "ov": "C#C=271, C-C=287, C-H=343, H-H=854"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 320.0,
+   "why": "C2H2 + 2H2 -> C2H6：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=294, C-H=470, C=O(CO2)=828, O-H=897, O=O=487"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -7751.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Cl2(g) -> 2HCl(g)",
+    "ov": "Cl-Cl=489, H-Cl=425, H-H=481"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 120.0,
+   "why": "H2 + Cl2 -> 2HCl：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + H2(g) -> C2H4(g)",
+    "ov": "C#C=918, C-H=981, C=C=539, H-H=470"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1113.0,
+   "why": "C2H2 + H2 -> C2H4：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + H2(g) -> C2H4(g)",
+    "ov": "C#C=385, C-H=360, C=C=584, H-H=227"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -692.0,
+   "why": "C2H2 + H2 -> C2H4：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "ov": "C-H=760, C=O(CO2)=1036, O-H=474, O=O=485"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 42.0,
+   "why": "CH4 + 2O2 -> CO2 + 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "ov": "C-H=642, C=O(CO2)=1034, O-H=214, O=O=329"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 302.0,
+   "why": "CH4 + 2O2 -> CO2 + 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(g)",
+    "ov": "H-H=163, O-H=589, O=O=655"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1375.0,
+   "why": "2H2 + O2 -> 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "ov": "H-H=918, N#N=658, N-H=344"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 1348.0,
+   "why": "N2 + 3H2 -> 2NH3：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Cl2(g) -> 2HCl(g)",
+    "ov": "Cl-Cl=571, H-Cl=399, H-H=170"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -57.0,
+   "why": "H2 + Cl2 -> 2HCl：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "ov": "C-H=528, C=O(CO2)=824, O-H=377, O=O=696"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 348.0,
+   "why": "CH4 + 2O2 -> CO2 + 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=796, C-H=813, C=O(CO2)=1096, O-H=457, O=O=838"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 2962.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=718, C-H=484, C=O(CO2)=964, O-H=1037, O=O=931"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -6395.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "ov": "C-H=346, C=O(CO2)=697, O-H=581, O=O=518"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1298.0,
+   "why": "CH4 + 2O2 -> CO2 + 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H4(g) + H2(g) -> C2H6(g)",
+    "ov": "C-C=406, C-H=283, C=C=846, H-H=818"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 692.0,
+   "why": "C2H4 + H2 -> C2H6：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=474, C-H=160, C=O(CO2)=1083, O-H=160, O=O=838"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1850.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=198, C-H=866, C=O(CO2)=967, O-H=820, O=O=178"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -5542.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Br2(g) -> 2HBr(g)",
+    "ov": "Br-Br=909, H-Br=278, H-H=982"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 1335.0,
+   "why": "H2 + Br2 -> 2HBr：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "ov": "H-H=632, N#N=1091, N-H=851"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -2119.0,
+   "why": "N2 + 3H2 -> 2NH3：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Cl2(g) -> 2HCl(g)",
+    "ov": "Cl-Cl=781, H-Cl=850, H-H=919"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 0.0,
+   "why": "H2 + Cl2 -> 2HCl：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Cl2(g) -> 2HCl(g)",
+    "ov": "Cl-Cl=383, H-Cl=1043, H-H=174"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1529.0,
+   "why": "H2 + Cl2 -> 2HCl：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + H2(g) -> C2H4(g)",
+    "ov": "C#C=894, C-H=700, C=C=699, H-H=896"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -309.0,
+   "why": "C2H2 + H2 -> C2H4：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "ov": "H-H=729, N#N=780, N-H=250"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 1467.0,
+   "why": "N2 + 3H2 -> 2NH3：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Br2(g) -> 2HBr(g)",
+    "ov": "Br-Br=737, H-Br=452, H-H=429"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 262.0,
+   "why": "H2 + Br2 -> 2HBr：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(g)",
+    "ov": "H-H=762, O-H=464, O=O=169"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -163.0,
+   "why": "2H2 + O2 -> 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "2C2H6(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "ov": "C-C=578, C-H=913, C=O(CO2)=761, O-H=494, O=O=862"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 6130.0,
+   "why": "2C2H6 + 7O2 -> 4CO2 + 6H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "N2(g) + 3H2(g) -> 2NH3(g)",
+    "ov": "H-H=643, N#N=226, N-H=597"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1427.0,
+   "why": "N2 + 3H2 -> 2NH3：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "C2H2(g) + H2(g) -> C2H4(g)",
+    "ov": "C#C=337, C-H=697, C=C=1078, H-H=802"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": -1333.0,
+   "why": "C2H2 + H2 -> C2H4：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "bond",
+   "tool": "bond",
+   "vals": {
+    "eq": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "ov": "C-H=621, C=O(CO2)=718, O-H=234, O=O=1092"
+   },
+   "pick": {
+    "result": "ΔH"
+   },
+   "expect": 2296.0,
+   "why": "CH4 + 2O2 -> CO2 + 2H2O：Σ切れる − Σ生じる"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "292",
+    "P@u": "mmHg",
+    "V": "0.0155",
+    "V@u": "m3",
+    "T": "522",
+    "T@u": "K"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.1392392923174853,
+   "why": "n を求める（P mmHg・V m3・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "0.550",
+    "P@u": "MPa",
+    "V": "34.4",
+    "V@u": "L",
+    "T": "119",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 5.808099413050419,
+   "why": "n を求める（P MPa・V L・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "SI",
+    "nmode": "mol",
+    "V": "0.0156",
+    "V@u": "m3",
+    "T": "407",
+    "T@u": "C",
+    "n": "2.35",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 851242.3076923077,
+   "why": "P を求める（P atm・V m3・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "V": "36.7",
+    "V@u": "L",
+    "T": "730",
+    "T@u": "K",
+    "n": "0.950",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 156840.59945504085,
+   "why": "P を求める（P kPa・V L・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "22.8",
+    "V@u": "L",
+    "T": "428",
+    "T@u": "K",
+    "n": "0.944",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 147259.03157894735,
+   "why": "P を求める（P Pa・V L・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "19252",
+    "V@u": "mL",
+    "T": "358",
+    "T@u": "C",
+    "n": "1.85",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 503878.99958445877,
+   "why": "P を求める（P atm・V mL・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "V": "21303",
+    "V@u": "mL",
+    "T": "725",
+    "T@u": "K",
+    "n": "0.191",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 53952.14289067267,
+   "why": "P を求める（P Pa・V mL・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "1184",
+    "P@u": "mmHg",
+    "T": "787",
+    "T@u": "K",
+    "n": "2.10",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 86.92096995811211,
+   "why": "V を求める（P mmHg・V mL・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "V": "8171",
+    "V@u": "mL",
+    "T": "154",
+    "T@u": "C",
+    "n": "2.85",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 1236162.64839065,
+   "why": "P を求める（P atm・V mL・T C・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "0.237",
+    "P@u": "MPa",
+    "V": "0.0184",
+    "V@u": "m3",
+    "n": "2.62",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 200.29211563369802,
+   "why": "T を求める（P MPa・V m3・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "562",
+    "P@u": "kPa",
+    "T": "794",
+    "T@u": "K",
+    "n": "0.758",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 8.899270676156585,
+   "why": "V を求める（P kPa・V m3・T K・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "2.65×10^5",
+    "P@u": "Pa",
+    "T": "-63.3",
+    "T@u": "C",
+    "n": "2.78",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 18.280933811320754,
+   "why": "V を求める（P Pa・V m3・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "0.651",
+    "P@u": "MPa",
+    "V": "5876",
+    "V@u": "mL",
+    "n": "1.79",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 257.1631405925418,
+   "why": "T を求める（P MPa・V mL・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "1734",
+    "P@u": "mmHg",
+    "V": "0.0304",
+    "V@u": "m3",
+    "n": "1.23",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 687.4045375832819,
+   "why": "T を求める（P mmHg・V m3・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "6.31",
+    "P@u": "atm",
+    "V": "12623",
+    "V@u": "mL",
+    "n": "0.139",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 6993.724078183237,
+   "why": "T を求める（P atm・V mL・T C・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "2259",
+    "P@u": "mmHg",
+    "V": "0.00179",
+    "V@u": "m3",
+    "n": "2.17",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 29.88851634443042,
+   "why": "T を求める（P mmHg・V m3・T K・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "3.74",
+    "P@u": "atm",
+    "V": "0.0196",
+    "V@u": "m3",
+    "T": "497",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 1.160500601684717,
+   "why": "n を求める（P atm・V m3・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "236",
+    "P@u": "kPa",
+    "T": "789",
+    "T@u": "K",
+    "n": "0.192",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 5.334174915254238,
+   "why": "V を求める（P kPa・V m3・T K・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "0.620",
+    "P@u": "MPa",
+    "V": "0.0241",
+    "V@u": "m3",
+    "T": "409",
+    "T@u": "K"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 4.396270437420376,
+   "why": "n を求める（P MPa・V m3・T K・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "SI",
+    "nmode": "mol",
+    "V": "18523",
+    "V@u": "mL",
+    "T": "366",
+    "T@u": "C",
+    "n": "2.23",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 639286.330508017,
+   "why": "P を求める（P MPa・V mL・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "6.47",
+    "P@u": "atm",
+    "V": "12043",
+    "V@u": "mL",
+    "n": "2.21",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 429.78882080685656,
+   "why": "T を求める（P atm・V mL・T K・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "SI",
+    "nmode": "mol",
+    "V": "14.7",
+    "V@u": "L",
+    "T": "499",
+    "T@u": "K",
+    "n": "1.16",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 327221.79591836734,
+   "why": "P を求める（P atm・V L・T K・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "205",
+    "P@u": "kPa",
+    "V": "34.9",
+    "V@u": "L",
+    "n": "0.0744",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 11571.917498026734,
+   "why": "T を求める（P kPa・V L・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "24.8",
+    "V@u": "L",
+    "T": "559",
+    "T@u": "C",
+    "n": "0.266",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 74157.36774193548,
+   "why": "P を求める（P mmHg・V L・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "2534",
+    "P@u": "mmHg",
+    "V": "0.0104",
+    "V@u": "m3",
+    "n": "1.22",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 346.4774292955565,
+   "why": "T を求める（P mmHg・V m3・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "7.59×10^5",
+    "P@u": "Pa",
+    "V": "39.2",
+    "V@u": "L",
+    "n": "0.920",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 3896.3855421686753,
+   "why": "T を求める（P Pa・V L・T C・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "750",
+    "P@u": "mmHg",
+    "V": "31.3",
+    "V@u": "L",
+    "n": "2.16",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 174.52980782780244,
+   "why": "T を求める（P mmHg・V L・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "SI",
+    "nmode": "mol",
+    "V": "0.0275",
+    "V@u": "m3",
+    "T": "473",
+    "T@u": "C",
+    "n": "1.74",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 392244.0872727273,
+   "why": "P を求める（P atm・V m3・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "31137",
+    "V@u": "mL",
+    "T": "510",
+    "T@u": "K",
+    "n": "0.710",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 96639.07890933614,
+   "why": "P を求める（P Pa・V mL・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "0.662",
+    "P@u": "MPa",
+    "V": "0.0376",
+    "V@u": "m3",
+    "n": "1.14",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 2627.483268942513,
+   "why": "T を求める（P MPa・V m3・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "4154",
+    "P@u": "mmHg",
+    "V": "0.0296",
+    "V@u": "m3",
+    "T": "146",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 4.706943763603281,
+   "why": "n を求める（P mmHg・V m3・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "SI",
+    "nmode": "mol",
+    "V": "9.33",
+    "V@u": "L",
+    "T": "71.6",
+    "T@u": "C",
+    "n": "0.0559",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 17157.20186495177,
+   "why": "P を求める（P Pa・V L・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "144",
+    "P@u": "kPa",
+    "V": "25.2",
+    "V@u": "L",
+    "T": "99.7",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 1.1716627323880087,
+   "why": "n を求める（P kPa・V L・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "2.43×10^5",
+    "P@u": "Pa",
+    "V": "22.8",
+    "V@u": "L",
+    "n": "1.18",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 565.6932816009802,
+   "why": "T を求める（P Pa・V L・T K・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "800",
+    "P@u": "kPa",
+    "T": "210",
+    "T@u": "K",
+    "n": "2.42",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 5.2789275,
+   "why": "V を求める（P kPa・V m3・T K・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "4.56×10^5",
+    "P@u": "Pa",
+    "V": "35041",
+    "V@u": "mL",
+    "n": "1.78",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 1080.240133046688,
+   "why": "T を求める（P Pa・V mL・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "538",
+    "P@u": "kPa",
+    "T": "464",
+    "T@u": "C",
+    "n": "1.64",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 18.66938810408922,
+   "why": "V を求める（P kPa・V mL・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "2936",
+    "P@u": "mmHg",
+    "V": "26113",
+    "V@u": "mL",
+    "n": "0.0584",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 21056.91781906425,
+   "why": "T を求める（P mmHg・V mL・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "25108",
+    "V@u": "mL",
+    "T": "624",
+    "T@u": "C",
+    "n": "1.76",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 522509.2878763741,
+   "why": "P を求める（P MPa・V mL・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "432",
+    "P@u": "mmHg",
+    "T": "398",
+    "T@u": "C",
+    "n": "0.761",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "体積"
+   },
+   "expect": 73.69340114621038,
+   "why": "V を求める（P mmHg・V L・T C・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "custom",
+    "nmode": "mol",
+    "Rc": "8.3×10^3",
+    "P": "0.559",
+    "P@u": "MPa",
+    "V": "21.7",
+    "V@u": "L",
+    "n": "0.112",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 13048.945783132529,
+   "why": "T を求める（P MPa・V L・T C・R custom）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "5271",
+    "P@u": "mmHg",
+    "V": "0.00859",
+    "V@u": "m3",
+    "T": "298",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 1.2718763770005919,
+   "why": "n を求める（P mmHg・V m3・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "P",
+    "sys": "atmL",
+    "nmode": "mol",
+    "V": "28.0",
+    "V@u": "L",
+    "T": "705",
+    "T@u": "K",
+    "n": "1.68",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "圧力"
+   },
+   "expect": 351513.0,
+   "why": "P を求める（P atm・V L・T K・R atmL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "0.261",
+    "P@u": "atm",
+    "V": "0.768",
+    "V@u": "L",
+    "n": "2.35",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 1.0397819801828097,
+   "why": "T を求める（P atm・V L・T K・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "0.787",
+    "P@u": "MPa",
+    "V": "32.8",
+    "V@u": "L",
+    "n": "1.86",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 1670.0697436693708,
+   "why": "T を求める（P MPa・V L・T C・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "0.799",
+    "P@u": "MPa",
+    "V": "28737",
+    "V@u": "mL",
+    "T": "-66.7",
+    "T@u": "C"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 13.393311062540795,
+   "why": "n を求める（P MPa・V mL・T C・R PaL）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "n",
+    "sys": "SI",
+    "nmode": "mol",
+    "P": "0.529",
+    "P@u": "atm",
+    "V": "0.00902",
+    "V@u": "m3",
+    "T": "277",
+    "T@u": "K"
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.20998625204724855,
+   "why": "n を求める（P atm・V m3・T K・R SI）"
+  },
+  {
+   "family": "idealgas",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "T",
+    "sys": "atmL",
+    "nmode": "mol",
+    "P": "5331",
+    "P@u": "mmHg",
+    "V": "11475",
+    "V@u": "mL",
+    "n": "1.16",
+    "n@u": "mol"
+   },
+   "pick": {
+    "result": "温度"
+   },
+   "expect": 845.859471743204,
+   "why": "T を求める（P mmHg・V mL・T C・R atmL）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "N2",
+    "nA": "0.672",
+    "nA@u": "mol",
+    "fB": "O2",
+    "nB": "9.20",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "18.9",
+    "V@u": "L",
+    "t": "135",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "N2 の分圧"
+   },
+   "expect": 120550.40000000001,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "CO2",
+    "nA": "28.2",
+    "nA@u": "g",
+    "fB": "CH4",
+    "nB": "0.0773",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "1.93×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "CO2 の分圧"
+   },
+   "expect": 172227.63692518006,
+   "why": "分圧 = 全圧 × モル分率（g・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "CH4",
+    "nA": "0.945",
+    "nA@u": "mol",
+    "fB": "O2",
+    "nB": "15.2",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "5.78",
+    "V@u": "L",
+    "t": "93.2",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "CH4 の分圧"
+   },
+   "expect": 497534.65224913484,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "H2",
+    "nA": "0.268",
+    "nA@u": "mol",
+    "fB": "N2",
+    "nB": "0.724",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.52×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "H2 の分圧"
+   },
+   "expect": 68080.64516129032,
+   "why": "分圧 = 全圧 × モル分率（mol・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "Ar",
+    "nA": "32.0",
+    "nA@u": "g",
+    "fB": "N2",
+    "nB": "0.844",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "11.1",
+    "V@u": "L",
+    "t": "110",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "Ar の分圧"
+   },
+   "expect": 229385.94594594598,
+   "why": "分圧 = 全圧 × モル分率（g・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "N2",
+    "nA": "26.9",
+    "nA@u": "g",
+    "fB": "CO2",
+    "nB": "0.128",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.18×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "N2 の分圧"
+   },
+   "expect": 192369.76774701485,
+   "why": "分圧 = 全圧 × モル分率（g・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "Ar",
+    "nA": "31.7",
+    "nA@u": "g",
+    "fB": "N2",
+    "nB": "0.522",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "3.99",
+    "V@u": "L",
+    "t": "16.0",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "Ar の分圧"
+   },
+   "expect": 477007.53759398503,
+   "why": "分圧 = 全圧 × モル分率（g・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "CH4",
+    "nA": "0.445",
+    "nA@u": "mol",
+    "fB": "CO2",
+    "nB": "19.7",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.11×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "CH4 の分圧"
+   },
+   "expect": 105177.6985743381,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "CH4",
+    "nA": "0.910",
+    "nA@u": "mol",
+    "fB": "N2",
+    "nB": "0.171",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "7.18",
+    "V@u": "L",
+    "t": "78.4",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "CH4 の分圧"
+   },
+   "expect": 370100.54874651815,
+   "why": "分圧 = 全圧 × モル分率（mol・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "O2",
+    "nA": "0.0969",
+    "nA@u": "mol",
+    "fB": "CH4",
+    "nB": "15.7",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.75×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "O2 の分圧"
+   },
+   "expect": 24715.948615684276,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "H2",
+    "nA": "0.312",
+    "nA@u": "mol",
+    "fB": "N2",
+    "nB": "0.653",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "18.0",
+    "V@u": "L",
+    "t": "5.05",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "H2 の分圧"
+   },
+   "expect": 40050.322,
+   "why": "分圧 = 全圧 × モル分率（mol・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "H2",
+    "nA": "0.543",
+    "nA@u": "mol",
+    "fB": "CO2",
+    "nB": "0.909",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.79×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "H2 の分圧"
+   },
+   "expect": 104336.77685950414,
+   "why": "分圧 = 全圧 × モル分率（mol・mol）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "CO2",
+    "nA": "0.511",
+    "nA@u": "mol",
+    "fB": "N2",
+    "nB": "9.90",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "19.0",
+    "V@u": "L",
+    "t": "8.86",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "CO2 の分圧"
+   },
+   "expect": 62994.37487368422,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "Ar",
+    "nA": "0.383",
+    "nA@u": "mol",
+    "fB": "O2",
+    "nB": "3.65",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "2.44×10^5",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "Ar の分圧"
+   },
+   "expect": 188008.5502326166,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "N2",
+    "nA": "0.0954",
+    "nA@u": "mol",
+    "fB": "H2",
+    "nB": "0.727",
+    "nB@u": "g",
+    "fC": "",
+    "nC": "",
+    "know": "VT",
+    "V": "2.67",
+    "V@u": "L",
+    "t": "0.987",
+    "t@u": "C"
+   },
+   "pick": {
+    "result": "N2 の分圧"
+   },
+   "expect": 81351.97375955057,
+   "why": "分圧 = 全圧 × モル分率（mol・g）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "mix",
+    "fA": "N2",
+    "nA": "0.359",
+    "nA@u": "mol",
+    "fB": "CH4",
+    "nB": "0.503",
+    "nB@u": "mol",
+    "fC": "",
+    "nC": "",
+    "know": "Pt",
+    "Pt": "88115",
+    "Pt@u": "Pa"
+   },
+   "pick": {
+    "result": "N2 の分圧"
+   },
+   "expect": 36697.546403712295,
+   "why": "分圧 = 全圧 × モル分率（mol・mol）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "97.87",
+    "Pt@u": "kPa",
+    "t": "31",
+    "t@u": "C",
+    "V": "207",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.007651428332290455,
+   "why": "水上置換 31 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "99.01",
+    "Pt@u": "kPa",
+    "t": "27",
+    "t@u": "C",
+    "V": "570",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.021823191025120738,
+   "why": "水上置換 27 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "101.8",
+    "Pt@u": "kPa",
+    "t": "27",
+    "t@u": "C",
+    "V": "448",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.01765363426089925,
+   "why": "水上置換 27 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "100.2",
+    "Pt@u": "kPa",
+    "t": "25",
+    "t@u": "C",
+    "V": "776",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.030405695410235908,
+   "why": "水上置換 25 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "101.8",
+    "Pt@u": "kPa",
+    "t": "23",
+    "t@u": "C",
+    "V": "299",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.012033322135687492,
+   "why": "水上置換 23 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "99.85",
+    "Pt@u": "kPa",
+    "t": "25",
+    "t@u": "C",
+    "V": "394",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.015382257165701548,
+   "why": "水上置換 25 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "96.45",
+    "Pt@u": "kPa",
+    "t": "37",
+    "t@u": "C",
+    "V": "113",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.003955634960295512,
+   "why": "水上置換 37 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "102.6",
+    "Pt@u": "kPa",
+    "t": "37",
+    "t@u": "C",
+    "V": "567",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.021201801970771456,
+   "why": "水上置換 37 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "101.5",
+    "Pt@u": "kPa",
+    "t": "18",
+    "t@u": "C",
+    "V": "343",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.014104426459625818,
+   "why": "水上置換 18 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "102.4",
+    "Pt@u": "kPa",
+    "t": "62",
+    "t@u": "C",
+    "V": "692",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.020027747628193076,
+   "why": "水上置換 62 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "97.61",
+    "Pt@u": "kPa",
+    "t": "25",
+    "t@u": "C",
+    "V": "147",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.005606097206406126,
+   "why": "水上置換 25 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "101.1",
+    "Pt@u": "kPa",
+    "t": "25",
+    "t@u": "C",
+    "V": "554",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.021908501118568232,
+   "why": "水上置換 25 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "95.88",
+    "Pt@u": "kPa",
+    "t": "18",
+    "t@u": "C",
+    "V": "277",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.010746698028290154,
+   "why": "水上置換 18 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "101.4",
+    "Pt@u": "kPa",
+    "t": "48",
+    "t@u": "C",
+    "V": "644",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.021786484705541485,
+   "why": "水上置換 48 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "96.40",
+    "Pt@u": "kPa",
+    "t": "62",
+    "t@u": "C",
+    "V": "890",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.023840023531122228,
+   "why": "水上置換 62 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "water",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "96.91",
+    "Pt@u": "kPa",
+    "t": "48",
+    "t@u": "C",
+    "V": "643",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": {
+    "result": "物質量"
+   },
+   "expect": 0.02067034579055824,
+   "why": "水上置換 48 ℃（CRC の表・補間）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "46227",
+    "Pi@u": "Pa",
+    "V": "8.85",
+    "V@u": "L",
+    "t": "27",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.16430078313253013,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "49234",
+    "Pi@u": "Pa",
+    "V": "7.32",
+    "V@u": "L",
+    "t": "0",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.15905065536872767,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "28762",
+    "Pi@u": "Pa",
+    "V": "9.93",
+    "V@u": "L",
+    "t": "127",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.08602610240963855,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "23761",
+    "Pi@u": "Pa",
+    "V": "3.66",
+    "V@u": "L",
+    "t": "127",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.02619435542168675,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "13394",
+    "Pi@u": "Pa",
+    "V": "2.95",
+    "V@u": "L",
+    "t": "27",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.01586839357429719,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "51900",
+    "Pi@u": "Pa",
+    "V": "4.54",
+    "V@u": "L",
+    "t": "0",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.10398781940950616,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "4336",
+    "Pi@u": "Pa",
+    "V": "7.58",
+    "V@u": "L",
+    "t": "0",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.01450500022066287,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "partial",
+   "tool": "partial",
+   "vals": {
+    "mode": "back",
+    "formula": "",
+    "Pi": "85032",
+    "Pi@u": "Pa",
+    "V": "8.78",
+    "V@u": "L",
+    "t": "0",
+    "t@u": "C",
+    "Pt": "",
+    "Rc": "8.3×10^3"
+   },
+   "pick": {
+    "result": "成分の物質量"
+   },
+   "expect": 0.32948539653117964,
+   "why": "分圧からの逆算（問題文の R = 8.3×10³）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "Cm",
+    "tmode": "tt",
+    "n": "0.232",
+    "n@u": "mol",
+    "Cm": "25.0",
+    "Cm@u": "J/(mol·K)",
+    "t1": "-10.0",
+    "t1@u": "C",
+    "t2": "20.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 174.00000000000003,
+   "why": "Q = (Cm)×ΔT、ΔT = 30.0（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "Cm",
+    "tmode": "dT",
+    "n": "2.39",
+    "n@u": "mol",
+    "Cm": "25.0",
+    "Cm@u": "J/(mol·K)",
+    "dT": "55.0",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 3286.25,
+   "why": "Q = (Cm)×ΔT、ΔT = 55.0（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "dT",
+    "C": "1025",
+    "C@u": "J/K",
+    "dT": "-0.8",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": -820.0,
+   "why": "Q = (C)×ΔT、ΔT = -0.8（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "dT",
+    "C": "802",
+    "C@u": "J/K",
+    "dT": "-7.4",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": -5934.8,
+   "why": "Q = (C)×ΔT、ΔT = -7.4（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "dT",
+    "m": "42.5",
+    "m@u": "g",
+    "c": "2.1",
+    "c@u": "J/(g·K)",
+    "dT": "55.0",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 4908.75,
+   "why": "Q = (c)×ΔT、ΔT = 55.0（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "tt",
+    "m": "259",
+    "m@u": "g",
+    "c": "0.9",
+    "c@u": "J/(g·K)",
+    "t1": "0.0",
+    "t1@u": "C",
+    "t2": "55.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 12820.5,
+   "why": "Q = (c)×ΔT、ΔT = 55.0（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "dT",
+    "m": "222",
+    "m@u": "g",
+    "c": "4.2",
+    "c@u": "J/(g·K)",
+    "dT": "-7.4",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": -6899.760000000001,
+   "why": "Q = (c)×ΔT、ΔT = -7.4（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "Cm",
+    "tmode": "tt",
+    "n": "2.16",
+    "n@u": "mol",
+    "Cm": "75.3",
+    "Cm@u": "J/(mol·K)",
+    "t1": "-10.0",
+    "t1@u": "C",
+    "t2": "45.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 8945.64,
+   "why": "Q = (Cm)×ΔT、ΔT = 55.0（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "dT",
+    "C": "767",
+    "C@u": "J/K",
+    "dT": "30.0",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 23010.0,
+   "why": "Q = (C)×ΔT、ΔT = 30.0（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "Cm",
+    "tmode": "tt",
+    "n": "2.25",
+    "n@u": "mol",
+    "Cm": "75.3",
+    "Cm@u": "J/(mol·K)",
+    "t1": "0.0",
+    "t1@u": "C",
+    "t2": "-0.8",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": -135.54,
+   "why": "Q = (Cm)×ΔT、ΔT = -0.8（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "tt",
+    "m": "17.9",
+    "m@u": "g",
+    "c": "0.39",
+    "c@u": "J/(g·K)",
+    "t1": "0.0",
+    "t1@u": "C",
+    "t2": "55.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 383.955,
+   "why": "Q = (c)×ΔT、ΔT = 55.0（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "tt",
+    "C": "223",
+    "C@u": "J/K",
+    "t1": "0.0",
+    "t1@u": "C",
+    "t2": "-7.4",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": -1650.2,
+   "why": "Q = (C)×ΔT、ΔT = -7.4（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "tt",
+    "C": "192",
+    "C@u": "J/K",
+    "t1": "0.0",
+    "t1@u": "C",
+    "t2": "30.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 5760.0,
+   "why": "Q = (C)×ΔT、ΔT = 30.0（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "tt",
+    "C": "1502",
+    "C@u": "J/K",
+    "t1": "-10.0",
+    "t1@u": "C",
+    "t2": "2.5",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 18775.0,
+   "why": "Q = (C)×ΔT、ΔT = 12.5（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "tt",
+    "C": "276",
+    "C@u": "J/K",
+    "t1": "25.0",
+    "t1@u": "C",
+    "t2": "37.5",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 3450.0,
+   "why": "Q = (C)×ΔT、ΔT = 12.5（tt）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "C",
+    "tmode": "dT",
+    "C": "860",
+    "C@u": "J/K",
+    "dT": "12.5",
+    "dT@u": "dK"
+   },
+   "pick": {
+    "result": "熱量"
+   },
+   "expect": 10750.0,
+   "why": "Q = (C)×ΔT、ΔT = 12.5（dT）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "100",
+    "m1@u": "g",
+    "c1": "0.39",
+    "c1@u": "J/(g·K)",
+    "t1": "80.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "20.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 22.14876033057851,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "50",
+    "m1@u": "g",
+    "c1": "0.39",
+    "c1@u": "J/(g·K)",
+    "t1": "80.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "10.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 11.276297335203367,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "200",
+    "m1@u": "g",
+    "c1": "0.39",
+    "c1@u": "J/(g·K)",
+    "t1": "80.0",
+    "t1@u": "C",
+    "m2": "150",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "10.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 17.71186440677966,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "50",
+    "m1@u": "g",
+    "c1": "4.2",
+    "c1@u": "J/(g·K)",
+    "t1": "80.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "10.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 21.666666666666668,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "50",
+    "m1@u": "g",
+    "c1": "4.2",
+    "c1@u": "J/(g·K)",
+    "t1": "60.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "0.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 10.0,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "100",
+    "m1@u": "g",
+    "c1": "4.2",
+    "c1@u": "J/(g·K)",
+    "t1": "60.0",
+    "t1@u": "C",
+    "m2": "150",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "20.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 36.0,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "100",
+    "m1@u": "g",
+    "c1": "0.45",
+    "c1@u": "J/(g·K)",
+    "t1": "95.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "20.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 23.08219178082192,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "mix",
+    "m1": "50",
+    "m1@u": "g",
+    "c1": "0.39",
+    "c1@u": "J/(g·K)",
+    "t1": "95.0",
+    "t1@u": "C",
+    "m2": "250",
+    "m2@u": "g",
+    "c2": "4.2",
+    "c2@u": "J/(g·K)",
+    "t2": "20.0",
+    "t2@u": "C"
+   },
+   "pick": {
+    "result": "混ぜた後"
+   },
+   "expect": 21.367461430575034,
+   "why": "熱の収支 Σmc(t − tᵢ) = 0（℃ で）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "216",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "11.2",
+    "dT@u": "dK",
+    "formula": "NaOH",
+    "n": "1.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -404.49023999999986,
+   "why": "ΔH = −mcΔT / n（NaOH 1.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "50",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "-3.2",
+    "dT@u": "dK",
+    "formula": "NH4NO3",
+    "n": "2.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": 26.752000000000002,
+   "why": "ΔH = −mcΔT / n（NH4NO3 2.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "100",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "11.2",
+    "dT@u": "dK",
+    "formula": "NaOH",
+    "n": "2.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -93.63199999999999,
+   "why": "ΔH = −mcΔT / n（NaOH 2.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "50",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "6.6",
+    "dT@u": "dK",
+    "formula": "NH4NO3",
+    "n": "1.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -110.35199999999999,
+   "why": "ΔH = −mcΔT / n（NH4NO3 1.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "50",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "6.6",
+    "dT@u": "dK",
+    "formula": "Mg",
+    "n": "4.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -8.2764,
+   "why": "ΔH = −mcΔT / n（Mg 4.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "100",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "11.2",
+    "dT@u": "dK",
+    "formula": "KOH",
+    "n": "4.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -65.5424,
+   "why": "ΔH = −mcΔT / n（KOH 4.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "50",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "-3.2",
+    "dT@u": "dK",
+    "formula": "NH4NO3",
+    "n": "1.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": 53.504000000000005,
+   "why": "ΔH = −mcΔT / n（NH4NO3 1.0 g）"
+  },
+  {
+   "family": "heat",
+   "tool": "heat",
+   "vals": {
+    "mode": "rxn",
+    "tmode": "dT",
+    "m": "100",
+    "m@u": "g",
+    "c": "4.18",
+    "c@u": "J/(g·K)",
+    "dT": "6.6",
+    "dT@u": "dK",
+    "formula": "Mg",
+    "n": "2.00",
+    "n@u": "g"
+   },
+   "pick": {
+    "result": "反応エンタルピー"
+   },
+   "expect": -33.1056,
+   "why": "ΔH = −mcΔT / n（Mg 2.0 g）"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "target": "purity",
+    "r": "0",
+    "p": "2",
+    "sample": "33.7",
+    "sample@u": "g",
+    "actual": "21.23",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 89.99576091564222,
+   "why": "Fe2O3 + 3CO -> 2Fe + 3CO2：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "yield",
+    "r": "0",
+    "p": "2",
+    "sample": "6.88",
+    "sample@u": "g",
+    "purity": "80.0",
+    "purity@u": "%",
+    "actual": "7.797",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 84.99636627906978,
+   "why": "2Mg + O2 -> 2MgO：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "target": "purity",
+    "r": "0",
+    "p": "2",
+    "sample": "15.1",
+    "sample@u": "g",
+    "actual": "8.456",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 80.0,
+   "why": "Fe2O3 + 3CO -> 2Fe + 3CO2：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "yield",
+    "r": "0",
+    "p": "2",
+    "sample": "7.19",
+    "sample@u": "g",
+    "purity": "90.0",
+    "purity@u": "%",
+    "actual": "9.167",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 84.99768196569309,
+   "why": "2Mg + O2 -> 2MgO：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "purity",
+    "r": "0",
+    "p": "2",
+    "sample": "43.0",
+    "sample@u": "g",
+    "actual": "71.67",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 100.0046511627907,
+   "why": "2Mg + O2 -> 2MgO：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "CaCO3 -> CaO + CO2",
+    "target": "purity",
+    "r": "0",
+    "p": "1",
+    "sample": "19.2",
+    "sample@u": "g",
+    "actual": "10.75",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 99.98139880952382,
+   "why": "CaCO3 -> CaO + CO2：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "target": "product",
+    "r": "0",
+    "p": "2",
+    "sample": "28.0",
+    "sample@u": "g",
+    "purity": "95.0",
+    "purity@u": "%",
+    "yield": "85.0",
+    "yield@u": "%"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 15.827,
+   "why": "Fe2O3 + 3CO -> 2Fe + 3CO2：純度 95.0 %・収率 85.0 %"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "27.8",
+    "sample@u": "g",
+    "purity": "100.0",
+    "purity@u": "%",
+    "actual": "14.91",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 85.00339351160581,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "purity",
+    "r": "0",
+    "p": "1",
+    "sample": "10.8",
+    "sample@u": "g",
+    "actual": "6.814",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 99.99580712788261,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "purity",
+    "r": "0",
+    "p": "1",
+    "sample": "5.51",
+    "sample@u": "g",
+    "actual": "3.303",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "pur"
+   },
+   "expect": 95.00804711844675,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：純度 = 反応した原料 / 試料 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "13.5",
+    "sample@u": "g",
+    "purity": "90.0",
+    "purity@u": "%",
+    "actual": "7.666",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 99.99906825064056,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "48.6",
+    "sample@u": "g",
+    "purity": "95.0",
+    "purity@u": "%",
+    "actual": "24.76",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 84.995157355303,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "yield",
+    "r": "0",
+    "p": "2",
+    "sample": "10.5",
+    "sample@u": "g",
+    "purity": "95.0",
+    "purity@u": "%",
+    "actual": "11.64",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 70.01503759398496,
+   "why": "2Mg + O2 -> 2MgO：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "yield",
+    "r": "0",
+    "p": "2",
+    "sample": "16.8",
+    "sample@u": "g",
+    "purity": "90.0",
+    "purity@u": "%",
+    "actual": "21.42",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 85.00000000000001,
+   "why": "2Mg + O2 -> 2MgO：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "target": "product",
+    "r": "0",
+    "p": "2",
+    "sample": "45.8",
+    "sample@u": "g",
+    "purity": "100.0",
+    "purity@u": "%",
+    "yield": "70.0",
+    "yield@u": "%"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 22.442000000000004,
+   "why": "Fe2O3 + 3CO -> 2Fe + 3CO2：純度 100.0 %・収率 70.0 %"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "CaCO3 -> CaO + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "25.1",
+    "sample@u": "g",
+    "purity": "90.0",
+    "purity@u": "%",
+    "actual": "12.65",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 99.99683804464682,
+   "why": "CaCO3 -> CaO + CO2：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2Mg + O2 -> 2MgO",
+    "target": "product",
+    "r": "0",
+    "p": "2",
+    "sample": "5.64",
+    "sample@u": "g",
+    "purity": "90.0",
+    "purity@u": "%",
+    "yield": "85.0",
+    "yield@u": "%"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 7.190999999999999,
+   "why": "2Mg + O2 -> 2MgO：純度 90.0 %・収率 85.0 %"
+  },
+  {
+   "family": "yield",
+   "tool": "yield",
+   "vals": {
+    "eq": "2NaHCO3 -> Na2CO3 + H2O + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "39.6",
+    "sample@u": "g",
+    "purity": "95.0",
+    "purity@u": "%",
+    "actual": "20.18",
+    "actual@u": "g"
+   },
+   "pick": {
+    "ask": "Y"
+   },
+   "expect": 85.017002196744,
+   "why": "2NaHCO3 -> Na2CO3 + H2O + CO2：収率 = 実際 / 理論 × 100"
+  },
+  {
+   "family": "error",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "1.0×10^5",
+    "P@u": "Pa",
+    "n": "1.0",
+    "n@u": "mol",
+    "T": "-274",
+    "T@u": "C"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "0 K 未満"
+  },
+  {
+   "family": "error",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "0",
+    "P@u": "Pa",
+    "n": "1.0",
+    "n@u": "mol",
+    "T": "300",
+    "T@u": "K"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "圧力 0"
+  },
+  {
+   "family": "error",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "PaL",
+    "nmode": "mol",
+    "P": "1.0×10^5",
+    "P@u": "Pa",
+    "n": "-1",
+    "n@u": "mol",
+    "T": "300",
+    "T@u": "K"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "負の物質量"
+  },
+  {
+   "family": "error",
+   "tool": "idealgas",
+   "vals": {
+    "unk": "V",
+    "sys": "custom",
+    "Rc": "8.31",
+    "nmode": "mol",
+    "P": "1.0×10^5",
+    "P@u": "Pa",
+    "n": "1.0",
+    "n@u": "mol",
+    "T": "300",
+    "T@u": "K"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "R の単位の取り違え（8.31 を Pa·L として）"
+  },
+  {
+   "family": "error",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "dT",
+    "m": "100",
+    "m@u": "g",
+    "c": "4.2",
+    "c@u": "J/(g·K)",
+    "dT": "0",
+    "dT@u": "dK"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "温度変化 0"
+  },
+  {
+   "family": "error",
+   "tool": "heat",
+   "vals": {
+    "mode": "q",
+    "cmode": "c",
+    "tmode": "tt",
+    "m": "-5",
+    "m@u": "g",
+    "c": "4.2",
+    "c@u": "J/(g·K)",
+    "t1": "20",
+    "t1@u": "C",
+    "t2": "30",
+    "t2@u": "C"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "負の質量"
+  },
+  {
+   "family": "error",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "-572",
+    "dH@u": "kJ",
+    "trans": "scale",
+    "k": "0",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "倍数 0"
+  },
+  {
+   "family": "error",
+   "tool": "rxnheat",
+   "vals": {
+    "eq": "2H2(g) + O2(g) -> 2H2O(l)",
+    "dH": "0",
+    "dH@u": "kJ",
+    "trans": "none",
+    "k": "1",
+    "sp": "0",
+    "amt": ""
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "ΔH = 0"
+  },
+  {
+   "family": "error",
+   "tool": "partial",
+   "vals": {
+    "mode": "water",
+    "formula": "",
+    "Pt": "3.0",
+    "Pt@u": "kPa",
+    "t": "27",
+    "t@u": "C",
+    "V": "100",
+    "V@u": "mL",
+    "pw": ""
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "水蒸気圧 ≥ 全圧"
+  },
+  {
+   "family": "error",
+   "tool": "hess",
+   "vals": {
+    "mode": "eqs",
+    "target": "C(s) + O2(g) -> CO(g)",
+    "e1": "C(s) + O2(g) -> CO2(g)",
+    "h1": "-394",
+    "e2": "",
+    "h2": ""
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "つり合わない目的の式"
+  },
+  {
+   "family": "error",
+   "tool": "bond",
+   "vals": {
+    "eq": "H2(g) + Cl2(g) -> 2HCl(g)",
+    "ov": "H-H=0"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "結合エネルギー 0"
+  },
+  {
+   "family": "error",
+   "tool": "gasvol",
+   "vals": {
+    "eq": "2H2 + O2 -> 2H2O",
+    "cond": "same",
+    "v0": "-10",
+    "v0@u": "mL",
+    "v1": "20",
+    "v1@u": "mL"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "負の体積"
+  },
+  {
+   "family": "error",
+   "tool": "yield",
+   "vals": {
+    "eq": "CaCO3 -> CaO + CO2",
+    "target": "yield",
+    "r": "0",
+    "p": "1",
+    "sample": "10",
+    "sample@u": "g",
+    "purity": "",
+    "actual": "9.0",
+    "actual@u": "g"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "理論量（5.6 g）をこえる生成物（収率 > 100 %）"
+  },
+  {
+   "family": "qty",
+   "text": "101.3",
+   "unit": "kPa",
+   "dim": "pressure",
+   "expect": 101300,
+   "sig": 4,
+   "why": "101.3 kPa → 基準の単位で 101300（有効数字 4 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "1.5",
+   "unit": "MPa",
+   "dim": "pressure",
+   "expect": 1500000.0,
+   "sig": 2,
+   "why": "1.5 MPa → 基準の単位で 1500000.0（有効数字 2 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "760",
+   "unit": "mmHg",
+   "dim": "pressure",
+   "expect": 101300.0,
+   "sig": null,
+   "why": "760 mmHg → 基準の単位で 101300.0"
+  },
+  {
+   "family": "qty",
+   "text": "2.0",
+   "unit": "atm",
+   "dim": "pressure",
+   "expect": 202600.0,
+   "sig": 2,
+   "why": "2.0 atm → 基準の単位で 202600.0（有効数字 2 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "2.50",
+   "unit": "kJ",
+   "dim": "energy",
+   "expect": 2500,
+   "sig": 3,
+   "why": "2.50 kJ → 基準の単位で 2500（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "250",
+   "unit": "mmol",
+   "dim": "amount",
+   "expect": 0.25,
+   "sig": null,
+   "why": "250 mmol → 基準の単位で 0.25"
+  },
+  {
+   "family": "qty",
+   "text": "500.",
+   "unit": "mL",
+   "dim": "volume",
+   "expect": 0.5,
+   "sig": 3,
+   "why": "500. mL → 基準の単位で 0.5（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "1.0×10^-3",
+   "unit": "m3",
+   "dim": "volume",
+   "expect": 1.0,
+   "sig": 2,
+   "why": "1.0×10^-3 m3 → 基準の単位で 1.0（有効数字 2 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "27",
+   "unit": "C",
+   "dim": "temp",
+   "expect": 300,
+   "sig": 3,
+   "why": "27 C → 基準の単位で 300（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "25.0",
+   "unit": "C",
+   "dim": "temp",
+   "expect": 298,
+   "sig": 3,
+   "why": "25.0 C → 基準の単位で 298（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "-23",
+   "unit": "C",
+   "dim": "temp",
+   "expect": 250,
+   "sig": 3,
+   "why": "-23 C → 基準の単位で 250（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "0.0",
+   "unit": "C",
+   "dim": "temp",
+   "expect": 273,
+   "sig": 3,
+   "why": "0.0 C → 基準の単位で 273（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "100.0",
+   "unit": "C",
+   "dim": "temp",
+   "expect": 373,
+   "sig": 3,
+   "why": "100.0 C → 基準の単位で 373（有効数字 3 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "6.7",
+   "unit": "dK",
+   "dim": "tempDiff",
+   "expect": 6.7,
+   "sig": 2,
+   "why": "6.7 dK → 基準の単位で 6.7（有効数字 2 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "-5.0",
+   "unit": "dK",
+   "dim": "tempDiff",
+   "expect": -5.0,
+   "sig": 2,
+   "why": "-5.0 dK → 基準の単位で -5.0（有効数字 2 桁）"
+  },
+  {
+   "family": "qty",
+   "text": "0.0250",
+   "unit": "mol",
+   "dim": "amount",
+   "expect": 0.025,
+   "sig": 3,
+   "why": "0.0250 mol → 基準の単位で 0.025（有効数字 3 桁）"
+  }
+ ]
+}

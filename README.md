@@ -2,7 +2,7 @@
 
 <img src="icons/icon-192.png" width="96" alt="ALCHEMIA のアイコン：三角フラスコとベンゼン環">
 
-反応表・反応経路の地図・周期表と問題演習で、つながりから覚える高校化学アプリ（試作版 v0.5.1）。
+反応表・反応経路の地図・周期表と問題演習で、つながりから覚える高校化学アプリ（試作版 v0.5.2）。
 [Lemma](https://github.com/kurowasan3/lemma)（受験数学）v0.27 と同じ仕組み（学習記録の保存・今日の学習・前回の続き・解答の形式・ブックマーク・バックアップ・同期・オフライン・配信用フォルダ）で、[CELESTIA](https://github.com/kurowasan3/CELESTIA)（高校物理）のシミュレーションの代わりに「図鑑」と「暗記カード」を持っています。
 iPhone・iPad・PC のブラウザで動き、ホーム画面に追加するとアプリとして使えます（PWA）。
 
@@ -110,6 +110,8 @@ python3 tools/validate_content.py --write-golden   # 新しい問題ID を台帳
 
 ```sh
 node tests/calc.test.mjs             # 計算エンジンだけ（数秒）。既知の値・境界値・答え合わせ・KaTeX・記録・問題文の取り出し
+node tests/calc-links.test.mjs       # 問題 → ツールの対応表（148 問の分類・正答をツールで再現）
+python3 tools/verify_calc_independent.py && node tests/calc-independent.test.mjs   # 別に Python で書いた計算との照合
 node tests/e2e.mjs                   # ブラウザの通し操作（Playwright・Chromium。PC/スマートフォン × ライト/ダーク、練習、問題からの受け渡し、オフライン）
 node tests/run.mjs --e2e             # 全部
 ```

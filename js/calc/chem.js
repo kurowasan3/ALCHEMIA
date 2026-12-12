@@ -2,13 +2,32 @@
 //   化学式を読む（括弧・水和物・イオンの電荷）、モル質量（内訳つき）、反応式を読む・つり合いを確かめる・係数を求める
 // 原子量は図鑑の元素データ（data/zukan.json の elements。exam が高校化学で使う値）を渡して使う。
 // Python 側の tools/chemlib.py（データの検査）と同じ読み方をする。両者の一致は tests/calc.test.mjs で確かめる。
-export const FILE_VERSION = '0.5.1';
+export const FILE_VERSION = '0.5.2';
 
 // 原子量の表：{ 記号: { m: 計算に使う値, exam: 高校の慣例の値があるか, ja } }
 export function massTable(elements) {
   const t = {};
   for (const e of elements) t[e.sym] = { m: e.exam ?? Math.round(e.mass * 10) / 10, exam: e.exam != null, ja: e.ja };
   return t;
+}
+
+// 問題文が原子量を指定するとき（「原子量は Mg = 24.3，O = 16.0」）：表を写して上書きする（元の表は変えない）
+//   text の例：'Mg=24.3, O=16.0'。戻り値 { ok, table, used: [[記号, 値]] } か { ok:false, error }
+export function withAtomicWeights(table, text) {
+  const used = [];
+  const parts = String(text ?? '').normalize('NFKC').split(/[,、，;\s]+/).map(x => x.trim()).filter(Boolean);
+  if (!parts.length) return { ok: true, table, used };
+  const t = { ...table };
+  for (const p of parts) {
+    const m = p.match(/^([A-Z][a-z]?)=(\d+(?:\.\d+)?)$/);
+    if (!m) return { ok: false, error: `「${p}」を読めません（例：Mg=24.3）` };
+    if (!table[m[1]]) return { ok: false, error: `元素記号 ${m[1]} がありません` };
+    const v = Number(m[2]);
+    if (!(v > 0) || Math.abs(v - (table[m[1]].m)) / table[m[1]].m > 0.05) return { ok: false, error: `${m[1]} = ${m[2]} は原子量として表の値（${table[m[1]].m}）と 5 % 以上違います` };
+    t[m[1]] = { ...table[m[1]], m: v, exam: true, given: true };
+    used.push([m[1], v]);
+  }
+  return { ok: true, table: t, used };
 }
 
 // ---------------------------------------------------------------- 化学式

@@ -88,6 +88,8 @@ js/calc/                 計算エンジン（画面を持たない純粋な関�
 tools/                   変換・検査（chemlib.py：化学式と反応式／structgen.py：構造式／import_items.py：問題管理表の取り込み／make_choices.mjs：選択式／build_dist.py：配信用フォルダ）
 tests/                   検査（node tests/run.mjs）
 docs/data-spec.md        データ仕様
+docs/explanation-visualization-audit.md   解説・図表の既存実装の調査（Phase 1-A）
+docs/explanation-visualization-design.md  解説の共通仕様・図表基盤・プロトタイプの設計（Phase 1-B〜1-D、未実装）
 supabase/schema.sql      同期用の表（Supabase の SQL Editor で1回実行）
 ```
 

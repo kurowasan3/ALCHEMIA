@@ -473,7 +473,57 @@ def round_sig(x, n):
     return round(x, -int(math.floor(math.log10(abs(x)))) + (n - 1))
 
 
-VIZ_COMPONENTS = set()   # 図表の部品（段階 2 以降で js/viz/render.js に登録したものを足す）
+def _viz_components():
+    t = (ROOT / 'js' / 'viz' / 'render.js').read_text(encoding='utf-8')
+    m = re.search(r'export const COMPONENT_NAMES = \[(.*?)\];', t)
+    return set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+
+
+VIZ_COMPONENTS = _viz_components()   # 図表の部品（js/viz/render.js の COMPONENT_NAMES）
+ACID_KA_KEYS = set(re.findall(r"^\s*'?([A-Za-z0-9-]+)'?: \{ Ka:", (ROOT / 'js' / 'calc' / 'refdata.js').read_text(encoding='utf-8'), re.M))
+
+
+def _num_in_text(v, text):
+    """数 v が文章に（0.10・10.0 のような書き方の違いを許して）出てくるか"""
+    for m in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', text):
+        if abs(float(m) - v) <= 1e-12 * max(1, abs(v)):
+            return True
+    return False
+
+
+def check_viz_spec(where, f, p, R):
+    """図の部品の spec の数値：問題にある値は問題文・解答に出てくること、ない値は仮定・出典を明記すること"""
+    sp, comp = f.get('spec') or {}, f['component']
+    text = json.dumps(p['statement'], ensure_ascii=False) + '\n' + json.dumps(p.get('answer', ''), ensure_ascii=False) + '\n' + '\n'.join(json.dumps(s, ensure_ascii=False) for s in p.get('solutions', []))
+    w = f'{where} 図 {f["id"]}'
+    if comp == 'titration':
+        for k, v in (('analyte.C', sp.get('analyte', {}).get('C')), ('analyte.V', sp.get('analyte', {}).get('V')), ('titrant.C', sp.get('titrant', {}).get('C'))):
+            if not isinstance(v, (int, float)) or v <= 0:
+                R.err(w, f'{k} は正の数が要ります')
+            elif f.get('data') == 'problem' and not _num_in_text(v, text):
+                R.err(w, f'{k} = {v} が問題文・解答にありません（問題の値を使うと書いた図です）')
+        for grp in [sp.get('analyte', {}).get('steps', [])] + [c.get('steps', []) for c in sp.get('compare', [])]:
+            if not grp:
+                R.err(w, '酸の段 steps がありません')
+            for s in grp:
+                if s.get('strong'):
+                    continue
+                if s.get('key'):
+                    if s['key'] not in ACID_KA_KEYS:
+                        R.err(w, f'電離定数 {s["key"]} が js/calc/refdata.js の ACID_KA にありません')
+                elif not (isinstance(s.get('Ka'), (int, float)) and s['Ka'] > 0 and s.get('src') in REF_SOURCES):
+                    R.err(w, '弱酸の段には key（ACID_KA）か、Ka と出典 src（SOURCES）が要ります')
+        if not isinstance(sp.get('Vmax'), (int, float)) or sp['Vmax'] <= 0:
+            R.err(w, 'Vmax は正の数が要ります')
+    elif comp == 'energy-distribution':
+        for a in sp.get('Ea', []):
+            if f.get('data') == 'problem' and not _num_in_text(a['E'], text):
+                R.err(w, f'活性化エネルギー {a["E"]} が問題文・解答にありません')
+        Ts = sp.get('T', [])
+        if not Ts or any(not isinstance(T, (int, float)) or T <= 0 for T in Ts):
+            R.err(w, '温度 T は正の数（K）の並びが要ります')
+        elif not sp.get('assumedT') and not all(_num_in_text(T, text) for T in Ts):
+            R.err(w, '問題にない温度を使うときは assumedT: true（仮定の値）と書きます')
 
 
 def explain_texts(x):
@@ -582,6 +632,8 @@ def check_explain(d, p, x, K, all_ids, R):
             R.err(where, f'図 {f["id"]} がどの部品からも参照されていません')
         if f.get('component') and f['component'] not in VIZ_COMPONENTS:
             R.err(where, f'図 {f["id"]} の部品 {f["component"]} はまだありません')
+        elif f.get('component'):
+            check_viz_spec(where, f, p, R)
         if f.get('data', '').startswith('ref:'):
             src = f['data'][4:]
             if src not in REF_SOURCES:

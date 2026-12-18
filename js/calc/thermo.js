@@ -11,7 +11,7 @@ import { sigFor, ambiguousNote, molar, q, blank, isGas, toMol } from './stoich.j
 import { FORMATION, BOND, MOLECULE_BONDS, SOURCES, bondTeX } from './refdata.js';
 
 const AQ_GAS_TH = new Set(['HCl', 'NH3', 'HBr', 'HI', 'H2S']);   // 水溶液としてもよく出る気体
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 
 const T_UNITS = ['C', 'K'];
 const kJ = (j) => j / 1000;

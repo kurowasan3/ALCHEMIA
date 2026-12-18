@@ -42,7 +42,7 @@ def broken(pid, fn, expect, msg):
     ok(any(expect in e for e in errs), f'{msg}（エラー：{errs[:2]}）')
 
 
-for pid in ('THE-ACB-003', 'INO-PPT-016'):
+for pid in ('THE-ACB-003', 'INO-PPT-016', 'THE-EQL-057'):
     ok(run(pid, load_explain(byid[pid][0])) == [], f'{pid}：正しい補足はエラーなし')
 
 
@@ -76,10 +76,27 @@ broken(A, lambda x: sec(x, 'laws').update(tex='$\\ce{H2SO4 -> H+ + SO4^2-}$'), '
 broken(A, lambda x: x['sections'].append({'type': 'steps', 'from': 'solution'}), '2 回', 'もとの解説を 2 回')
 broken(A, lambda x: sec(x, 'steps').update(tool={'theme': 'stoich', 'tool': 'stoich'}), 'links.json', 'A5 で結んでいない計算ワークベンチへの案内')
 broken(A, lambda x: x['sections'].append({'type': 'graph', 'ref': 'x-none'}), '図 x-none', '無い図の参照')
-broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-curve', 'alt': '滴定曲線の図です', 'component': 'titration', 'spec': {}, 'data': 'model'})
+broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-curve', 'alt': '状態図の図です', 'component': 'phase-diagram', 'spec': {}, 'data': 'model'})
        or x['sections'].append({'type': 'graph', 'ref': 'x-curve'}), 'まだありません', 'まだ無い図の部品')
-broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-sol', 'alt': '溶解度曲線の図です', 'component': 'titration', 'spec': {}, 'data': 'ref:noSource'})
+broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-sol', 'alt': '溶解度曲線の図です', 'component': 'phase-diagram', 'spec': {}, 'data': 'ref:noSource'})
        or x['sections'].append({'type': 'graph', 'ref': 'x-sol'}), '出典 noSource', '登録していない出典')
+
+
+# Phase 2：図の部品の spec（問題の値・出典・仮定の明記）
+def fig(x, i=0):
+    return x['figures'][i]['spec']
+
+
+broken(A, lambda x: fig(x)['titrant'].update(C=0.17), 'titrant.C = 0.17 が問題文', '問題にない滴定液の濃度')
+broken(A, lambda x: fig(x)['analyte'].update(V=-1), 'analyte.V は正の数', '負の体積')
+broken(A, lambda x: fig(x)['compare'][0]['steps'].__setitem__(1, {'Ka': 1e-2}), '出典 src', '出典のない電離定数')
+broken(A, lambda x: fig(x)['compare'][0]['steps'].__setitem__(1, {'key': 'HNO2'}), 'ACID_KA にありません', '表にない酸')
+broken(A, lambda x: fig(x)['analyte'].update(steps=[]), '段 steps', '酸の段がない')
+broken(A, lambda x: fig(x).update(Vmax=0), 'Vmax', '描く範囲がない')
+E = 'THE-EQL-057'
+broken(E, lambda x: fig(x).pop('assumedT'), 'assumedT', '問題にない温度を仮定と書かない')
+broken(E, lambda x: fig(x)['Ea'][0].update(E=110), '活性化エネルギー 110', '問題にない活性化エネルギー')
+broken(E, lambda x: fig(x).update(T=[0, 300]), '温度 T は正の数', '0 K')
 broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-lone', 'alt': '使われない図です', 'smiles': 'CCO'}), 'どの部品からも', '参照されない図')
 broken(A, lambda x: x['qa'].update(human={'date': '2026-12-19'}), '確認した人', '人の確認に確認者がない')
 broken('INO-PPT-016', lambda x: sec(x, 'related').update(zukan={'page': 'ions', 'key': 'Xx^9+'}), '図鑑 ions に Xx^9+', '存在しない図鑑の項目')

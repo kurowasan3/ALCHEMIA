@@ -173,3 +173,14 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 - 本体（`data/f-*.json`）：補足のある問題だけ `x = { sec: [...], prov: {by, created, model}, qa: {human, expert}, figs? }` を足す。ほかのキーは変わらない（`tests/explain.test.mjs` が作業前の基準 `tests/golden/phase1-baseline.json` と比べる）。
 - 表示：`js/problem/explain.js`。部品を決まった順（整理 → 基礎知識 → 法則 → 方針 → 図 → グラフ → 解き方 → 検算 → 誤答 → 導出 → 発展 → 関連）に並べ、もとの解説は必ず「解き方」として 1 回出す。AI 作成で人の確認が無いときは「補足：AI 作成・人の確認はまだ」を 1 回出す。補足の無い問題は今までどおり。
 
+
+## 計算して描く図（Phase 2、v0.7.0）
+
+補足の `figures[]` に `component` を書くと、アプリが開いたときに計算して描く（画像ファイルは作らない）。
+
+- 部品：`js/viz/render.js` の `COMPONENT_NAMES`（`titration`・`energy-distribution`）。検査（`tools/validate_content.py`）はこの名前の一覧を読む。
+- 計算：`js/viz/models.js`（酸塩基の滴定・マクスウェル・ボルツマン分布）。描画：`js/calc/chart.js` の `plot`（計算ワークベンチと同じグラフエンジン。新しい描画エンジンは作っていない）。共通の部品は `js/viz/svg.js`。
+- `titration` の `spec`：`analyte { name, label?, short?, C [mol/L], V [mL], steps }`、`titrant { name, C }`、`Vmax [mL]`、`compare?: [{ label, short?, steps }]`、`table?: [体積…]`。`steps` は強い段 `{ "strong": true }` を先に、弱い段は `{ "key": "<refdata の ACID_KA のキー>" }` か `{ "Ka", "src": "<SOURCES のキー>" }`。`data: "problem"` のとき、C・V は問題文・答え・解説に出てくる値でなければならない。
+- `energy-distribution` の `spec`：`T [K]` の並び、`assumedT`（問題にない温度を例として使うとき `true`。図にも「仮定」と出る）、`Emax [kJ/mol]`（(a) の横軸）、`Ea: [{ E [kJ/mol], label }]`（問題の値）。
+- 表示：枠の幅（300〜560 px）で描き、幅が変わったら描き直す（`ResizeObserver`）。文字は画面の px のまま。色は `--viz-1`〜`--viz-4`（ライト・ダーク）に加えて、線の種類と点の形を系列ごとに変える。図ごとに「数値で見る」の表と、計算条件・出典の注を付ける。
+- 検証：`tools/verify_viz_models.py`（mpmath による別アルゴリズムの計算 → `tests/golden/viz-models.json`）、`tests/viz.test.mjs`（独立実装・教科書の値・極限・次元・数値安定性・規格化・収支・描いた図と計算の一致・色の対比）。

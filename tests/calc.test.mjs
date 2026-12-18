@@ -415,7 +415,7 @@ const __p10 = pass;
   const ent = (id) => idx.find(x => x.id === id);
   const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
   ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
-  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.6.0'), '計算エンジンのすべてのファイルが同じ版');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.7.0'), '計算エンジンのすべてのファイルが同じ版');
   // ---- 新しいテーマ（気体・熱化学）
   for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
     const t = data.themes.find(x => x.id === id);

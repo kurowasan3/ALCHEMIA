@@ -1,64 +1,188 @@
 {
  "schema": "alchemia.explain/1",
  "id": "THE-ACB-003",
- "base": { "sha256": "ba0773eaaea4b8b89dfe2eb38701e06beb5aa46acc6e0b1677b91c631e658dc4" },
- "provenance": { "created": "2026-12-19", "by": "ai", "model": "Claude Opus 5.5", "method": "Phase 1 プロトタイプ（段階 1：図なし）" },
- "rights": { "text": "original", "note": "この補足のために書いた文。もとの問題文・解説は引き写していない" },
- "qa": { "ai_audit": "P1-1", "checks": { "schema": true, "katex": true, "equations": true, "numbers": true }, "human": null, "expert": null },
+ "base": {
+  "sha256": "ba0773eaaea4b8b89dfe2eb38701e06beb5aa46acc6e0b1677b91c631e658dc4"
+ },
+ "provenance": {
+  "created": "2026-12-19",
+  "by": "ai",
+  "model": "Claude Opus 5.5",
+  "method": "Phase 1 プロトタイプ（段階 1：図なし）。Phase 2 で滴定曲線の図（js/viz/render.js の titration）を追加"
+ },
+ "rights": {
+  "text": "original",
+  "note": "この補足のために書いた文。もとの問題文・解説は引き写していない"
+ },
+ "qa": {
+  "ai_audit": "P1-1",
+  "checks": {
+   "schema": true,
+   "katex": true,
+   "equations": true,
+   "numbers": true
+  },
+  "human": null,
+  "expert": null
+ },
  "sections": [
   {
    "type": "organize",
    "given": [
-    { "label": "希硫酸", "tex": "$0.10\\,\\mathrm{mol/L}$，$10.0\\,\\mathrm{mL}$" },
-    { "label": "中和までに加えた NaOH 水溶液", "tex": "$12.5\\,\\mathrm{mL}$" }
+    {
+     "label": "希硫酸",
+     "tex": "$0.10\\,\\mathrm{mol/L}$，$10.0\\,\\mathrm{mL}$"
+    },
+    {
+     "label": "中和までに加えた NaOH 水溶液",
+     "tex": "$12.5\\,\\mathrm{mL}$"
+    }
    ],
    "find": [
-    { "label": "NaOH 水溶液のモル濃度", "tex": "$c\\,[\\mathrm{mol/L}]$" }
+    {
+     "label": "NaOH 水溶液のモル濃度",
+     "tex": "$c\\,[\\mathrm{mol/L}]$"
+    }
    ]
   },
   {
    "type": "laws",
-   "laws": ["neutralization"],
+   "laws": [
+    "neutralization"
+   ],
    "tex": "硫酸は 2 価の酸（$\\ce{H2SO4 -> 2H+ + SO4^2-}$），水酸化ナトリウムは 1 価の塩基（$\\ce{NaOH -> Na+ + OH-}$）．"
   },
   {
    "type": "strategy",
    "tex": "中和点では，酸が出す $\\mathrm{H^+}$ の物質量と，塩基が出す $\\mathrm{OH^-}$ の物質量が等しい．どちらも「価数 × モル濃度 × 体積」で表せるので，未知数 $c$ を 1 つだけ含む等式が 1 本できる．酸・塩基の強弱は関係しない．体積は両辺とも mL なので，$\\dfrac{1}{1000}$ は両辺で約分できる．"
   },
-  { "type": "steps", "from": "solution" },
+  {
+   "type": "graph",
+   "ref": "x-titration",
+   "tex": "この問題の答え $0.16\\,\\mathrm{mol/L}$ を使って，滴定の途中の pH を計算した曲線．中和点（$12.5\\,\\mathrm{mL}$）の前後で pH が急に変わる．\n\n実線は高校の扱い（硫酸は 2 段とも完全に電離）．破線は，実際には第 2 段 $\\ce{HSO4- <=> H+ + SO4^2-}$ が弱酸（$K_{a2}=1.2\\times10^{-2}$）であることを入れた計算．はじめの pH は $0.70$ と $0.96$ でずれるが，中和点の体積はどちらも $12.5\\,\\mathrm{mL}$ で同じ．中和点の体積は「価数 × 物質量」の量的関係だけで決まり，電離の強弱によらないからである．\n\n中和点の pH は高校の扱いで $7.00$，第 2 段を弱酸とすると $7.34$（$\\ce{SO4^2-}$ がわずかに塩基として働く）．また，破線の第 2 段の半中和点（$9.375\\,\\mathrm{mL}$）の pH は $2.16$ で，$\\mathrm{p}K_{a2}=1.92$ と一致しない．「半中和点で pH $=\\mathrm{p}K_a$」は，電離で生じる $[\\mathrm{H^+}]$ が酸の濃度より十分小さいときの近似で，$K_a$ が大きい硫酸の第 2 段では成り立たない．"
+  },
+  {
+   "type": "steps",
+   "from": "solution"
+  },
   {
    "type": "check",
    "items": [
     {
      "kind": "reverse",
      "tex": "$c=0.16\\,\\mathrm{mol/L}$ を戻すと，NaOH が出す $\\mathrm{OH^-}$ は $0.16\\times\\dfrac{12.5}{1000}=2.0\\times10^{-3}\\,\\mathrm{mol}$，硫酸が出す $\\mathrm{H^+}$ は $2\\times0.10\\times\\dfrac{10.0}{1000}=2.0\\times10^{-3}\\,\\mathrm{mol}$ で，等しい．",
-     "verify": { "expr": "0.16*12.5/1000", "expect": "2*0.10*10.0/1000" }
+     "verify": {
+      "expr": "0.16*12.5/1000",
+      "expect": "2*0.10*10.0/1000"
+     }
     },
     {
      "kind": "magnitude",
      "tex": "もし NaOH 水溶液が $0.20\\,\\mathrm{mol/L}$（硫酸の $\\mathrm{H^+}$ の濃度と同じ）なら，$10.0\\,\\mathrm{mL}$ で中和する．実際には $12.5\\,\\mathrm{mL}$ 要したので，濃度は $0.20$ より小さく，$0.20\\times\\dfrac{10.0}{12.5}=0.16$ になる．見当と合う．",
-     "verify": { "expr": "0.20*10.0/12.5", "expect": "0.16" }
+     "verify": {
+      "expr": "0.20*10.0/12.5",
+      "expect": "0.16"
+     }
     },
     {
      "kind": "answer",
      "tex": "解き方の式を $c$ について解いた形 $c=\\dfrac{2\\times0.10\\times10.0}{12.5}$ に数値を入れ直すと $0.16$ になり，解き方の結果と一致する．",
-     "verify": { "expr": "2*0.10*10.0/12.5", "answer": "main" }
+     "verify": {
+      "expr": "2*0.10*10.0/12.5",
+      "answer": "main"
+     }
     }
    ]
   },
   {
    "type": "pitfalls",
    "items": [
-    { "wrong": "$0.080\\,\\mathrm{mol/L}$", "why": "硫酸の価数 2 をかけ忘れた（$0.10\\times10.0=c\\times12.5$）．" },
-    { "wrong": "$0.040\\,\\mathrm{mol/L}$", "why": "価数 2 を NaOH の側にかけた（$0.10\\times10.0=2\\times c\\times12.5$）．価数は，その物質 1 個が出す $\\mathrm{H^+}$ や $\\mathrm{OH^-}$ の数なので，硫酸の側にかける．" },
-    { "wrong": "$0.25\\,\\mathrm{mol/L}$", "why": "体積を入れ違えた（$2\\times0.10\\times12.5=c\\times10.0$）．$10.0\\,\\mathrm{mL}$ は硫酸の体積，$12.5\\,\\mathrm{mL}$ は NaOH 水溶液の体積．" }
+    {
+     "wrong": "$0.080\\,\\mathrm{mol/L}$",
+     "why": "硫酸の価数 2 をかけ忘れた（$0.10\\times10.0=c\\times12.5$）．"
+    },
+    {
+     "wrong": "$0.040\\,\\mathrm{mol/L}$",
+     "why": "価数 2 を NaOH の側にかけた（$0.10\\times10.0=2\\times c\\times12.5$）．価数は，その物質 1 個が出す $\\mathrm{H^+}$ や $\\mathrm{OH^-}$ の数なので，硫酸の側にかける．"
+    },
+    {
+     "wrong": "$0.25\\,\\mathrm{mol/L}$",
+     "why": "体積を入れ違えた（$2\\times0.10\\times12.5=c\\times10.0$）．$10.0\\,\\mathrm{mL}$ は硫酸の体積，$12.5\\,\\mathrm{mL}$ は NaOH 水溶液の体積．"
+    }
    ]
   },
   {
+   "type": "advanced",
+   "tex": "図の計算は，次の 4 つの式を同時に満たす $[\\mathrm{H^+}]=h$ を数値的に求めたもの（$V_a$，$V_b$ は硫酸と NaOH 水溶液の体積）．\n\n物質収支：$C_A=\\dfrac{0.10\\,V_a}{V_a+V_b}=[\\ce{HSO4-}]+[\\ce{SO4^2-}]$，$C_B=\\dfrac{0.16\\,V_b}{V_a+V_b}=[\\ce{Na+}]$\n\n電荷収支：$h+[\\ce{Na+}]=[\\ce{OH-}]+[\\ce{HSO4-}]+2[\\ce{SO4^2-}]$\n\n平衡：$K_{a2}=\\dfrac{h\\,[\\ce{SO4^2-}]}{[\\ce{HSO4-}]}$，$K_w=h\\,[\\ce{OH-}]=1.0\\times10^{-14}$（$25\\,^\\circ\\mathrm{C}$）\n\n活量係数は 1 とし（濃い溶液ではずれる），温度は一定とした．滴下によって全体の体積が $V_a+V_b$ に増え，濃度が薄まることも入れている．"
+  },
+  {
    "type": "related",
-   "concepts": ["acid-base"],
-   "laws": ["neutralization"],
-   "problems": ["THE-ACB-007", "THE-ACB-011"]
+   "concepts": [
+    "acid-base"
+   ],
+   "laws": [
+    "neutralization"
+   ],
+   "problems": [
+    "THE-ACB-007",
+    "THE-ACB-011"
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "x-titration",
+   "alt": "0.10 mol/L 希硫酸 10.0 mL に 0.16 mol/L NaOH 水溶液を加えたときの滴定曲線。中和点は 12.5 mL",
+   "caption": "希硫酸 $10.0\\,\\mathrm{mL}$ に $0.16\\,\\mathrm{mol/L}$ の NaOH 水溶液を加えたときの pH（計算）",
+   "component": "titration",
+   "data": "problem",
+   "spec": {
+    "analyte": {
+     "name": "H_2SO_4",
+     "label": "H_2SO_4（2 段とも強酸：高校の扱い）",
+     "short": "高校",
+     "C": 0.1,
+     "V": 10.0,
+     "steps": [
+      {
+       "strong": true
+      },
+      {
+       "strong": true
+      }
+     ]
+    },
+    "titrant": {
+     "name": "NaOH",
+     "C": 0.16
+    },
+    "Vmax": 20,
+    "compare": [
+     {
+      "label": "第 2 段を弱酸として（K_{a2} = 1.2×10^{−2}）",
+      "short": "K_{a2}",
+      "steps": [
+       {
+        "strong": true
+       },
+       {
+        "key": "HSO4-"
+       }
+      ]
+     }
+    ],
+    "table": [
+     0,
+     3.125,
+     6.25,
+     9.375,
+     12,
+     12.5,
+     13,
+     15,
+     20
+    ]
+   }
   }
  ]
 }

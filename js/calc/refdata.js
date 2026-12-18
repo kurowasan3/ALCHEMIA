@@ -1,12 +1,15 @@
 // 計算に使う参照データ（出典つき）。値を足す・変えるときは、出典も必ず書く。
 //   問題文に値が与えられているときは、そちらを使う（画面でも、入力欄で問題文の値に書きかえられる）。
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 
 export const SOURCES = {
   crc84vp: 'CRC Handbook of Chemistry and Physics, 84th ed. (2004)「Vapor pressure of water」（LibreTexts「S3: Vapor Pressure of Water」の転載で確認）',
   openstaxG: 'OpenStax『Chemistry 2e』付録 G「Standard Thermodynamic Properties for Selected Substances」（25 ℃）',
   openstax72: 'OpenStax『Chemistry 2e』7.5 節 表 7.2「Bond Energies」（平均結合エネルギー）',
   nbsSteam1C: 'CRC Handbook「Vapor pressure of water from 0 to 370 °C」（1 ℃ ごと。元の出典 Haar, Gallagher, Kell『NBS/NRC Steam Tables』1984。5 ℃ ごとの値は crc84vp と一致）。補間の精度の確認に使う（v0.5.3）',
+  openstaxH: 'OpenStax『Chemistry 2e』付録 H「Ionization Constants of Weak Acids」（25 ℃）',
+  openstax147: 'OpenStax『Chemistry 2e』14.7 節「Acid-Base Titrations」（Example 14.22 の Kw = 1.0×10⁻¹⁴（25 ℃）と表 14.2）',
+  si2019: 'SI の定義定数（2019 年改定。NIST SP 959「2018 CODATA Recommended Values」）。k と N_A は定義値で誤差がない',
   queens9: 'Queen\'s University『First Year General Chemistry』付録 9「Table of bond energies」（CO₂ 中の C=O の値。OpenStax の表にないもの）',
 };
 
@@ -74,3 +77,15 @@ export const MOLECULE_BONDS = {
   HCN: { 'C-H': 1, 'C#N': 1 }, CH3Cl: { 'C-H': 3, 'C-Cl': 1 },
 };
 export const bondTeX = (b) => `\\ce{${b.replace('(CO2)', '').replace('#', '#')}}${b.includes('(CO2)') ? '\\,(\\ce{CO2}\\text{ 中})' : ''}`;
+
+// ---------------------------------------------------------------- 酸・塩基と分子運動の定数（Phase 2 の図の計算モデル用）
+// 水のイオン積（25 ℃）
+export const KW25 = { value: 1.0e-14, source: 'openstax147' };
+// 酸の電離定数（25 ℃）。問題文に値があるときは、そちらを使う
+export const ACID_KA = {
+  'HSO4-': { Ka: 1.2e-2, source: 'openstaxH' },     // 硫酸の第 2 段
+  CH3COOH: { Ka: 1.8e-5, source: 'openstaxH' },
+};
+// SI の定義定数（誤差のない値）。R = k N_A
+export const SI = { k: 1.380649e-23, NA: 6.02214076e23, source: 'si2019' };
+

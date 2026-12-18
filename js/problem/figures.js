@@ -3,7 +3,7 @@
 //   ここで data/f-*.json の figs の情報から中身を入れる。
 //   解答用（role: "answer"）の図は、allowAnswer を付けて呼ぶまで中身を入れない（ファイルも読まない）。
 //   SVG は文字として読み込んで埋め込む（色が明暗の設定に合わせて変わる・将来の操作できる図のため）。
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 
 let esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function setFigureEsc(fn) { esc = fn; }
@@ -66,6 +66,26 @@ export function mountFigures(container, figs, { allowAnswer = false, onDone = ()
     } else if (info.format === 'png' || info.format === 'webp') {
       box.innerHTML = `<div class="fig-body"><img src="${esc(info.src)}" alt="${esc(info.alt)}" loading="lazy" decoding="async"></div>${captionHTML(info)}`;
       onDone(box);
+    } else if (info.format === 'component') {
+      // 計算して描く図（js/viz/render.js）。枠の幅に合わせて描き、幅が変わったら描き直す（文字の大きさを保つため）
+      box.innerHTML = `<div class="fig-body viz-body loading" aria-busy="true"></div>${captionHTML(info)}`;
+      jobs.push(import('../viz/render.js').then(({ renderComponent }) => {
+        const body = box.querySelector('.fig-body');
+        let lastW = 0;
+        const draw = () => {
+          const w = Math.round(body.clientWidth || 560);
+          if (Math.abs(w - lastW) < 8) return;
+          lastW = w;
+          body.innerHTML = renderComponent(info.component, info.spec, w).html;
+          body.classList.remove('loading'); body.removeAttribute('aria-busy');
+          onDone(box);
+        };
+        draw();
+        if (typeof ResizeObserver === 'function') {
+          let t = 0;
+          new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(body);
+        }
+      }).catch(e => { box.querySelector('.fig-body').innerHTML = `<div class="fig-missing">${esc(e.message)}</div>`; }));
     } else {
       // plot-json はまだ描けない
       box.innerHTML = `<div class="fig-body fig-pending" role="img" aria-label="${esc(info.alt)}">${esc(info.alt)}<small>（準備中の図）</small></div>${captionHTML(info)}`;

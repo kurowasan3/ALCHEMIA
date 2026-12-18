@@ -4,7 +4,7 @@
 //   steps の部品が無いときも、もとの解説は「解き方」として必ず出す。
 //   AI が作った補足には「AI 作成・人の確認はまだ」と 1 回だけ示す（人の確認の欄が空のとき）。
 //   HTML の文字列を返すだけ（DOM を触らない）。数式はアプリの KaTeX が描く。
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 
 // 部品の並び（ファイルの中の順ではなく、この順に出す。同じ種類はファイルの順）
 export const ORDER = ['organize', 'prereq', 'laws', 'strategy', 'figure', 'graph', 'steps', 'check', 'pitfalls', 'derivation', 'advanced', 'related'];

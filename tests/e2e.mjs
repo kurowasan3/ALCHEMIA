@@ -304,10 +304,11 @@ try {
     await page.evaluate("__alchemia.open(['INO-PPT-001'])"); await page.waitForTimeout(1500);
     await page.goto(U + '#zukan=organic'); await page.waitForTimeout(1500);
     await page.locator('.onode[data-c="ethanol"]').click(); await page.waitForTimeout(800);
+    await page.evaluate("__alchemia.open(['THE-EQL-057'])"); await page.waitForTimeout(1500);
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.6.0'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.7.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -318,6 +319,10 @@ try {
     ok(await page.locator('#odetail .struct svg').count() === 1, 'オフラインでも図鑑（構造式）が使える');
     await page.goto(U + '#calc=stoich'); await page.waitForTimeout(1500);
     ok(await page.locator('.wb-final').count() === 1, 'オフラインでも計算ワークベンチが使える（一度開いたあと）');
+    await page.goto(U + '#settings'); await page.waitForTimeout(600); await page.click('#amode [data-m="self"]'); await page.waitForTimeout(300);
+    await page.evaluate("__alchemia.open(['THE-EQL-057'])"); await page.waitForTimeout(1500);
+    await page.locator('#conf button').first().click(); await page.click('#reveal'); await page.waitForTimeout(1500);
+    ok(await page.locator('#solbox .viz-body .cchart.viz > svg').count() === 2, 'オフラインでも計算して描く図（運動エネルギーの分布）が出る（図の部品は Service Worker が先に保存）');
     await page.goto(U + '#calc=thermo-eq/hess'); await page.waitForTimeout(1500);
     ok((await page.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111'), 'オフラインでも v0.5 の熱化学のツール（ヘスの法則）が使える（Service Worker が先に保存）');
     await page.context().setOffline(false);
@@ -504,10 +509,10 @@ try {
         if (!x) return null;
         return { sections: x.dataset.sections, ai: [...x.querySelectorAll('.xp-ai')].map(e => e.innerText), sol: (x.querySelector('.xp-sec.xp-steps .sol') || {}).innerText || '',
           katex: x.querySelectorAll('.katex').length, kerr: x.querySelectorAll('.katex-error').length, over: x.scrollWidth > x.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1,
-          heads: [...x.querySelectorAll('.xp-sec > h4, .xp-sec > summary')].map(e => e.innerText.trim()), open: [...x.querySelectorAll('details.xp-sec')].map(d => d.open), calc: document.querySelectorAll('#solbox .calc-open').length,
+          heads: [...x.querySelectorAll('.xp-sec > h4, .xp-sec > summary')].map(e => e.innerText.trim()), open: [...x.querySelectorAll('details.xp-sec')].filter(d => /検算|誤答の原因/.test(d.querySelector('summary').innerText)).map(d => d.open), calc: document.querySelectorAll('#solbox .calc-open').length,
           dup: [...document.querySelectorAll('#solbox .concept-box .chip')].filter(c => /中和の量的関係|酸・塩基と中和/.test(c.innerText)).length };
       });
-      ok(xs && xs.sections === 'organize laws strategy steps check pitfalls related', `${w}px・${scheme}：補足の部品が決まった順に出る（${xs && xs.sections}）`);
+      ok(xs && xs.sections === 'organize laws strategy graph steps check pitfalls advanced related', `${w}px・${scheme}：補足の部品が決まった順に出る（${xs && xs.sections}）`);
       ok(xs && xs.ai.length === 1 && xs.ai[0].includes('AI 作成') && xs.ai[0].includes('人の確認はまだ'), `${w}px・${scheme}：「AI 作成・人の確認はまだ」が 1 回`);
       ok(xs && xs.sol.includes('硫酸は 2 価'), `${w}px・${scheme}：もとの解説が「解き方」に出る`);
       ok(xs && xs.katex > 10 && xs.kerr === 0, `${w}px・${scheme}：補足の数式・化学式を KaTeX で描ける（${xs && xs.katex} 式）`);
@@ -515,6 +520,64 @@ try {
       ok(xs && xs.open.every(Boolean) && xs.heads.includes('検算') && xs.heads.includes('誤答の原因'), `${w}px・${scheme}：検算・誤答の原因は開いた状態`);
       ok(xs && xs.dup === 0, `${w}px・${scheme}：補足に出した法則・概念を、下の概念の欄で繰り返さない`);
       ok(xs && xs.calc === 0, `${w}px・${scheme}：酸・塩基の問題に計算ワークベンチの案内は出ない（A5 の判断のまま）`);
+    }
+    // Phase 2：計算して描く図（滴定曲線・運動エネルギーの分布）。幅・ライト/ダーク・色の対比・はみ出し・凡例と線の対応
+    const shotDir = path.join(root, 'docs', 'phase2');
+    fs.mkdirSync(shotDir, { recursive: true });
+    for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', 'dark']) for (const [pid, nSer, nPanels] of [['THE-ACB-003', 2, 1], ['THE-EQL-057', 2, 2]]) {
+      await W.setViewportSize({ width: w, height: h }); await W.emulateMedia({ colorScheme: scheme });
+      await W.evaluate(`__alchemia.open(['${pid}'])`); await W.waitForTimeout(1500);
+      await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(1500);
+      const v = await W.evaluate(() => {
+        const body = document.querySelector('#solbox .viz-body');
+        if (!body) return null;
+        const svgs = [...body.querySelectorAll('.cchart.viz > svg')];
+        // 色を [r, g, b, a]（0〜255、a は 0〜1）に。color(srgb …) の書き方にも対応
+        const rgba = (c) => { const n = (c.match(/[\d.]+/g) || []).map(Number); if (/^color\(srgb/.test(c)) return [n[0] * 255, n[1] * 255, n[2] * 255, n[3] ?? 1]; return [n[0], n[1], n[2], n[3] ?? 1]; };
+        const rgb = (c) => rgba(c).slice(0, 3);
+        const lum = (c) => { const a = rgb(c).map(x => x / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+        const card = getComputedStyle(document.querySelector('#solbox')).backgroundColor;
+        // 実際に見える背景：半透明の背景を、不透明な祖先の背景に重ねた色
+        const layers = []; for (let e = body; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3] > 0) layers.push(c); if (c[3] >= 1) break; }
+        if (!layers.length || layers.at(-1)[3] < 1) layers.push([255, 255, 255, 1]);
+        let mix = layers.pop().slice(0, 3); while (layers.length) { const c = layers.pop(); mix = mix.map((v, i) => c[i] * c[3] + v * (1 - c[3])); }
+        const bg = `rgb(${mix.map(Math.round).join(', ')})`;
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const paths = [...body.querySelectorAll('path.ser')];
+        const fs_ = [...body.querySelectorAll('.cchart.viz text.ax')].map(t => t.getBoundingClientRect().height);
+        return {
+          panels: svgs.length, series: svgs.map(s => s.querySelectorAll('path.ser').length),
+          widthOK: svgs.every(s => Math.abs(+s.getAttribute('width') - body.clientWidth) <= 10 || body.clientWidth > 560),
+          over: body.scrollWidth > body.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1, overWhat: [...document.querySelectorAll('#solbox *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).filter(e => ![...e.children].some(c => c.getBoundingClientRect().right >= e.getBoundingClientRect().right - 0.5 && c.getBoundingClientRect().right > innerWidth + 1) ).slice(0, 8).map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + ':' + Math.round(e.getBoundingClientRect().right) + ':' + (e.innerText || '').slice(0, 30).replace(/\s+/g, ' ')).join(' | ') + ' ### ' + [...body.querySelectorAll('*')].filter(e => !e.closest('.vtable table') && e.getBoundingClientRect().right > body.getBoundingClientRect().right + 1).slice(0, 4).map(e => e.tagName + '.' + e.className.baseVal + e.className + ':' + Math.round(e.getBoundingClientRect().right - body.getBoundingClientRect().right)).join(' '),
+          minContrast: Math.min(...paths.map(p => ratio(getComputedStyle(p).stroke, bg))),
+          textContrast: Math.min(...[...body.querySelectorAll('.cchart.viz text.ax, .cchart.viz text.axl')].map(t => ratio(getComputedStyle(t).fill, bg))),
+          minText: Math.min(...fs_),
+          dashes: paths.map(p => getComputedStyle(p).strokeDasharray), glyphDashes: [...body.querySelectorAll('.legend .lg line')].map(l => getComputedStyle(l).strokeDasharray),
+          strokes: paths.map(p => getComputedStyle(p).stroke), glyphStrokes: [...body.querySelectorAll('.legend .lg line')].map(l => getComputedStyle(l).stroke),
+          lowText: [...body.querySelectorAll('.cchart.viz text.ax, .cchart.viz text.axl')].filter(t => ratio(getComputedStyle(t).fill, bg) < 4.5).slice(0, 3).map(t => t.getAttribute('class') + ':' + getComputedStyle(t).fill + ' bg ' + bg).join(' / '), tbl: 'svgW ' + svgs.map(x => x.getAttribute('width')).join(',') + ' bodyW ' + body.clientWidth + ' sw ' + body.scrollWidth + ' doc ' + document.documentElement.scrollWidth + '/' + innerWidth + ' ' + [...body.querySelectorAll('.vtable table')].map(t => getComputedStyle(t).display + ' ' + t.clientWidth + '/' + t.scrollWidth + ' body ' + body.clientWidth).join(' '),
+          table: body.querySelectorAll('.vtable tbody tr').length, note: (body.querySelector('.viz-note') || {}).innerText || '', bg,
+        };
+      });
+      const tag = `${pid}・${w}px・${scheme}`;
+      ok(v && v.panels === nPanels && v.series.every(n => n === nSer), `${tag}：図が描かれる（${v && v.panels} 枚・系列 ${v && v.series}）`);
+      ok(v && v.widthOK && !v.over, `${tag}：図は枠の幅で描かれ、横にはみ出さない ${v && (v.over || !v.widthOK) ? v.overWhat + ' ' + v.tbl : ''}`);
+      ok(v && v.minContrast >= 3, `${tag}：線と背景の対比 ${v && v.minContrast.toFixed(2)}:1（3:1 以上）`);
+      ok(v && v.textContrast >= 4.5, `${tag}：軸の文字と背景の対比 ${v && v.textContrast.toFixed(2)}:1（4.5:1 以上）${v && v.textContrast < 4.5 ? v.lowText : ''}`);
+      ok(v && v.minText >= 10, `${tag}：目盛りの文字の高さ ${v && v.minText.toFixed(1)}px（縮んで読めなくならない）`);
+      ok(v && v.dashes.length === v.glyphDashes.length && v.glyphDashes.every((d, i) => d === v.dashes[i] && v.glyphStrokes[i] === v.strokes[i]), `${tag}：凡例の見本の線の種類・色が図の線と同じ`);
+      ok(v && v.table >= 6 && v.note.length > 40, `${tag}：数値の表と計算条件の注がある`);
+      if (w === 390 || w === 1280) await W.locator('#solbox .viz-body').first().screenshot({ path: path.join(shotDir, `${pid}-${w}-${scheme}.png`) });
+    }
+    // 酢酸の滴定（緩衝領域・半中和点）を同じ部品で描いた見本（報告書用のスクリーンショット）
+    for (const scheme of ['light', 'dark']) {
+      await W.setViewportSize({ width: 390, height: 844 }); await W.emulateMedia({ colorScheme: scheme });
+      await W.evaluate(async () => {
+        const { renderComponent } = await import('./js/viz/render.js');
+        let d = document.querySelector('#vizdemo'); if (!d) { d = document.createElement('div'); d.id = 'vizdemo'; d.className = 'card'; d.style.cssText = 'padding:12px;margin:12px'; document.querySelector('main, body').prepend(d); }
+        d.innerHTML = '<div class="viz-body">' + renderComponent('titration', { analyte: { name: 'CH_3COOH', label: 'CH_3COOH 0.100 mol/L・25.0 mL', C: 0.1, V: 25, steps: [{ key: 'CH3COOH' }] }, titrant: { name: 'NaOH', C: 0.1 }, Vmax: 50 }, 360).html + '</div>';
+      });
+      await W.locator('#vizdemo').screenshot({ path: path.join(shotDir, `acetic-390-${scheme}.png`) });
+      await W.evaluate(() => document.querySelector('#vizdemo').remove());
     }
     await W.setViewportSize({ width: 390, height: 844 }); await W.emulateMedia({ colorScheme: 'light' });
     await W.evaluate("__alchemia.open(['THE-ACB-002'])"); await W.waitForTimeout(1500);

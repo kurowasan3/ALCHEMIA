@@ -35,10 +35,16 @@ def main():
     dirs = problem_dirs()
     for d in dirs:
         check(pv, read(d / 'problem.json'), f'{d.name}/problem.json', errs)
+    ev = validator('explain')   # 解説の補足（Phase 1）
+    n_ex = 0
+    for d in dirs:
+        if (d / 'explain.json').exists():
+            n_ex += 1
+            check(ev, read(d / 'explain.json'), f'{d.name}/explain.json', errs)
     cv = validator('collection')
     for f in sorted((C / 'collections').glob('*.json')) if (C / 'collections').exists() else []:
         check(cv, read(f), f'collections/{f.name}', errs)
-    print(f'正規データ {len(dirs)}問を検査、Schema に合わないもの {len(errs)}件')
+    print(f'正規データ {len(dirs)}問（解説の補足 {n_ex}件）を検査、Schema に合わないもの {len(errs)}件')
     for e in errs[:40]:
         print(' ', e)
     sys.exit(1 if errs else 0)

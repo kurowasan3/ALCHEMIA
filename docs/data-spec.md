@@ -155,3 +155,21 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | コードの版 | 各 JS の `FILE_VERSION`、CSS の `--alchemia-version`、`sw.js` の `VERSION` | アプリを更新したとき（食い違うと赤い警告） |
 | データ形式の版 | `index.json` の `format` | `data/` の項目の意味を変えたとき |
 | 学習記録の版 | localStorage `alchemia.v1` の `schema`（今は 3。`js/store.js` の `MIGRATIONS` に移行を足す） | 学習記録の形を変えたとき |
+
+## 解説の補足（`explain.json`、Phase 1、v0.6.0）
+
+設計は [explanation-visualization-design.md](explanation-visualization-design.md)。
+
+- 置き場所：問題フォルダの `content/problems/<分野>/<問題ID>/explain.json`（任意）。`problem.json` は変えない。
+- スキーマ：`tools/schema/explain.schema.json`（`alchemia.explain/1`）。
+  - `base.sha256`：もとの問題（問題文・答え・解説）のハッシュ（`tools/content_lib.py` の `explain_base_hash`）。もとの問題が変わると検査がエラーにする（補足を見直してから更新する）。
+  - `provenance.by`：`ai` か `human`。`qa.human`・`qa.expert`：人・専門家の確認。AI は書かない（`null` のまま）。
+  - `rights.text`：`original`（この補足のために書いた）か `derived`（`note` に出典）。
+  - `sections[]`：部品。`type` は `organize`（問題の整理）・`prereq`（必要な基礎知識）・`laws`（使用する法則）・`strategy`（解法の選択理由）・`figure`・`graph`・`derivation`（公式の導出）・`steps`（解き方。`from: "solution"` でもとの解説をそのまま出す）・`check`（検算）・`pitfalls`（誤答の原因）・`advanced`（発展）・`related`（関連）。どれも任意で、`part` で小問に結べる。
+  - `check.items[].verify`：機械で確かめる式。`expr` と `expect`（`rel` の許容で一致）、または `answer`（小問 ID。入力用の答えの `{値|有効数字}` と、その桁数で一致）。式は数と + − × ÷ ** と括弧だけ。
+  - `steps.tool`：計算ワークベンチへの案内。`content/calc/links.json` でその問題とその道具が結ばれているときだけ使える。
+  - `figures[]`：図（段階 2 以降）。`component`＋`spec`＋`data`（数値の出所：`problem`・`model`・`ref:<SOURCES のキー>`）か、`smiles`（構造式）。
+- 検査：`tools/check_schema.py`（スキーマ）、`tools/validate_content.py`（id・base のずれ・参照・小問・反応式のつり合い・verify・答えとの一致・計算ワークベンチの案内・図の参照と出所・人の確認の欄）、`tests/explain_validator_test.py`（わざと壊した補足を見逃さないか）。
+- 本体（`data/f-*.json`）：補足のある問題だけ `x = { sec: [...], prov: {by, created, model}, qa: {human, expert}, figs? }` を足す。ほかのキーは変わらない（`tests/explain.test.mjs` が作業前の基準 `tests/golden/phase1-baseline.json` と比べる）。
+- 表示：`js/problem/explain.js`。部品を決まった順（整理 → 基礎知識 → 法則 → 方針 → 図 → グラフ → 解き方 → 検算 → 誤答 → 導出 → 発展 → 関連）に並べ、もとの解説は必ず「解き方」として 1 回出す。AI 作成で人の確認が無いときは「補足：AI 作成・人の確認はまだ」を 1 回出す。補足の無い問題は今までどおり。
+

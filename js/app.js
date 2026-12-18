@@ -1,6 +1,8 @@
 import { mountFigures, setFigureEsc } from './problem/figures.js';
 // 版の確認用（古いファイルに FILE_VERSION が無くても読み込みが止まらないよう名前空間で取り込む）
 import * as M_FIG from './problem/figures.js';
+import * as M_XP from './problem/explain.js';
+import { explainHTML } from './problem/explain.js';
 import * as M_SCHED from './scheduler.js';
 import * as M_PARSER from './parser.js';
 import * as M_CAT from './catalog.js';
@@ -17,7 +19,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.5.5';
+const VERSION = '0.6.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -765,14 +767,41 @@ function labelHTML(label) {
   return esc(label);
 }
 
+// 解説の補足（Phase 1）：部品に分けた解説。補足の無い問題では呼ばない
+function allFigs(b) { return b.x && b.x.figs ? { ...(b.figs || {}), ...b.x.figs } : b.figs; }
+// 補足の中のリンク（法則・図鑑・関連の問題）で画面を移るときは、いまの演習を閉じる（「図鑑で確かめる」と同じ）
+function bindExplain(root) { root && root.querySelectorAll('.xp a.xp-out').forEach(a => a.addEventListener('click', () => { session = null; })); }
+// 補足の中に出した法則・概念の ID
+function explainShown(x) {
+  const laws = new Set(), concepts = new Set();
+  for (const sc of x.sec) {
+    (sc.laws || []).forEach(l => laws.add(typeof l === 'string' ? l : l.id));
+    (sc.concepts || []).forEach(c => concepts.add(c));
+  }
+  return { laws, concepts };
+}
+function explainBlock(b) {
+  const K = knowledgeCache || {};
+  return explainHTML(b.x, b, {
+    esc, formatSolution,
+    concept: (id) => K.concept && K.concept[id] && K.concept[id].name,
+    law: (id) => K.law && K.law[id] && K.law[id].name,
+    problem: (id) => (entryById.get(id) || {}).th,
+    figure: (ref) => `<figure class="pfig" data-fig="${esc(ref)}"></figure>`,
+  });
+}
+
 // 解説の下：使う法則（法則のページへ）・確かめる概念・よくある誤解
-function conceptBlock(e) {
+// skip：補足（explain）がすでに示した法則・概念（同じチップを二度出さない）
+function conceptBlock(e, skip = { laws: new Set(), concepts: new Set() }) {
   const K = knowledgeCache;
   if (!K || !(e.c || e.m)) return '';
-  const cs = (e.c || []).map(id => K.concept[id]).filter(Boolean);
+  const cs = (e.c || []).filter(id => !skip.concepts.has(id)).map(id => K.concept[id]).filter(Boolean);
   const ms = (e.m || []).map(id => K.misconception[id]).filter(Boolean);
+  const ls = ((getBody(e.id) || {}).laws || []).filter(id => !skip.laws.has(id));
+  if (!cs.length && !ms.length && !ls.length) return '';
   return `<div class="concept-box">
-    ${(getBody(e.id) || {}).laws ? `<div class="methods"><b class="cb-label">使う法則（導出つき）</b>${getBody(e.id).laws.map(id => K.law[id]).filter(Boolean).map(l => `<a class="chip plain" href="#law=${esc(l.id)}">${esc(l.name)}</a>`).join('')}</div>` : ''}
+    ${ls.length ? `<div class="methods"><b class="cb-label">使う法則（導出つき）</b>${ls.map(id => K.law[id]).filter(Boolean).map(l => `<a class="chip plain" href="#law=${esc(l.id)}">${esc(l.name)}</a>`).join('')}</div>` : ''}
     ${cs.length ? `<div class="methods"><b class="cb-label">確かめる概念</b>${cs.map(c => `<span class="chip plain">${esc(c.name)}</span>`).join('')}</div>` : ''}
     ${ms.length ? `<div class="misc-list"><b class="cb-label">よくある誤解</b>${ms.map(m => `<div class="misc"><span class="wrong">✗ ${esc(m.wrong)}</span><span class="right">→ ${esc(m.right)}</span></div>`).join('')}</div>` : ''}
   </div>`;
@@ -1102,8 +1131,9 @@ function renderWritten(step, e) {
         <div class="segment self" id="self">${SELF.map(x => `<button data-g="${x.id}">${ICON[x.icon]}<span>${x.label}</span></button>`).join('')}</div>` : ''}
       <div id="after"></div>`;
     math(fb);
-    mountFigures(fb, b.figs, { allowAnswer: true, onDone: (box) => math(box) });
+    mountFigures(fb, allFigs(b), { allowAnswer: true, onDone: (box) => math(box) });
     if ($('#solbox')) zukanButton($('#solbox'), b.zk);
+    bindExplain($('#solbox'));
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -1112,9 +1142,9 @@ function renderWritten(step, e) {
   function solutionHTML() {
     return `<div class="solution fade-in" id="solbox">
         <div class="title">解答・解説</div>
-        <div class="qhtml sol">${formatSolution(b.s) || '（解説なし）'}</div>
-        ${b.k ? `<div class="keypoint"><b>核となる考え方</b>${b.k}</div>` : ''}
-        ${conceptBlock(e)}
+        ${b.x ? explainBlock(b) : `<div class="qhtml sol">${formatSolution(b.s) || '（解説なし）'}</div>
+        ${b.k ? `<div class="keypoint"><b>核となる考え方</b>${b.k}</div>` : ''}`}
+        ${conceptBlock(e, b.x ? explainShown(b.x) : undefined)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
 
       </div>`;
@@ -1221,8 +1251,9 @@ function renderWritten(step, e) {
       </div>`;
     math(after);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
-    mountFigures(after, b.figs, { allowAnswer: true, onDone: (box) => math(box) });
+    mountFigures(after, allFigs(b), { allowAnswer: true, onDone: (box) => math(box) });
     if ($('#solbox', after)) zukanButton($('#solbox', after), b.zk);
+    bindExplain($('#solbox', after));
     calcButton($('#solbox', after) || after, e);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
       a.feel = +btn.dataset.k;
@@ -1910,7 +1941,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--alchemia-version').replace(/['"\s]/g, '');
-  const list = { 'js/calc/core.js': M_CORE.FILE_VERSION, 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/calc/core.js': M_CORE.FILE_VERSION, 'js/problem/explain.js': M_XP.FILE_VERSION, 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

@@ -15,6 +15,8 @@
   参照    concepts / laws / misconceptions / remedy / 図鑑へのリンク（zukan）
   小問    問題文の小問 ID と答えの小問 ID の一致
   単位    入力用の答えに書いた単位 [ ] が単位表にあるか
+  補足    解説の補足 explain.json（Phase 1）：id・もとの問題とのずれ（base）・参照（概念・法則・誤概念・問題・図鑑・図）・
+          小問・反応式のつり合い・検算の式（verify）・入力用の答えとの一致・人の確認の欄・図の出所
 エラーが1件でもあれば終了コード 1。警告は表示するだけ。
 """
 import json
@@ -24,7 +26,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_lib import CONTENT, ROOT, figure_refs, load_chem, load_knowledge, load_problems, part_ids  # noqa: E402
+from content_lib import CONTENT, ROOT, explain_base_hash, figure_refs, load_chem, load_explain, load_knowledge, load_problems, part_ids  # noqa: E402
 from chemlib import check_equation, parse_formula  # noqa: E402
 
 GOLDEN = ROOT / 'tests' / 'golden' / 'ids.txt'
@@ -119,7 +121,7 @@ def check_problem(d, p, K, R, ids_seen):
             R.warn(where, f'問題用の図 {fid} が問題文で使われていません')
         if fg['role'] == 'answer' and fid not in s_refs:
             R.err(where, f'解答用の図 {fid} が解説で使われていません')
-    used_files = {'problem.json'}
+    used_files = {'problem.json', 'explain.json'}   # explain.json は check_explain で検査する
     for fg in p['figures']:
         if fg.get('src'):
             f = d / fg['src']
@@ -435,6 +437,190 @@ def check_calc(K, R):
     return len(seen)
 
 
+# ---------------------------------------------------------------- 解説の補足（explain.json）
+import ast
+import math
+import operator
+
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow,
+        ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def eval_num(expr):
+    """数の式だけを計算する（数・+ − × ÷ **・括弧。名前や関数は使えない）"""
+    def ev(n):
+        if isinstance(n, ast.Expression):
+            return ev(n.body)
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+            return float(n.value)
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](ev(n.operand))
+        raise ValueError('数の式ではありません')
+    return ev(ast.parse(expr, mode='eval'))
+
+
+def grading_number(grading):
+    """入力用の答えの最初の {値|有効数字}（例：約{0.16|2} [mol/L] → (0.16, 2)）。無ければ None"""
+    m = re.search(r'\{([-+\d.eE]+)\|(\d+)\}', grading or '')
+    return (float(m.group(1)), int(m.group(2))) if m else None
+
+
+def round_sig(x, n):
+    if x == 0:
+        return 0.0
+    return round(x, -int(math.floor(math.log10(abs(x)))) + (n - 1))
+
+
+VIZ_COMPONENTS = set()   # 図表の部品（段階 2 以降で js/viz/render.js に登録したものを足す）
+
+
+def explain_texts(x):
+    """補足の中の文章（LaTeX）を [(場所, 文章)] で"""
+    out = []
+    for i, sc in enumerate(x['sections']):
+        w = f'補足 {i + 1}（{sc["type"]}）'
+        for k in ('tex',):
+            if sc.get(k):
+                out.append((w, sc[k]))
+        for g in sc.get('given', []) + sc.get('find', []):
+            out.append((w, g['tex']))
+        for it in sc.get('items', []) + sc.get('steps', []):
+            for k in ('tex', 'note', 'wrong', 'why'):
+                if it.get(k):
+                    out.append((w, it[k]))
+    for f in x.get('figures', []):
+        if f.get('caption'):
+            out.append((f'図 {f["id"]}', f['caption']))
+    return out
+
+
+def check_explain(d, p, x, K, all_ids, R):
+    where = f'{d.name}/explain.json'
+    if x['id'] != p['id']:
+        R.err(where, f'id {x["id"]} がフォルダの問題 {p["id"]} と違います')
+    h = explain_base_hash(p)
+    if x['base']['sha256'] != h:
+        R.err(where, f'もとの問題（問題文・答え・解説）が変わっています。補足を見直してから base.sha256 を {h} に')
+    concepts = {c['id'] for c in K['concepts']}
+    laws = {x_['id'] for x_ in K['laws']}
+    miscs = {m['id'] for m in K['misconceptions']}
+    q_parts = set(part_ids(p['statement']['blocks']))
+    a_parts = {a['id']: a for a in p['answer']['parts']}
+    fig_ids = [f['id'] for f in x.get('figures', [])]
+    if len(fig_ids) != len(set(fig_ids)):
+        R.err(where, '図 ID が重複しています')
+    used_figs = set()
+    kinds = [sc['type'] for sc in x['sections']]
+    if kinds.count('steps') > 1 and any(sc['type'] == 'steps' and sc.get('from') for sc in x['sections']):
+        R.err(where, 'もとの解説（steps from solution）を 2 回表示しています')
+    for i, sc in enumerate(x['sections']):
+        w = f'{where} 部品 {i + 1}（{sc["type"]}）'
+        if sc.get('part') and sc['part'] not in q_parts:
+            R.err(w, f'小問 {sc["part"]} が問題文にありません')
+        for c in sc.get('concepts', []):
+            if c not in concepts:
+                R.err(w, f'概念 {c} が concepts.json にありません')
+        for c in sc.get('laws', []):
+            if c not in laws:
+                R.err(w, f'法則 {c} が laws.json にありません')
+        for it in sc.get('items', []) if sc['type'] == 'pitfalls' else []:
+            if it.get('misconception') and it['misconception'] not in miscs:
+                R.err(w, f'誤概念 {it["misconception"]} が misconceptions.json にありません')
+        for q in sc.get('problems', []):
+            if q not in all_ids:
+                R.err(w, f'関連の問題 {q} がありません')
+            if q == p['id']:
+                R.err(w, '関連の問題に自分自身があります')
+        if sc.get('zukan'):
+            check_zukan_ref(sc['zukan'], R, w)
+        if sc['type'] == 'steps' and not sc.get('from') and not sc.get('items'):
+            R.err(w, 'steps には from: "solution" か items が要ります')
+        if sc.get('tool'):   # 計算ワークベンチへの案内は、対応表（links.json）で支えている問題・道具だけ（A5 の判断を補足から崩さない）
+            L = LINKS.get(p['id'])
+            if not L or L.get('support') == 'unsupported' or L.get('tool') != sc['tool']['tool']:
+                R.err(w, f'計算ワークベンチの道具 {sc["tool"]["tool"]} は、content/calc/links.json でこの問題に結ばれていないので案内できません')
+        if sc['type'] == 'steps' and sc.get('from') and sc.get('items'):
+            R.err(w, 'steps の from と items は同時に使えません')
+        if sc.get('ref'):
+            used_figs.add(sc['ref'])
+            if sc['ref'] not in fig_ids:
+                R.err(w, f'図 {sc["ref"]} が figures にありません')
+        # 検算の式
+        for it in sc.get('items', []) if sc['type'] == 'check' else []:
+            v = it.get('verify')
+            if not v:
+                continue
+            try:
+                val = eval_num(v['expr'])
+            except Exception as e:
+                R.err(w, f'検算の式 {v["expr"]} を計算できません（{e}）')
+                continue
+            if 'expect' in v:
+                try:
+                    exp = eval_num(v['expect'])
+                except Exception as e:
+                    R.err(w, f'検算の期待値 {v["expect"]} を計算できません（{e}）')
+                    continue
+                rel = v.get('rel', 1e-9)
+                if abs(val - exp) > rel * max(abs(exp), 1e-300):
+                    R.err(w, f'検算が合いません：{v["expr"]} = {val:.6g}、期待 {v["expect"]} = {exp:.6g}（許容 {rel}）')
+            if 'answer' in v:
+                a = a_parts.get(v['answer'])
+                g = grading_number(a.get('grading')) if a else None
+                if not a:
+                    R.err(w, f'答えの小問 {v["answer"]} がありません')
+                elif not g:
+                    R.err(w, f'答え ({v["answer"]}) の入力用の答えに {{値|有効数字}} がないので照合できません')
+                elif round_sig(val, g[1]) != round_sig(g[0], g[1]):
+                    R.err(w, f'検算の値 {val:.6g} を有効数字 {g[1]} 桁にすると、入力用の答え {g[0]} と合いません')
+            if 'expect' not in v and 'answer' not in v:
+                R.err(w, 'verify には expect か answer が要ります')
+    for f in x.get('figures', []):
+        if f['id'] not in used_figs:
+            R.err(where, f'図 {f["id"]} がどの部品からも参照されていません')
+        if f.get('component') and f['component'] not in VIZ_COMPONENTS:
+            R.err(where, f'図 {f["id"]} の部品 {f["component"]} はまだありません')
+        if f.get('data', '').startswith('ref:'):
+            src = f['data'][4:]
+            if src not in REF_SOURCES:
+                R.err(where, f'図 {f["id"]} の出典 {src} が js/calc/refdata.js の SOURCES にありません')
+    # 反応式のつり合い
+    for src, text in explain_texts(x):
+        for eq in re.findall(r'\\ce\{((?:[^{}]|\{[^{}]*\})*)\}', text):
+            if should_check(eq):
+                e = check_equation(clean_ce(eq))
+                if e:
+                    R.err(where, f'{src} の反応式 {eq} が{e}')
+    # 人・専門家の確認は AI が付けない（付けるなら人が by・date を書く）
+    for k in ('human', 'expert'):
+        if x['qa'][k] is not None and x['provenance']['by'] == 'ai' and not x['qa'][k].get('by'):
+            R.err(where, f'qa.{k} に確認した人がありません')
+
+
+def _ref_sources():
+    t = (ROOT / 'js' / 'calc' / 'refdata.js').read_text(encoding='utf-8')
+    m = re.search(r'export const SOURCES = \{(.*?)\n\};', t, re.S)
+    return set(re.findall(r'^\s*([a-zA-Z0-9_]+):', m.group(1), re.M)) if m else set()
+
+
+REF_SOURCES = _ref_sources()
+LINKS = json.loads((CONTENT / 'calc' / 'links.json').read_text(encoding='utf-8'))['problems']
+
+
+def check_explains(probs, K, R):
+    all_ids = {p['id'] for _, p in probs}
+    n = 0
+    for d, p in probs:
+        x = load_explain(d)
+        if x is None:
+            continue
+        n += 1
+        check_explain(d, p, x, K, all_ids, R)
+    return n
+
+
 def main():
     R = Report()
     K = load_knowledge()
@@ -445,6 +631,7 @@ def main():
     check_knowledge(K, set(ids_seen), R)
     check_chem_data(R)
     ncalc = check_calc(K, R)
+    nexp = check_explains(probs, K, R)
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)
@@ -457,7 +644,7 @@ def main():
             R.err('台帳', f'問題ID {x} が消えています（ID は消さない。出さないときは quality.status を hidden に）')
     nfig = sum(len(p['figures']) for _, p in probs)
     print(f'問題 {len(probs)}問・図 {nfig}枚・概念 {len(K["concepts"])}・法則 {len(K["laws"])}・誤概念 {len(K["misconceptions"])}・'
-          f'図鑑のデータ・計算テーマ {ncalc} を検査：エラー {len(R.errors)}件、警告 {len(R.warnings)}件')
+          f'図鑑のデータ・計算テーマ {ncalc}・解説の補足 {nexp} を検査：エラー {len(R.errors)}件、警告 {len(R.warnings)}件')
     for e in R.errors[:60]:
         print('  ✗', e)
     for w in R.warnings[:30]:

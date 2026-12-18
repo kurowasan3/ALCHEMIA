@@ -1,0 +1,83 @@
+// 解説の補足（Phase 1）：既存データの保持と、補足の表示：node tests/explain.test.mjs
+//   基準は tests/golden/phase1-baseline.json（作業前の v0.5.5 の値）。基準は書きかえない
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { fileURLToPath } from 'url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { explainHTML, ORDER, TITLE } = await import('../js/problem/explain.js');
+const G = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/phase1-baseline.json'), 'utf8'));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+// Python の json.dumps(sort_keys=True, ensure_ascii=False, separators=(',', ':')) と同じ並べ方
+const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v);
+// Python は数の 1.0 を 1.0 と書くが、JS は 1 と書く。本体の数は整数だけなので、そのまま比べられる（違えば下のテストが落ちる）
+
+// 1. 既存の問題データ（problem.json）を 1 バイトも変えていない
+const dirs = [];
+for (const f of fs.readdirSync(path.join(root, 'content/problems'))) for (const id of fs.readdirSync(path.join(root, 'content/problems', f))) dirs.push(path.join(root, 'content/problems', f, id));
+let same = 0, changed = [];
+for (const d of dirs) {
+  const id = path.basename(d), h = sha(fs.readFileSync(path.join(d, 'problem.json')));
+  if (h === G.problem_json[id]) same++; else changed.push(id);
+}
+ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じ（違う：${changed.slice(0, 5)}）`);
+
+// 2. 問題 ID の一覧が同じ
+const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+ok(JSON.stringify(idx.problems.map(e => e.id)) === JSON.stringify(G.ids), '問題 ID の一覧と並びが作業前と同じ');
+
+// 3. 本体：x 以外は作業前と同じ。x は explain.json のある問題だけ
+const bodies = {};
+for (const f of fs.readdirSync(path.join(root, 'data')).filter(f => /^f-.*\.json$/.test(f))) Object.assign(bodies, JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8')));
+delete bodies._meta;
+const withX = Object.keys(bodies).filter(id => bodies[id].x).sort();
+const explains = dirs.filter(d => fs.existsSync(path.join(d, 'explain.json'))).map(d => path.basename(d)).sort();
+ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `本体の x は explain.json のある問題だけ（${withX.join('・')}）`);
+let bodySame = 0, bodyDiff = [];
+for (const [id, b] of Object.entries(bodies)) {
+  const { x, ...rest } = b;
+  if (sha(canon(rest)) === G.body[id]) bodySame++; else bodyDiff.push(id);
+}
+ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前と同じ（違う：${bodyDiff.slice(0, 5)}）`);
+
+// 4. 補足のデータ：AI 作成で、人・専門家の確認は空
+for (const id of explains) {
+  const d = dirs.find(z => path.basename(z) === id);
+  const x = JSON.parse(fs.readFileSync(path.join(d, 'explain.json'), 'utf8'));
+  ok(x.provenance.by === 'ai' && x.qa.human === null && x.qa.expert === null, `${id}：AI 作成、人・専門家の確認は空のまま`);
+  ok(bodies[id].x.prov.by === 'ai' && bodies[id].x.qa.human === null, `${id}：本体の x にも出所と確認状態がある`);
+}
+
+// 5. 表示（explainHTML）
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const H = { esc, formatSolution: (s) => `[解説]${s}`, concept: (id) => ({ 'acid-base': '酸と塩基' }[id]), law: (id) => ({ neutralization: '中和の量的関係' }[id]), problem: (id) => (id === 'THE-ACB-007' ? '二段階の中和滴定' : ''), figure: (r) => `<figure data-fig="${r}"></figure>` };
+const b3 = bodies['THE-ACB-003'];
+const html = explainHTML(b3.x, b3, H);
+const order = html.match(/data-sections="([^"]+)"/)[1].split(' ');
+ok(order.join(' ') === order.slice().sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).join(' '), `部品は決まった順に並ぶ（${order.join(' ')}）`);
+ok(html.includes(`[解説]${b3.s}`) && (html.match(/\[解説\]/g) || []).length === 1, 'もとの解説を、変えずに 1 回だけ「解き方」に出す');
+ok(html.includes('補足：AI 作成・人の確認はまだ') && (html.match(/AI 作成/g) || []).length === 1, 'AI 作成・未確認の表示が 1 回だけ');
+ok(['問題の整理', '使用する法則', '解法の選択理由', '解き方', '検算', '誤答の原因', '関連'].every(t => html.includes(t)), '部品の見出し');
+ok(/<details class="xp-sec xp-check" open>/.test(html) && /<details class="xp-sec xp-pitfalls" open>/.test(html), '検算・誤答の原因は開閉式で、初めは開いている');
+ok(html.includes('href="#law=neutralization"') && html.includes('href="#ids=THE-ACB-007"') && html.includes('二段階の中和滴定'), '法則・関連の問題へのリンク');
+ok(html.includes('逆に代入') && html.includes('桁') && html.includes('答えとの照合'), '検算の種類の名前');
+ok(!html.includes('href="#calc'), 'A5 の判断どおり、計算ワークベンチへの案内は出さない');
+// 核となる考え方は、解法の選択理由のあとに 1 回
+const kb = { ...b3, k: '<b>考え方</b>' };
+const hk = explainHTML(b3.x, kb, H);
+ok((hk.match(/核となる考え方/g) || []).length === 1 && hk.indexOf('核となる考え方') > hk.indexOf('解法の選択理由') && hk.indexOf('核となる考え方') < hk.indexOf('[解説]'), '核となる考え方は解法の選択理由と解き方のあいだに 1 回');
+// steps の無い補足でも、もとの解説は必ず出る
+const noSteps = { ...b3.x, sec: b3.x.sec.filter(s => s.t !== 'steps') };
+ok(explainHTML(noSteps, b3, H).includes(`[解説]${b3.s}`), 'steps の部品が無くても、もとの解説は「解き方」として出る');
+// 人の確認が付いたら AI の表示を消す（AI は付けない。表示の決まりだけ確かめる）
+ok(!explainHTML({ ...b3.x, qa: { human: { by: '確認者', date: '2027-01-01' }, expert: null } }, b3, H).includes('AI 作成'), '人の確認があれば「人の確認はまだ」は出さない');
+ok(Object.keys(TITLE).length === ORDER.length, 'すべての部品に見出しがある');
+const h16 = explainHTML(bodies['INO-PPT-016'].x, bodies['INO-PPT-016'], H);
+ok(h16.includes('もれ・重なり') && h16.includes('#zukan=ions/Zn%5E2%2B') && h16.includes('必要な基礎知識'), 'INO-PPT-016：もれ・重なりの検算、図鑑へのリンク、基礎知識');
+
+console.log(`explain.test: ${pass} 件 OK${fail ? `、${fail} 件 失敗` : ''}`);
+if (fail) process.exit(1);

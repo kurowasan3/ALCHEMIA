@@ -56,3 +56,21 @@ def figure_refs(blocks):
 
 def part_ids(blocks):
     return [it['id'] for b in blocks if b['type'] == 'parts' for it in b['items']]
+
+
+# ---------------------------------------------------------------- 解説の補足（explain.json、Phase 1）
+EXPLAIN_FILE = 'explain.json'
+
+
+def explain_base_hash(p):
+    """explain.json の base.sha256：もとの問題の問題文・答え・解説の内容のハッシュ（変わったら補足を見直す）"""
+    import hashlib
+    core = {k: p[k] for k in ('statement', 'answer', 'solutions')}
+    text = json.dumps(core, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def load_explain(d):
+    """問題フォルダの explain.json（無ければ None）"""
+    f = Path(d) / EXPLAIN_FILE
+    return read(f) if f.exists() else None

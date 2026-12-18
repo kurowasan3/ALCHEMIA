@@ -1,0 +1,813 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "alchemia.explain/1",
+ "title": "ALCHEMIA 解説の補足（問題フォルダの explain.json。problem.json は変えずに、解説の部品を足す）",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "base",
+  "provenance",
+  "rights",
+  "qa",
+  "sections"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "alchemia.explain/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{3,}$"
+  },
+  "base": {
+   "type": "object",
+   "required": [
+    "sha256"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "もとの問題（問題文・答え・解説）のハッシュ。tools/content_lib.py の explain_base_hash"
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "created",
+    "by"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "created": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "by": {
+     "enum": [
+      "ai",
+      "human"
+     ]
+    },
+    "model": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    }
+   }
+  },
+  "rights": {
+   "type": "object",
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "enum": [
+      "original",
+      "derived"
+     ],
+     "description": "original：この補足のために書いた文。derived：ほかの出典を元にした（note に出典）"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "qa": {
+   "type": "object",
+   "required": [
+    "ai_audit",
+    "human",
+    "expert"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "ai_audit": {
+     "type": "string"
+    },
+    "checks": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "boolean"
+     }
+    },
+    "human": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "by",
+        "date"
+       ],
+       "properties": {
+        "by": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "description": "人の確認。AI は書かない"
+    },
+    "expert": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "required": [
+        "by",
+        "date"
+       ],
+       "properties": {
+        "by": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "description": "専門家の確認。AI は書かない"
+    }
+   }
+  },
+  "sections": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/section"
+   }
+  },
+  "figures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/figure"
+   }
+  }
+ },
+ "$defs": {
+  "section": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "organize",
+      "prereq",
+      "laws",
+      "strategy",
+      "figure",
+      "graph",
+      "derivation",
+      "steps",
+      "check",
+      "pitfalls",
+      "advanced",
+      "related"
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "organize"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "organize"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "given": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "label",
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tex": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       },
+       "find": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "label",
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tex": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "prereq"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "tex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "prereq"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "concepts": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "laws"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "laws"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "laws"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "laws": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "strategy"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "tex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "strategy"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "figure"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "figure"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "ref": {
+        "type": "string",
+        "pattern": "^x-[a-z0-9-]+$"
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "graph"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "graph"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "ref": {
+        "type": "string",
+        "pattern": "^x-[a-z0-9-]+$"
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "derivation"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "derivation"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "steps": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "tex": {
+           "type": "string",
+           "minLength": 1
+          },
+          "note": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "steps"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "steps"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "from": {
+        "const": "solution"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "tex": {
+           "type": "string",
+           "minLength": 1
+          },
+          "note": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       },
+       "tool": {
+        "type": "object",
+        "required": [
+         "theme",
+         "tool"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "theme": {
+          "type": "string"
+         },
+         "tool": {
+          "type": "string"
+         }
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "check"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "check"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "kind",
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "units",
+            "magnitude",
+            "reverse",
+            "limit",
+            "alt",
+            "answer",
+            "coverage"
+           ]
+          },
+          "tex": {
+           "type": "string",
+           "minLength": 1
+          },
+          "verify": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "expr": {
+             "type": "string",
+             "description": "数の式（+ − × ÷ ** と括弧、指数表記）"
+            },
+            "expect": {
+             "type": "string"
+            },
+            "rel": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "answer": {
+             "type": "string",
+             "description": "入力用の答えの小問 ID。expr を答えの有効数字で丸めて答えの値と比べる"
+            }
+           },
+           "required": [
+            "expr"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "pitfalls"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "pitfalls"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "wrong",
+          "why"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "wrong": {
+           "type": "string",
+           "minLength": 1
+          },
+          "why": {
+           "type": "string",
+           "minLength": 1
+          },
+          "misconception": {
+           "type": "string",
+           "pattern": "^MC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "advanced"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "tex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "advanced"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "related"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "related"
+       },
+       "part": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?$"
+       },
+       "concepts": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+       },
+       "laws": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+       },
+       "problems": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{3,}$"
+        }
+       },
+       "zukan": {
+        "type": "object",
+        "required": [
+         "page",
+         "key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "page": {
+          "type": "string"
+         },
+         "key": {
+          "type": "string"
+         }
+        }
+       },
+       "tex": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  "figure": {
+   "type": "object",
+   "required": [
+    "id",
+    "alt"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^x-[a-z0-9-]+$"
+    },
+    "alt": {
+     "type": "string",
+     "minLength": 8
+    },
+    "caption": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "question",
+      "answer"
+     ],
+     "description": "解説の図は既定で answer（答え合わせのあとだけ表示）"
+    },
+    "component": {
+     "type": "string",
+     "description": "図表の部品の名前（js/viz/render.js の登録表）"
+    },
+    "spec": {
+     "type": "object"
+    },
+    "data": {
+     "type": "string",
+     "pattern": "^(problem|model|ref:[A-Za-z0-9]+)$",
+     "description": "図の数値の出所"
+    },
+    "smiles": {
+     "type": "string",
+     "description": "構造式（tools/structgen.py がビルド時に SVG にする）"
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "component",
+      "spec",
+      "data"
+     ]
+    },
+    {
+     "required": [
+      "smiles"
+     ]
+    }
+   ]
+  }
+ }
+}

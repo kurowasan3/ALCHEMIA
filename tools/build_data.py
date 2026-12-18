@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, load_chem, load_knowledge, load_problems, read  # noqa: E402
 from latex_html import WARN, render  # noqa: E402
+from content_lib import load_explain  # noqa: E402
 import tags as TG  # noqa: E402
 from build_cards import build_cards  # noqa: E402
 
@@ -196,6 +197,9 @@ def build(content=CONTENT, out=ROOT / 'data'):
             b['choices'] = [{**c, 'html': render(c['tex'], ctx)} for c in p['choices']]
         if p['laws']:
             b['laws'] = p['laws']
+        xp = load_explain(d)
+        if xp:
+            b['x'] = explain_body(xp, K, ctx)   # 解説の補足（Phase 1）。無い問題の本体は変わらない
         index.append(e)
         bodies.setdefault(p['unit'], {'_meta': {'dataVersion': version}})[p['id']] = b
         words = [p.get('topic', ''), field_name[p['field']]] + tg + [concept_name.get(c, '') for c in p['concepts']] \
@@ -260,6 +264,61 @@ def build_zukan(content, out, version):
             names[f.stem] = f'data/struct/{name}'
     z['struct'] = names
     dump(out / 'zukan.json', z)
+
+
+def explain_body(x, K, ctx):
+    """解説の補足（explain.json）→ 本体の x。文章は HTML に（数式はアプリの KaTeX が描く）。検査は validate_content.py"""
+    R = lambda t: render(t, ctx) if t else ''
+    laws = {l['id']: l for l in K['laws']}
+    secs = []
+    for sc in x['sections']:
+        o = {'t': sc['type']}
+        if sc.get('part'):
+            o['part'] = sc['part']
+        if sc.get('tex'):
+            o['h'] = R(sc['tex'])
+        t = sc['type']
+        if t == 'organize':
+            o['given'] = [{'l': esc(g['label']), 'h': R(g['tex'])} for g in sc.get('given', [])]
+            o['find'] = [{'l': esc(g['label']), 'h': R(g['tex'])} for g in sc.get('find', [])]
+        elif t == 'laws':
+            o['laws'] = [{'id': i, 'name': laws[i]['name'], 'tex': laws[i]['tex'], 'cond': R(laws[i].get('conditions', '')),
+                          'deriv': bool(laws[i].get('derivation'))} for i in sc['laws']]
+        elif t in ('prereq', 'related'):
+            for k in ('concepts', 'laws', 'problems'):
+                if sc.get(k):
+                    o[k] = sc[k]
+            if sc.get('zukan'):
+                o['zukan'] = sc['zukan']
+        elif t in ('figure', 'graph'):
+            o['ref'] = sc['ref']
+        elif t == 'derivation':
+            o['steps'] = [{'h': R(st['tex']), 'n': R(st.get('note'))} for st in sc['steps']]
+        elif t == 'steps':
+            if sc.get('from'):
+                o['from'] = sc['from']
+            if sc.get('items'):
+                o['steps'] = [{'h': R(st['tex']), 'n': R(st.get('note'))} for st in sc['items']]
+            if sc.get('tool'):
+                o['tool'] = sc['tool']
+        elif t == 'check':
+            o['items'] = [{'k': it['kind'], 'h': R(it['tex'])} for it in sc['items']]
+        elif t == 'pitfalls':
+            o['items'] = [{'w': R(it['wrong']), 'y': R(it['why']), **({'m': it['misconception']} if it.get('misconception') else {})} for it in sc['items']]
+        secs.append(o)
+    out = {'sec': secs, 'prov': {k: x['provenance'][k] for k in ('by', 'created', 'model') if x['provenance'].get(k)},
+           'qa': {'human': x['qa']['human'], 'expert': x['qa']['expert']}}
+    figs = {}
+    for f in x.get('figures', []):
+        info = {'alt': f['alt'], 'role': f.get('role', 'answer')}
+        if f.get('caption'):
+            info['cap'] = R(f['caption'])
+        if f.get('component'):
+            info.update({'format': 'component', 'component': f['component'], 'spec': f['spec'], 'data': f['data']})
+        figs[f['id']] = info
+    if figs:
+        out['figs'] = figs
+    return out
 
 
 def law_html(x, unknown):

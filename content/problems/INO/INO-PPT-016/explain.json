@@ -1,0 +1,56 @@
+{
+ "schema": "alchemia.explain/1",
+ "id": "INO-PPT-016",
+ "base": { "sha256": "a4828c7fe76f9125833c2c10eee72f1d21ef107f30ba1b8e28fa055a6f74ec5c" },
+ "provenance": { "created": "2026-12-19", "by": "ai", "model": "Claude Opus 5.5", "method": "Phase 1 プロトタイプ（段階 1：図なし。分離の流れ図は段階 3）" },
+ "rights": { "text": "original", "note": "この補足のために書いた文。もとの問題文・解説は引き写していない" },
+ "qa": { "ai_audit": "P1-1", "checks": { "schema": true, "katex": true, "equations": true }, "human": null, "expert": null },
+ "sections": [
+  {
+   "type": "organize",
+   "given": [
+    { "label": "はじめの陽イオン", "tex": "$\\ce{Ag+}$，$\\ce{Cu^2+}$，$\\ce{Fe^3+}$，$\\ce{Zn^2+}$，$\\ce{Ba^2+}$，$\\ce{Na+}$" },
+    { "label": "操作の順", "tex": "希塩酸 → $\\ce{H2S}$（酸性）→ 煮沸・希硝酸・アンモニア水（過剰）→ $\\ce{H2S}$（塩基性）→ 炭酸アンモニウム水溶液．毎回，沈殿をろ過し，ろ液を次の操作に回す" }
+   ],
+   "find": [
+    { "label": "沈殿 A〜E", "tex": "化学式（C は色も）" },
+    { "label": "操作 3 の理由", "tex": "煮沸してから希硝酸を加える理由" },
+    { "label": "最後のろ液", "tex": "$\\ce{Na+}$ を確かめる方法" }
+   ]
+  },
+  {
+   "type": "prereq",
+   "concepts": ["precipitation", "complex-ion"],
+   "tex": "沈殿するかどうかは，加える陰イオンと液性で決まる．硫化物は，酸性では溶解度のきわめて小さいもの（$\\ce{CuS}$・$\\ce{Ag2S}$ など）だけが沈殿し，塩基性にすると $\\ce{ZnS}$ なども沈殿する．アンモニア水を過剰に加えると，$\\ce{Zn^2+}$・$\\ce{Cu^2+}$・$\\ce{Ag+}$ はアンミン錯イオンになって溶ける．"
+  },
+  {
+   "type": "strategy",
+   "tex": "一度に 1 つのグループだけを沈殿させて取り除き，残りを次の操作に回す．試薬の順序には意味がある．先の操作で沈殿するイオンを除いておかないと，後の試薬でいっしょに沈殿してしまう（たとえば $\\ce{Ag+}$ を残したまま $\\ce{H2S}$ を通すと，$\\ce{Ag2S}$ も沈殿する）．各操作では「このとき沈殿するのはどのイオンか」を，残っているイオンだけについて考える．"
+  },
+  { "type": "steps", "from": "solution" },
+  {
+   "type": "check",
+   "items": [
+    {
+     "kind": "coverage",
+     "tex": "6 種類のイオンが，ちょうど 1 回ずつ振り分けられているか：$\\ce{Ag+}$ → A（$\\ce{AgCl}$，白），$\\ce{Cu^2+}$ → B（$\\ce{CuS}$，黒），$\\ce{Fe^3+}$ → C（$\\ce{Fe(OH)3}$，赤褐色），$\\ce{Zn^2+}$ → D（$\\ce{ZnS}$，白），$\\ce{Ba^2+}$ → E（$\\ce{BaCO3}$，白），$\\ce{Na+}$ → 最後のろ液．もれも重なりもない．"
+    }
+   ]
+  },
+  {
+   "type": "pitfalls",
+   "items": [
+    { "wrong": "沈殿 C は $\\ce{Fe(OH)2}$", "why": "操作 2 の $\\ce{H2S}$ で $\\ce{Fe^3+}$ は $\\ce{Fe^2+}$ に還元されているが，操作 3 で希硝酸を加えて $\\ce{Fe^3+}$ に戻してから沈殿させる．C は $\\ce{Fe(OH)3}$（赤褐色）．" },
+    { "wrong": "操作 3 で煮沸しなくても結果は同じ", "why": "$\\ce{H2S}$ が残っていると，加えた希硝酸に酸化されて硫黄が析出する．また，アンモニア水で塩基性にした時点で $\\ce{Zn^2+}$ が $\\ce{ZnS}$ として沈殿し，C に混じってしまう．" },
+    { "wrong": "沈殿 D は $\\ce{Zn(OH)2}$", "why": "操作 3 でアンモニア水を過剰に加えたので，$\\ce{Zn^2+}$ は $\\ce{[Zn(NH3)4]^2+}$ として溶けている．D は，そこに $\\ce{H2S}$ を通して生じる $\\ce{ZnS}$（白）．" },
+    { "wrong": "$\\ce{Na+}$ も炭酸アンモニウムで沈殿する", "why": "ナトリウムの塩はほとんどが水に溶けるので，沈殿では確かめられない．炎色反応（黄色）で確かめる．" }
+   ]
+  },
+  {
+   "type": "related",
+   "concepts": ["precipitation", "complex-ion"],
+   "problems": ["INO-PPT-017", "INO-PPT-027"],
+   "zukan": { "page": "ions", "key": "Zn^2+" }
+  }
+ ]
+}

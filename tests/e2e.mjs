@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.5'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.6.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -494,6 +494,37 @@ try {
     await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(500);
     await W.click('#self [data-g="full"]'); await W.waitForTimeout(1200);
     ok(await W.locator('.calc-open[href="#calc=stoich/stoich?from=THE-MOL-004"]').count() === 1, '問題を解いたあと、対応する計算テーマへ（問題の数値を渡して）移れる');
+    // Phase 1 段階 1：解説の補足（explain.json）。部品に分けた解説・AI 作成の表示・もとの解説の保持
+    for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', 'dark']) {
+      await W.setViewportSize({ width: w, height: h }); await W.emulateMedia({ colorScheme: scheme });
+      await W.evaluate("__alchemia.open(['THE-ACB-003'])"); await W.waitForTimeout(1500);
+      await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(800);
+      const xs = await W.evaluate(() => {
+        const x = document.querySelector('#solbox .xp');
+        if (!x) return null;
+        return { sections: x.dataset.sections, ai: [...x.querySelectorAll('.xp-ai')].map(e => e.innerText), sol: (x.querySelector('.xp-sec.xp-steps .sol') || {}).innerText || '',
+          katex: x.querySelectorAll('.katex').length, kerr: x.querySelectorAll('.katex-error').length, over: x.scrollWidth > x.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1,
+          heads: [...x.querySelectorAll('.xp-sec > h4, .xp-sec > summary')].map(e => e.innerText.trim()), open: [...x.querySelectorAll('details.xp-sec')].map(d => d.open), calc: document.querySelectorAll('#solbox .calc-open').length,
+          dup: [...document.querySelectorAll('#solbox .concept-box .chip')].filter(c => /中和の量的関係|酸・塩基と中和/.test(c.innerText)).length };
+      });
+      ok(xs && xs.sections === 'organize laws strategy steps check pitfalls related', `${w}px・${scheme}：補足の部品が決まった順に出る（${xs && xs.sections}）`);
+      ok(xs && xs.ai.length === 1 && xs.ai[0].includes('AI 作成') && xs.ai[0].includes('人の確認はまだ'), `${w}px・${scheme}：「AI 作成・人の確認はまだ」が 1 回`);
+      ok(xs && xs.sol.includes('硫酸は 2 価'), `${w}px・${scheme}：もとの解説が「解き方」に出る`);
+      ok(xs && xs.katex > 10 && xs.kerr === 0, `${w}px・${scheme}：補足の数式・化学式を KaTeX で描ける（${xs && xs.katex} 式）`);
+      ok(xs && !xs.over, `${w}px・${scheme}：補足が横にはみ出さない`);
+      ok(xs && xs.open.every(Boolean) && xs.heads.includes('検算') && xs.heads.includes('誤答の原因'), `${w}px・${scheme}：検算・誤答の原因は開いた状態`);
+      ok(xs && xs.dup === 0, `${w}px・${scheme}：補足に出した法則・概念を、下の概念の欄で繰り返さない`);
+      ok(xs && xs.calc === 0, `${w}px・${scheme}：酸・塩基の問題に計算ワークベンチの案内は出ない（A5 の判断のまま）`);
+    }
+    await W.setViewportSize({ width: 390, height: 844 }); await W.emulateMedia({ colorScheme: 'light' });
+    await W.evaluate("__alchemia.open(['THE-ACB-002'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(800);
+    ok(await W.locator('#solbox .xp').count() === 0 && await W.locator('#solbox > .qhtml.sol').count() === 1, '補足の無い問題の解説は今までどおり');
+    await W.evaluate("__alchemia.open(['INO-PPT-016'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(800);
+    ok((await W.locator('#solbox .xp').getAttribute('data-sections')) === 'organize prereq strategy steps check pitfalls related' && (await W.locator('#solbox .xp-check').innerText()).includes('もれ・重なり'), 'INO-PPT-016：系統分析の補足（基礎知識・もれと重なりの検算）');
+    await W.click('#solbox .xp-related a[href^="#zukan=ions/"]'); await W.waitForTimeout(1500);
+    ok(W.url().includes('#zukan=ions/'), '補足の「関連」から図鑑へ移れる');
     // PC の広い画面：入力とグラフ（左）・計算過程（右）の 2 段組
     await W.setViewportSize({ width: 1280, height: 900 });
     await W.goto(U + '#calc=dilute'); await W.waitForTimeout(1500);

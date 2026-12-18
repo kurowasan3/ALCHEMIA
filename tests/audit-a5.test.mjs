@@ -49,6 +49,8 @@ for (const p of A.problems) {
   ok(p.qa.ai_audit === 'A5' && p.qa.human === null && p.qa.expert === null && p.qa.reproduced === !!(p.check && p.check.kind === 'reproduce'), `${p.id}：確認状態（人・専門家は空）`);
   if (p.check) ok(p.check.tool === p.tool || (p.id === 'THE-ACB-029' && p.check.tool === 'mole'), `${p.id}：check のツール`);
   // A5 は画面を変えない：対応表に入れておらず、計算ボタンも出ない
+  // v0.6.0：T1 を作ったので THE-05 は再判定して対応表に入れた（tests/calc-links.test.mjs で確かめる）。THE-12 はまだ入れない
+  if (p.id.startsWith('THE-ACB-')) { ok(!!L.problems[p.id], `${p.id}：T1 のあとに再判定して対応表にある`); continue; }
   ok(!L.problems[p.id], `${p.id}：対応表（links.json）には未反映`);
   const e = idx.find(x => x.id === p.id);
   ok(linkForEntry(e, data) === null, `${p.id}：計算ボタンは出ない（A5 の前と同じ）`);

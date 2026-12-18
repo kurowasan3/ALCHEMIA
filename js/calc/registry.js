@@ -2,18 +2,19 @@
 import { TOOLS as STOICH, FILE_VERSION as V_STOICH } from './stoich.js';
 import { TOOLS as GAS, FILE_VERSION as V_GAS } from './gas.js';
 import { TOOLS as THERMO, FILE_VERSION as V_THERMO } from './thermo.js';
+import { TOOLS as ACIDBASE, FILE_VERSION as V_AB } from './acidbase.js';
 import { FILE_VERSION as V_REF } from './refdata.js';
 import { FILE_VERSION as V_EXT } from './extract.js';
 import { FILE_VERSION as V_CHART } from './chart.js';
 import { FILE_VERSION as V_CHEM } from './chem.js';
 // 計算エンジンの各ファイルの版（古いファイルが混ざっていないかをアプリが確かめる）
-export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
+export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/acidbase.js': V_AB, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
 import { review, dueAt } from '../scheduler.js';
 
-export const FILE_VERSION = '0.5.5';
+export const FILE_VERSION = '0.6.0';
 
 // 実装したツール（Phase 2：物質量・化学量論）。後の Phase で気体・熱化学・酸塩基・平衡・電気化学を足す
-export const TOOLS = [...STOICH, ...GAS, ...THERMO];
+export const TOOLS = [...STOICH, ...GAS, ...THERMO, ...ACIDBASE];
 export const toolById = new Map(TOOLS.map(t => [t.id, t]));
 
 // ---------------------------------------------------------------- 問題とのつながり

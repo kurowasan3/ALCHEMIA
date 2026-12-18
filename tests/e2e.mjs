@@ -307,7 +307,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.5.5'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.6.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -437,7 +437,7 @@ try {
   {
     const W = await newPage();
     await W.goto(U + '#calc'); await W.waitForTimeout(1800);
-    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 12 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（12 テーマ：物質量・気体・熱化学）');
+    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 13 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（13 テーマ：物質量・気体・熱化学・中和）');
     await W.goto(U + '#calc=stoich'); await W.waitForTimeout(1800);
     ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-sec h3').allInnerTexts()).join('|').includes('公式が成り立つ理由'), '計算過程：条件・求める量・法則・理由・代入・計算・単位・結果・注意の 9 段');
     ok((await W.locator('.wb-final').innerText()).includes('限定反応物') && await W.locator('#wbchart svg').count() === 1 && await W.locator('.wb-tex .katex').count() >= 4, '過不足：限定反応物・反応表・グラフ');
@@ -586,6 +586,23 @@ try {
     for (const [k, t] of chipsT.entries()) if (/100\s*g|4\.2|ΔT/.test(t)) { await W.locator('[data-from]').nth(k).click(); await W.waitForTimeout(400); }
     await W.fill('#wb-n', '0.050'); await W.selectOption('[data-k="n@u"]', 'mol'); await W.waitForTimeout(800);
     ok((await W.inputValue('#wb-dT')) === '6.7' && await W.locator('#wb-t1').count() === 0 && (await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-56'), 'ΔT は温度変化の欄へ（温度の欄には入れない）→ −56 kJ/mol');
+    // v0.6.0：くわしい解説（答え合わせまで出ない・図・たたんだ「なぜ」・短い解説・確認の状態）と T1
+    await W.evaluate("__alchemia.open(['THE-ACB-007'])"); await W.waitForTimeout(1500);
+    ok(await W.locator('#rich').count() === 0, 'くわしい解説は、答え合わせまで出ない');
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(900);
+    ok(await W.locator('#rich .rx-plan').count() === 1 && await W.locator('#rich .rx-step').count() === 3 && await W.locator('#rich svg.rf').count() === 2 && await W.locator('#rich .katex').count() > 10 && await W.locator('#rich .katex-error').count() === 0, 'くわしい解説：方針・手順・図・数式');
+    ok((await W.locator('.rx-mark').innerText()).includes('人による確認はまだ') && await W.locator('.rx-short').count() === 1, 'AI が書いたこと・人の確認がまだであることと、短い解説');
+    ok(await W.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'くわしい解説が画面の幅からはみ出さない');
+    await W.evaluate("__alchemia.open(['THE-RDX-026'])"); await W.waitForTimeout(1500);
+    await W.locator('#conf button').first().click(); await W.click('#reveal'); await W.waitForTimeout(700);
+    ok(await W.locator('#solbox .sol-part').count() === 6 && await W.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'くわしい解説がない問題は、小問ごとに区切って出す');
+    await W.evaluate("location.hash = '#calc=neutral/neutral'"); await W.waitForTimeout(900);
+    ok((await W.locator('#wbout').innerText()).includes('0.16'), 'T1：既定の条件（硫酸と NaOH）で 0.16 mol/L');
+    await W.locator('#wbin [data-opt="two"]').click(); await W.waitForTimeout(300);
+    ok((await W.locator('#wbout').innerText()).includes('計算できません'), 'T1：種類を切りかえると、前の種類の値を持ち越さない');
+    for (const [k, v] of [['c1', '0.100'], ['v1', '15.0'], ['v2', '5.0'], ['vs', '20.0']]) await W.fill(`#wb-${k}`, v);
+    await W.waitForTimeout(600);
+    ok((await W.locator('.wb-results').innerText()).includes('NaOH') && (await W.locator('#wbchart svg').count()) === 1 && await W.locator('#wbout .katex-error').count() === 0, 'T1：二段階滴定で組成と内訳の図が出る');
     await W.evaluate("__alchemia.open(['THE-GAS-007'])"); await W.waitForTimeout(1500);
     await W.locator('#conf button').first().click(); await W.click('#reveal').catch(() => {}); await W.waitForTimeout(500);
     await W.locator('#self [data-g="full"], #check').first().click().catch(() => {}); await W.waitForTimeout(1200);

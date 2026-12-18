@@ -155,3 +155,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | コードの版 | 各 JS の `FILE_VERSION`、CSS の `--alchemia-version`、`sw.js` の `VERSION` | アプリを更新したとき（食い違うと赤い警告） |
 | データ形式の版 | `index.json` の `format` | `data/` の項目の意味を変えたとき |
 | 学習記録の版 | localStorage `alchemia.v1` の `schema`（今は 3。`js/store.js` の `MIGRATIONS` に移行を足す） | 学習記録の形を変えたとき |
+
+## くわしい解説（`content/rich/<単元>.txt`、v0.6.0）
+
+書き方は [rich-explanations.md](rich-explanations.md)。`data/f-<単元>.json` では、本文が `r`（HTML）、図が `figs` の `r1`・`r2`…（`role: "answer"`。答え合わせまで出さない）、人の確認の記録があるときだけ `rv`（[名前, 日付]）。`solutions` と `s` は変えていない。

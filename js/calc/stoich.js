@@ -9,7 +9,7 @@
 import { readQty, report, fail, fmt, fmtMid, qTeX, sigOfInputs, CONST, uTeX, convTeX, rng, strSig, unitLabel, cleanFloat, parseNum } from './core.js';
 import { molarMass, parseFormula, parseEquation, balanceCheck, balance, eqTeX, ceTeX } from './chem.js';
 
-export const FILE_VERSION = '0.5.5';
+export const FILE_VERSION = '0.6.0';
 
 // 標準状態で気体の物質（高校化学で出るもの）。これ以外で体積を求めたときは注意を出す
 export const GASES = new Set(['H2', 'O2', 'N2', 'Cl2', 'F2', 'CO2', 'CO', 'NH3', 'CH4', 'C2H6', 'C3H8', 'C4H10', 'C2H4', 'C3H6', 'C2H2', 'HCl', 'HF', 'H2S', 'SO2', 'NO', 'NO2', 'N2O', 'He', 'Ne', 'Ar', 'Kr', 'O3', 'HCHO', 'CH3Cl']);
@@ -779,7 +779,7 @@ const prep = {
 // 濃度が 1.0×10⁻⁶ mol/L 以下では、酸・塩基の水溶液の [H⁺]・[OH⁻] は水の電離（1.0×10⁻⁷ mol/L）を無視できない（1 % 以上ずれる）
 export const LOW_CONC = 1.0e-6;
 export const lowConcNote = (c) => (Number.isFinite(c) && c <= LOW_CONC ? `濃度が $${fmt(c, 2)}$ mol/L と、水の電離で生じる H⁺・OH⁻（25 ℃ で 1.0×10⁻⁷ mol/L）に近いか下回ります。溶質の濃度としてはこの値でよいが、酸・塩基の水溶液では [H⁺] や pH をこの濃度から求めてはいけません（強酸・強塩基では水の電離を無視できず、酸をいくら薄めても pH は 7 をこえない）。このツールは溶質の種類を知らないので、弱酸・弱塩基かどうかは判定しません（弱酸・弱塩基では生じる H⁺・OH⁻ が濃度よりずっと少ないので、もっと濃いところから水の電離が効きます）。` : null);
-const DMODE = { dilute: '希釈（水で薄める）', mix: '混合（同じ溶質の 2 つの溶液）', mixpct: '混合（質量パーセント濃度）' };
+const DMODE = { dilute: '希釈（水で薄める）', mix: '混合（同じ溶質の 2 つの溶液）', target: '混ぜて目的の濃度にする（体積を求める）', mixpct: '混合（質量パーセント濃度）' };
 const dilute = {
   id: 'dilute', theme: 'dilute', name: '希釈・混合',
   goal: '薄めたり混ぜたりした後の濃度・必要な体積を、溶質の量が変わらないことから求める',
@@ -792,6 +792,9 @@ const dilute = {
       { key: 'v1', type: 'qty', label: 'とった体積', units: ['mL', 'L'] },
       { key: 'know', type: 'select', label: 'わかっているもの', options: [['v2', '薄めた後の全体積'], ['c2', '薄めた後の濃度（目標）']] },
       v.know === 'c2' ? { key: 'c2', type: 'qty', label: '薄めた後の濃度', units: ['mol/L', 'mmol/L'] } : { key: 'v2', type: 'qty', label: '薄めた後の全体積', units: ['mL', 'L'] }];
+    if (m === 'target') return [...base,
+      { key: 'c1', type: 'qty', label: '溶液 1 の濃度', units: ['mol/L', 'mmol/L'] }, { key: 'v1', type: 'qty', label: '溶液 1 の体積', units: ['mL', 'L'] },
+      { key: 'c2', type: 'qty', label: '溶液 2 の濃度', units: ['mol/L', 'mmol/L'] }, { key: 'ct', type: 'qty', label: '目的の濃度', units: ['mol/L', 'mmol/L'] }];
     if (m === 'mix') return [...base,
       { key: 'c1', type: 'qty', label: '溶液 1 の濃度', units: ['mol/L', 'mmol/L'] }, { key: 'v1', type: 'qty', label: '溶液 1 の体積', units: ['mL', 'L'] },
       { key: 'c2', type: 'qty', label: '溶液 2 の濃度', units: ['mol/L', 'mmol/L'] }, { key: 'v2', type: 'qty', label: '溶液 2 の体積', units: ['mL', 'L'] }];
@@ -825,10 +828,38 @@ const dilute = {
           hlines: [{ y: P1.value * 100, label: '溶液 1' }, { y: P2.value * 100, label: '溶液 2' }], marks: [{ x: W2.value, y: p * 100 }] },
       });
     }
-    const C1 = q(v, 'c1', { label: mode === 'mix' ? '溶液 1 の濃度' : 'もとの濃度', dim: 'conc', unit: 'mol/L' }); if (C1.error) return fail(C1.error);
-    const V1 = q(v, 'v1', { label: mode === 'mix' ? '溶液 1 の体積' : 'とった体積', dim: 'volume', unit: 'mL' }); if (V1.error) return fail(V1.error);
+    const C1 = q(v, 'c1', { label: mode !== 'dilute' ? '溶液 1 の濃度' : 'もとの濃度', dim: 'conc', unit: 'mol/L' }); if (C1.error) return fail(C1.error);
+    const V1 = q(v, 'v1', { label: mode !== 'dilute' ? '溶液 1 の体積' : 'とった体積', dim: 'volume', unit: 'mL' }); if (V1.error) return fail(V1.error);
     convStep(steps, V1, 'L'); convStep(steps, C1, 'mol/L');
     const n1 = C1.value * V1.value;
+    if (mode === 'target') {   // v0.6.0（G3）：c₁V₁ + c₂V₂ = c(V₁ + V₂) を V₂ について解く
+      const C2 = q(v, 'c2', { label: '溶液 2 の濃度', dim: 'conc', unit: 'mol/L' }); if (C2.error) return fail(C2.error);
+      const CT = q(v, 'ct', { label: '目的の濃度', dim: 'conc', unit: 'mol/L' }); if (CT.error) return fail(CT.error);
+      convStep(steps, C2, 'mol/L'); convStep(steps, CT, 'mol/L');
+      const lo = Math.min(C1.value, C2.value), hi = Math.max(C1.value, C2.value), c = CT.value;
+      if (lo === hi) return fail('2 つの溶液の濃度が同じなので、混ぜても濃度は変わりません');
+      if (c <= lo || c >= hi) return fail(`混合後の濃度は、2 つの濃度 ${fmt(lo, 3)} と ${fmt(hi, 3)} mol/L の間にしかなりません（目的の濃度 ${fmt(c, 3)} mol/L）`);
+      const sig = sigFor(ctx, [C1, V1, C2, CT]);
+      const d1 = Math.abs(C1.value - c), d2 = Math.abs(c - C2.value), V2 = V1.value * d1 / d2;
+      steps.push({ tex: `\\begin{aligned} |c_1-c|&=${fmtMid(d1, sig)}\\\\ |c-c_2|&=${fmtMid(d2, sig)} \\end{aligned}`, note: '目的の濃度までの差。体積の比は、この差の逆の比になる' });
+      steps.push({ tex: `V_2=V_1\\times\\dfrac{|c_1-c|}{|c-c_2|}=${fmtMid(V1.value, sig)}\\times\\dfrac{${fmtMid(d1, sig)}}{${fmtMid(d2, sig)}}=${fmtMid(V2, sig)}\\ \\mathrm L=${fmtMid(V2 * 1e3, sig)}\\ \\mathrm{mL}`, ask: { key: 'vt', label: '溶液 2 の体積（mL）', value: V2 * 1e3, unit: 'mL', alts: [{ value: V1.value * d2 / d1 * 1e3, why: '差の比を逆にしている' }] } });
+      const back = (n1 + C2.value * V2) / (V1.value + V2);
+      steps.push({ tex: `\\dfrac{${fmtMid(n1, sig)}+${fmtMid(C2.value * V2, sig)}}{${fmtMid(V1.value, sig)}+${fmtMid(V2, sig)}}=${fmtMid(back, sig)}\\ \\mathrm{mol/L}`, note: '検算：溶質の合計 ÷ 体積の合計が、目的の濃度に戻る' });
+      return report({
+        given: [{ label: '溶液 1', tex: `${qTeX(C1.raw, C1.sig, C1.unit)},\\ ${qTeX(V1.raw, V1.sig, V1.unit)}` }, { label: '溶液 2', tex: qTeX(C2.raw, C2.sig, C2.unit) }, { label: '目的の濃度', tex: qTeX(CT.raw, CT.sig, CT.unit) }],
+        target: '混ぜる溶液 2 の体積',
+        laws: [{ name: '溶質の物質量の保存', tex: 'c_1V_1+c_2V_2=c(V_1+V_2)', law: 'molarity' }],
+        conditions: ['混合後の体積を、2 つの体積の和とみなす（近似）。', '同じ溶質で、混ぜても反応しない。'],
+        why: '式を整理すると $(c_1-c)V_1=(c-c_2)V_2$。濃い方が失う分と、うすい方が受け取る分が等しい。だから体積の比は、目的の濃度までの差の逆の比になる。',
+        steps, units: '濃度の差どうしの比には単位がないので、$V_2$ の単位は $V_1$ と同じになる。',
+        result: [{ label: '溶液 2 の体積', tex: qTeX(V2 * 1e3, sig, 'mL'), value: V2 * 1e3, unit: 'mL', sig }, { label: '混合後の全体積', tex: qTeX((V1.value + V2) * 1e3, sig, 'mL'), value: (V1.value + V2) * 1e3, unit: 'mL', sig }],
+        notes: ['目的の濃度に近い方の溶液を、多く混ぜることになる。'],
+        warnings: ['体積は正確には足し算にならない。正確な濃度が必要なら、メスフラスコで全体の体積を合わせる。', ambiguousNote([C1, V1, C2, CT], ctx), lowConcNote(c)].filter(Boolean),
+        chart: { type: 'line', x: { label: '溶液 2 の体積', unit: 'mL', min: 0 }, y: { label: '混合後の濃度', unit: 'mol/L', min: 0 },
+          series: [{ name: '溶液 2 を加える量を変えたとき', pts: Array.from({ length: 41 }, (_, k) => { const w = V2 * 2 * k / 40; return [w * 1000, (n1 + C2.value * w) / (V1.value + w)]; }) }],
+          hlines: [{ y: c, label: '目的の濃度' }], marks: [{ x: V2 * 1e3, y: c }] },
+      });
+    }
     if (mode === 'mix') {
       const C2 = q(v, 'c2', { label: '溶液 2 の濃度', dim: 'conc', unit: 'mol/L' }); if (C2.error) return fail(C2.error);
       const V2 = q(v, 'v2', { label: '溶液 2 の体積', dim: 'volume', unit: 'mL' }); if (V2.error) return fail(V2.error);

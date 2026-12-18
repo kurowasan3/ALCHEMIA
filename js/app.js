@@ -17,7 +17,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.5.5';
+const VERSION = '0.6.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -601,6 +601,23 @@ function formatSolution(html) {
   return bigOps(t);
 }
 
+// 小問 (1)(2)… の見出しで解説を区切る。区切りが表・箇条書きの途中に来る（タグが閉じていない）ときは、そのまま返す
+function solutionSections(html) {
+  const marks = [...html.matchAll(/<b>(\((?:\d+[a-z]?)\)(?:\s*[・〜，]?\s*\(\d+[a-z]?\))*)\s*([^<]{0,40})<\/b>/g)];
+  if (marks.length < 2) return html;
+  const cuts = marks.map(m => m.index);
+  const parts = [html.slice(0, cuts[0]), ...cuts.map((c, i) => html.slice(c, cuts[i + 1]))];
+  const balanced = (h) => ['div', 'ol', 'ul', 'li', 'table', 'tr', 'td', 'figure', 'span', 'b'].every(t => (h.match(new RegExp(`<${t}[\\s>]`, 'g')) || []).length === (h.match(new RegExp(`</${t}>`, 'g')) || []).length);
+  if (!parts.every(balanced)) return html;
+  const trim = (h) => h.replace(/^(\s|<br[^>]*>)+|(\s|<br[^>]*>)+$/g, '');
+  return (trim(parts[0]) ? `<div class="sol-lead">${trim(parts[0])}</div>` : '') + parts.slice(1).map((h, i) => {
+    const m = marks[i];
+    return `<section class="sol-part"><h4>${m[1]}${m[2] ? ` ${m[2]}` : ''}</h4><div>${trim(h.slice(m[0].length))}</div></section>`;
+  }).join('');
+}
+// くわしい解説（content/rich/）。数式の直後の句読点だけが次の行に送られないようにする
+const richHTML = (html) => bigOps(html.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`));
+
 // 大学で習う用語が出てきたら、高校の言葉で説明を添える
 // ---------- マスコット
 let mascotTimer = null;
@@ -1112,7 +1129,10 @@ function renderWritten(step, e) {
   function solutionHTML() {
     return `<div class="solution fade-in" id="solbox">
         <div class="title">解答・解説</div>
-        <div class="qhtml sol">${formatSolution(b.s) || '（解説なし）'}</div>
+        ${b.r ? `<div class="qhtml rich" id="rich">${richHTML(b.r)}</div>
+        <p class="muted small rx-mark">${b.rv ? `AI が書き、${esc(b.rv[0])} さんが ${esc(b.rv[1])} に確認した解説です。` : 'AI が書いた解説です。計算は自動で検算していますが、人による確認はまだです。'}</p>
+        <details class="orig rx-short"><summary>短い解説</summary><div class="qhtml sol">${formatSolution(b.s)}</div></details>`
+    : `<div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>`}
         ${b.k ? `<div class="keypoint"><b>核となる考え方</b>${b.k}</div>` : ''}
         ${conceptBlock(e)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}

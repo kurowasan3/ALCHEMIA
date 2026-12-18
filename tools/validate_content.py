@@ -445,6 +445,9 @@ def main():
     check_knowledge(K, set(ids_seen), R)
     check_chem_data(R)
     ncalc = check_calc(K, R)
+    import rich
+    st = rich.check_all(CONTENT, [p for _, p in probs], {f.stem for f in (CONTENT / 'chem' / 'struct').glob('*.svg')}, R.err)
+    print(f'くわしい解説 {st["n"]}問・図 {st["figs"]}枚・検算 {st["checks"]}件')
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)

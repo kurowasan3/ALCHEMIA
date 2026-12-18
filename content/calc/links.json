@@ -14,7 +14,7 @@
   "multi": "複数段階（ツールは一部の段階）",
   "none": "ツールとの接続が教育的に不要"
  },
- "note": "問題 → 計算ワークベンチの対応表。気体・熱化学（THE-08・THE-10）148 問と物質量・化学量論（THE-04）53 問、計 201 問。support はツールでどこまで計算できるか、step はツールで確かめられる工程、expected はその工程の正答の値、check はツールで正答を再現する入力。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類、audit-v0.5.3＝v0.5.3 で分類。qa は互いに独立した確認項目（AI 監査・計算の再現・人の確認・専門家の確認）。タグ・法則からの自動の対応は、この表にない問題の候補を出すだけで、ここに載せるには 1 問ずつの判定が要る。",
+ "note": "問題 → 計算ワークベンチの対応表。気体・熱化学（THE-08・THE-10）148 問と物質量・化学量論（THE-04）53 問、計 201 問と、酸と塩基（THE-05）44 問。support はツールでどこまで計算できるか、step はツールで確かめられる工程、expected はその工程の正答の値、check はツールで正答を再現する入力。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類、audit-v0.5.3＝v0.5.3 で分類、audit-v0.6.0＝T1（中和の量的関係）を作ったあとに再判定。qa は互いに独立した確認項目（AI 監査・計算の再現・人の確認・専門家の確認）。タグ・法則からの自動の対応は、この表にない問題の候補を出すだけで、ここに載せるには 1 問ずつの判定が要る。",
  "problems": {
   "THE-GAS-001": {
    "support": "full",
@@ -4303,6 +4303,882 @@
    "origin": "audit-v0.5.3",
    "qa": {
     "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-001": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "ブレンステッドの定義の判断だけで、数値計算がない",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-002": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "pH の計算は既存ツールにない。希釈のツールは水の電離を含まないので、薄い酸で pH 7 をこえる誤った値になる（H2）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-003": {
+   "support": "full",
+   "tool": "neutral",
+   "step": "水酸化ナトリウム水溶液の濃度",
+   "expected": "0.16 mol/L",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "titr",
+     "unk": "cb",
+     "za": "2",
+     "ca": "0.10",
+     "va": "10.0",
+     "zb": "1",
+     "vb": "12.5",
+     "ca@u": "mol/L",
+     "va@u": "mL",
+     "cb@u": "mol/L",
+     "vb@u": "mL"
+    },
+    "pick": {
+     "result": "塩基の濃度"
+    },
+    "expect": "0.16"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-004": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "指示薬の選択（定性）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-005": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "塩の水溶液の液性（定性）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-006": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "[H⁺] = cα と pH。既存ツールにない",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-007": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2)(3) 炭酸ナトリウムと水酸化ナトリウムの濃度",
+   "expected": "0.025・0.050 mol/L",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "two",
+     "c1": "0.100",
+     "v1": "15.0",
+     "v2": "5.0",
+     "vs": "20.0",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "v2@u": "mL",
+     "vs@u": "mL"
+    },
+    "pick": {
+     "result": "Na2CO3 の濃度"
+    },
+    "expect": "0.025",
+    "also": [
+     {
+      "pick": {
+       "result": "NaOH の濃度"
+      },
+      "expect": "0.050"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "(1) の反応式を選ぶ小問は手で"
+  },
+  "THE-ACB-008": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "酸化物の分類（定性）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-009": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "価数（一問一答）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-010": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) 吸収させたアンモニアの物質量",
+   "expected": "2.5×10⁻³ mol",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "back",
+     "ex": "acid",
+     "z1": "2",
+     "c1": "0.10",
+     "v1": "20.0",
+     "z2": "1",
+     "c2": "0.10",
+     "v2": "15.0",
+     "zs": "1",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "c2@u": "mol/L",
+     "v2@u": "mL"
+    },
+    "pick": {
+     "result": "試料の物質量"
+    },
+    "expect": "0.0025"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "(1) の指示薬の選択は手で"
+  },
+  "THE-ACB-011": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題は滴定曲線の読み取りと電離度。(2) の濃度は 1:1 の中和で補助的",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-012": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題は混合・希釈後の pH。(2) は中和の過不足を使うが pH が求める量",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-013": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) 水酸化ナトリウム水溶液の濃度",
+   "expected": "0.125 mol/L",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "titr",
+     "unk": "cb",
+     "za": "2",
+     "ca": "0.0500",
+     "va": "10.0",
+     "zb": "1",
+     "vb": "8.00",
+     "ca@u": "mol/L",
+     "va@u": "mL",
+     "cb@u": "mol/L",
+     "vb@u": "mL"
+    },
+    "pick": {
+     "result": "塩基の濃度"
+    },
+    "expect": "0.125"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "(1) の質量は溶液の調製のツールで。(3)(4) の誤差の考察は手で"
+  },
+  "THE-ACB-014": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(3) の途中：実験 2 から、水溶液中の水酸化ナトリウムの濃度",
+   "expected": "0.160 mol/L（× 0.250 L × 40.0 ÷ 2.00 g で 80.0 %）",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "titr",
+     "unk": "cb",
+     "za": "1",
+     "ca": "0.100",
+     "va": "40.0",
+     "zb": "1",
+     "vb": "25.0",
+     "ca@u": "mol/L",
+     "va@u": "mL",
+     "cb@u": "mol/L",
+     "vb@u": "mL"
+    },
+    "pick": {
+     "result": "塩基の濃度"
+    },
+    "expect": "0.160"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "反応式・指示薬・質量パーセントは手で"
+  },
+  "THE-ACB-015": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "中和点付近の pH の跳躍",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-016": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題は混合酸の滴定曲線の pH。(2) の濃度は補助",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-017": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "実験結果から酸化物を決める（定性）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-018": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) の X の組成",
+   "expected": "Na₂CO₃ 6.0×10⁻⁴ mol・NaHCO₃ 8.0×10⁻⁴ mol",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "two",
+     "c1": "0.100",
+     "v1": "6.0",
+     "v2": "14.0",
+     "vs": "10.0",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "v2@u": "mL",
+     "vs@u": "mL"
+    },
+    "pick": {
+     "result": "Na2CO3 の物質量"
+    },
+    "expect": "6.0e-4",
+    "also": [
+     {
+      "pick": {
+       "result": "NaHCO3 の物質量"
+      },
+      "expect": "8.0e-4"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "Y・Z も同じ入力で確かめられる。(3)〜(5) の考察は手で"
+  },
+  "THE-ACB-019": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) の途中：実験 2 から、炭酸水素ナトリウムの物質量",
+   "expected": "1.20 mmol",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "back",
+     "ex": "base",
+     "z1": "1",
+     "c1": "0.100",
+     "v1": "25.0",
+     "z2": "1",
+     "c2": "0.100",
+     "v2": "13.0",
+     "zs": "1",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "c2@u": "mol/L",
+     "v2@u": "mL"
+    },
+    "pick": {
+     "result": "試料の物質量"
+    },
+    "expect": "1.20e-3"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "炭酸ナトリウムの量・質量パーセント・空試験の考察は手で"
+  },
+  "THE-ACB-020": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "滴定誤差（電荷のつり合い）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-021": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題はリン酸の段が見えるかどうか（電離平衡）。(1)(3) の量は補助",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-022": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題は第 3 段の加水分解と両性イオンの pH。(1) の濃度は補助",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-023": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "変色時点の中和率（電離定数の式）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-024": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(1) の途中：吸収させたアンモニアの物質量",
+   "expected": "1.00×10⁻³ mol（× 14 ÷ 0.160 で 8.75 %）",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "back",
+     "ex": "acid",
+     "z1": "2",
+     "c1": "0.0500",
+     "v1": "25.0",
+     "z2": "1",
+     "c2": "0.100",
+     "v2": "15.0",
+     "zs": "1",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "c2@u": "mol/L",
+     "v2@u": "mL"
+    },
+    "pick": {
+     "result": "試料の物質量"
+    },
+    "expect": "1.00e-3"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "タンパク質への換算・指示薬・メラミンの考察は手で"
+  },
+  "THE-ACB-025": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "オキソ酸の強さの経験則と構造",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-026": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "第 2 中和点の pH と煮沸の効果",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-027": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "中和点と中性点のずれ",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-028": {
+   "support": "concept_only",
+   "tool": "neutral",
+   "step": "中和の量的関係",
+   "expected": "—",
+   "note": "混合の順序で反応が変わる考察。ツールは滴定（過不足なし）の関係だけ",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-029": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) 水酸化バリウム水溶液の濃度",
+   "expected": "1.20×10⁻² mol/L",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "titr",
+     "unk": "cb",
+     "za": "1",
+     "ca": "0.0200",
+     "va": "12.0",
+     "zb": "2",
+     "vb": "10.0",
+     "ca@u": "mol/L",
+     "va@u": "mL",
+     "cb@u": "mol/L",
+     "vb@u": "mL"
+    },
+    "pick": {
+     "result": "塩基の濃度"
+    },
+    "expect": "1.20e-2"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "(3) の二酸化炭素は、上澄み液の一部を取っているので、全体の量に直してから逆滴定で"
+  },
+  "THE-ACB-030": {
+   "support": "concept_only",
+   "tool": "neutral",
+   "step": "中和の量的関係",
+   "expected": "—",
+   "note": "沈殿の量からの推論が中心。中和の式は最後の段階で使う",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-031": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(3) 発生したアンモニアの物質量",
+   "expected": "3.20×10⁻³ mol",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "back",
+     "ex": "acid",
+     "z1": "2",
+     "c1": "0.100",
+     "v1": "25.0",
+     "z2": "1",
+     "c2": "0.100",
+     "v2": "18.0",
+     "zs": "1",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "c2@u": "mol/L",
+     "v2@u": "mL"
+    },
+    "pick": {
+     "result": "試料の物質量"
+    },
+    "expect": "3.20e-3"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "沈殿と混合物の組成は手で"
+  },
+  "THE-ACB-032": {
+   "support": "concept_only",
+   "tool": "neutral",
+   "step": "中和の量的関係",
+   "expected": "—",
+   "note": "ホルモール滴定。1 回ごとの中和の量は確かめられるが、途中の反応の推論が中心",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-033": {
+   "support": "partial",
+   "tool": "conc",
+   "step": "(3) モル濃度 → 質量パーセント濃度",
+   "expected": "4.32 %",
+   "note": "うすめた液の濃度は、中和のツールで先に求められる",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "conc",
+    "vals": {
+     "formula": "CH3COOH",
+     "from": "molar",
+     "c": "0.7205",
+     "c@u": "mol/L",
+     "d": "1.0",
+     "d@u": "g/cm3"
+    },
+    "pick": {
+     "result": "質量パーセント濃度"
+    },
+    "expect": "4.32"
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-034": {
+   "support": "concept_only",
+   "tool": "neutral",
+   "step": "中和の量的関係",
+   "expected": "—",
+   "note": "二酸化炭素の吸収による誤差の考察。指示薬による違いの説明が中心",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-035": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) の途中：25.0 mL 中の物質量",
+   "expected": "どちらも 3.00×10⁻³ mol（全体 250 mL では 10 倍）",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "two",
+     "c1": "0.100",
+     "v1": "30.0",
+     "v2": "60.0",
+     "vs": "25.0",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "v2@u": "mL",
+     "vs@u": "mL"
+    },
+    "pick": {
+     "result": "Na2CO3 の物質量"
+    },
+    "expect": "3.00e-3",
+    "also": [
+     {
+      "pick": {
+       "result": "NaHCO3 の物質量"
+      },
+      "expect": "3.00e-3"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "組成式・加熱後の考察は手で"
+  },
+  "THE-ACB-036": {
+   "support": "concept_only",
+   "tool": "neutral",
+   "step": "中和の量的関係",
+   "expected": "—",
+   "note": "文字式で組成と滴下量の関係を示す問題。具体的な値を入れて関係を確かめられる",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-037": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "主題は濃い塩酸の pH と pH の上限。(3) の 40.0 mL は補助",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-038": {
+   "support": "partial",
+   "tool": "neutral",
+   "step": "(2) の P の組成と濃度",
+   "expected": "Na₂CO₃ 4.00×10⁻²・NaOH 2.00×10⁻² mol/L",
+   "origin": "audit-v0.6.0",
+   "check": {
+    "tool": "neutral",
+    "vals": {
+     "mode": "two",
+     "c1": "0.100",
+     "v1": "12.0",
+     "v2": "8.0",
+     "vs": "20.0",
+     "c1@u": "mol/L",
+     "v1@u": "mL",
+     "v2@u": "mL",
+     "vs@u": "mL"
+    },
+    "pick": {
+     "result": "Na2CO3 の濃度"
+    },
+    "expect": "4.00e-2",
+    "also": [
+     {
+      "pick": {
+       "result": "NaOH の濃度"
+      },
+      "expect": "2.00e-2"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   },
+   "note": "Q も同じ入力で確かめられる。反応式と理由の説明は手で"
+  },
+  "THE-ACB-039": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "水和イオンの酸の強さ",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-040": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "ブレンステッドとルイスの定義",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-041": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "ナノ空間の pH（粒子数の考え方）",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-042": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "ルイス酸・塩基の付加物と立体障害",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-043": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "弱塩基の指示薬による酸度関数 H₀ の判定",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ACB-044": {
+   "support": "unsupported",
+   "step": "—",
+   "expected": "—",
+   "note": "誘起効果と近似を使わない pH",
+   "origin": "audit-v0.6.0",
+   "qa": {
+    "ai_audit": "v0.6.0",
     "reproduced": false,
     "human": null,
     "expert": null

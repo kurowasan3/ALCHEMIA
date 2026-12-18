@@ -29,6 +29,7 @@ from content_lib import CONTENT, ROOT, load_chem, load_knowledge, load_problems,
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
 from build_cards import build_cards  # noqa: E402
+import rich as RICH  # noqa: E402
 
 FORMAT = 'alchemia.data/1'
 LEVELS = {0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標準', 4: '入試発展', 5: '化学探究'}
@@ -89,11 +90,13 @@ def data_version(content, problem_dirs):
     h = hashlib.sha256()
     files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json', 'tags.json', 'choices.json', 'calc/themes.json', 'calc/links.json')]
     files += sorted((content / 'chem').rglob('*.*'))
+    files += sorted((content / 'rich').glob('*.*')) if (content / 'rich').exists() else []
     files += sorted((content / 'cards').glob('*.json')) if (content / 'cards').exists() else []
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
     for d in problem_dirs:
         files += sorted(p for p in d.iterdir() if p.is_file() and not p.name.endswith('.fig.json'))
     h.update(json.dumps(LEVELS, ensure_ascii=False).encode())   # 難易度の名前を変えたら、端末のデータのキャッシュも新しくする
+    h.update((Path(__file__).parent / 'richfig.py').read_bytes())   # 図の描き方を変えたときも
     for p in files:
         if p.exists():
             h.update(str(p.relative_to(content)).encode())
@@ -122,6 +125,9 @@ def build(content=CONTENT, out=ROOT / 'data'):
     if (out / 'assets').exists():
         shutil.rmtree(out / 'assets')
 
+    rich, rich_errs, reviewed = RICH.load(content)
+    struct = {f.stem: asset_name(f) for f in (content / 'chem' / 'struct').glob('*.svg')}
+    nrich = 0
     index, bodies, search, hidden = [], {}, [], 0
     choices = read(content / 'choices.json') if (content / 'choices.json').exists() else {}
     for d, p in probs:
@@ -176,6 +182,24 @@ def build(content=CONTENT, out=ROOT / 'data'):
         alts = [s for s in p['solutions'][1:]]
         if alts:
             b['alt'] = [{'id': s['id'], 'kind': s['kind'], 'html': blocks_html(s['blocks'], ctx)} for s in alts]
+        # くわしい解説（content/rich/）：本文 r と図。図は解答用なので、答え合わせまで出さない
+        if p['id'] in rich:
+            rx = RICH.compile_doc(rich[p['id']], p, struct, rich_errs)
+            b['r'] = rx['html']
+            rv = reviewed.get(p['id'])
+            if rv:
+                b['rv'] = [rv['reviewer'], rv['date']]
+            nrich += 1
+            for fid, f in rx['figs'].items():
+                if 'struct' in f:
+                    src = f'data/struct/{struct[f["struct"]]}'
+                else:
+                    data = f['svg'].encode('utf-8')
+                    dst = out / 'assets' / p['id'] / f'{fid}-{hashlib.sha256(data).hexdigest()[:8]}.svg'
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(data)
+                    src = f'data/assets/{p["id"]}/{dst.name}'
+                figs[fid] = {'role': 'answer', 'kind': 'structure' if 'struct' in f else 'graph', 'format': 'svg', 'alt': f['alt'], 'cap': esc(f['cap']), 'src': src}
         if figs:
             b['figs'] = figs
         spec = grading_spec(p['answer']['parts'])
@@ -237,7 +261,9 @@ def build(content=CONTENT, out=ROOT / 'data'):
             cols.append({k: v for k, v in {**c, 'items': items}.items() if k != 'schema'})
     cols.sort(key=lambda c: (c.get('order', 10 ** 6), c['id']))
     dump(out / 'collections.json', {'dataVersion': version, 'collections': cols})
-    return {'count': len(index), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')), 'choice': sum(1 for e in index if e.get('ch')),
+    if rich_errs:
+        raise SystemExit('くわしい解説のエラー：\n' + '\n'.join(rich_errs))
+    return {'rich': nrich, 'count': len(index), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')), 'choice': sum(1 for e in index if e.get('ch')),
             'figures': sum(len(b.get('figs', {})) for v in bodies.values() for k, b in v.items() if k != '_meta'),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
 
@@ -290,7 +316,7 @@ def main():
     args = sys.argv[1:]
     r = build(args[0] if args else CONTENT, args[1] if len(args) > 1 else ROOT / 'data')
     print(f"{r['count']}問を書き出しました（{r['fields']}単元、図 {r['figures']}枚、入力して採点できる問題 {r['auto']}問（選択式 {r['choice']}問）、"
-          f"非公開 {r['hidden']}問、dataVersion {r['dataVersion']}）")
+          f"くわしい解説 {r['rich']}問、非公開 {r['hidden']}問、dataVersion {r['dataVersion']}）")
     if r['unknown']:
         print('文章中の未対応命令（名前だけ表示）:', ', '.join(r['unknown']))
     for w in r['warn'][:50]:

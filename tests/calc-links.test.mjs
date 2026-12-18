@@ -56,9 +56,9 @@ export function runCheck(c) {
   return main;
 }
 
-const gt = idx.filter(e => ['THE-04', 'THE-08', 'THE-10'].includes(e.f));
+const gt = idx.filter(e => ['THE-04', 'THE-05', 'THE-08', 'THE-10'].includes(e.f));
 const SUP = Object.keys(L.support);
-ok(gt.length === 201 && gt.every(e => L.problems[e.id] && SUP.includes(L.problems[e.id].support)), '201 問すべてに support がある');
+ok(gt.length === 245 && gt.every(e => L.problems[e.id] && SUP.includes(L.problems[e.id].support)), '245 問すべてに support がある');
 for (const e of gt) {
   const q = L.problems[e.id].qa || {};
   ok(typeof q.ai_audit === 'string' && q.reproduced === !!L.problems[e.id].check && q.human === null && q.expert === null, `${e.id}：品質保証の状態（AI 監査の版・計算の再現は check と一致・人と専門家の確認は未記録）`);

@@ -1,5 +1,5 @@
 :root {
-  --alchemia-version: '0.5.5';
+  --alchemia-version: '0.6.0';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -1104,3 +1104,41 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .wb-part { color: var(--warn); }
 .wb-qa { color: var(--ink-3); margin: 4px 0; }
 .wb-qa .on { color: var(--good); }
+
+/* ---------- くわしい解説（v0.6.0） */
+:root { --fig-a: #11756a; --fig-b: #a5670f; --fig-c: #4355ab; --fig-d: #c2412f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fig-a: #5fcfbd; --fig-b: #e5b45e; --fig-c: #a3b1f2; --fig-d: #f08572; } }
+:root[data-theme="dark"] { --fig-a: #5fcfbd; --fig-b: #e5b45e; --fig-c: #a3b1f2; --fig-d: #f08572; }
+.pfig svg.rf text { font-family: var(--sans); }
+.rf .f-a { color: var(--fig-a); } .rf .f-b { color: var(--fig-b); } .rf .f-c { color: var(--fig-c); } .rf .f-d { color: var(--fig-d); }
+.rf .f-sub { color: var(--ink-2); } .rf .f-grid { color: var(--line); } .rf .f-bg { fill: var(--card); }
+.rf text[data-halo] { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.rich { font-size: 15.5px; line-height: 1.95; }
+.rich p { margin: 8px 0; }
+.rich h4, .sol-part h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; color: var(--accent); }
+.rx-plan { padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); margin-bottom: 12px; }
+.rx-plan > b, .rx-note > b { display: block; font-size: 12.5px; letter-spacing: .06em; color: var(--accent); }
+.rx-step, .sol-part { margin: 16px 0 0; padding: 2px 0 2px 11px; border-left: 3px solid var(--line); }
+.rx-note { margin-top: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); }
+.rx-trap { background: var(--warn-soft); border-color: transparent; } .rx-trap > b { color: var(--warn); }
+.rx-check { background: var(--good-soft); border-color: transparent; } .rx-check > b { color: var(--good); }
+.rx-why { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; }
+.rx-why summary { cursor: pointer; padding: 10px 14px; font-weight: 600; min-height: 24px; }
+.rx-why summary::marker { color: var(--accent); }
+.rx-why > div { padding: 0 14px 12px; }
+.rx-eq { text-align: center; overflow-x: auto; }
+.rx-mark { margin: 12px 0 0; }
+.rx-short { margin-top: 8px; }
+.rx-structs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rx-structs figure.pfig { flex: 0 1 200px; margin: 6px 0; }
+.rich figure.pfig { border: 1px solid var(--line); background: var(--card); padding: 12px 3px 10px; margin-left: -6px; margin-right: -6px; }
+.rich figure.pfig figcaption { text-align: left; padding: 0 6px; }
+.rich .dm { margin: 8px 0; }
+.rtbl th { border: 1px solid var(--line); padding: 5px 10px; background: color-mix(in srgb, var(--accent-soft) 60%, transparent); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.qhtml .rtbl td { white-space: normal; min-width: 3.6em; line-height: 1.6; }
+@media (min-width: 700px) { .rx-structs figure.pfig { flex-basis: 220px; } }
+/* 長い反応式が画面の外へ出ないように、その場で横に動かす */
+.anskey .akrow, .opt, .orig .qhtml { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.sol-part > div, .sol-lead, .rx-step p { overflow-x: auto; overflow-y: hidden; }
+.rtbl td:first-child { white-space: nowrap; }
+.solution .ans { overflow-x: auto; overflow-y: hidden; }

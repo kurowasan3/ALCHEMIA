@@ -374,6 +374,42 @@ for f, cs, cu, vs, vu in [('NaCl', '0.200', 'mol/L', '500', 'mL'), ('NaOH', '0.1
     n = val(cs) * CU[cu] * val(vs) * VU[vu]
     add('soln', 'mole', {'formula': f, 'kind': 'soln', 'c': cs, 'c@u': cu, 'q': vs, 'q@u': vu}, {'ask': 'm'}, n * M(f), f'{f} {cs} {cu} × {vs} {vu} の溶質の質量 = cV × M')
 
+# ------------------------------------------------ v0.6.0：T1 中和の量的関係・G3 混合の逆算（別の乱数列）
+rng3 = random.Random(20261219)
+def cv(lo, hi): return num(rng3.uniform(lo, hi), 3)
+for k in range(24):     # 滴定：4 つの未知数
+    za, zb = rng3.randint(1, 3), rng3.randint(1, 2)
+    ca, va, cb, vb = cv(0.02, 0.5), cv(5, 30), cv(0.02, 0.5), cv(5, 30)
+    unk = ['cb', 'vb', 'ca', 'va'][k % 4]
+    A, VA, Bb, VB = val(ca), val(va), val(cb), val(vb)
+    want = {'cb': za * A * VA / (zb * VB), 'vb': za * A * VA / (zb * Bb), 'ca': zb * Bb * VB / (za * VA), 'va': zb * Bb * VB / (za * A)}[unk]
+    v = {'mode': 'titr', 'unk': unk, 'za': str(za), 'zb': str(zb), 'ca': ca, 'ca@u': 'mol/L', 'va': va, 'va@u': 'mL', 'cb': cb, 'cb@u': 'mol/L', 'vb': vb, 'vb@u': 'mL'}
+    add('neutral', 'neutral', v, {'ask': 'x'}, want, f'滴定：{unk} を求める')
+for k in range(16):     # 逆滴定
+    z1, z2, zs = rng3.randint(1, 2), rng3.randint(1, 2), rng3.randint(1, 2)
+    c1, v1, c2, v2 = cv(0.05, 0.2), cv(20, 50), cv(0.05, 0.1), cv(1, 12)
+    ex = 'acid' if k % 2 else 'base'
+    d = z1 * val(c1) * val(v1) - z2 * val(c2) * val(v2)
+    v = {'mode': 'back', 'ex': ex, 'z1': str(z1), 'z2': str(z2), 'zs': str(zs), 'c1': c1, 'c1@u': 'mol/L', 'v1': v1, 'v1@u': 'mL', 'c2': c2, 'c2@u': 'mol/L', 'v2': v2, 'v2@u': 'mL'}
+    add('neutral', 'neutral', v, {'result': '試料の物質量'} if d > 0 else None, d / zs / 1000 if d > 0 else 'error', '逆滴定：差を価数で割る')
+for k in range(16):     # 二段階滴定：先に組成を決め、V1・V2 を作ってから戻るか
+    carb, other = rng3.choice([0.4, 0.5, 0.8, 1.2]), rng3.choice([0.3, 0.6, 0.9])
+    c, vs = rng3.choice(['0.100', '0.200']), rng3.choice(['10.0', '20.0', '25.0'])
+    with_naoh = k % 2 == 0
+    V1, V2 = (carb + (other if with_naoh else 0)) / val(c), (carb + (0 if with_naoh else other)) / val(c)
+    v = {'mode': 'two', 'c1': c, 'c1@u': 'mol/L', 'v1': f'{V1:.2f}', 'v1@u': 'mL', 'v2': f'{V2:.2f}', 'v2@u': 'mL', 'vs': vs, 'vs@u': 'mL'}
+    add('neutral', 'neutral', v, {'ask': 'carb'}, carb / 1000, '二段階滴定：炭酸ナトリウムの物質量')
+    add('neutral', 'neutral', v, {'ask': 'cNaOH' if with_naoh else 'cNaHCO3'}, other / val(vs), '二段階滴定：もう一方の濃度')
+for k in range(8):      # 混合の逆算：溶質の合計 ÷ 体積の合計が目的の濃度になる V2 を二分法で
+    c1, c2 = cv(0.5, 2), cv(0.01, 0.2)
+    v1, ct = cv(20, 200), cv(0.25, 0.45)
+    lo, hi = 0.0, 1e7
+    for _ in range(300):
+        m = (lo + hi) / 2
+        if (val(c1) * val(v1) + val(c2) * m) / (val(v1) + m) > val(ct): lo = m
+        else: hi = m
+    add('mixinv', 'dilute', {'mode': 'target', 'c1': c1, 'c1@u': 'mol/L', 'v1': v1, 'v1@u': 'mL', 'c2': c2, 'c2@u': 'mol/L', 'ct': ct, 'ct@u': 'mol/L'}, {'ask': 'vt'}, (lo + hi) / 2, '混ぜて目的の濃度にする体積（二分法）')
+
 OUT.write_text(json.dumps({'generator': 'tools/verify_calc_independent.py', 'seed': 20261212, 'cases': cases}, ensure_ascii=False, indent=1), encoding='utf-8')
 from collections import Counter
 print(f'{len(cases)} 件を {OUT.relative_to(ROOT)} に書きました', dict(Counter(c['family'] for c in cases)))

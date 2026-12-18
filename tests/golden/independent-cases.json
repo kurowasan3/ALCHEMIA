@@ -7965,6 +7965,1742 @@
    },
    "expect": 0.8176,
    "why": "HCl 1.00 mol/L × 22.4 mL の溶質の質量 = cV × M"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "3",
+    "zb": "2",
+    "ca": "0.433",
+    "ca@u": "mol/L",
+    "va": "22.8",
+    "va@u": "mL",
+    "cb": "0.265",
+    "cb@u": "mol/L",
+    "vb": "18.5",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.8004648648648649,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "3",
+    "zb": "1",
+    "ca": "0.118",
+    "ca@u": "mol/L",
+    "va": "16.9",
+    "va@u": "mL",
+    "cb": "0.239",
+    "cb@u": "mol/L",
+    "vb": "19.0",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 25.03179916317991,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "3",
+    "zb": "1",
+    "ca": "0.177",
+    "ca@u": "mol/L",
+    "va": "17.8",
+    "va@u": "mL",
+    "cb": "0.402",
+    "cb@u": "mol/L",
+    "vb": "14.7",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.1106629213483146,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.413",
+    "ca@u": "mol/L",
+    "va": "12.7",
+    "va@u": "mL",
+    "cb": "0.452",
+    "cb@u": "mol/L",
+    "vb": "19.7",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 43.12058111380146,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.128",
+    "ca@u": "mol/L",
+    "va": "23.4",
+    "va@u": "mL",
+    "cb": "0.493",
+    "cb@u": "mol/L",
+    "vb": "7.36",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.20347826086956522,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "1",
+    "zb": "1",
+    "ca": "0.224",
+    "ca@u": "mol/L",
+    "va": "28.6",
+    "va@u": "mL",
+    "cb": "0.356",
+    "cb@u": "mol/L",
+    "vb": "9.84",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 17.995505617977532,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "2",
+    "zb": "2",
+    "ca": "0.173",
+    "ca@u": "mol/L",
+    "va": "6.99",
+    "va@u": "mL",
+    "cb": "0.0596",
+    "cb@u": "mol/L",
+    "vb": "20.5",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.1747925608011445,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "2",
+    "zb": "2",
+    "ca": "0.240",
+    "ca@u": "mol/L",
+    "va": "24.7",
+    "va@u": "mL",
+    "cb": "0.0955",
+    "cb@u": "mol/L",
+    "vb": "7.02",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 2.7933749999999997,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "3",
+    "zb": "1",
+    "ca": "0.324",
+    "ca@u": "mol/L",
+    "va": "21.4",
+    "va@u": "mL",
+    "cb": "0.0529",
+    "cb@u": "mol/L",
+    "vb": "6.35",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 3.275716535433071,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "1",
+    "zb": "1",
+    "ca": "0.247",
+    "ca@u": "mol/L",
+    "va": "15.1",
+    "va@u": "mL",
+    "cb": "0.201",
+    "cb@u": "mol/L",
+    "vb": "8.46",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 18.555721393034823,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "2",
+    "zb": "2",
+    "ca": "0.0267",
+    "ca@u": "mol/L",
+    "va": "17.2",
+    "va@u": "mL",
+    "cb": "0.139",
+    "cb@u": "mol/L",
+    "vb": "29.7",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.24001744186046514,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "2",
+    "zb": "1",
+    "ca": "0.366",
+    "ca@u": "mol/L",
+    "va": "6.08",
+    "va@u": "mL",
+    "cb": "0.406",
+    "cb@u": "mol/L",
+    "vb": "14.3",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 7.931420765027323,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "3",
+    "zb": "2",
+    "ca": "0.120",
+    "ca@u": "mol/L",
+    "va": "14.2",
+    "va@u": "mL",
+    "cb": "0.104",
+    "cb@u": "mol/L",
+    "vb": "21.3",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.11999999999999998,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "3",
+    "zb": "2",
+    "ca": "0.316",
+    "ca@u": "mol/L",
+    "va": "20.3",
+    "va@u": "mL",
+    "cb": "0.0850",
+    "cb@u": "mol/L",
+    "vb": "5.72",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 113.20235294117646,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.310",
+    "ca@u": "mol/L",
+    "va": "6.57",
+    "va@u": "mL",
+    "cb": "0.302",
+    "cb@u": "mol/L",
+    "vb": "25.3",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 2.3259056316590563,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.407",
+    "ca@u": "mol/L",
+    "va": "17.1",
+    "va@u": "mL",
+    "cb": "0.199",
+    "cb@u": "mol/L",
+    "vb": "29.3",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 28.652088452088456,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "3",
+    "zb": "1",
+    "ca": "0.392",
+    "ca@u": "mol/L",
+    "va": "11.2",
+    "va@u": "mL",
+    "cb": "0.396",
+    "cb@u": "mol/L",
+    "vb": "19.8",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.6652121212121213,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "2",
+    "zb": "1",
+    "ca": "0.369",
+    "ca@u": "mol/L",
+    "va": "22.2",
+    "va@u": "mL",
+    "cb": "0.115",
+    "cb@u": "mol/L",
+    "vb": "18.7",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 142.4660869565217,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "2",
+    "zb": "2",
+    "ca": "0.409",
+    "ca@u": "mol/L",
+    "va": "25.7",
+    "va@u": "mL",
+    "cb": "0.0558",
+    "cb@u": "mol/L",
+    "vb": "14.6",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.03169961089494163,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "2",
+    "zb": "1",
+    "ca": "0.112",
+    "ca@u": "mol/L",
+    "va": "20.9",
+    "va@u": "mL",
+    "cb": "0.322",
+    "cb@u": "mol/L",
+    "vb": "10.0",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 14.375,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "cb",
+    "za": "3",
+    "zb": "2",
+    "ca": "0.291",
+    "ca@u": "mol/L",
+    "va": "19.9",
+    "va@u": "mL",
+    "cb": "0.0961",
+    "cb@u": "mol/L",
+    "vb": "18.0",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.482575,
+   "why": "滴定：cb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "vb",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.430",
+    "ca@u": "mol/L",
+    "va": "28.4",
+    "va@u": "mL",
+    "cb": "0.404",
+    "cb@u": "mol/L",
+    "vb": "16.9",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 15.113861386138613,
+   "why": "滴定：vb を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "ca",
+    "za": "3",
+    "zb": "2",
+    "ca": "0.0657",
+    "ca@u": "mol/L",
+    "va": "10.4",
+    "va@u": "mL",
+    "cb": "0.121",
+    "cb@u": "mol/L",
+    "vb": "25.9",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 0.2008910256410256,
+   "why": "滴定：ca を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "titr",
+    "unk": "va",
+    "za": "1",
+    "zb": "2",
+    "ca": "0.166",
+    "ca@u": "mol/L",
+    "va": "16.7",
+    "va@u": "mL",
+    "cb": "0.469",
+    "cb@u": "mol/L",
+    "vb": "16.3",
+    "vb@u": "mL"
+   },
+   "pick": {
+    "ask": "x"
+   },
+   "expect": 92.10481927710843,
+   "why": "滴定：va を求める"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "2",
+    "z2": "2",
+    "zs": "1",
+    "c1": "0.0859",
+    "c1@u": "mol/L",
+    "v1": "43.6",
+    "v1@u": "mL",
+    "c2": "0.0587",
+    "c2@u": "mol/L",
+    "v2": "11.8",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.006105160000000001,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "1",
+    "z2": "2",
+    "zs": "2",
+    "c1": "0.0716",
+    "c1@u": "mol/L",
+    "v1": "21.2",
+    "v1@u": "mL",
+    "c2": "0.0622",
+    "c2@u": "mol/L",
+    "v2": "8.69",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.00021844200000000003,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "1",
+    "z2": "2",
+    "zs": "2",
+    "c1": "0.107",
+    "c1@u": "mol/L",
+    "v1": "32.5",
+    "v1@u": "mL",
+    "c2": "0.0509",
+    "c2@u": "mol/L",
+    "v2": "9.67",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.001246547,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "1",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.169",
+    "c1@u": "mol/L",
+    "v1": "24.3",
+    "v1@u": "mL",
+    "c2": "0.0842",
+    "c2@u": "mol/L",
+    "v2": "4.38",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.001868952,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "1",
+    "z2": "2",
+    "zs": "2",
+    "c1": "0.134",
+    "c1@u": "mol/L",
+    "v1": "32.5",
+    "v1@u": "mL",
+    "c2": "0.0730",
+    "c2@u": "mol/L",
+    "v2": "3.31",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.0019358700000000001,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "1",
+    "zs": "1",
+    "c1": "0.0879",
+    "c1@u": "mol/L",
+    "v1": "20.9",
+    "v1@u": "mL",
+    "c2": "0.0509",
+    "c2@u": "mol/L",
+    "v2": "7.35",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.0033001050000000002,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "2",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.190",
+    "c1@u": "mol/L",
+    "v1": "40.3",
+    "v1@u": "mL",
+    "c2": "0.0640",
+    "c2@u": "mol/L",
+    "v2": "4.84",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.007502119999999998,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "2",
+    "zs": "2",
+    "c1": "0.0615",
+    "c1@u": "mol/L",
+    "v1": "42.7",
+    "v1@u": "mL",
+    "c2": "0.0688",
+    "c2@u": "mol/L",
+    "v2": "2.40",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.0024609300000000005,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "2",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.0765",
+    "c1@u": "mol/L",
+    "v1": "38.7",
+    "v1@u": "mL",
+    "c2": "0.0695",
+    "c2@u": "mol/L",
+    "v2": "4.23",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.0028135575,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.185",
+    "c1@u": "mol/L",
+    "v1": "38.9",
+    "v1@u": "mL",
+    "c2": "0.0635",
+    "c2@u": "mol/L",
+    "v2": "1.23",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.007157447499999999,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "1",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.0538",
+    "c1@u": "mol/L",
+    "v1": "48.7",
+    "v1@u": "mL",
+    "c2": "0.0699",
+    "c2@u": "mol/L",
+    "v2": "2.72",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.001214966,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "1",
+    "zs": "1",
+    "c1": "0.112",
+    "c1@u": "mol/L",
+    "v1": "41.3",
+    "v1@u": "mL",
+    "c2": "0.0665",
+    "c2@u": "mol/L",
+    "v2": "9.21",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.008638734999999998,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "2",
+    "z2": "2",
+    "zs": "1",
+    "c1": "0.120",
+    "c1@u": "mol/L",
+    "v1": "38.2",
+    "v1@u": "mL",
+    "c2": "0.0620",
+    "c2@u": "mol/L",
+    "v2": "6.14",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.008406640000000002,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "1",
+    "zs": "1",
+    "c1": "0.199",
+    "c1@u": "mol/L",
+    "v1": "47.2",
+    "v1@u": "mL",
+    "c2": "0.0739",
+    "c2@u": "mol/L",
+    "v2": "5.62",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.018370282,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "base",
+    "z1": "2",
+    "z2": "1",
+    "zs": "2",
+    "c1": "0.189",
+    "c1@u": "mol/L",
+    "v1": "34.3",
+    "v1@u": "mL",
+    "c2": "0.0501",
+    "c2@u": "mol/L",
+    "v2": "4.18",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.0063779909999999995,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "back",
+    "ex": "acid",
+    "z1": "2",
+    "z2": "1",
+    "zs": "1",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "33.2",
+    "v1@u": "mL",
+    "c2": "0.0596",
+    "c2@u": "mol/L",
+    "v2": "5.19",
+    "v2@u": "mL"
+   },
+   "pick": {
+    "result": "試料の物質量"
+   },
+   "expect": 0.012970676,
+   "why": "逆滴定：差を価数で割る"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "4.00",
+    "v1@u": "mL",
+    "v2": "2.50",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0005,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "4.00",
+    "v1@u": "mL",
+    "v2": "2.50",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.015,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "8.00",
+    "v1@u": "mL",
+    "v2": "17.00",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0008,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "8.00",
+    "v1@u": "mL",
+    "v2": "17.00",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.045,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "4.00",
+    "v1@u": "mL",
+    "v2": "2.50",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0005,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "4.00",
+    "v1@u": "mL",
+    "v2": "2.50",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.03,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "12.00",
+    "v1@u": "mL",
+    "v2": "18.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0012,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "12.00",
+    "v1@u": "mL",
+    "v2": "18.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.06,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "15.00",
+    "v1@u": "mL",
+    "v2": "12.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0012,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "15.00",
+    "v1@u": "mL",
+    "v2": "12.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.012,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.50",
+    "v1@u": "mL",
+    "v2": "4.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0005,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.50",
+    "v1@u": "mL",
+    "v2": "4.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.03,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "2.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0004,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "2.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.06,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "8.00",
+    "v1@u": "mL",
+    "v2": "11.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0008,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "8.00",
+    "v1@u": "mL",
+    "v2": "11.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.012,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "17.00",
+    "v1@u": "mL",
+    "v2": "8.00",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0008,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "17.00",
+    "v1@u": "mL",
+    "v2": "8.00",
+    "v2@u": "mL",
+    "vs": "20.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.045,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "6.00",
+    "v1@u": "mL",
+    "v2": "10.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0012,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "6.00",
+    "v1@u": "mL",
+    "v2": "10.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.036000000000000004,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "15.00",
+    "v1@u": "mL",
+    "v2": "12.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0012,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "15.00",
+    "v1@u": "mL",
+    "v2": "12.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.012,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.00",
+    "v1@u": "mL",
+    "v2": "6.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0004,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.00",
+    "v1@u": "mL",
+    "v2": "6.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.036000000000000004,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "14.00",
+    "v1@u": "mL",
+    "v2": "5.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0005,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "14.00",
+    "v1@u": "mL",
+    "v2": "5.00",
+    "v2@u": "mL",
+    "vs": "10.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.09,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "8.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0005,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.100",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "8.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.012,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "2.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0004,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "5.00",
+    "v1@u": "mL",
+    "v2": "2.00",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaOH"
+   },
+   "expect": 0.024,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.00",
+    "v1@u": "mL",
+    "v2": "3.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "carb"
+   },
+   "expect": 0.0004,
+   "why": "二段階滴定：炭酸ナトリウムの物質量"
+  },
+  {
+   "family": "neutral",
+   "tool": "neutral",
+   "vals": {
+    "mode": "two",
+    "c1": "0.200",
+    "c1@u": "mol/L",
+    "v1": "2.00",
+    "v1@u": "mL",
+    "v2": "3.50",
+    "v2@u": "mL",
+    "vs": "25.0",
+    "vs@u": "mL"
+   },
+   "pick": {
+    "ask": "cNaHCO3"
+   },
+   "expect": 0.012,
+   "why": "二段階滴定：もう一方の濃度"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "1.88",
+    "c1@u": "mol/L",
+    "v1": "66.2",
+    "v1@u": "mL",
+    "c2": "0.153",
+    "c2@u": "mol/L",
+    "ct": "0.308",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 671.3961290322579,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "1.01",
+    "c1@u": "mol/L",
+    "v1": "125",
+    "v1@u": "mL",
+    "c2": "0.173",
+    "c2@u": "mol/L",
+    "ct": "0.384",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 370.8530805687203,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "1.31",
+    "c1@u": "mol/L",
+    "v1": "33.4",
+    "v1@u": "mL",
+    "c2": "0.0952",
+    "c2@u": "mol/L",
+    "ct": "0.431",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 87.42882668254913,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "0.849",
+    "c1@u": "mol/L",
+    "v1": "95.9",
+    "v1@u": "mL",
+    "c2": "0.144",
+    "c2@u": "mol/L",
+    "ct": "0.275",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 420.20305343511416,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "1.36",
+    "c1@u": "mol/L",
+    "v1": "190",
+    "v1@u": "mL",
+    "c2": "0.174",
+    "c2@u": "mol/L",
+    "ct": "0.288",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 1786.6666666666665,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "1.94",
+    "c1@u": "mol/L",
+    "v1": "123",
+    "v1@u": "mL",
+    "c2": "0.0910",
+    "c2@u": "mol/L",
+    "ct": "0.259",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 1230.7321428571427,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "0.976",
+    "c1@u": "mol/L",
+    "v1": "69.7",
+    "v1@u": "mL",
+    "c2": "0.0202",
+    "c2@u": "mol/L",
+    "ct": "0.406",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 102.97822706065318,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
+  },
+  {
+   "family": "mixinv",
+   "tool": "dilute",
+   "vals": {
+    "mode": "target",
+    "c1": "0.907",
+    "c1@u": "mol/L",
+    "v1": "72.3",
+    "v1@u": "mL",
+    "c2": "0.0114",
+    "c2@u": "mol/L",
+    "ct": "0.443",
+    "ct@u": "mol/L"
+   },
+   "pick": {
+    "ask": "vt"
+   },
+   "expect": 77.72752548656163,
+   "why": "混ぜて目的の濃度にする体積（二分法）"
   }
  ]
 }

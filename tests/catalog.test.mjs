@@ -63,6 +63,7 @@ for (const e of CAT.ENTRIES) {
   const b = CAT.getBody(e.id), figs = b.figs || {};
   const refs = (html) => [...html.matchAll(/data-fig="([^"]+)"/g)].map(m => m[1]);
   for (const r of refs(b.q)) if (!figs[r] || figs[r].role === 'answer') { figBad++; console.log('  問題文の図', e.id, r); }
+  for (const r of refs(b.r || '')) if (!figs[r] || figs[r].role !== 'answer' || !figs[r].alt) { figBad++; console.log('  くわしい解説の図', e.id, r); }
   for (const r of refs(b.s)) if (!figs[r]) { figBad++; console.log('  解説の図', e.id, r); }
   for (const f of Object.values(figs)) if (f.src && !fs.existsSync(path.join(root, f.src))) { figBad++; console.log('  ファイル', e.id, f.src); }
 }

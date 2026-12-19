@@ -182,5 +182,6 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 - 計算：`js/viz/models.js`（酸塩基の滴定・マクスウェル・ボルツマン分布）。描画：`js/calc/chart.js` の `plot`（計算ワークベンチと同じグラフエンジン。新しい描画エンジンは作っていない）。共通の部品は `js/viz/svg.js`。
 - `titration` の `spec`：`analyte { name, label?, short?, C [mol/L], V [mL], steps }`、`titrant { name, C }`、`Vmax [mL]`、`compare?: [{ label, short?, steps }]`、`table?: [体積…]`。`steps` は強い段 `{ "strong": true }` を先に、弱い段は `{ "key": "<refdata の ACID_KA のキー>" }` か `{ "Ka", "src": "<SOURCES のキー>" }`。`data: "problem"` のとき、C・V は問題文・答え・解説に出てくる値でなければならない。
 - `energy-distribution` の `spec`：`T [K]` の並び、`assumedT`（問題にない温度を例として使うとき `true`。図にも「仮定」と出る）、`Emax [kJ/mol]`（(a) の横軸）、`Ea: [{ E [kJ/mol], label }]`（問題の値）。
+- 緩衝領域（v0.7.1）：その段の共役な酸と塩基の濃度比 r が 0.1 ≤ r ≤ 10。はじめの比 r₀ < 0.1 なら 0.1 になる体積から、0.1 ≤ r₀ ≤ 10 なら 0 mL から（`fromStart: true`）、r₀ > 10 ならその段の緩衝領域はない。境界は含み、計算の丸め（相対 10⁻⁹）は境界の上とみなす。描く範囲の終わりまでに 10 に届かなければ終わりで切る（`toEnd: true`）。多価の酸は段ごとに判定する（`js/viz/models.js` の `bufferInterval`・`bufferRegions`）。
 - 表示：枠の幅（300〜560 px）で描き、幅が変わったら描き直す（`ResizeObserver`）。文字は画面の px のまま。色は `--viz-1`〜`--viz-4`（ライト・ダーク）に加えて、線の種類と点の形を系列ごとに変える。図ごとに「数値で見る」の表と、計算条件・出典の注を付ける。
 - 検証：`tools/verify_viz_models.py`（mpmath による別アルゴリズムの計算 → `tests/golden/viz-models.json`）、`tests/viz.test.mjs`（独立実装・教科書の値・極限・次元・数値安定性・規格化・収支・描いた図と計算の一致・色の対比）。

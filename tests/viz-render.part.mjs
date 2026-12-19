@@ -63,6 +63,12 @@ export default async function ({ ok, close, M, R, REF, root }) {
     ok(/半中和点 pH 2\.16/.test(html) && /pK<sub>a<\/sub> 1\.92（\[H⁺\] が酸の濃度にくらべて小さくないので/.test(html), 'THE-ACB-003：半中和点 pH 2.16 と pKa₂ 1.92 が違うこと（近似が成り立たないこと）を図に書く');
     ok(/OpenStax『Chemistry 2e』付録 H/.test(html), '電離定数の出典を図の下に書く');
     const a = R.renderComponent('titration', ACETIC, 390);
+    const cut = R.renderComponent('titration', { ...ACETIC, Vmax: 15 }, 390);
+    ok(cut.meta.bands.length === 1 && cut.meta.bands[0].x1 === 15 && /2\.22〜15\.00 mL、グラフの右端より先も続く/.test(cut.html), '描く範囲の途中で終わる緩衝領域は右端で切り、その先も続くと書く');
+    { const h = 1e-3, r0 = 10, C = (h - Kw / h) * (1 + r0) / r0;
+      const pt = R.renderComponent('titration', { analyte: { name: 'HA', C, V: 10, steps: [{ Ka: r0 * h, src: 'openstaxH' }] }, titrant: { name: 'NaOH', C }, Vmax: 20 }, 390);
+      ok(pt.meta.bands.length === 0, 'はじめの比がちょうど 10（緩衝領域が 0 mL の 1 点）なら帯を描かない'); }
+    ok(/0\.00〜11\.77 mL、滴定のはじめから/.test(R.renderComponent('titration', THE_ACB_003, 390).html), 'THE-ACB-003：共存域は「滴定のはじめから」と書く');
     ok(a.meta.bands[0].label === '緩衝領域' && /半中和点 pH 4\.75/.test(a.html) && /pH 8\.72/.test(a.html), '酢酸：緩衝領域・半中和点 pH 4.75・中和点 pH 8.72（中和点が 7 でないことが見える）');
   }
 

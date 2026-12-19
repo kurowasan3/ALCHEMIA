@@ -3,7 +3,7 @@
 //   energy-distribution 分子の運動エネルギーの分布（マクスウェル・ボルツマン分布。js/viz/models.js）
 // グラフは js/calc/chart.js の plot で描く（描画エンジンは 1 つだけ）
 // 戻り値 { html, meta }。meta はテスト用（描いた点と座標変換。グラフと計算が一致するかを確かめる）
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 import * as M from './models.js';
 import { plot } from '../calc/chart.js';
 import { KW25, ACID_KA, SI, SOURCES } from '../calc/refdata.js';
@@ -56,13 +56,14 @@ function titration(spec, W) {
   let bandNote = '';
   acids.forEach((a, i) => {
     for (const r of M.bufferRegions(a, base, Kw, { Vmax })) {
-      if (bands.length) continue;   // 帯は 1 本だけ（重ねると読めない）
+      if (bands.length || !(r.V1 > r.V0)) continue;   // 帯は 1 本だけ（重ねると読めない）。幅 0（はじめの比がちょうど 10）は描かない
+      const range = `${fix(r.V0, 2)}〜${fix(r.V1, 2)} mL${r.fromStart ? '、滴定のはじめから' : ''}${r.toEnd ? '、グラフの右端より先も続く' : ''}`;
       const strongBefore = a.steps.some((s) => s.strong);
       const name = strongBefore ? '共存域' : '緩衝領域';
       bands.push({ x0: r.V0, x1: r.V1, label: name });
       bandNote = strongBefore
-        ? `斜線は「${richHTML(models[i].name)}」の第 ${r.step} 段の酸とその共役塩基が 1:10〜10:1 で共存する範囲（${fix(r.V0, 2)}〜${fix(r.V1, 2)} mL）。同じ溶液に強い酸が残っているので、pH の変化をおさえる働き（緩衝作用）はここでは目立たない。`
-        : `斜線は緩衝領域（弱酸とその共役塩基の比が 1:10〜10:1、${fix(r.V0, 2)}〜${fix(r.V1, 2)} mL）。この範囲では塩基を加えても pH が変わりにくい。`;
+        ? `斜線は「${richHTML(models[i].name)}」の第 ${r.step} 段の酸とその共役塩基が 1:10〜10:1 で共存する範囲（${range}）。同じ溶液に強い酸が残っているので、pH の変化をおさえる働き（緩衝作用）はここでは目立たない。`
+        : `斜線は緩衝領域（弱酸とその共役塩基の比が 1:10〜10:1、${range}）。この範囲では塩基を加えても pH が変わりにくい。`;
     }
   });
   const hlines = spec.ph7 === false ? [] : [{ y: 7, label: 'pH 7' }];

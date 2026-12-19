@@ -1,6 +1,6 @@
 // 計算に使う参照データ（出典つき）。値を足す・変えるときは、出典も必ず書く。
 //   問題文に値が与えられているときは、そちらを使う（画面でも、入力欄で問題文の値に書きかえられる）。
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 
 export const SOURCES = {
   crc84vp: 'CRC Handbook of Chemistry and Physics, 84th ed. (2004)「Vapor pressure of water」（LibreTexts「S3: Vapor Pressure of Water」の転載で確認）',

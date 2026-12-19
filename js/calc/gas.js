@@ -9,7 +9,7 @@ import { molarMass, eqTeX, ceTeX } from './chem.js';
 import { sigFor, ambiguousNote, molar, approxNote, convStep, q, blank, isGas, readEquation, mTeX, iceTeX } from './stoich.js';
 import { waterVaporPressure, WATER_VP, SOURCES } from './refdata.js';
 
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 
 const P_UNITS = ['Pa', 'kPa', 'hPa', 'MPa', 'atm', 'mmHg'];
 const V_UNITS = ['L', 'mL', 'm3', 'cm3'];

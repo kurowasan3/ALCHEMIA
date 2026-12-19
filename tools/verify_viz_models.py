@@ -134,14 +134,67 @@ for T in (300, 400):
         mb['Q'].append([float(x), float(Q(x))])
 mb['R'] = float(R)
 
-new = {'generator': 'tools/verify_viz_models.py', 'cases': cases, 'mb': mb}
+# ---------------------------------------------------------------- 緩衝領域の端（JS は比の二分法。ここは式で直接）
+# 隣り合う化学種の比は r_j = K_j / h なので、r = 0.1 になるのは h = 10·K_j、r = 10 になるのは h = K_j/10。
+# その h になる滴下量は、電荷収支を Vb について解いた式（Vb の 1 次式）で求まる：
+#   Vb = Va·(Ca·n̄(h) − h + Kw/h) / (Cb + h − Kw/h)
+def nbar(h, steps):
+    s = sum(1 for x in steps if x.get('strong'))
+    Ks = [mp.mpf(x['Ka']) for x in steps if not x.get('strong')]
+    w = [mp.mpf(1)]
+    for j, K in enumerate(Ks):
+        w.append(w[-1] * K / h)
+    tot = sum(w)
+    return s + sum(j * wj for j, wj in enumerate(w)) / tot
+
+
+def vb_at(h, acid, base, Kw):
+    h, Kw = mp.mpf(h), mp.mpf(Kw)
+    return acid['V'] * (acid['C'] * nbar(h, acid['steps']) - h + Kw / h) / (base['C'] + h - Kw / h)
+
+
+def buffer_regions(acid, base, Vend, Kw=1.0e-14):
+    out = []
+    weak = [i for i, x in enumerate(acid['steps']) if not x.get('strong')]
+    h0 = solve_h(acid['C'], 0, acid['steps'], Kw)
+    for i in weak:
+        K = mp.mpf(acid['steps'][i]['Ka'])
+        r0 = K / h0
+        if r0 > 10:
+            continue
+        V0 = mp.mpf(0) if r0 >= mp.mpf('0.1') else vb_at(10 * K, acid, base, Kw)
+        if V0 > Vend:
+            continue
+        V1 = mp.mpf(0) if r0 >= 10 else vb_at(K / 10, acid, base, Kw)
+        toEnd = bool(V1 > Vend or V1 < 0)                # 範囲の中で 10 に届かない（h = K/10 が強塩基でも作れないときは負になる）
+        out.append({'step': i + 1, 'V0': float(V0), 'V1': float(Vend if toEnd else V1), 'fromStart': bool(r0 >= mp.mpf('0.1')), 'toEnd': toEnd, 'r0': float(r0)})
+    return out
+
+
+buffers = []
+for why, acid, base, Vend in [
+    ('リン酸 0.1 mol/L・10 mL、NaOH 0.1、〜40 mL', {'C': 0.1, 'V': 10, 'steps': ACIDS['H3PO4']}, {'C': 0.1}, 40),
+    ('リン酸 〜100 mL', {'C': 0.1, 'V': 10, 'steps': ACIDS['H3PO4']}, {'C': 0.1}, 100),
+    ('炭酸 0.1 mol/L・10 mL', {'C': 0.1, 'V': 10, 'steps': ACIDS['H2CO3']}, {'C': 0.1}, 30),
+    ('THE-ACB-003 硫酸（Ka2）', {'C': 0.10, 'V': 10.0, 'steps': ACIDS['H2SO4(Ka2)']}, {'C': 0.16}, 20),
+    ('酢酸 0.1 mol/L・25 mL', {'C': 0.100, 'V': 25.0, 'steps': ACIDS['CH3COOH']}, {'C': 0.100}, 50),
+    ('HF 0.01 mol/L・20 mL', {'C': 0.01, 'V': 20.0, 'steps': ACIDS['HF']}, {'C': 0.02}, 20),
+    ('HCN 0.1 mol/L・10 mL', {'C': 0.1, 'V': 10.0, 'steps': ACIDS['HCN']}, {'C': 0.1}, 20),
+    ('Ka₁ = 100 の 2 価の酸 1.0×10⁻³ mol/L', {'C': 1e-3, 'V': 10.0, 'steps': [{'Ka': 1e2}, {'Ka': 1e-7}]}, {'C': 1e-3}, 40),
+]:
+    buffers.append({'why': why, 'acid': acid, 'base': base, 'Vmax': Vend, 'regions': buffer_regions(acid, base, mp.mpf(Vend))})
+
+new = {'generator': 'tools/verify_viz_models.py', 'cases': cases, 'mb': mb, 'buffers': buffers}
 if CHECK:
     old = json.loads(OUT.read_text(encoding='utf-8'))
     bad = [c['why'] + f' Vb={c["Vb"]}' for c, o in zip(new['cases'], old['cases']) if abs(c['pH'] - o['pH']) > 1e-12 or c['Vb'] != o['Vb']]
     bad += [f'Q({a})' for (a, q), (b, r) in zip(new['mb']['Q'], old['mb']['Q']) if abs(q - r) > 1e-14 * abs(r) or a != b]
-    if len(new['cases']) != len(old['cases']) or len(new['mb']['Q']) != len(old['mb']['Q']) or bad:
+    for nb, ob in zip(new['buffers'], old.get('buffers', [])):
+        if len(nb['regions']) != len(ob['regions']) or any(a['step'] != b['step'] or a['fromStart'] != b['fromStart'] or a['toEnd'] != b['toEnd'] or abs(a['V0'] - b['V0']) > 1e-12 * max(1, abs(b['V0'])) or abs(a['V1'] - b['V1']) > 1e-12 * max(1, abs(b['V1'])) for a, b in zip(nb['regions'], ob['regions'])):
+            bad.append('緩衝領域 ' + nb['why'])
+    if len(new['cases']) != len(old['cases']) or len(new['mb']['Q']) != len(old['mb']['Q']) or len(new['buffers']) != len(old.get('buffers', [])) or bad:
         sys.exit('tests/golden/viz-models.json が再計算と合いません：' + '、'.join(bad[:5]))
-    print(f'再計算が保存済みの値と一致（滴定 {len(cases)} 件・Q {len(mb["Q"])} 点）')
+    print(f'再計算が保存済みの値と一致（滴定 {len(cases)} 件・Q {len(mb["Q"])} 点・緩衝領域 {len(buffers)} 件）')
     sys.exit(0)
-OUT.write_text(json.dumps({'generator': 'tools/verify_viz_models.py', 'cases': cases, 'mb': mb}, ensure_ascii=False, indent=0), encoding='utf-8')
-print(f'滴定 {len(cases)} 件・分布（規格化 {float(norm):.15f}・平均 {float(mean):.15f}・最確 {float(peak):.15f}・Q {len(mb["Q"])} 点）を {OUT.relative_to(ROOT)} に書きました')
+OUT.write_text(json.dumps(new, ensure_ascii=False, indent=0), encoding='utf-8')
+print(f'滴定 {len(cases)} 件・分布（規格化 {float(norm):.15f}・平均 {float(mean):.15f}・最確 {float(peak):.15f}・Q {len(mb["Q"])} 点）・緩衝領域 {len(buffers)} 件を {OUT.relative_to(ROOT)} に書きました')

@@ -1,7 +1,7 @@
 // 図の数値を作る計算モデル（純粋な関数。DOM を触らない）。
 //   検証：tests/viz.test.mjs（理論値・極限・収支・規格化・安定性）と tools/verify_viz_models.py（別のアルゴリズムの Python 実装）
 //   報告：docs/phase2-report.md
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 
 // ================================================================ 1. 酸塩基滴定（強塩基で酸を滴定する）
 //
@@ -90,25 +90,43 @@ export function halfPoints(acid, base) {
   return acid.steps.filter(x => !x.strong).map((x, j) => ({ step: s + j + 1, Vb: (s + j + 0.5) * unit, pKa: -Math.log10(x.Ka) }));
 }
 
-// 緩衝領域：弱酸の段 j の共役な組の比 [A]/[HA] が 1/10〜10 の範囲（厳密に解いた化学種の割合で判定）
+// 緩衝領域：その段の共役な酸と塩基の濃度比 r = [A⁻]/[HA] が BUFFER.lo ≤ r ≤ BUFFER.hi（0.1〜10）の範囲
+//   はじめ（0 mL）の比 r₀ で分ける
+//     r₀ < 0.1        … r が 0.1 になる体積から（fromStart: false）
+//     0.1 ≤ r₀ ≤ 10   … 0 mL から（fromStart: true）。r₀ = 10 ちょうどなら 0 mL の 1 点（V0 = V1 = 0）
+//     r₀ > 10         … その段の緩衝領域はない（null）
+//   境界の 0.1・10 は含む。比の計算の丸め（相対 tol）の中は境界の上とみなす
+//   範囲の終わり Vend までに 10 に届かなければ、Vend で切る（toEnd: true）。0.1 にも届かなければない
+//   ratio は V について増える関数（塩基を加えると共役塩基の割合が増える）
+export const BUFFER = { lo: 0.1, hi: 10, tol: 1e-9 };
+export function bufferInterval(ratio, Vend, { lo = BUFFER.lo, hi = BUFFER.hi, tol = BUFFER.tol } = {}) {
+  const atLeast = (r, t) => r >= t * (1 - tol);
+  const r0 = ratio(0);
+  if (!(r0 <= hi * (1 + tol))) return null;           // はじめから 10 をこえる（NaN も含めてない）
+  const cross = (t) => {                               // 比が t になる体積（二分法）。範囲の中で届かなければ null
+    if (!atLeast(ratio(Vend), t)) return null;
+    let a = 0, b = Vend;
+    for (let k = 0; k < 100 && b - a > Vend * 1e-15; k++) { const m = (a + b) / 2; if (ratio(m) < t) a = m; else b = m; }
+    return (a + b) / 2;
+  };
+  const fromStart = atLeast(r0, lo);
+  const V0 = fromStart ? 0 : cross(lo);
+  if (V0 === null) return null;
+  let V1 = atLeast(r0, hi) ? 0 : cross(hi), toEnd = false;
+  if (V1 === null) { V1 = Vend; toEnd = true; }
+  return { V0, V1, fromStart, toEnd };
+}
+
 export function bufferRegions(acid, base, Kw = 1.0e-14, { Vmax } = {}) {
   const out = [];
-  const s = acid.steps.filter(x => x.strong).length;
   const weakIdx = acid.steps.map((x, i) => i).filter(i => !acid.steps[i].strong);
   const unit = acid.C * acid.V / base.C;
+  const Vend = Vmax || (acid.steps.length + 1) * unit;
+  // 段ごとに独立に：j 番目の弱い段の比 = (j+1 番目の化学種) / (j 番目の化学種)
   weakIdx.forEach((i, j) => {
     const ratio = (Vb) => { const p = titrationPoint(acid, base, Vb, Kw); return p.fractions[j + 1] / p.fractions[j]; };
-    // 比は Vb とともに増えるので、比が 0.1 と 10 になる Vb を二分法で探す。
-    // 滴定のはじめから比が目標を超えていれば 0（はじめから共存している）、最後まで届かなければ null
-    const find = (target) => {
-      let a = 0, b = Vmax || (acid.steps.length + 1) * unit;
-      if (ratio(a) >= target) return 0;
-      if (ratio(b) < target) return null;
-      for (let k = 0; k < 80; k++) { const m = (a + b) / 2; if (ratio(m) < target) a = m; else b = m; }
-      return (a + b) / 2;
-    };
-    const v0 = find(0.1), v1 = find(10);
-    if (v0 != null && v1 != null && v1 > v0) out.push({ step: i + 1, V0: v0, V1: v1, fromStart: v0 === 0, pKa: -Math.log10(acid.steps[i].Ka) });
+    const r = bufferInterval(ratio, Vend);
+    if (r) out.push({ step: i + 1, ...r, pKa: -Math.log10(acid.steps[i].Ka) });
   });
   return out;
 }

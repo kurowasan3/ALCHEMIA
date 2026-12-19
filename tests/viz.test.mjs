@@ -17,7 +17,7 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (process.env.VIZ_VERBOSE) console.log('OK', m); } else { fail++; console.log('FAIL', m); } };   // VIZ_VERBOSE=1 で合格した項目も表示
 const close = (a, b, tol) => Number.isFinite(a) && Math.abs(a - b) <= tol;
 const rel = (a, b, r) => Number.isFinite(a) && Math.abs(a - b) <= r * Math.abs(b);
-const Kw = REF.KW25.value;
+const Kw = REF.KW25.value, Kw0 = 1.0e-14;
 
 // ---------------------------------------------------------------- 1. 独立実装との照合
 {
@@ -32,6 +32,15 @@ const Kw = REF.KW25.value;
   for (const [x, q] of G.mb.Q) qworst = Math.max(qworst, Math.abs(M.gammaQ(1.5, x) - q) / q);
   ok(qworst < 1e-11, `分布：E_a 以上の割合 Q(3/2, x) が ${G.mb.Q.length} 点で独立実装（mpmath）と相対 1e-11 以内（最大 ${qworst.toExponential(2)}。x は 0.01〜200、10⁻⁸⁷ まで）`);
   ok(rel(REF.SI.k * REF.SI.NA, G.mb.R, 1e-15), 'R = k·N_A（SI の定義値）が独立実装と一致');
+  // 緩衝領域の端：JS は比の二分法、独立実装は「比 = K/h」から h を決めて電荷収支を Vb について解いた式
+  let bw = 0, bn = 0, bbad = [];
+  for (const b of G.buffers) {
+    const js = M.bufferRegions(b.acid, b.base, Kw0, { Vmax: b.Vmax });
+    if (js.length !== b.regions.length) { bbad.push(`${b.why}：${js.length} つ／${b.regions.length} つ`); continue; }
+    js.forEach((r, k) => { const e = b.regions[k]; bn++; bw = Math.max(bw, Math.abs(r.V0 - e.V0), Math.abs(r.V1 - e.V1));
+      if (r.step !== e.step || r.fromStart !== e.fromStart || r.toEnd !== e.toEnd) bbad.push(`${b.why} 段 ${e.step}`); });
+  }
+  ok(bbad.length === 0 && bw < 1e-9 && bn >= 10, `緩衝領域：${G.buffers.length} 通り・${bn} 段の端・はじめから・範囲の終わりが独立実装と一致（体積の差 最大 ${bw.toExponential(1)} mL）${bbad.join('、')}`);
 }
 
 // ---------------------------------------------------------------- 2. 理論値（教科書）

@@ -41,10 +41,15 @@ def main():
         if (d / 'explain.json').exists():
             n_ex += 1
             check(ev, read(d / 'explain.json'), f'{d.name}/explain.json', errs)
+    fv = validator('figure')   # 共有の図（Phase 3-1）
+    n_fig = 0
+    for f in sorted((C / 'figures').glob('*.json')) if (C / 'figures').exists() else []:
+        n_fig += 1
+        check(fv, read(f), f'figures/{f.name}', errs)
     cv = validator('collection')
     for f in sorted((C / 'collections').glob('*.json')) if (C / 'collections').exists() else []:
         check(cv, read(f), f'collections/{f.name}', errs)
-    print(f'正規データ {len(dirs)}問（解説の補足 {n_ex}件）を検査、Schema に合わないもの {len(errs)}件')
+    print(f'正規データ {len(dirs)}問（解説の補足 {n_ex}件・共有の図 {n_fig}件）を検査、Schema に合わないもの {len(errs)}件')
     for e in errs[:40]:
         print(' ', e)
     sys.exit(1 if errs else 0)

@@ -3,8 +3,8 @@
 //   plot：解説の図（Phase 2）。線の種類・点の形・直接のラベル・範囲の帯・対数の軸・数値の表
 //   lineChart：条件を変えたときの量の変化（線）と、今の条件の点
 //   barTable：反応前・変化量・反応後の物質量（物質ごとの棒）
-export const FILE_VERSION = '0.7.1';
-import { esc as escV, rich, richHTML, uid, SERIES, marker, legendGlyph, hatchDef, textW } from '../viz/svg.js';
+export const FILE_VERSION = '0.8.0';
+import { esc as escV, rich, richHTML, uid, SERIES, marker, legendGlyph, hatchDef, textW, placeLabels } from '../viz/svg.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -147,15 +147,8 @@ export function plot({ W = 560, H, x, y, series, vlines = [], hlines = [], bands
   const Yr = (v) => H - B - (v - fy.lo) / (fy.hi - fy.lo) * (H - B - T);
   const Y = log ? (v) => Yr(Math.log10(v)) : Yr;
   const ok = (p) => Number.isFinite(p[0]) && Number.isFinite(p[1]) && (!log || p[1] > 0);
-  // 補助線の文字：線の右（入らなければ左）に。先に置いた文字と重なるなら反対側、それでも重なれば上の段へ
-  const vlab = [];
-  for (const v of [...vl].sort((a, b) => a.x - b.x)) {
-    const x = X(v.x), w = textW(v.label);
-    const opts = [{ anchor: 'start', tx: x + 4, x0: x + 4, x1: x + 4 + w }, { anchor: 'end', tx: x - 4, x0: x - 4 - w, x1: x - 4 }].filter(o => o.x0 >= 0 && o.x1 <= W);
-    let pick = null;
-    for (let row = 0; !pick && row < 4; row++) for (const o of (opts.length ? opts : [{ anchor: 'end', tx: x - 4, x0: x - 4 - w, x1: x - 4 }])) if (!pick && !vlab.some(a => a.row === row && a.x1 + 6 > o.x0 && o.x1 + 6 > a.x0)) pick = { ...o, row };
-    vlab.push({ v, ...pick });
-  }
+  // 補助線の文字：線の右（入らなければ左）に。先に置いた文字と重なるなら反対側、それでも重なれば上の段へ（svg.js の placeLabels）
+  const vlab = placeLabels(vl.map(v => ({ v, x: X(v.x), w: textW(v.label) })), { x0: 0, x1: W });
   const extraTop = Math.max(0, ...vlab.map(a => a.row)) * 13;
   T += extraTop;
   const clip = uid('clip'), hatch = uid('hatch');

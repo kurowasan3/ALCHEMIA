@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, explain_base_hash, figure_refs, load_chem, load_explain, load_knowledge, load_problems, part_ids  # noqa: E402
+import figlib  # noqa: E402
 from chemlib import check_equation, parse_formula  # noqa: E402
 
 GOLDEN = ROOT / 'tests' / 'golden' / 'ids.txt'
@@ -627,9 +628,20 @@ def check_explain(d, p, x, K, all_ids, R):
                     R.err(w, f'検算の値 {val:.6g} を有効数字 {g[1]} 桁にすると、入力用の答え {g[0]} と合いません')
             if 'expect' not in v and 'answer' not in v:
                 R.err(w, 'verify には expect か answer が要ります')
-    for f in x.get('figures', []):
-        if f['id'] not in used_figs:
-            R.err(where, f'図 {f["id"]} がどの部品からも参照されていません')
+    for f0 in x.get('figures', []):
+        if f0['id'] not in used_figs:
+            R.err(where, f'図 {f0["id"]} がどの部品からも参照されていません')
+        # 共有の図（use）と図鑑のデータの参照（$chem）を解決してから検査する（Phase 3-1）
+        errs = []
+        f, _info = figlib.resolve_figure(f0, SHARED_FIGS, errs, f'図 {f0["id"]}：')
+        for e in errs:
+            R.err(where, e)
+        if f is None:
+            continue
+        if f.get('component') in figlib.COMPONENT_SPEC_KEYS:
+            extra = sorted(set(f.get('spec') or {}) - set(figlib.COMPONENT_SPEC_KEYS[f['component']]))
+            if extra:
+                R.err(where, f'図 {f["id"]} の spec の {"・".join(extra)} は部品 {f["component"]} の項目にありません')
         if f.get('component') and f['component'] not in VIZ_COMPONENTS:
             R.err(where, f'図 {f["id"]} の部品 {f["component"]} はまだありません')
         elif f.get('component'):
@@ -658,11 +670,13 @@ def _ref_sources():
 
 
 REF_SOURCES = _ref_sources()
+SHARED_FIGS = figlib.load_shared()
 LINKS = json.loads((CONTENT / 'calc' / 'links.json').read_text(encoding='utf-8'))['problems']
 
 
 def check_explains(probs, K, R):
     all_ids = {p['id'] for _, p in probs}
+    figlib.check_shared(SHARED_FIGS, R.err, R.warn, components=VIZ_COMPONENTS)   # 共有の図そのもの（Phase 3-1）
     n = 0
     for d, p in probs:
         x = load_explain(d)

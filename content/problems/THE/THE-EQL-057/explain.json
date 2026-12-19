@@ -8,7 +8,7 @@
   "created": "2026-12-19",
   "by": "ai",
   "model": "Claude Opus 5.5",
-  "method": "Phase 2：運動エネルギーの分布の図（js/viz/render.js の energy-distribution）を含む補足"
+  "method": "Phase 2：運動エネルギーの分布の図（js/viz/render.js の energy-distribution）を含む補足。Phase 3-1 で図を共有の図 fig-mb-energy-distribution に移した（活性化エネルギーだけを上書き）"
  },
  "rights": {
   "text": "original",
@@ -173,17 +173,11 @@
  "figures": [
   {
    "id": "x-mb",
+   "use": "fig-mb-energy-distribution",
    "alt": "分子の運動エネルギーの分布（300 K と 400 K、仮定の温度）と、エネルギーが E 以上の分子の割合。E1 = 120、E2 = 180 kJ/mol",
    "caption": "分子の運動エネルギーの分布と，活性化エネルギー以上の分子の割合（計算．温度は仮定）",
-   "component": "energy-distribution",
    "data": "problem",
    "spec": {
-    "T": [
-     300,
-     400
-    ],
-    "assumedT": true,
-    "Emax": 20,
     "Ea": [
      {
       "E": 120,

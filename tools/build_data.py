@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, load_chem, load_knowledge, load_problems, read  # noqa: E402
 from latex_html import WARN, render  # noqa: E402
 from content_lib import load_explain  # noqa: E402
+import figlib  # noqa: E402
+SHARED_FIGS = figlib.load_shared()   # 共有の図（content/figures/、Phase 3-1）
 import tags as TG  # noqa: E402
 from build_cards import build_cards  # noqa: E402
 
@@ -92,6 +94,7 @@ def data_version(content, problem_dirs):
     files += sorted((content / 'chem').rglob('*.*'))
     files += sorted((content / 'cards').glob('*.json')) if (content / 'cards').exists() else []
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
+    files += sorted((content / 'figures').glob('*.json')) if (content / 'figures').exists() else []   # 共有の図（Phase 3-1）
     for d in problem_dirs:
         files += sorted(p for p in d.iterdir() if p.is_file() and not p.name.endswith('.fig.json'))
     h.update(json.dumps(LEVELS, ensure_ascii=False).encode())   # 難易度の名前を変えたら、端末のデータのキャッシュも新しくする
@@ -309,8 +312,15 @@ def explain_body(x, K, ctx):
     out = {'sec': secs, 'prov': {k: x['provenance'][k] for k in ('by', 'created', 'model') if x['provenance'].get(k)},
            'qa': {'human': x['qa']['human'], 'expert': x['qa']['expert']}}
     figs = {}
-    for f in x.get('figures', []):
+    for f0 in x.get('figures', []):
+        # 共有の図（use）・図鑑のデータの参照（$chem）を解決する。共有の図の qa は shared に別に入れ、補足の qa（out['qa']）には混ぜない
+        errs = []
+        f, shared = figlib.resolve_figure(f0, SHARED_FIGS, errs, f'{x["id"]} 図 {f0["id"]}：')
+        if errs:
+            raise SystemExit('\n'.join(errs))
         info = {'alt': f['alt'], 'role': f.get('role', 'answer')}
+        if shared:
+            info['shared'] = {k: shared[k] for k in ('id', 'prov', 'qa')}
         if f.get('caption'):
             info['cap'] = R(f['caption'])
         if f.get('component'):

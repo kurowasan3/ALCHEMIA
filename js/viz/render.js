@@ -3,13 +3,18 @@
 //   energy-distribution 分子の運動エネルギーの分布（マクスウェル・ボルツマン分布。js/viz/models.js）
 // グラフは js/calc/chart.js の plot で描く（描画エンジンは 1 つだけ）
 // 戻り値 { html, meta }。meta はテスト用（描いた点と座標変換。グラフと計算が一致するかを確かめる）
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.8.0';
 import * as M from './models.js';
 import { plot } from '../calc/chart.js';
 import { KW25, ACID_KA, SI, SOURCES } from '../calc/refdata.js';
 import { esc, richHTML } from './svg.js';
 
 export const COMPONENT_NAMES = ['titration', 'energy-distribution'];
+// 部品ごとの spec の項目（検査と、共有の図の overridable が読む。ここにない項目は書けない）
+export const COMPONENT_SPEC_KEYS = {
+  titration: ['analyte', 'titrant', 'Vmax', 'compare', 'table', 'approx', 'ph7'],
+  'energy-distribution': ['T', 'assumedT', 'Emax', 'Ea', 'EmaxFrac'],
+};
 
 const fix = (v, d) => (Object.is(Math.round(v * 10 ** d) / 10 ** d, -0) ? 0 : v).toFixed(d);
 // 有効数字 n 桁で。小さい数は a×10^{b}

@@ -185,3 +185,13 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 - 緩衝領域（v0.7.1）：その段の共役な酸と塩基の濃度比 r が 0.1 ≤ r ≤ 10。はじめの比 r₀ < 0.1 なら 0.1 になる体積から、0.1 ≤ r₀ ≤ 10 なら 0 mL から（`fromStart: true`）、r₀ > 10 ならその段の緩衝領域はない。境界は含み、計算の丸め（相対 10⁻⁹）は境界の上とみなす。描く範囲の終わりまでに 10 に届かなければ終わりで切る（`toEnd: true`）。多価の酸は段ごとに判定する（`js/viz/models.js` の `bufferInterval`・`bufferRegions`）。
 - 表示：枠の幅（300〜560 px）で描き、幅が変わったら描き直す（`ResizeObserver`）。文字は画面の px のまま。色は `--viz-1`〜`--viz-4`（ライト・ダーク）に加えて、線の種類と点の形を系列ごとに変える。図ごとに「数値で見る」の表と、計算条件・出典の注を付ける。
 - 検証：`tools/verify_viz_models.py`（mpmath による別アルゴリズムの計算 → `tests/golden/viz-models.json`）、`tests/viz.test.mjs`（独立実装・教科書の値・極限・次元・数値安定性・規格化・収支・描いた図と計算の一致・色の対比）。
+
+## 共有の図と図鑑のデータの参照（Phase 3-1、v0.8.0）
+
+- 共有の図：`content/figures/<id>.json`（スキーマ `tools/schema/figure.schema.json`、`alchemia.figure/1`）。`id`（`fig-…`、ファイル名と同じ）、`title`、`component`、`spec`（既定の値）、`data`（`model` か `ref:<出典>`。問題の値は使う側が上書きする）、`overridable`（上書きできる spec の項目）、`alt`、`caption?`、`provenance`、`rights`、`qa`。
+- 補足の図から使う：`{ "id": "x-…", "use": "<共有の図の id>", "alt": "…", "spec": { 上書き }, "data": "problem" }`。上書きは `overridable` の項目だけ（項目ごとに丸ごと置きかえ）。`component` は書かない。
+- 部品ごとの spec の項目は `js/viz/render.js` の `COMPONENT_SPEC_KEYS`。共有の図・補足の図とも、これにない項目は検査でエラー。
+- 図鑑のデータの参照：spec の中の `{ "$chem": "<集まり>:<id>" }` を、ビルド時に図鑑の項目（と `ref`）に置きかえる。集まりは `reaction`・`gas`・`cation`・`reagent`・`ion-result`・`separation-step`・`compound`・`organic-reaction`・`polymer`・`test`・`element`（`tools/figlib.py` の `CHEM_COLLECTIONS`）。本体には解決した値が入るので、アプリは図鑑のデータを読まずに描ける。
+- 品質の状態：**共有の図の `qa` と、使う問題の補足の `qa` は独立**。ビルドは共有の図の `{id, prov, qa}` を本体の `x.figs[<図>].shared` に別に入れ、補足の `x.qa` には混ぜない（共有の図が確認済みになっても、使う問題の補足は確認済みにならない）。
+- 検査：`tools/validate_content.py`（ID・ファイル名・部品・spec の項目・`overridable`・`data`・`$chem` の参照先・`use` の参照先・上書きの範囲・qa の確認者・使われていない図は警告）、`tools/check_schema.py`。使っている問題の一覧：`python3 tools/figlib.py`（`--json`）。
+- 今の共有の図：`fig-mb-energy-distribution`（THE-EQL-057 が活性化エネルギー `Ea` を上書きして使う）。

@@ -94,7 +94,7 @@ broken(A, lambda x: fig(x)['compare'][0]['steps'].__setitem__(1, {'key': 'HNO2'}
 broken(A, lambda x: fig(x)['analyte'].update(steps=[]), '段 steps', '酸の段がない')
 broken(A, lambda x: fig(x).update(Vmax=0), 'Vmax', '描く範囲がない')
 E = 'THE-EQL-057'
-broken(E, lambda x: fig(x).pop('assumedT'), 'assumedT', '問題にない温度を仮定と書かない')
+broken(E, lambda x: fig(x).update(assumedT=False), 'assumedT', '問題にない温度を仮定と書かない（共有の図の既定を上書き）')
 broken(E, lambda x: fig(x)['Ea'][0].update(E=110), '活性化エネルギー 110', '問題にない活性化エネルギー')
 broken(E, lambda x: fig(x).update(T=[0, 300]), '温度 T は正の数', '0 K')
 broken(A, lambda x: x.setdefault('figures', []).append({'id': 'x-lone', 'alt': '使われない図です', 'smiles': 'CCO'}), 'どの部品からも', '参照されない図')

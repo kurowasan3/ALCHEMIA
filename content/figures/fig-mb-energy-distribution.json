@@ -1,0 +1,44 @@
+{
+ "schema": "alchemia.figure/1",
+ "id": "fig-mb-energy-distribution",
+ "title": "気体分子の運動エネルギーの分布（2 つの温度）と、活性化エネルギー以上の分子の割合",
+ "component": "energy-distribution",
+ "spec": {
+  "T": [
+   300,
+   400
+  ],
+  "assumedT": true,
+  "Emax": 20,
+  "Ea": []
+ },
+ "data": "model",
+ "overridable": [
+  "T",
+  "assumedT",
+  "Emax",
+  "Ea",
+  "EmaxFrac"
+ ],
+ "alt": "分子の運動エネルギーの分布（300 K と 400 K、仮定の温度）と、エネルギーが E 以上の分子の割合",
+ "caption": "分子の運動エネルギーの分布と，エネルギーが E 以上の分子の割合（計算．温度は仮定）",
+ "provenance": {
+  "by": "ai",
+  "created": "2026-12-19",
+  "model": "Claude Opus 5.5",
+  "method": "Phase 3-1：THE-EQL-057 の図（Phase 2）を共有の図に移したもの。活性化エネルギーは使う問題が上書きする"
+ },
+ "rights": {
+  "text": "original",
+  "note": "計算で描く図。教科書・問題の図を写したものではない"
+ },
+ "qa": {
+  "ai_audit": "P3-1",
+  "checks": {
+   "schema": true,
+   "numbers": true
+  },
+  "human": null,
+  "expert": null
+ }
+}

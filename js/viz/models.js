@@ -1,7 +1,7 @@
 // 図の数値を作る計算モデル（純粋な関数。DOM を触らない）。
 //   検証：tests/viz.test.mjs（理論値・極限・収支・規格化・安定性）と tools/verify_viz_models.py（別のアルゴリズムの Python 実装）
 //   報告：docs/phase2-report.md
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.8.0';
 
 // ================================================================ 1. 酸塩基滴定（強塩基で酸を滴定する）
 //

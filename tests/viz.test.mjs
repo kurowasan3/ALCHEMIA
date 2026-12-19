@@ -102,6 +102,16 @@ const Kw = REF.KW25.value, Kw0 = 1.0e-14;
   const q = M.titrationPoint({ ...acid, V: 20 * 1000 }, base, 17 * 1000, Kw).pH;   // 体積の単位を変える（mL → μL と同じ）
   ok(close(p, q, 1e-10), '体積は比としてだけ入る（両方の体積を 1000 倍しても pH は同じ）');
   ok([0.5, 3, 7].every(E => close(M.mbPdf(E * 1e3, 2.5e3) * 1e3, M.mbPdf(E, 2.5), 1e-15)), '分布：f(E)·kT は無次元（エネルギーの単位を J と kJ で変えても同じ）');
+  // 縦軸の単位：1 mol あたり（横軸 kJ/mol、RT）の密度 [(kJ/mol)⁻¹] と、1 分子あたり（横軸 J、kT）の密度 [J⁻¹] は f_mol(E) = f_1(ε)·dε/dE、ε = 1000E/N_A
+  {
+    const T = 350, RT = REF.SI.k * REF.SI.NA * T / 1000, kT = REF.SI.k * T, NA = REF.SI.NA;
+    const worst = Math.max(...[0.3, 1, 2.9, 7, 15].map(E => Math.abs(M.mbPdf(E, RT) - M.mbPdf(1000 * E / NA, kT) * 1000 / NA) / M.mbPdf(E, RT)));
+    // 1 分子あたりの密度を J で積分しても 1（u² の置換の台形公式）
+    let s1 = 0; const N = 20000, U = 12;
+    for (let i = 0; i <= N; i++) { const u = U * i / N, w = (i === 0 || i === N) ? 0.5 : 1, eps = u * u * kT; s1 += w * M.mbPdf(eps, kT) * 2 * u * kT; }
+    s1 *= U / N;
+    ok(worst < 1e-12 && Math.abs(s1 - 1) < 1e-9, `縦軸の単位：1 mol あたりの密度 [(kJ/mol)⁻¹] = 1 分子あたりの密度 [J⁻¹] × 1000/N_A（相対差 ${worst.toExponential(1)}）。1 分子あたりで J について積分しても ${s1.toFixed(12)}`);
+  }
   ok(close(M.mbFractionAbove(180e3, REF.SI.k * REF.SI.NA * 300), M.mbFractionAbove(180e3 / REF.SI.NA, REF.SI.k * 300), 1e-12 * 4.4e-31), 'E_a/RT（1 mol あたり）と E_a/kT（1 分子あたり）は同じ割合を与える');
 }
 
@@ -109,7 +119,9 @@ const Kw = REF.KW25.value, Kw0 = 1.0e-14;
 {
   let bad = 0, worst = 0;
   const S = [[{ strong: true }], [{ Ka: 1e2 }], [{ Ka: 1e-13 }], [{ strong: true }, { Ka: 1e-2 }], [{ Ka: 7.5e-3 }, { Ka: 6.2e-8 }, { Ka: 4.2e-13 }]];
-  for (const steps of S) for (const CA of [0, 1e-12, 1e-7, 1e-3, 1, 10]) for (const CB of [0, 1e-12, 1e-6, 0.5, 30]) {
+  const NUM = M.MODEL_INFO.titration.numeric;
+  ok(NUM.CA[1] === 10 && NUM.CB[1] === 30 && NUM.Ka[0] === 1e-13 && NUM.Ka[1] === 1e2, 'モデルの仕様の数値計算の範囲が、このテストで確かめる範囲と同じ');
+  for (const steps of S) for (const CA of [0, 1e-12, 1e-7, 1e-3, 1, NUM.CA[1]]) for (const CB of [0, 1e-12, 1e-6, 0.5, NUM.CB[1]]) {
     try { const r = M.solveH({ CA, CB, steps, Kw }); if (!Number.isFinite(r.pH)) bad++; const p = M.titrationPoint({ C: CA || 1e-12, V: 1, steps }, { C: CB || 1e-12 }, 1, Kw); worst = Math.max(worst, p.chargeResidual); }
     catch (e) { if (!/10⁻¹⁶〜10²/.test(e.message)) bad++; }
   }
@@ -122,6 +134,18 @@ const Kw = REF.KW25.value, Kw0 = 1.0e-14;
   const c = M.titrationCurve({ C: 0.1, V: 25, steps: [{ Ka: 1.8e-5 }] }, { C: 0.1 }, { Vmax: 50 });
   ok(c.every((p, i) => i === 0 || p[1] >= c[i - 1][1] - 1e-12), '1 価の酸の滴定曲線は単調に増える');
   ok(c.every((p, i) => i === 0 || Math.abs(p[1] - c[i - 1][1]) <= 0.2 + 1e-9 || p[0] - c[i - 1][0] <= 50 * 1e-6 * 2), '曲線の隣り合う点の pH の差は 0.2 以下（中和点の跳びも細かく分ける）');
+}
+
+// ---------------------------------------------------------------- 5'. モデルの仕様（数値計算の範囲と、化学として妥当な範囲を分ける）
+{
+  const R2 = await import('../js/viz/render.js');
+  const need = ['quantity', 'assumptions', 'numeric', 'highSchool', 'physical', 'sources'];
+  for (const c of R2.COMPONENT_NAMES) {
+    const k = R2.COMPONENT_MODELS[c], info = k && M.MODEL_INFO[k];
+    ok(k === null || (info && need.every(f => f in info) && info.assumptions.length >= 3 && ['sourced', 'unsourced'].includes(info.physical.basis) && info.sources.every(s => s in REF.SOURCES)),
+      `部品 ${c}：モデル ${k} の仕様（何を表すか・前提・数値計算の範囲・高校の近似の条件・物理として妥当な範囲とその根拠の有無・出典）がある`);
+  }
+  ok(M.gammaQ(1.5, M.MODEL_INFO['maxwell-boltzmann'].numeric.x[1]) > 0, '分布の数値計算の範囲の上端 x = 700 で E 以上の割合が正');
 }
 
 // ---------------------------------------------------------------- 6. 規格化（JS 側の数値積分）

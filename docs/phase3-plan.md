@@ -176,4 +176,9 @@
 | `content/figures/` | 共有の図。`fig-mb-energy-distribution`（THE-EQL-057 の分布の図を移した。本体の図の内容は `shared` を除いて前と同じ） | 同上・e2e |
 | スキーマ・検査・ビルド | `figure.schema.json`、`explain.json` の図の `use`、`COMPONENT_SPEC_KEYS` による spec の項目の検査、ビルドで解決して本体へ（`shared` は別に） | `tests/explain_validator_test.py`、`tools/check_schema.py` |
 
+### 3-1 の追加（v0.8.1）：モデルの仕様
+
+- 計算をする部品は、`js/viz/models.js` の `MODEL_INFO` にモデルの仕様（何を表すか・前提・数値計算の範囲・高校の近似の条件・物理化学として妥当な範囲とその根拠の有無・出典）を書き、`js/viz/render.js` の `COMPONENT_MODELS` で結ぶ。計算をしない模式図は `null`。テスト（`tests/viz.test.mjs`）がすべての部品について確かめる。3-2 以降の部品（`kinetics`・`equilibrium`・`solubility` など）も同じ。
+- 説明文では「共存域」（比の条件）と「緩衝作用が期待される領域」（別の根拠が要る）を区別する。各図について、何を表すか・数値の根拠・仮定・どこまで AI が検証したか・人が確認していない部分を、機械的に追える形で持つ（`data`・`MODEL_INFO`・`provenance`・`qa`・図の注）。
+
 3-2（`profile`）以降は、指示があるまで始めない。

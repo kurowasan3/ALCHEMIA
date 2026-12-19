@@ -10,7 +10,7 @@ import { FILE_VERSION as V_CHEM } from './chem.js';
 export const MODULE_VERSIONS = () => ({ 'js/calc/stoich.js': V_STOICH, 'js/calc/gas.js': V_GAS, 'js/calc/thermo.js': V_THERMO, 'js/calc/refdata.js': V_REF, 'js/calc/extract.js': V_EXT, 'js/calc/chart.js': V_CHART, 'js/calc/chem.js': V_CHEM });
 import { review, dueAt } from '../scheduler.js';
 
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.8.1';
 
 // 実装したツール（Phase 2：物質量・化学量論）。後の Phase で気体・熱化学・酸塩基・平衡・電気化学を足す
 export const TOOLS = [...STOICH, ...GAS, ...THERMO];

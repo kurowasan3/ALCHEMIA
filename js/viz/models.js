@@ -1,7 +1,7 @@
 // 図の数値を作る計算モデル（純粋な関数。DOM を触らない）。
 //   検証：tests/viz.test.mjs（理論値・極限・収支・規格化・安定性）と tools/verify_viz_models.py（別のアルゴリズムの Python 実装）
 //   報告：docs/phase2-report.md
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.8.1';
 
 // ================================================================ 1. 酸塩基滴定（強塩基で酸を滴定する）
 //
@@ -234,3 +234,28 @@ export function mbCurve(kT, Emax, n = 240) {
   for (let i = 0; i <= n; i++) { const E = Emax * i / n; pts.push([E, mbPdf(E, kT)]); }
   return pts;
 }
+
+// ---------------------------------------------------------------- モデルの仕様（v0.8.1）
+// 数値が計算できる範囲と、その結果が化学として正しいと言える範囲は別のもの。図の部品はどのモデルを使うかを render.js の COMPONENT_MODELS に書く
+//   numeric    … 数値計算の範囲。ここでは NaN にならず収支が合うことをテストで確かめている（tests/viz.test.mjs が同じ値を使う）
+//   highSchool … 高校の近似の手順が使える条件
+//   physical   … 物理化学として妥当な範囲。basis が 'unsourced' のものは出典を確かめていない目安（AI の判断。人の確認なし）
+//   assumptions・sources … 前提と、定数の出典（js/calc/refdata.js の SOURCES）
+export const MODEL_INFO = {
+  titration: {
+    quantity: '滴下量に対する pH と化学種の割合',
+    assumptions: ['温度は 25 ℃ で一定（K_w = 1.0×10⁻¹⁴）', '活量係数は 1（理想溶液）', '滴定液は 1 価の強塩基（完全に電離）', '溶液の体積は足し算できる', '電離定数は 25 ℃ の値'],
+    numeric: { CA: [0, 10], CB: [0, 30], Ka: [1e-13, 1e2], h: [1e-16, 1e2], note: '[H⁺] がこの範囲の外になる入力は、値を返さずにエラーにする' },
+    highSchool: '近似の手順（approxPH）は、すべて強い段の酸か 1 価の弱酸で使える（それ以外は null）。弱酸の近似（[HA] ≈ C、ヘンダーソン・ハッセルバルヒの式）は、電離で生じる [H⁺] が酸の濃度より十分小さいときに限る',
+    physical: { statement: '理想溶液の近似なので、イオン強度が大きい溶液（目安として、塩の濃度がおよそ 0.1 mol/L をこえるとき）では実測の pH とずれる', basis: 'unsourced' },
+    sources: ['openstaxH', 'openstax147'],
+  },
+  'maxwell-boltzmann': {
+    quantity: '理想気体の分子の並進の運動エネルギーの分布と、E 以上の分子の割合',
+    assumptions: ['理想気体（分子どうしの相互作用を無視）', '3 次元の並進運動だけ（回転・振動のエネルギーは入れない）', '古典統計（量子効果を無視）', '熱平衡'],
+    numeric: { x: [0, 700], note: 'x = E/kT。Q(3/2, x) は x ≤ 700 で正の値（x = 800 では 0 になる）' },
+    highSchool: '高校では分布の形（温度で山が低く右へ、面積は一定）と、活性化エネルギー以上の割合の増減を扱う。分布の式そのものは扱わない',
+    physical: { statement: '反応の速さは E 以上の割合だけでなく、衝突の頻度・向き（立体因子）にもよるので、割合の比はそのまま速度の比ではない', basis: 'unsourced' },
+    sources: ['si2019'],
+  },
+};

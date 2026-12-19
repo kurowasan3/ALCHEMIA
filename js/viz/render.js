@@ -3,13 +3,15 @@
 //   energy-distribution 分子の運動エネルギーの分布（マクスウェル・ボルツマン分布。js/viz/models.js）
 // グラフは js/calc/chart.js の plot で描く（描画エンジンは 1 つだけ）
 // 戻り値 { html, meta }。meta はテスト用（描いた点と座標変換。グラフと計算が一致するかを確かめる）
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.8.1';
 import * as M from './models.js';
 import { plot } from '../calc/chart.js';
 import { KW25, ACID_KA, SI, SOURCES } from '../calc/refdata.js';
 import { esc, richHTML } from './svg.js';
 
 export const COMPONENT_NAMES = ['titration', 'energy-distribution'];
+// 部品が使う計算モデル（js/viz/models.js の MODEL_INFO のキー）。計算をしない模式図は null
+export const COMPONENT_MODELS = { titration: 'titration', 'energy-distribution': 'maxwell-boltzmann' };
 // 部品ごとの spec の項目（検査と、共有の図の overridable が読む。ここにない項目は書けない）
 export const COMPONENT_SPEC_KEYS = {
   titration: ['analyte', 'titrant', 'Vmax', 'compare', 'table', 'approx', 'ph7'],
@@ -104,7 +106,7 @@ function energyDistribution(spec, W) {
     marksA.push({ x: rt * M.MB.mean, y: M.mbPdf(rt * M.MB.mean, rt), series: i, label: i === 0 ? '平均 3/2 RT' : '' });
   });
   const ariaA = `分子の運動エネルギーの分布。${Ts.map((T, i) => `${T} K：山は ${fix(RT[i] / 2, 2)} kJ/mol、平均 ${fix(1.5 * RT[i], 2)} kJ/mol`).join('。')}。温度が高いほど山は低く、右に広がる。曲線の下の面積はどちらも 1。`;
-  const pa = plot({ W, x: { label: '運動エネルギー E', unit: 'kJ/mol', min: 0, max: Emax }, y: { label: '分子の割合 f(E)', unit: 'mol/kJ', min: 0, max: M.mbPeakHeight(Math.min(...RT)) * 1.3 }, series: sA, marks: marksA, aria: ariaA, title: '(a) 分布（曲線の下の面積 = 1）' });
+  const pa = plot({ W, x: { label: '運動エネルギー E', unit: 'kJ/mol', min: 0, max: Emax }, y: { label: '確率密度 f(E)', unit: '(kJ/mol)^{−1}', min: 0, max: M.mbPeakHeight(Math.min(...RT)) * 1.3 }, series: sA, marks: marksA, aria: ariaA, title: '(a) 分布（曲線の下の面積 = 1）' });
   // (b) E 以上の分子の割合（対数の軸）
   const Ef = spec.EmaxFrac || 200;
   const sB = RT.map((rt, i) => ({ name: names[i], label: `T_${i + 1}`, pts: Array.from({ length: 201 }, (_, k) => { const E = Ef * k / 200; return [E, M.mbFractionAbove(E, rt)]; }) }));
@@ -127,7 +129,7 @@ function energyDistribution(spec, W) {
     rows.push([`割合の比（${a1.E} / ${a2.E}）`, ...RT.map((r) => sig(M.mbFractionAbove(a1.E, r) / M.mbFractionAbove(a2.E, r)))]);
   }
   const tbl = `<details class="vtable"><summary>数値で見る</summary><table><thead><tr>${head.map((h) => `<th>${richHTML(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${richHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
-  const note = `<p class="viz-note">${spec.assumedT ? `問題には温度が書かれていないので、例として ${Ts.join(' K と ')} K で描いた（仮定の値）。` : ''}分布は理想気体のマクスウェル・ボルツマン分布 f(E) = 2√(E/π)·(RT)<sup>−3/2</sup>·e<sup>−E/RT</sup>（気体定数 R = k·N<sub>A</sub>、${esc(srcName(SI.source))}）。(b) の縦の線の位置は、横軸のほかの値と同じ尺度。</p>`;
+  const note = `<p class="viz-note">${spec.assumedT ? `問題には温度が書かれていないので、例として ${Ts.join(' K と ')} K で描いた（仮定の値）。` : ''}分布は理想気体のマクスウェル・ボルツマン分布 f(E) = 2√(E/π)·(RT)<sup>−3/2</sup>·e<sup>−E/RT</sup>（気体定数 R = k·N<sub>A</sub>、${esc(srcName(SI.source))}）。横軸は 1 mol あたりのエネルギー E [kJ/mol] で、(a) の縦軸 f(E) はその確率密度：f(E)·ΔE が E〜E + ΔE の分子の割合なので、単位は (kJ/mol)<sup>−1</sup>（= mol/kJ）。1 分子あたりのエネルギー ε [J]（kT を使う）で描くと縦軸は J<sup>−1</sup> になり、ε = 1000E/N<sub>A</sub>、f<sub>1</sub>(ε) = f(E)·N<sub>A</sub>/1000。(b) の縦の線の位置は、横軸のほかの値と同じ尺度。</p>`;
   return { html: `<div class="viz-pair">${pa.html}${pb.html}</div>${tbl}${note}`, meta: { kind: 'energy-distribution', RT, panels: [pa, pb], series: [sA, sB] } };
 }
 

@@ -1,6 +1,6 @@
 // 図の共通部品（文字列を返すだけ。DOM を触らない）
 //   文字の無害化、化学式などの下付き・上付き、図ごとに一意の ID、系列の見た目（色・線の種類・点の形の組）、点の形、模様
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.8.1';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

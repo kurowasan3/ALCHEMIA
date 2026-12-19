@@ -3,7 +3,7 @@
 //   plot：解説の図（Phase 2）。線の種類・点の形・直接のラベル・範囲の帯・対数の軸・数値の表
 //   lineChart：条件を変えたときの量の変化（線）と、今の条件の点
 //   barTable：反応前・変化量・反応後の物質量（物質ごとの棒）
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.8.1';
 import { esc as escV, rich, richHTML, uid, SERIES, marker, legendGlyph, hatchDef, textW, placeLabels } from '../viz/svg.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

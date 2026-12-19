@@ -100,6 +100,8 @@ export default async function ({ ok, close, M, R, REF, root }) {
     const v = [...panels[1].matchAll(/<line x1="([\d.]+)" x2="[\d.]+" y1="[\d.]+" y2="[\d.]+" class="ref"\/>/g)].map(m => xb(+m[1]));
     ok(v.length === 2 && close(v[0], 120, 0.1) && close(v[1], 180, 0.1), `分布（幅 ${W}）：E₁ = 120・E₂ = 180 kJ/mol の線は横軸の値どおりの位置`);
     ok(/仮定/.test(html) && /例として 300 K と 400 K/.test(html), `分布（幅 ${W}）：温度が仮定の値であることを凡例と注に書く`);
+    ok(/確率密度 f\(E\) \[\(kJ\/mol\)<tspan baseline-shift="super" font-size="75%">−1<\/tspan>\]/.test(panels[0]) && /単位は \(kJ\/mol\)<sup>−1<\/sup>（= mol\/kJ）/.test(html) && /J<sup>−1<\/sup>/.test(html),
+      `分布（幅 ${W}）：(a) の縦軸は確率密度で単位 (kJ/mol)⁻¹。注に 1 分子あたり（J⁻¹）との関係`);
   }
   {
     const { html } = R.renderComponent('energy-distribution', EQL_057, 560);

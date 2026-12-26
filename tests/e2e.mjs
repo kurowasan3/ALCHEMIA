@@ -308,7 +308,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.1'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.9.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -442,7 +442,17 @@ try {
   {
     const W = await newPage();
     await W.goto(U + '#calc'); await W.waitForTimeout(1800);
-    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 12 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（12 テーマ：物質量・気体・熱化学）');
+    ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 13 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（13 テーマ：物質量・気体・熱化学・電気分解）');
+    // v0.9.0：電気分解・電池
+    await W.goto(U + '#calc=electrolysis'); await W.waitForTimeout(1800);
+    ok(/0\.635/.test(await W.locator('.wb-final').innerText()) && await W.locator('#wbchart svg').count() === 1, '電気分解：2.00 A・965 秒 → 銅 0.635 g とグラフ');
+    await W.fill('#wb-t', '32分10秒'); await W.waitForTimeout(800);
+    ok(/1\.27/.test(await W.locator('.wb-final').innerText()), '電気分解：「32分10秒」を読む（銅 1.27 g）');
+    await W.selectOption('[data-preset="eq"]', { label: '酸素の発生（中性・酸性）：2H2O → O2 + 4H+ + 4e-' }); await W.waitForTimeout(800);
+    ok(/0\.224/.test(await W.locator('.wb-final').innerText()) && await W.locator('[data-key="sp"].on').innerText() === 'O2', '電気分解：反応を選ぶと、量を考える物質も選び直す（酸素 0.224 L）');
+    await W.locator('[data-key="dir"][data-opt="inv"]').click(); await W.waitForTimeout(500);
+    await W.fill('#wb-a', '0.112'); await W.selectOption('[data-k="a@u"]', 'L'); await W.waitForTimeout(800);
+    ok(/50\.0/.test(await W.locator('.wb-final').innerText()), '電気分解：電流・時間・量がそろうと電流効率（50.0 %）');
     await W.goto(U + '#calc=stoich'); await W.waitForTimeout(1800);
     ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-sec h3').allInnerTexts()).join('|').includes('公式が成り立つ理由'), '計算過程：条件・求める量・法則・理由・代入・計算・単位・結果・注意の 9 段');
     ok((await W.locator('.wb-final').innerText()).includes('限定反応物') && await W.locator('#wbchart svg').count() === 1 && await W.locator('.wb-tex .katex').count() >= 4, '過不足：限定反応物・反応表・グラフ');

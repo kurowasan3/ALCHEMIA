@@ -908,6 +908,82 @@
    "history": "keep",
    "human": null,
    "body_to": "eb7afb4438761a94ff3bee1852a8c996648bb66bd59ed840094c3b273c04f4f2"
+  },
+  "THE-RDX-002": {
+   "from": "2703f201f703a4a7ea8144c3d9747059c1abf7d3c2445c07bf5547662641d525",
+   "to": "ed3f300c8e545c1dc672e452890c04a0753c43bb0db4dce40adbc7cb907b267b",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "「単体が反応物または生成物にあれば，必ず酸化還元反応」と言い切っていた。酸素とオゾンのような同素体どうしの変化は、単体があっても酸化数が変わらないので例外になる。例外を書き足した。選択肢と答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ce143bbac9d7480b553e1dbf1df2112a7ab38f68cf216be51b23496fd9382b41"
+  },
+  "THE-RDX-022": {
+   "from": "925a4ce2eaa1031ea11207f81b74082110abc26df756473d0d3f5356a5ee1a26",
+   "to": "149e7179aae96d36598a1319a28807f0b950ac716d53b1f7a0633e9eec9a09c0",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(2) は「C，H，O からなる有機化合物」で比 R が最大のものを聞いているのに、答えのメタンは O を含まない。O を必ず含むと読むと、メタノールやエタノールなどが同じ値で並び、答えが 1 つに決まらない。O を含まないものも考えると明記した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d53f92615119f183e395abef0149435e17d03cc32164c1e8728e080ff2a320a3"
+  },
+  "THE-RDX-027": {
+   "from": "4e5e43edbbf235968f693bc73422b9f289b659afc4ce1ad521a363b19137c8b2",
+   "to": "c4fe475ed6fa17275b89db47d9d24b2a95087a8dfd13e0d1e6d6d8e0e7203940",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(3) の答えは「O–O 結合が切れずに酸素分子になっている」とするが、すべてが 18O の過酸化水素だけを使う実験では、結合が切れて組み直されても分子量 36 になるので、そこまでは言えない。ふつうの過酸化水素と混ぜても分子量 34 の酸素が生じないという結果を問題文に足し、結論が導けるようにした。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "52b173c13236d4d5cbc913091ab1ac6907e4c646780f8e38dfc15cd719a8f027"
+  },
+  "THE-RDX-035": {
+   "from": "e6da0832c8c2ca7f0eb09984cbe042e207dfeb7d28295162b3d0fae9dcc779c4",
+   "to": "868cb1652b558515e1eab4b27c10f0c5514198c5ed3925345767978a7a6d3926",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説の注が、硫酸水素イオンの電離が約 9 割であることは「有効数字 2 桁の答えには大きく影響しない」としていた。計算すると y は 50 ではなく約 52 になり、2 桁の答えは変わる。問題文が完全に電離しているとみなすと定めているので答え 50 はそのままにし、注を正しい値に直した",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "618e13584484f6a1b903e3e128dd346631d9a4cf37a3fca06aae2cd145af71b4"
+  },
+  "THE-RDX-039": {
+   "from": "a9f470207cc7fee6fdd597ab5d39de9f23d9edf6c9cad915516e6a56810a9f99",
+   "to": "a764ef15e6891af8d63de79ca8936f158339f5c1e900fd398cdf225432cb6a01",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説が「メタンは電子の一部を H ではなく C から出す」としていた。(1) のとおり H の酸化数は +1 のままで、8 個の電子はすべて C が出す。二酸化炭素が少なくて済む理由を、炭素原子 1 個が出す電子の数の違い（8 個と 2 個）に直した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6fbc33ee49f6ecd91b642e95bac31283ad372678ac537fe5e565e769fcb7ff7b"
   }
  }
 }

@@ -1152,6 +1152,51 @@
    "history": "keep",
    "human": null,
    "body_to": "db8a083da92de144068b66d1744dfe7ba8deccea7389bf694fc68d785b6b20eb"
+  },
+  "THE-THC-034": {
+   "from": "7c9b05220915e4809eba797b60a21ddac094af3d5f1ec9dfef92b2ec083c24b7",
+   "to": "79cb155db1e5434a90faa86b7d199621b7fc3a586564126158e7e4da75865d46",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説が、選択肢アを「結合エネルギーの値を変えても置換基 1 つと 2 つの差は説明できず」、エを「事実に反する」としていた。C=C の結合エネルギーが小さければ、切断に要するエネルギーが減って発熱はかえって大きくなるので、アは向きが逆である。エは分子量も結合の数も実際に増えるので事実に反するのではなく、重合で変わらない結合は反応エンタルピーに関係しないから理由にならない。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "fe47c47713d3c02e5df117126607ff8ec101939c59fbbb164a08f7fdf263fdc9"
+  },
+  "THE-THC-060": {
+   "from": "7da6ec730c9c7f1438dea4bed6d5a586b29ed6a544a44e5d09de4e8122598907",
+   "to": "952026993574521e1be0990fa2cf4b05075080de9c6c069eeff72dc8d02fab83",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説が、0.100 L の容器を「はじめ液体で満たされていた」としていた。問題文にその条件はなく、0.500 mol（113.5 g）の液体は約 0.07 L なので満たされない。気体が容器の容積 0.100 L を占める、と直した。大気圧に対する倍率も、計算値 1.56×10^9 Pa ÷ 1.013×10^5 Pa ＝ 1.54×10^4 に合わせて「約 1 万 5 千倍」にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9242587f3b385cc3ecf14edebc1319e66a0ba6bf4407260d6104ee1c9151300c"
+  },
+  "THE-THC-074": {
+   "from": "ac5d1243a1b7cbf6ffbf8e90ae03aaf424d68b4f7ffa1fa07d95183e8d1ff106",
+   "to": "953c4b753fd15ee5783d19670d0dc6afc3e58d7db5af3bc9838712bd2ea2231d",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説に、アプリの中にない「元問題」を指す言葉（「元問題の型の化合物」）が残っていた。学習者には何を指すか分からないので除いた。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "45f249ca364d65e635865ace3fefc8f929504093d7d421172d07fec02c4433e9"
   }
  }
 }

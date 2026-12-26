@@ -633,6 +633,203 @@
    "history": "keep",
    "human": null,
    "body_to": "c4522dc95a32e434ef890a6429a5d8830199be1098eb8b3301abfb5287b42bc9"
+  },
+  "ORG-ARO-091": {
+   "from": "0e0abfa6229eeb5b647e54a6f313cd729ac397705448551a9669e7fd9a0b4968",
+   "to": "855ccba17173ebd4b8269a8dec40256f63275a5bcf0d2c8af78d9dce5e85d8b4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4)(b) で 1-y=0.165 と書いてから 0.16 に丸めていた。丸める前は y=0.8351、1-y=0.1649 で、答えの 0.16 と 0.84 は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e40d0e856c059c8c89b91f08da9db7684158d662f6e05e76fa506638c8f919e5"
+  },
+  "ORG-CBX-070": {
+   "from": "0479c1bcfd9fb71e32793fc9cfc02540ffd3d93990114dd4fc14eef8e5fdcd92",
+   "to": "74de0755634d09aff265a9a5a8abf1234111cc1d29cc6b3f2a1bd0005f118c1d",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(1) で 59.5 と書いてから 59 に丸めていた。丸める前は 59.46 で、答えの 59 % は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "bd037d65797c405dbee871db41618ca419140b388f25eb83aa002626b734c7f0"
+  },
+  "POL-RES-018": {
+   "from": "f9d3405e9a2f7dcbd7de5e71f5886185272dea0595a1e8cf1be9a2b1bc6358f4",
+   "to": "57d40dbd17e059cdfaa441cde26344d8acad1a8852470bd51aa5d4ff7e2bea38",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) で 2.25×10⁴ と書いてから 2.2×10⁴ に丸めていた。丸める前は 2.249×10⁴ で、答えは正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6041a803352fa6f5bc23b3cbc80e42b1e268fba0adedcd92aac674855fcb58f8"
+  },
+  "THE-ACB-012": {
+   "from": "3fd823d6df9d6ef92302de154d539724d9a906eeca5685e3375a965c7b7b49a0",
+   "to": "c17b9a05120920e6881e7efd7bf50b867994bbcdf3b06e08cc1436ae77cf8eef",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(1) で 5.05×10⁻² を 5.0×10⁻² に丸めたように書いていた。四捨五入ではなく、差が 1 % なので 5.0×10⁻² とみなす近似だと書き直した。答えの pH 1.3 は、近似しなくても 1.297 で変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "64cf71e633844c22b3d4b0bd49fdf3240e06701cd563579b0a246f78902d15d0"
+  },
+  "THE-BND-112": {
+   "from": "0a02e695a0c6fec6a6a7774c0d53ff223d9812c65ea23a6ac759bdd7ba2b0ea0",
+   "to": "fdf23d400b621265d427af6ffcaba92588703c6c5dc4bf760988b1ae358a67ea",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) で体積を 3.03×10⁻²² に丸めて密度を 5.25 と書き、5.2 に丸めていた。丸める前は 5.246 で、答えの 5.2 は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9cbf49658d19f156599396e30de85b62fc2b96a06cd39badcd51d8dce9b2df85"
+  },
+  "THE-EQL-062": {
+   "from": "e69d9af0ed6649d31d66b3a0b111feee3842f0d7c8be41200b7eb74f6bf52f63",
+   "to": "a3e08b7887ae733e019aa05f17a64887ad2c7363c800d714a809c35b25cc6fd7",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) で 50.5 と書いてから 50 に丸めていた。詳しく計算すると 50.49 で、答えの 50 は正しい。ただし ln2=0.693 のまま途中で丸めずに計算すると 50.505 で 51 になるので、その場合も正しいと書き足した",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "8a15080dfe7be5c3ad2e66f52da1f72bbde05b251bd629ff15cb34285a75314b"
+  },
+  "THE-EQL-079": {
+   "from": "c973a29ae2ab18f19b195b7e151ab8ee1c7f355ac9b8c69e576d70f00db84fcb",
+   "to": "0cd6eb34bbe1ef119972420a735920e3c1ca3cdf0f35baa0a3d8bcd47418b204",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) で 0.535 と書いてから 0.53 に丸めていた。丸める前は 0.5345 で、答えの 0.53 は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "babaeed9783485b6237016f7a499393be3209bcea05869ace163908e286e4a22"
+  },
+  "THE-EQL-154": {
+   "from": "424b808051b7e3673f544982c9ff51cd53d59b9cd1e743ec65b61f13a42a1422",
+   "to": "d02f359e09aec10aa6a2c809cd8bbeb877a02a9f789714ad4f487319be0ed3a9",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) で 1.35×10⁹ と書いてから 1.3×10⁹ に丸めていた。また、1.35×10⁹ からは次の 6.73×10⁶ が出なかった。丸める前は 1.346×10⁹ で、答えは正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9dcb497ab0ac04de6b8d177e57f2a1c1bb56ce4a15b72bb6fef549c37d3e35d6"
+  },
+  "THE-GAS-045": {
+   "from": "311c9b9080863b1fcb43af3816e147efc6314d9640c03729f0454cfcc64a79a9",
+   "to": "aa60be497f2bd9ba6ee4d64b2466915a6fa7c7674a7cf2cd3f59475f852053c1",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) で 119.5 と書いてから 119 に丸めていた。丸める前は 119.47 で、答えの 119 は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4ecde25e129ac11c448fb08aef98178885bcf3ec5f25fdae8e409ef8490340c4"
+  },
+  "THE-ION-072": {
+   "from": "c920c7c6cf66562f3364d1b09214fc0caf7eb155a117051162ad88e0d649c163",
+   "to": "e8b71dd50f339657965e1dd6dbf698c5454fd7bcadd61e3a0a785026951c86d4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(4) は与えられた √60=7.75 をそのまま使うと 7.8 に丸まり、答えの 7.7 と合わなかった。√60 は 7.746 なので、問題文の値を 4 桁にした。答えの 7.7×10⁻⁸ は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "b8dcaa7121f25c6b9365ccd90cff45abc401313710c63736452d7073d8194e86"
+  },
+  "THE-ION-109": {
+   "from": "ceb3b9772dfaf8bc6327461d055d951818d07cd303d88124ce3aa25fe467d5eb",
+   "to": "341deb86d15b101bd869f4cd132f6810ff22b44561930a309eeaf73e5e6161dc",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(1) は与えられた 10^0.20=1.58 を使うと 1.8×15.8=28.44 なのに 2.85×10⁻⁹ と書き、2.8×10⁻⁹ に丸めていた。2.84×10⁻⁹ に直し、続きの計算で使う平方根も √28.5=5.34 から √28.4=5.33 に合わせた。答えはどれも変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "7ce79819eea9eea9f6c8b57272ecb84f957a137771dcbc6447f19906b245c23c"
+  },
+  "THE-ION-116": {
+   "from": "788d71e1365a82369018368b0b8b69022d61858fbe0defc4dba2fa9b4d36d086",
+   "to": "d59ebbe1900eea46c425d28f003c71489dfb89f4ecf3a030a54bc081e0d54a25",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) で Ag2CrO4 の Ksp を 1.1×10⁻¹² に丸めてから計算し、6.5×10⁻⁵ と書いて 6×10⁻⁵ に丸めていた。Ksp を 1.08×10⁻¹² とすると 6.46×10⁻⁵ で、答えの 6×10⁻⁵ は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "481437cac5d8a640cf208e3441fb187f4146c57c2e50f381ab835496f2894431"
+  },
+  "THE-SOL-057": {
+   "from": "657257c9cad498f08afd12a0714fcf0c48e6d648444ec856f384b42fa17fda05",
+   "to": "a806710437bb661f34b62ff0dc70a9db727dc88d6bb447e764382a33a648764a",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) で 52.5 と書いてから 52 に丸めていた。丸める前は 52.49 で、答えの 52 は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "f4ec2356297ee4aa82586a3dbaf1ad779176f6b485ad05878b0027cd4d359fa3"
   }
  }
 }

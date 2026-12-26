@@ -830,6 +830,84 @@
    "history": "keep",
    "human": null,
    "body_to": "f4ec2356297ee4aa82586a3dbaf1ad779176f6b485ad05878b0027cd4d359fa3"
+  },
+  "THE-ACB-014": {
+   "from": "bb15e8b2981f3ed766690089668f93c89cf84db77cd5dbc7820ec294b0f943d1",
+   "to": "ac0891f4e36d0b5069245c5f80515701fd34a897829f2946a4c1a93470479424",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(4) は固体をはかり直すのか、はじめの 2.00 g の全量を使うのかが書かれていなかった。二酸化炭素を吸収すると固体は重くなる（NaOH 80 g が Na2CO3 106 g になる）ので、2.00 g をはかり直すと実験1の滴下量は減り、答えの「変わらない」と合わない。全量を溶かすと明記した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "dba80761e2955f06597b084342ca48bfb455a114e6e990418ca98e697a742aca"
+  },
+  "THE-ACB-024": {
+   "from": "be2a3b74f2f20026e5a3f3352d450828d10a98f7fd7b2d128caa04405c28f818",
+   "to": "27c0e4cad46880ad2883b04cd757102590ca6899adb7dedc503cc71c0fdfd6ba",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) は必要な最小の体積を聞いているのに、計算値 34.3 mL を四捨五入した 34 mL では硫酸がわずかに足りないことに触れていなかった。有効数字2桁の答え 34 mL はそのままにし、実際には 35 mL 以上を用いると解説に書き足した",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "a8367c4e82f86a5fc0df30d2bf21ae95d2e6e89651c4ff0508e902fd7a8a00db"
+  },
+  "THE-ACB-025": {
+   "from": "77ce25f555674d27b9f04a1f8dfc3044fb8ca9afbe3f00db3c4214cd3f961244",
+   "to": "682203891be3cdab94cff776f557f84f7c32cc37a189f10ac3bf965cbc1c0f8b",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "中和点を「pH の急変」と定義したまま、P(OH)3 なら中和点は 3 か所、2 か所だから電離する H は 2 個、と導いていた。pH の急変の数は価数と一致しない（3 価のリン酸でも第3段の急変は現れず、pKa が 8・13・18 と予想される P(OH)3 ではなおさら見えない）。中和点を「電離する H が 1 個分ずつ中和され終わる点」と定義し直し、急変の数だけでは価数を決められないことを解説に書き足した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "0eed6c177a8be5bd2cdbdd291f11126cd37dfce53bfdb889e6164fbdc9f57828"
+  },
+  "THE-ACB-034": {
+   "from": "77fd544b460f00f269a09ca40c0f9adc0c2cc190f5598bd87d119aa61219e93a",
+   "to": "39c56b9cf192fd07652fa80f4de7a2af5e52fa8f3ecb18f605571373587ff4c8",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の 0.09901 は、体積を 30.30 mL に丸めてから割った値だった。丸めずに計算すると 0.09900 になるので、その場合も正しいと書き足した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9048e6fd0cd46c981365f0b88a6e4135ab4b5fa43226be0b14c4b62af8697bdc"
+  },
+  "THE-ACB-044": {
+   "from": "2bd04699297eef1a6ea51dfcb6edd5eeab449805b0958d8855528972877d38f4",
+   "to": "c6231e6d7e8bbca60eb20bb6796d252303d0fdeabfc22e560c210e213b5fbfde",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(3) で与える値が √2.00=1.415 になっていた（√2.00 は 1.414）。解く式の中身は 0.045²+4×0.045×0.10=2.003×10⁻² なので、√2.003=1.415 に直し、解説の 2.00×10⁻² も 2.003×10⁻² にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "eb7afb4438761a94ff3bee1852a8c996648bb66bd59ed840094c3b273c04f4f2"
   }
  }
 }

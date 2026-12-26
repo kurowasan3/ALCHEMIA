@@ -377,6 +377,66 @@
    "history": "keep",
    "human": null,
    "body_to": "e3c75fc2bb1f3e4e8dfb5034c2d41058d0f0ae58995f4b81226099198b90d51d"
+  },
+  "INO-NIT-031": {
+   "from": "e622d7159dd79e5bf96c8c4e2753c1fef3cef0cd4fa6824bbdb26208b2ca0966",
+   "to": "34d916a74cb083b33810f88677be4cad80049d5672bf3443a8eed3b6e6749a3d",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "P 2 個の環（同じ 2 個の P の間の二重の架橋）を除く条件が問題文になく、(4) の構造異性体が 3 種類に決まらなかった（許すと 4 種類）。解説が使っている条件（環の P は 3 個以上）を問題文に書いた。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "f77800c047397b6ea51fbbc91dd960348ea1778a598887fa4058298174883aac"
+  },
+  "INO-OXS-009": {
+   "from": "0c13e5d139e8b90f93cedbb7b60ea0a550c601ae93007c5bebc872615ba4664d",
+   "to": "e1394547b4ee8a9a62a76ec1fa3729ae10b57a5a2d493a38d8a8be314e552db4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "問題文が「下線の硫黄原子」と書いているのに下線がない。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9324c6d779c3cc11edaaaa497e1e1d6ccabda973162d60fb23d79cbb086072c8"
+  },
+  "THE-ACB-001": {
+   "from": "9b2c06db3e7fc63932dbe96d24de5d6311ea420444239b7e733211c0f11c7c16",
+   "to": "f837456436c6fa6a7419111e1e84aff516a8c71fc55c0cfde0d87fa92ee1e838",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "問題文が「下線を引いた分子」と書いているのに下線がない（分子は各問に書いてある）。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4816b2968a2d5f750b808d5beb5adbea593d73a694310543aff18dac4c58c1b5"
+  },
+  "THE-RDX-001": {
+   "from": "083bbc2e12c0394b0802ea3c60816ed7b77ca0d018f63f7fba946db1c6255376",
+   "to": "2679d1451e84bd5e5de39aee4820004ebe67b7edcef276d4524a6f086498cd32",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "問題文が「下線の原子」と書いているのに下線がない（原子は各問に書いてある）。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "76077e8d4b3e318721c4a0837d3445ee4f2ec7c2b540b13d27b1038b5516627f"
   }
  }
 }

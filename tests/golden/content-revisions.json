@@ -1122,6 +1122,36 @@
    "history": "keep",
    "human": null,
    "body_to": "eecefa0bd9ba1f4b00f9d2075bdd3471186fdea9bbf6d5b0d40e5ff40f6ab20f"
+  },
+  "THE-GAS-024": {
+   "from": "1f0473b46ff45206d3161e6a8e10a1bfd6f7c4b45ca8d2e711b301d511472b10",
+   "to": "ce577abbbc87db5a047985441e852d4a1ce5090d41fd1c4f7554dd058c59f935",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説の注が、ベンゼンの凝縮が 30〜40 ℃ で始まる場合を「水がなかった場合」と書いていた。水がなければ気体はベンゼン 0.20 mol と窒素 0.57 mol だけで、分圧は 2.6×10^4 Pa、凝縮は 40〜50 ℃ で始まる。30〜40 ℃ になるのは、水が凝縮せずに気体のまま残るとした場合（分圧 1.8×10^4 Pa）なので、そう書き直した。温度の比較なので「早く」も「高い温度で」にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "7b37e4fbe106c82f7b01ad49dd3371e218a72547bbbb1dcc9daa9e3446601b45"
+  },
+  "THE-GAS-006": {
+   "from": "908a8d838e06878263bc6f3686ff29f6d551133fe2a6f4724cda2f2bb2db7761",
+   "to": "4205f0f75b5b522cafa92906173e81dcd951aeba9e1e7a1d82a779ca1135096c",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説が 0.0145 mol で終わり、答えの 0.014 mol と合わなかった。計算値は 0.01446 で、0.0145 をもう一度丸めると 0.015 になってしまう。4 桁の途中の値から 0.014 mol に丸める形にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "db8a083da92de144068b66d1744dfe7ba8deccea7389bf694fc68d785b6b20eb"
   }
  }
 }

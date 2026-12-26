@@ -69,7 +69,7 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "(1) $\\ce{AgCl}=143.5$ より $\\dfrac{2.65}{143.5}\\fallingdotseq\\boldsymbol{1.85\\times10^{-2}\\,\\mathrm{mol}}$．\n\\[\\ce{MCl_n + nAgNO3 -> M(NO3)_n + nAgCl}\\]\n$\\ce{Cl}$ はすべて $\\ce{AgCl}$ になるので，$\\ce{Cl}$ の質量は $0.01847\\times35.5\\fallingdotseq0.656\\,\\mathrm g$．M は $1.00-0.656=\\boldsymbol{0.344\\,\\mathrm g}$．\n\n(2) $\\dfrac{0.344}{0.01847}\\fallingdotseq\\boldsymbol{18.7\\,\\mathrm g}$．\n\n(3) M の原子量は (2) の値の $n$ 倍．\n$n=1$：18.7（該当なし），$n=2$：37.3（$\\ce{K}$ 39 は1価，$\\ce{Ca}$ 40 とは合わない），$n=3$：56.0 → \\textbf{鉄 $\\ce{Fe}$}（$\\ce{FeCl3}$）．\n\n(4) 鉄のもう一つの価数は 2 で $\\ce{FeCl2}$（式量 127）．\n\\[\\ce{FeCl2 + 2AgNO3 -> Fe(NO3)2 + 2AgCl}\\]\n\\[\\frac{1.00}{127}\\times2\\times143.5\\fallingdotseq\\boldsymbol{2.26\\,\\mathrm g}\\]\n同じ質量でも，$\\ce{Cl}$ の割合が小さい $\\ce{FeCl2}$ のほうが沈殿は少ない．\\hfill$\\square$"
+     "tex": "(1) $\\ce{AgCl}=143.5$ より $\\dfrac{2.65}{143.5}=0.018467\\fallingdotseq\\boldsymbol{1.85\\times10^{-2}\\,\\mathrm{mol}}$．\n\\[\\ce{MCl_n + nAgNO3 -> M(NO3)_n + nAgCl}\\]\n$\\ce{Cl}$ はすべて $\\ce{AgCl}$ になるので，$\\ce{Cl}$ の質量は $0.018467\\times35.5\\fallingdotseq0.65558\\,\\mathrm g$．M は $1.00-0.65558=0.34442\\fallingdotseq\\boldsymbol{0.344\\,\\mathrm g}$．\n\n(2) 丸める前の値を使って $\\dfrac{0.34442}{0.018467}=18.65\\cdots\\fallingdotseq\\boldsymbol{18.7\\,\\mathrm g}$．\n\n(3) M の原子量は (2) の値の $n$ 倍．\n$n=1$：18.7（該当なし），$n=2$：37.3（$\\ce{K}$ 39 は1価，$\\ce{Ca}$ 40 とは合わない），$n=3$：56.0 → \\textbf{鉄 $\\ce{Fe}$}（$\\ce{FeCl3}$）．\n\n(4) 鉄のもう一つの価数は 2 で $\\ce{FeCl2}$（式量 127）．\n\\[\\ce{FeCl2 + 2AgNO3 -> Fe(NO3)2 + 2AgCl}\\]\n\\[\\frac{1.00}{127}\\times2\\times143.5\\fallingdotseq\\boldsymbol{2.26\\,\\mathrm g}\\]\n同じ質量でも，$\\ce{Cl}$ の割合が小さい $\\ce{FeCl2}$ のほうが沈殿は少ない．\\hfill$\\square$"
     }
    ]
   }

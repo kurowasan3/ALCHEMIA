@@ -437,6 +437,36 @@
    "history": "keep",
    "human": null,
    "body_to": "76077e8d4b3e318721c4a0837d3445ee4f2ec7c2b540b13d27b1038b5516627f"
+  },
+  "INO-ALK-013": {
+   "from": "19a5657d57f8ad935c9627fb17add4d17c25a83c25417fdaa8b07523fe21d141",
+   "to": "06902c192cb7d5e6446a2fceec20af4917024c65a78ef2a3c5292f1389dd01a4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が、炭酸ナトリウムと水酸化カルシウムの反応を「強塩基どうしの反応」と書いていた。炭酸ナトリウムは塩であって強塩基ではない。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "a4d9ec55f9d95323cef1ab4d6dde7000c26aa1605f6819ee95638240130188ab"
+  },
+  "INO-ALK-019": {
+   "from": "dfcd479516b770f78f68b623b474d17354b47f33fb5d46517388fa635433bdc7",
+   "to": "810146701a7ce090fb529b7b381ebd599f27ef7c0924a159e71e3fe114ac2427",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解答図の点 A・B が何を表すか、本文のどこにも書いていなかった（問題文の生徒は P・Q で、別のもの）。解説の 2 つの場合に図の点を対応させた。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "98a61620b7ab460aa44b4ebac2db155243d822628ba490a1053c2e658d2215e2"
   }
  }
 }

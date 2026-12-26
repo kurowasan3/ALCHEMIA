@@ -1105,6 +1105,23 @@
    "history": "keep",
    "human": null,
    "body_to": "809797931d7c410b45a379e3b1b86e736bf86ac404e6f60e1b1213ecc52311a4"
+  },
+  "THE-PER-019": {
+   "from": "85fccc54ef35be7fd4d5af21a1987894059a48dff18e00d618e97b741ca8e38b",
+   "to": "a4a5f68e56395205fba40b7f2e4344a241b2166ab99f4f4b969cdc733afe3af7",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "topic",
+    "statement",
+    "idea"
+   ],
+   "reason": "12 族を「典型元素」に入れていた。THE-PER-008（遷移元素は 3〜12 族）と図鑑（亜鉛は遷移元素）と食い違うので、「典型元素」の語を外し、対象を「1，2，12〜18 族の金属元素」とだけ書いた。題とねらいの「典型金属元素」も「金属元素」にした。対象の元素の範囲・問い・答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "eecefa0bd9ba1f4b00f9d2075bdd3471186fdea9bbf6d5b0d40e5ff40f6ab20f"
   }
  }
 }

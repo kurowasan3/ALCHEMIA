@@ -305,18 +305,18 @@
   },
   "INO-PPT-052": {
    "from": "469a2f3b075b7e83522f7bff2e286186becc5be031311d621bfc5d934c6e867a",
-   "to": "7a4658db72e8e90729183a8a79e1dce0f57aef73d08c0bab57556a5e84aac4dd",
+   "to": "01fd3fcac052ac201c033782a154e0211797e987d77049f95cc3d77bf6b0d91e",
    "date": "2026-12-26",
    "by": "ai",
-   "kind": "rounding",
+   "kind": "error",
    "fields": [
     "solutions"
    ],
-   "reason": "対数の真数を 3 桁に（log 4.4=0.64 で、0.65 は log 4.44）。答えの値は変わらない",
+   "reason": "対数の真数を 3 桁に（log 4.4=0.64 で、0.65 は log 4.44）。答えの値は変わらない。2 回目：(4) の「ほかの L では [A0] と [A2] の大きい方は必ずこの値以上になる」は、濃度と比を比べていて意味が通らなかった。比べるのは [A1] との比なので、L の大小で分けて書き直した。答えは変わらない",
    "answer_changed": false,
    "history": "keep",
    "human": null,
-   "body_to": "e988555d7bc3b7141e0075e28f49c1c98d819be213b407e9b0353dcdabfdbb42"
+   "body_to": "6327e7e9a37c8408273f01576b1c245589b28350f6c22b5828764e2a79ad9481"
   },
   "POL-RES-011": {
    "from": "4fa066ca154a48c82f756130bc72298a3c06fd7f8654f322639f26e2d121f82c",
@@ -527,6 +527,112 @@
    "history": "keep",
    "human": null,
    "body_to": "38389288ea5cb6c5fec13199412704b0726a8bdc970bea27423cf525d9f5fd53"
+  },
+  "INO-PPT-001": {
+   "from": "f58913b77e45d39c0393ac5a9cdbe514968d13e4801faecb2579b135331922b5",
+   "to": "767c9ed75b3cb25d67690720c3d07dd1b9e6ca7dbde12e350832f13d9e37fdd2",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "idea"
+   ],
+   "reason": "ポイントの文が、Ag⁺ も少量のアンモニア水で「水酸化物」が沈殿するように読めた。実際は酸化銀 Ag2O なので書き足した。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "22e8194f86b201807d943ecb9d8e22d6f57cc31553454236da6358920e2e1526"
+  },
+  "INO-PPT-017": {
+   "from": "83c8fa93f9ca3bee6a6c7535a38fdddc111738bfd05ecad05c3676957d5b1192",
+   "to": "756a1f91ddfb24aeb8805ad16b28b1412f9a24e74172c16a8fe2b8d64fd7d34e",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "Ca²⁺ は「硫化物をつくらない」と書いていたが、硫化カルシウムは存在する。水溶液から硫化物として沈殿しない、が正しい。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ae1298474a51cdfd001fdecf94e143579d648c987daecff49226cd9be4768c33"
+  },
+  "INO-PPT-033": {
+   "from": "0852369749b463e68bd6e8d24fe35148742e64f7b012cebd90d349740835d4ed",
+   "to": "8ab2578675476695e862f6958bbb0349b20c8e4f696e5b44d6d495c846bca21e",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "沈殿が生じる組を「次の組だけ」と挙げたなかに Ag⁺ と SO4²⁻ がなかった。0.1 mol/L どうしでは Ag2SO4 も沈殿しうるので書き足した。割り当ての推論と答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "8ccb89be1c1458da6ed418477d5d52b30a1813dbe5a8f293d8efdc4e99acece3"
+  },
+  "INO-PPT-034": {
+   "from": "1328c24a035733198bbc4994e6e5937713029be88a019b9e2c41d88d8db45bc8",
+   "to": "267b4901f8507de9899e81eee8ddd4304530fea598fe463963cea9ace5102470",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "1.35×10⁻² と書いてから 1.3 % に丸めていて、四捨五入と合わなかった。丸める前の値は 1.348×10⁻² で、答えの 1.3 % は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "0577d6e0c6e607dd4dda9c8aaf24a797a0eabfa7b4b24bdddb477adc9ec0527e"
+  },
+  "INO-PPT-043": {
+   "from": "ea3e59fd89bc7bac9d559696f802ace36ecc8f72b2fa80ce4a0857b230e5ba2e",
+   "to": "61d94fb58224c32a867169d2063a559c2f6ac46d100e024ca2742d5e408d7b82",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文で与えた平方根が √(4.004×10⁻⁹) だったが、解の公式から出るのは √(4.001×10⁻⁹)。どちらも 6.33×10⁻⁵ で、答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ddaf987ea1a9bc2f2641955fc1fcadc59e568bb7e731a8f3107089e782057b82"
+  },
+  "INO-PPT-045": {
+   "from": "0e6451f597f6b8bc759d9ab325b11a2242379b7592d03692de3e769e9af5a3cc",
+   "to": "632f9c708faa788aa14355d109c082bf738e98daaec448197dbe3cd35e6ad5c4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(3) の「両配位子の濃度を保ったまま溶液を 10 倍に薄める」は成り立たない。保つのは濃度の比なので直した。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e8fb87db207a69e049b32970e7656f15b3f2ef53c379b115c1ef74a71dabf820"
+  },
+  "INO-PPT-055": {
+   "from": "563eaebd06b1e94dec718c41b728f6fb21dadee9f87025e4b531d58c4ef03c4e",
+   "to": "305c2f860e6f25e0e4b5e72db11edcff17e7cebf470542111ded695a3955008c",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "0.512÷0.520×100 と書くと 98.46… で 98.5 になり、答えの 98.4 と合わなかった。丸める前の鉄の質量は 0.5118 g で、答えの 98.4 % は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "c4522dc95a32e434ef890a6429a5d8830199be1098eb8b3301abfb5287b42bc9"
   }
  }
 }

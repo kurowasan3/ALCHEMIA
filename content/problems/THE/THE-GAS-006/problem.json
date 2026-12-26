@@ -71,7 +71,7 @@
     },
     {
      "type": "text",
-     "tex": "(3) 気体の水は $\\dfrac{3.6\\times10^3\\times10}{8.3\\times10^3\\times300}=0.0145\\,\\mathrm{mol}$．"
+     "tex": "(3) 気体の水は $\\dfrac{3.6\\times10^3\\times10}{8.3\\times10^3\\times300}=0.01446\\fallingdotseq0.014\\,\\mathrm{mol}$．"
     }
    ]
   }

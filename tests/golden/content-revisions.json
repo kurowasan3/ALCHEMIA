@@ -1074,6 +1074,37 @@
    "history": "keep",
    "human": null,
    "body_to": "f406c84de0effd1e1d20d74e579dc6681b36c32595fb03af399719573411ad6f"
+  },
+  "THE-ATM-015": {
+   "from": "30161c1b9c43c52523e89289d996e2791278fdb574e1ad5415a14eae527038b0",
+   "to": "8c83cf6d54082737b9a58ff1dd7fa39997acea8c747cd697a061cc2b19803f08",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(5) の岩石 B は「後に加熱されて、それまでに生じた Ar の 30 % を失った」とだけあり、加熱の時期がなかった。加熱のあとに生じた Ar は失われないので、年代は加熱の時期で変わる（たとえば 10 億年前なら 2.2×10⁹ 年）。解説は現在の Ar の 30 % が失われたとして計算しているので、加熱はごく最近で、その後に生じた Ar は無視できるという条件を問題文と解説に足した。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ba4b11d1edd6896843f4c4ac790a6ea1bcb7d2090672720e79d79498a606295a"
+  },
+  "THE-ATM-028": {
+   "from": "aadb24b1a3c9bada709229b5211c7d7d5e9b0586a6d44d25a01b2c56ebb4c68b",
+   "to": "19d4510b3e1ad9630930743e575116026ef0e6d84a5acf15813cff90ba49e9f3",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の (1−12/12.0107)×100 は、書いたとおりに計算すると 0.0891 で、0.0894 にならない。0.0891 に直した。答えの 0.089 % は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "809797931d7c410b45a379e3b1b86e736bf86ac404e6f60e1b1213ecc52311a4"
   }
  }
 }

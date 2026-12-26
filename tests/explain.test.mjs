@@ -16,15 +16,25 @@ const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
   : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v);
 // Python は数の 1.0 を 1.0 と書くが、JS は 1 と書く。本体の数は整数だけなので、そのまま比べられる（違えば下のテストが落ちる）
 
-// 1. 既存の問題データ（problem.json）を 1 バイトも変えていない
+// 理由があって直した問題の台帳（基準は書きかえず、直した問題だけを from → to で登録する）
+const REV = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/content-revisions.json'), 'utf8')).revisions;
+
+// 1. 既存の問題データ（problem.json）は、台帳にあるもの以外 1 バイトも変えていない
 const dirs = [];
 for (const f of fs.readdirSync(path.join(root, 'content/problems'))) for (const id of fs.readdirSync(path.join(root, 'content/problems', f))) dirs.push(path.join(root, 'content/problems', f, id));
 let same = 0, changed = [];
 for (const d of dirs) {
   const id = path.basename(d), h = sha(fs.readFileSync(path.join(d, 'problem.json')));
-  if (h === G.problem_json[id]) same++; else changed.push(id);
+  const r = REV[id];
+  if (h === (r ? r.to : G.problem_json[id]) && (!r || r.from === G.problem_json[id])) same++; else changed.push(id);
 }
-ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じ（違う：${changed.slice(0, 5)}）`);
+ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じか、台帳どおり（違う：${changed.slice(0, 5)}）`);
+for (const [id, r] of Object.entries(REV)) {
+  ok(G.ids.includes(id) && r.from !== r.to && r.reason && r.date, `${id}：台帳に基準・今のハッシュ・理由・日付がある`);
+  // 問いと答えが同じ改訂だけが、学習履歴をそのまま引き継ぐ
+  ok(r.history === 'keep' ? r.answer_changed === false && !r.fields.some(f => ['answer', 'format', 'level'].includes(f)) : r.history === 'reset', `${id}：学習履歴の扱いが改訂の中身と合う`);
+  ok(r.by !== 'ai' || r.human === null, `${id}：AI の改訂を人の確認済みにしていない`);
+}
 
 // 2. 問題 ID の一覧が同じ
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
@@ -40,9 +50,9 @@ ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `
 let bodySame = 0, bodyDiff = [];
 for (const [id, b] of Object.entries(bodies)) {
   const { x, ...rest } = b;
-  if (sha(canon(rest)) === G.body[id]) bodySame++; else bodyDiff.push(id);
+  if (sha(canon(rest)) === (REV[id] ? REV[id].body_to : G.body[id])) bodySame++; else bodyDiff.push(id);
 }
-ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前と同じ（違う：${bodyDiff.slice(0, 5)}）`);
+ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);
 
 // 4. 補足のデータ：AI 作成で、人・専門家の確認は空
 for (const id of explains) {

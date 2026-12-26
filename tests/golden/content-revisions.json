@@ -1,0 +1,337 @@
+{
+ "schema": "alchemia.content-revisions/1",
+ "note": "phase1-baseline.json（v0.5.5 の problem.json・本体のハッシュ。書きかえない）のあとに、理由があって直した問題の台帳。from は基準のハッシュ、to は今のハッシュ。kind：error＝誤り、rounding＝途中の値の丸め。history：keep＝問われていること・答え・採点が同じなので学習履歴はそのまま。答えや問いを変える改訂は、履歴の扱いを決めてから載せる。by が ai のものは人の確認ではない（human は人が確認したときに人が書く）。",
+ "revisions": {
+  "THE-ATM-029": {
+   "from": "72bdf12f77d5b76bcf32217315fc9fc6b4b61544431e96095a97518f94c7a6e1",
+   "to": "bce9b8e4a8ab613e523e5f2cb73ad13e1d9391e046ce8d149c639e5591c43610",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文の H₂ のモル質量が 4.0 g/mol（正しくは 2.0 g/mol。4.0 g は 2 mol の質量）、解説の和が 8.0+32=36（正しくは 4.0+32=36）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "f459658ab762a871fd0d461ba8633e18c0d2a25daf31b1960a1efad955f0cd20"
+  },
+  "THE-THC-016": {
+   "from": "e86239df91ae1b44b230aa7b8a7aab39b93c76c8ec1f0a04bdf7c70a80086bfc",
+   "to": "7c2a85117a9c5bb322c1cf7b51baea0379bb2d7d9b831c1b1af37fa37cde969b",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "ダイヤモンドの原子化の式の符号（2+717=715 → −2+717=715）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "fa72e24b431b87ccc69aff5a0005641edc22c1f6d64532575976e5493136dcc9"
+  },
+  "ORG-CBX-033": {
+   "from": "5650886b9925e859e8e6b9f0acb79b6cdfc463b4f6560ea39b5326eb107698db",
+   "to": "ed341eadc4165b405b788b58335c8cdb040897d7c39e1e2cd923d12c4508749a",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "質量保存の確かめの和（884+3×32 は 976 でなく 980。888+92 も 980）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "1a6edfbb1e5cc81b5d854f4797215b9b1c4cde334c52848982365709836ff2ca"
+  },
+  "THE-ION-028": {
+   "from": "11a55944c64ea96088d0f6a132707c8d21bd42e8b75a727eb92e1bab1895700f",
+   "to": "7d2f07721c3aff594b26e3a531584af78ebc3067cc999d65783ddb115c0df27a",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "指示薬の吸光度 0.800×0.049/1.049 は 0.038 でなく 0.037。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "5606794eee71c9dffba3f5886448ed8bca2ff758aa6f5abedfec29699938d15f"
+  },
+  "THE-ACB-026": {
+   "from": "103f1d5a8f27bbb833d158f94a71cb9ebf1a0e7306837a1943e1ab917dfbd6f2",
+   "to": "521b3cf855a59e759e335274c73cc7dafb1cbf8de356bf9c8e6d15e090971610",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "第 2 段階の HCl の物質量の式に mL → L の換算が抜けていた。値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "0ae5ef32b93a6b7355dcef96eab14b4d0e568a713bb1b14ab0017d6c4d7a091e"
+  },
+  "ORG-ALC-019": {
+   "from": "08be44c121abf3eae3f5b7799e76bbd15a7477d562cca6d3718ba80f559ccc7d",
+   "to": "f1b6bec458c7e0092d2567a13772e4d537511ed203109237d206ae3695a911e4",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "原子効率の途中の式に ×100 が抜けていた。値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "49ebc6dc7aea297143e096f4381f022fda5a3d180dc09e20b9a903f00947fffe"
+  },
+  "THE-BND-062": {
+   "from": "32c33f642aaa80c4f76cef5eb9e0d9b020bf2dc10ba3aa47604c968f5ae353b0",
+   "to": "f0fd32c58c269aae52e94b10678be301a77d679a0ce16c140cadc8899a6e1780",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "電気陰性度・エネルギー差の式に ×10⁻¹⁹ が抜けていた。値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "c4f58b82607cdfb1fe0e3bd99cdda1d0e72aaa0c7e0e3201c19f238aa5914796"
+  },
+  "THE-ELC-028": {
+   "from": "df69b3ed7fa2027f77138a82fbabe47331ce3fd912a3f87de8a97091c466761b",
+   "to": "33754909a10e08013a66749c9d658ff26b0c4a905ef4e28e6ffbc971e0692f9d",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "気体の量の和で、水素だけの量と合計を等号で結んでいた。値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6e607e3c924a8f53c006f06ed88a3aa30f3c0364f2229b7a0478fa993b657b93"
+  },
+  "THE-EQL-010": {
+   "from": "a94980891f90123ce61559e46b94c21f9f337c85b32bcd04876464abec8ebf96",
+   "to": "21c4e4803e94090a1083223c32f1d96e18120887389442b64b81ec0f5b084ef2",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "1/7=0.1428… を 0.142 と切り捨てていた（0.143）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6c1113d86f5444d9d1138f849547a11ebce857da28f0ebddeee632bf5b8ae7ee"
+  },
+  "THE-GAS-052": {
+   "from": "40c7da6265a53a9803ec4f2b3ed3f443d3eb20e85b6b8a96632d8fa65313e4fe",
+   "to": "49bd642556f6db273a452f840439e91edbb01bd2960affe7a3c52c3de1c6b613",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "丸めた T*=390 K からは x=7.6 cm にならない（丸める前の 389.6 K で計算する形に）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "2a6af6cb3bcdb7668495d77e2bc4c8f4141c2aca08e6d8d0791bc0eee47612f7"
+  },
+  "THE-ELC-083": {
+   "from": "d4c540eceb772ce11e75b9979573e14f184fe152b157631fb2520c95e5a980ae",
+   "to": "0b6cff2c26fa1d6387f966184dab0deb7e01b9f29049088a9060082e1159ac87",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "丸めた値からは 0.80・4.1×10⁻⁶ にならない（途中を 4 桁に）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "679a2189f15a0ba2e33d308817da41784e060508f202b4a3a8a5fdf985759c63"
+  },
+  "INO-AMP-019": {
+   "from": "2620b4f703a7494a55c0751e3c5ed61a099c5f47197ebec891c2427ee733bcee",
+   "to": "aa1e3b225da1204c0b0178cf22e3903da0234625ff6fe631ba1c317e19b1cb25",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "丸めた 4.80/6.00 からは 0.199 にならない（途中を 4 桁に）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "44c8e7c628b348931a44034fd086446ce45d355d2afdda09dd7633366e1661ba"
+  },
+  "THE-EQL-147": {
+   "from": "2530238ded2196fab230aeb5e7f3622fe0ba9e6103413f9786ff275a7dfa50d7",
+   "to": "33ce679cd359dd14dfa572f4b3b0b1fef158c9b906501cbb932ae5490f6dd9f5",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "丸めた 0.57 からは 0.87 にならない（0.565 に）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d3268c711d2df4c3ba2f2181c88d986856c7dda322aea2cfa3240bf3d6d565b9"
+  },
+  "THE-ION-024": {
+   "from": "91574f07530f7e8f7ea80ba727c2a3d7d9c7f893a2206264fa242edf7c868195",
+   "to": "78127d9551c707fb0682d0e2b284cb8e2a75c9be624d3b4191529a052ccc4a04",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "途中の値を 3 桁に（4.3 からは 4.7 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e13669f0a8e5850a6a9c4a6559a49654ba56efa2e714d7f0713b4ec99b3a3d12"
+  },
+  "THE-ION-034": {
+   "from": "4bff85d950cbc8fe85281dc466b3604380a660a64fbdd97bb77f9d635ba9ab0d",
+   "to": "53f1c27b51b90f3bb81d9093cf0c28e64b94096200fd65ab90d7722ad3280ac5",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "指数・途中の値を丸める前の桁に（10^-10.3 からは 1.4、3.3 からは 2.7 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "cb588a3fe0ad8efc3fcdee079f6aa06b8da2212fec7fbbc5230b6985d34f643c"
+  },
+  "THE-ION-035": {
+   "from": "65e98ebe58174b5789676c1c50aa12dc7a7c435ccdd463e1b25c0cdc7df7a5c2",
+   "to": "b51ac34a78527534c3a9e0361f865f0803b7240e9680172ba3cbc80cb1c6172f",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "[HCO₃⁻] を 3 桁に（9.9 からは 4.9×10⁻⁹ にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6d65c633893a1629fc8ce7cf3f3c498d61a9359390c15b0d58724198c2daad20"
+  },
+  "THE-ION-050": {
+   "from": "80ccb1d8cf7a938dd93d7ce17082a8e19e83ced838531f39c9b4d3b3d1c1ed05",
+   "to": "5ecc495707858113426d955aac58f827a52662f55fd69acbd8e73c23b1c4097a",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "[OH⁻] を 3 桁に（3.5 からは 8.0 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "66f7fefa02c110fa582782736fe80e5625671fb1b7392e61a6cdb092b0eeed31"
+  },
+  "THE-ION-077": {
+   "from": "40704fd2c1e643b7911bd375039e2a848778481bb7171b281893c47678895c1f",
+   "to": "94dc97e8c87e80631ea7f3794f5d1d3e9791c8e3c4406b1c6118948f7dbc3aea",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "[Ca²⁺] を 3 桁に（4.4 からは 4.5 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "0628b00b6ef279fee85c22b5c0d07cd1826b5b7bf3d8ab380e6adab543e4e947"
+  },
+  "THE-ION-121": {
+   "from": "7464a13130812dc55701ff66959de51cdb9528ee5b7d8de41461eb1e32df7f05",
+   "to": "11233aef1baa8e224a653820471b5a6d18d45d2d89b02fd5c53361f1c96e150f",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "s を 4 桁に（0.221 からは 0.057 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6662b4edcc56f2e1744acdfce6a7ef34836485f9c0a36033259d80212d7c9acf"
+  },
+  "THE-RDX-018": {
+   "from": "e1d70d7b264b126b8cd2bc2b5ea4452710df5d5d8fe4f551640d723881eca1ff",
+   "to": "c17155227fe3ca2574786ffd47dd2a59885644f20cfa2521e40662aa71521808",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "s を 4 桁に（4.55 からは 9.1×10⁻⁴ にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "17d95a1d076a1b8e71c77b8d4bd0ff092cc3074ad0d787f72e088df6eb768378"
+  },
+  "INO-PPT-052": {
+   "from": "469a2f3b075b7e83522f7bff2e286186becc5be031311d621bfc5d934c6e867a",
+   "to": "7a4658db72e8e90729183a8a79e1dce0f57aef73d08c0bab57556a5e84aac4dd",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "対数の真数を 3 桁に（log 4.4=0.64 で、0.65 は log 4.44）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e988555d7bc3b7141e0075e28f49c1c98d819be213b407e9b0353dcdabfdbb42"
+  },
+  "POL-RES-011": {
+   "from": "4fa066ca154a48c82f756130bc72298a3c06fd7f8654f322639f26e2d121f82c",
+   "to": "c5f4e20ded30e81c14fae02e2d0e857d63241710e2100ab6ef33ec2b786c0bd8",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "比容の差を 4 桁に（1.176−1.053 からは 0.702 にならない）。答えの値は変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4b4bfb9fb66acfb9e49e51c1c79616fbc04eef3a4371d4565f6fa9168d1b8833"
+  }
+ }
+}

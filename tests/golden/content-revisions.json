@@ -984,6 +984,81 @@
    "history": "keep",
    "human": null,
    "body_to": "6fbc33ee49f6ecd91b642e95bac31283ad372678ac537fe5e565e769fcb7ff7b"
+  },
+  "THE-MOL-006": {
+   "from": "5285260e6736f7dce52c4ac72ac464193fd02e0031444653a94b05952a15259a",
+   "to": "4c483b085e8f5b09c916cc3edb772e650b691de0c01251d8573633ec01756684",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「登場回数の少ない元素から係数を決め，最後に O をそろえる」方法を「未定係数法」と呼んでいた。これは目算法で、未定係数法は係数を文字でおいて連立方程式を解く方法（THE-MOL-035 で使っている）。呼び名を直した。問いと答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d639f506c57e8e80afd58ca0bd0e9b4633e50dc13c7b59137f481ea00397b277"
+  },
+  "THE-MOL-007": {
+   "from": "7066d0849b784bc73d80cc14cfebb8676778602c51efe296d2c680bcca76ec61",
+   "to": "9b41c4e09977040db1b7a3b25873cf35239118fd68d482189170fe6ce879ed47",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「登場回数の少ない元素から係数を決め，最後に O をそろえる」方法を「未定係数法」と呼んでいた。これは目算法で、未定係数法は係数を文字でおいて連立方程式を解く方法（THE-MOL-035 で使っている）。呼び名を直した。問いと答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d488783cdc2d1d63503aa96010b12b2e507c5032b2434dbbd42cfeac000121fa"
+  },
+  "THE-MOL-008": {
+   "from": "677e9f1d14883ec2028e2baad01ef63ecbe3b6843f52fab1aa3d2dfa90605450",
+   "to": "3911463e6817e7d7aef772db6473c42f2b462fcdff510cc7d6901b0eb7d4344e",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「登場回数の少ない元素から係数を決め，最後に O をそろえる」方法を「未定係数法」と呼んでいた。これは目算法で、未定係数法は係数を文字でおいて連立方程式を解く方法（THE-MOL-035 で使っている）。呼び名を直した。問いと答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "1523bd477aebafd9f1aa2a350d12759d127459b87546aa83fa914854f450b729"
+  },
+  "THE-MOL-009": {
+   "from": "410c53c231fb34b057a130bf2be59d9000bbaa31c13ad295678fb5306f3a1f46",
+   "to": "9aa8b77e339854a1f75d97939fdb2977b54c201b866b9c10e55327f962ffc22f",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「登場回数の少ない元素から係数を決め，最後に O をそろえる」方法を「未定係数法」と呼んでいた。これは目算法で、未定係数法は係数を文字でおいて連立方程式を解く方法（THE-MOL-035 で使っている）。呼び名を直した。問いと答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "445517da91211ec43fc34637e60419a024a30f3d57c3a09b6bc605e44c35ad76"
+  },
+  "THE-MOL-039": {
+   "from": "ba96d88880d74871449047a27126f5d5948ae4b77a6a5fad5f20940985f6e1dc",
+   "to": "f6e45e80cf7fcf71d35e7c4bb0d1685f4c44ebb4e1a8dd63b95e7655332e0e7a",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の補足が、CaCl2 1 mol あたり水 2.96 mol を「二水和物と三水和物の中間程度」としていた。2.96 は中間（2.5）ではなく、ほぼ三水和物にあたる。答えは変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4152d3316f0e1cede32703028d0f94d998600ceb727875442ff3fd9fc81a85ae"
   }
  }
 }

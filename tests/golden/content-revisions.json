@@ -467,6 +467,66 @@
    "history": "keep",
    "human": null,
    "body_to": "98a61620b7ab460aa44b4ebac2db155243d822628ba490a1053c2e658d2215e2"
+  },
+  "INO-GPR-025": {
+   "from": "5b096eba5189d3ca61fc515f3eef7ac103a3d65b411e24dd6924a23a898ca1bc",
+   "to": "4c37e31470fff2cc76bac5a04bcd7f4a7d12e014bf801e31c3169b7f49ddf15e",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(1)「石灰水を白くにごらせる」だけでは二酸化硫黄もあてはまり、選択肢にも SO2 が並んでいた。「無臭で」を足して二酸化炭素に決まるようにした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "1765ef0aeebdaa88f648e66abec12ccb7de2db25c16f2a290f65c0ecc1b6f720"
+  },
+  "INO-HAL-011": {
+   "from": "831ba841856aed9f6def360e9c3f490fb32b16b62930db9aac35f592fa701426",
+   "to": "05ca1991b7fff59f96efe32215969960e84d00ece8cf6ed0b8d7d365c6d5a63b",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "4.74/5.61×100 は 84.49… なのに 84.5 と書いてから 84 に丸めていて、四捨五入と合わなかった。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9f186b46b5d8d95e09ce757018d0b405096d5b2080223daea2dc9836ce623b09"
+  },
+  "INO-HAL-013": {
+   "from": "061db24bba2555b8215a9166ad7b9868de455e60b1a3afd2459eb4a78a89fe9c",
+   "to": "7344093623ceedcdd96263b27859d75beb32f45d744cda9220e9ecf2dca8bfd9",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "6.9×10⁻³ に丸めた値で割って 1.15×10⁴ と書き、1.1×10⁴ に丸めていた。丸める前の値では 1.149×10⁴ で、答えの 1.1×10⁴ は正しい",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "2deb1f6de8eede0d5eb14925239adb22444e475efe55b92fd7e465cf9a0fa9c2"
+  },
+  "INO-HAL-022": {
+   "from": "d7d4369c70be4a0a40b74d7e34caf8d919c1f8f08493e049bfff06ab1edf79dc",
+   "to": "d7c156a148f0c2b9b0a8754c4fbd9db745e27b00236da7bd8f15625f75003b92",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "[H⁺] が 1.30×10⁻² から 1.51×10⁻⁵ に減ったことを「1000 分の 1 以下」と書いていたが、実際は約 860 分の 1。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "38389288ea5cb6c5fec13199412704b0726a8bdc970bea27423cf525d9f5fd53"
   }
  }
 }

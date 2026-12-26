@@ -1,7 +1,7 @@
 // 問題文 → 計算ワークベンチへ：問題文（q）から数値・単位・反応式・条件を取り出す（画面を持たない純粋な関数）
 // 使うのは問題文だけ。解答（a）・解説（s）は読まない（答えを見せないため）。
 // 取り出したものは「候補」。どの入力欄に入れるかは学習者が選ぶ（自動で計算はしない）。
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.9.0';
 
 // 問題文の単位の書き方 → 計算エンジンの単位
 const UNIT_MAP = [
@@ -14,6 +14,7 @@ const UNIT_MAP = [
   [/^(J)$/, 'J'], [/^(kJ)$/, 'kJ'], [/^(kJ\/mol)$/, 'kJ/mol'], [/^(J\/mol)$/, 'J/mol'],
   [/^(J\/\(g\s*(\\cdot|·|\.)?\s*K\))$/, 'J/(g·K)'], [/^(J\/\(mol\s*(\\cdot|·|\.)?\s*K\))$/, 'J/(mol·K)'], [/^(J\/K)$/, 'J/K'],
   [/^(%|\\%)$/, '%'],
+  [/^(A)$/, 'A'], [/^(mA)$/, 'mA'], [/^(C)$/, 'C_'],
 ];
 const DIM = { Pa: 'pressure', kPa: 'pressure', hPa: 'pressure', MPa: 'pressure', atm: 'pressure', mmHg: 'pressure', L: 'volume', mL: 'volume', m3: 'volume', cm3: 'volume', g: 'mass', mg: 'mass', kg: 'mass', mol: 'amount', mmol: 'amount', 'mol/L': 'molarity', 'mol/kg': 'molality', 'g/mol': 'molarMass', 'g/cm3': 'density', K: 'temp', C: 'temp', J: 'energy', kJ: 'energy', 'kJ/mol': 'molarEnergy', 'J/mol': 'molarEnergy', 'J/(g·K)': 'specHeat', 'J/(mol·K)': 'molarHeat', 'J/K': 'heatCap', '%': 'percent' };
 
@@ -73,6 +74,17 @@ export function extractProblem(qHTML) {
     num = num.replace(/×10\^?([⁰¹²³⁴⁵⁶⁷⁸⁹⁻\d-]+)/, (_, e) => `×10^${[...e].map(c => sup[c] ?? c).join('')}`);
     const u = unitOf(m[2]);
     if (u) push(num, u, m[0].trim(), m.index, 'mid', m.index + m[0].length);
+  }
+  // b') 電気分解の時間：「965 秒間」「32 分 10 秒」「$64\\,$分 $20\\,$秒」。電流が書かれている問題だけ（ほかの問題の「5 分後」などは拾わない）
+  if (quantities.some(x => x.unit === 'A' || x.unit === 'mA')) {
+    const flat = src.replace(/\$|\\,|\\ /g, (s) => ' '.repeat(s.length));
+    const reT = /(?:(\d+(?:\.\d+)?)\s*時間)?\s*(?:(\d+(?:\.\d+)?)\s*分(?!の|子|解|圧))?\s*(?:(\d+(?:\.\d+)?)\s*秒)?/g;
+    while ((m = reT.exec(flat))) {
+      if (!m[0].trim()) { if (!m[0]) reT.lastIndex++; continue; }
+      const part = [m[1], m[2], m[3]], n = part.filter(Boolean).length, at = m.index + m[0].search(/\S/);
+      if (n === 1) { const k = part.findIndex(Boolean); push(part[k], ['h', 'min', 's'][k], m[0].trim(), at, 'mid', m.index + m[0].length); }
+      else if (part.every(x => !x || /^\d+$/.test(x))) push(part.map((x, k) => (x ? x + ['時間', '分', '秒'][k] : '')).join(''), 's', m[0].trim().replace(/\s+/g, ' '), at, 'mid', m.index + m[0].length);
+    }
   }
   // c) 結合エネルギーの並び：「H−H 436，Cl−Cl 243」→ 結合エネルギーの指定欄の書式
   const bonds = [];

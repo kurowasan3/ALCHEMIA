@@ -63,8 +63,12 @@ for (const e of gt) {
   const q = L.problems[e.id].qa || {};
   ok(typeof q.ai_audit === 'string' && q.reproduced === !!L.problems[e.id].check && q.human === null && q.expert === null, `${e.id}：品質保証の状態（AI 監査の版・計算の再現は check と一致・人と専門家の確認は未記録）`);
 }
+// 電気分解・電池（THE-07）は、1 問ずつ判定したものだけを載せる（残りはタグからの自動の対応）
+const extra = idx.filter(e => L.problems[e.id] && !gt.includes(e));
+ok(extra.length === 16 && extra.every(e => e.f === 'THE-07') && Object.keys(L.problems).length === gt.length + extra.length, `電気分解・電池 16 問（${extra.length}）`);
+for (const e of extra) { const q = L.problems[e.id].qa; ok(q.reproduced === !!L.problems[e.id].check && q.human === null && q.expert === null, `${e.id}：品質保証の状態`); }
 const rows = [];
-for (const e of gt) {
+for (const e of [...gt, ...extra]) {
   const x = L.problems[e.id];
   if (x.support === 'unsupported') { ok(!x.tool && linkForEntry(e, data) === null, `${e.id}：unsupported はツールにつながない`); continue; }
   ok(toolById.has(x.tool), `${e.id}：ツール ${x.tool} がある`);

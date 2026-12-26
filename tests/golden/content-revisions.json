@@ -332,6 +332,51 @@
    "history": "keep",
    "human": null,
    "body_to": "4b4bfb9fb66acfb9e49e51c1c79616fbc04eef3a4371d4565f6fa9168d1b8833"
+  },
+  "INO-TRN-009": {
+   "from": "d5ce0b07f10190196dd57c46302bc062d14ae4e9dc7c6f348af8d8de58973d91",
+   "to": "d38df627008f6ac2bd52d7b96d9f44e20892bac9dbac4b894f0400e16d9d3036",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「酸化剤・還元剤の半反応式を足し合わせる」と書いていたが、問われているのは半反応式そのもの（還元剤は出てこない）。原子の数と電荷をそろえる説明に直した。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "11986f3baa905a992bb955efe7ff326390eab7bdd5724bdc7ed4d9761dcf9423"
+  },
+  "INO-TRN-013": {
+   "from": "453b691372236e772b8fcb813adb3cee0b8d0cc3a1a979708ecb1a990b9eb81b",
+   "to": "010ec6f29e92eb5aa843cb87594c703e4ed1e83247c7db47b5417166ce002220",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "問題文が「下線の元素」と書いているのに下線がない（元素は各問に書いてある）。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6b1d2717050146714d6e29edb2e8bb384832abb66e6652d2dc629a77b69f733a"
+  },
+  "INO-TRN-037": {
+   "from": "d3d8744258099083063e93be7cffe3f821f4c2b8b2212a684177649be943a79c",
+   "to": "44d5a2a99b4167720758f4fedaf7a58af20aa3146ab8a05de02bb95ea7708bce",
+   "date": "2026-12-26",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "pH 5.0 で「ほとんど除けていない」と書いていたが、52 mg/L のうち 33 mg/L が残る（約 4 割は沈殿する）。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e3c75fc2bb1f3e4e8dfb5034c2d41058d0f0ae58995f4b81226099198b90d51d"
   }
  }
 }

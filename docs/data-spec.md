@@ -169,6 +169,8 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
   - `check.items[].verify`：機械で確かめる式。`expr` と `expect`（`rel` の許容で一致）、または `answer`（小問 ID。入力用の答えの `{値|有効数字}` と、その桁数で一致）。式は数と + − × ÷ ** と括弧だけ。
   - `steps.tool`：計算ワークベンチへの案内。`content/calc/links.json` でその問題とその道具が結ばれているときだけ使える。
   - `figures[]`：図（段階 2 以降）。`component`＋`spec`＋`data`（数値の出所：`problem`・`model`・`ref:<SOURCES のキー>`）か、`smiles`（構造式）。
+- 既存の問題の本文を直したとき：`tests/golden/phase1-baseline.json` は書きかえず、`tests/golden/content-revisions.json`（改訂の台帳）に、直す前後のハッシュ・種類・理由・答えを変えたか・学習記録の扱いを足す。人が確認するまで `human` は `null`。
+- 数値の等式：`tools/check_arithmetic.py` が書かれた式を計算し直す。問題のない食い違いは `tools/arithmetic_allow.json` に理由をつけて足す。
 - 検査：`tools/check_schema.py`（スキーマ）、`tools/validate_content.py`（id・base のずれ・参照・小問・反応式のつり合い・verify・答えとの一致・計算ワークベンチの案内・図の参照と出所・人の確認の欄）、`tests/explain_validator_test.py`（わざと壊した補足を見逃さないか）。
 - 本体（`data/f-*.json`）：補足のある問題だけ `x = { sec: [...], prov: {by, created, model}, qa: {human, expert}, figs? }` を足す。ほかのキーは変わらない（`tests/explain.test.mjs` が作業前の基準 `tests/golden/phase1-baseline.json` と比べる）。
 - 表示：`js/problem/explain.js`。部品を決まった順（整理 → 基礎知識 → 法則 → 方針 → 図 → グラフ → 解き方 → 検算 → 誤答 → 導出 → 発展 → 関連）に並べ、もとの解説は必ず「解き方」として 1 回出す。AI 作成で人の確認が無いときは「補足：AI 作成・人の確認はまだ」を 1 回出す。補足の無い問題は今までどおり。

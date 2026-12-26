@@ -15,6 +15,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'alchemia-'));
 const steps = [
   ['正規データの Schema（問題・概念・法則・誤概念・問題セット）', py, ['tools/check_schema.py']],
   ['正規データの整合（ID の台帳・図の参照と漏れ・SVG の安全性・反応式のつり合い・図鑑のデータ・参照・単位）', py, ['tools/validate_content.py']],
+  ['問題文・答え・解説の数値の等式を計算し直して一致（7,000 本以上。食い違いは理由つきの許容表だけ）', py, ['tools/check_arithmetic.py']],
+  ['等式の検査が誤りを見逃さない（わざと壊した式・正しい式）', py, ['tests/arithmetic_test.py']],
   ['構造式の SVG が SMILES から作り直したものと同じ（RDKit があるとき）', py, ['tools/structgen.py', '--check']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import filecmp, sys

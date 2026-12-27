@@ -2321,6 +2321,36 @@
    "history": "keep",
    "human": null,
    "body_to": "327205d73cf703e63f9a0663de46b6a6ac262bc73443c76b4a4f27a205e20bb7"
+  },
+  "ORG-STR-053": {
+   "from": "eb5bad4d640a49bb3381b7c552011b3dbfbe27ade285507524b4f19dce0aefae",
+   "to": "c75ccfd8ae34fcfbc10119f00feadf24afeedaa1c4caed8291574c2fe630e7a2",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説で，メソ体から生じるシス体のアセタールの鏡面を「環を含む鏡面」としていた。2 個の $\\ce{CH3}$ は環の同じ側にあるので環の面は鏡面ではなく，鏡面は環に垂直で，2 位の炭素と，4 位・5 位の炭素の中間を通る。そのように直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ed8d4228f4c844197e0d137dd778afad47d9416dc9ce37dc9ffc383586fdb6db"
+  },
+  "ORG-STR-072": {
+   "from": "f2457fd7efb36e1e9b48bd9325d80548ad4493cf4464eff4b2f5f726a2d22ba6",
+   "to": "e52d917056000435b397c1182ed8bc1a5b8c5e4fcfd0e50ba646718923d11715",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(3) で「実験 3 の結果で除かれるもの」を単独で選ばせていたが，A と E も $\\ce{=CH2}$ をもち実験 3 でも除かれるので，答えの「C」だけにならなかった。実験 2，イソプレン則，実験 3 の順にしぼることを問題文に明記した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "3fa2ea8fb6e3d215fb59204401062e82441f49f090ea7d57010144f821eed040"
   }
  }
 }

@@ -16,7 +16,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "反応の速度定数 $k$ はアレニウスの式 $k=Ae^{-\\frac{E_a}{RT}}$ で表され，両辺の常用対数をとると\n\\[ \\log_{10}k=-\\dfrac{E_a}{2.3RT}+\\log_{10}A \\]\nとなる（$E_a$：活性化エネルギー，$A$：定数，$T$：絶対温度）．$R=8.3\\,\\mathrm{J/(K\\cdot mol)}$，$\\log_{10}2=0.30$，$10^{0.65}=4.5$ とする．"
+    "tex": "反応の速度定数 $k$ はアレニウスの式 $k=Ae^{-\\frac{E_a}{RT}}$ で表され，両辺の常用対数をとると\n\\[ \\log_{10}k=-\\dfrac{E_a}{2.3RT}+\\log_{10}A \\]\nとなる（$E_a$：活性化エネルギー，$A$：定数，$T$：絶対温度）．$R=8.3\\,\\mathrm{J/(K\\cdot mol)}$，$\\log_{10}2=0.30$，$10^{0.65}=4.47$ とする．"
    },
    {
     "type": "parts",
@@ -61,7 +61,7 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 2つの温度で式を引き算すると\n\\[ \\log_{10}\\dfrac{k_2}{k_1}=\\dfrac{E_a}{2.3R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right) \\]\n$\\log_{10}8.0=3\\times0.30=0.90$，$\\dfrac{1}{300}-\\dfrac{1}{330}=\\dfrac{30}{99000}=3.03\\times10^{-4}\\,/\\mathrm{K}$ より\n\\[ E_a=\\dfrac{2.3\\times8.3\\times0.90}{3.03\\times10^{-4}}=5.67\\times10^{4}\\,\\mathrm{J/mol}\\fallingdotseq\\boldsymbol{57\\,\\mathrm{kJ/mol}} \\]\n\\textbf{(2)} 同じ温度・同じ $A$ で $E_a$ だけが $\\Delta E_a$ 小さくなると\n\\[ \\log_{10}\\dfrac{k_{\\text{触媒}}}{k}=\\dfrac{\\Delta E_a}{2.3RT}=\\dfrac{23\\times10^3}{2.3\\times8.3\\times300}=4.0 \\]\nよって約 $\\boldsymbol{1\\times10^4}$ 倍．\\\\\n\\textbf{(3)} $330\\,\\mathrm{K}$ では $\\dfrac{23\\times10^3}{2.3\\times8.3\\times330}=3.65$，$10^{3.65}=10^{0.65}\\times10^3=4.5\\times10^3$ で約 $\\boldsymbol{4\\times10^3}$ 倍となり，\\textbf{(2) より小さい}．高温ほど活性化エネルギーを超える分子の割合がもともと大きいので，触媒で $E_a$ を下げる効果は低温ほど大きく現れる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 2つの温度で式を引き算すると\n\\[ \\log_{10}\\dfrac{k_2}{k_1}=\\dfrac{E_a}{2.3R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right) \\]\n$\\log_{10}8.0=3\\times0.30=0.90$，$\\dfrac{1}{300}-\\dfrac{1}{330}=\\dfrac{30}{99000}=3.03\\times10^{-4}\\,/\\mathrm{K}$ より\n\\[ E_a=\\dfrac{2.3\\times8.3\\times0.90}{3.03\\times10^{-4}}=5.67\\times10^{4}\\,\\mathrm{J/mol}\\fallingdotseq\\boldsymbol{57\\,\\mathrm{kJ/mol}} \\]\n\\textbf{(2)} 同じ温度・同じ $A$ で $E_a$ だけが $\\Delta E_a$ 小さくなると\n\\[ \\log_{10}\\dfrac{k_{\\text{触媒}}}{k}=\\dfrac{\\Delta E_a}{2.3RT}=\\dfrac{23\\times10^3}{2.3\\times8.3\\times300}=4.0 \\]\nよって約 $\\boldsymbol{1\\times10^4}$ 倍．\\\\\n\\textbf{(3)} $330\\,\\mathrm{K}$ では $\\dfrac{23\\times10^3}{2.3\\times8.3\\times330}=3.65$，$10^{3.65}=10^{0.65}\\times10^3=4.47\\times10^3$ で約 $\\boldsymbol{4\\times10^3}$ 倍となり，\\textbf{(2) より小さい}．高温ほど活性化エネルギーを超える分子の割合がもともと大きいので，触媒で $E_a$ を下げる効果は低温ほど大きく現れる．\\hfill$\\square$"
     }
    ]
   }

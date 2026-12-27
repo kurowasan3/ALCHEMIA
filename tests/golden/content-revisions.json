@@ -1859,6 +1859,161 @@
    "history": "keep",
    "human": null,
    "body_to": "5ddf392edde5eec172aedabb9254b103bc4b8dae8071dea62ebcb7158d8ae933"
+  },
+  "THE-EQL-017": {
+   "from": "2a7ad3d6bf96b01e0ef4f28654210514d91824250d8e6315d1d5cfe7785f98fa",
+   "to": "bd1077ff9139121dad017e91e72a8cad2abd4d085fa6b67f54a562585aa6e821",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文の近似値 10^0.65＝4.5 を使うと (3) は 4.5×10³ となり、有効数字1桁で 4×10³ とする答えと合わなかった（5×10³ に丸まる）。正しい 4.47 に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d92a31a63c7d36b1c5b2eccc19887ae791f556a76f40a6a9310502dfbc8854d2"
+  },
+  "THE-EQL-020": {
+   "from": "a1ab83e21d44dd51c1d613a2b049e013a632d626a5ce85580bbe4b141400c198",
+   "to": "aa7e4aa419afd1aa0232faf75df9ca7baabfc9c2b4a12e0a38866b59bbc7fa2a",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の 0.0200×1.48 は 0.0296 で、書いてある 0.0297 と合わなかった。解離度を 0.483 と桁を増やし、1.483 に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "3e35065ec6511509db5aed7926906c4bcfb30fd21a714794944e17d84f98d838"
+  },
+  "THE-EQL-021": {
+   "from": "83a9c0522104362a8b0069b84418e043b8795acad5154ef6b7401a142ef5ee64",
+   "to": "439f5d3942ea3f8c0ddce5d0e0f1b148d1828a759eeddb5f44661ad16467d268",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の 0.128/0.164 は 0.780 で、書いてある 7.79×10⁴ と合わず、CO₂ の分圧も全圧との差（2.21×10⁴）と合わなかった。0.1277/0.1639 と桁を増やし、CO₂ の分圧を 2.21×10⁴、Kp を 2.75×10⁵ にそろえた。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "7283c58c27fc6e1d5f1d2622141d4d088702615b31d4dd4d5d183884744d01a0"
+  },
+  "THE-EQL-034": {
+   "from": "e6e49cda439a5715be9471bde9ff6ae4d9131f5f9bc7cd0279c6b24643cba622",
+   "to": "f776188409505cb75b7d7feabb110fdd3eb14b1b145b79c989e46300409e1bbe",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(2) の説明で「Hb の P₅₀ は肺と組織の分圧の間にある」としていたが、安静時の組織（4.8 kPa）は P₅₀（3.6 kPa）より高く、成り立つのは運動中の筋肉（2.4 kPa）のとき。文を直した。また問題文の 2.4⁴＝33.2 を使うと運動中の飽和度が 0.17 に丸まり、答え 0.16 と合わなかったので 33.18 に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "8f60e2e7743074a54683e0cee5215b8dc18ddec33172215efef1831caff431f2"
+  },
+  "THE-EQL-048": {
+   "from": "77b16f2c3bf1adda723e07d7e1d61095ad565a190be912b9c6791bbdcd7314cc",
+   "to": "5d7ac844d3229765db158ff401a79a96edd9cad4b92659df9a223e47f3dae31f",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文の √1.48＝1.22 は (2) の √(1.48×10⁻¹³) にそのまま使えない（必要なのは √0.148 か √14.8）。√0.148＝0.3847 に直し、解説に途中の形を足した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "752d555d68c1ff459fdb2c287fa1aa8b4280560450ddbf27263b992cb51b4ecb"
+  },
+  "THE-EQL-055": {
+   "from": "a89ff45c3340d466f6d791f2e7aa6c11651862ba810a56695872cfb8929fff28",
+   "to": "7f9c6929abc1d824e772cf9ccce599f63fb1ad0ad3e971c56c4528425c048091",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の途中の式が 0.750＋y＝1.25−2y となっていて、これを解いても y＝0.250 にならなかった（係数 3 と 4 が抜けていた）。3(0.750＋y)＝4(1.25−2y) に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9e5c4c7d86eb0c5582191013373c8fa7e5a41f293dd311a12074ece35917296c"
+  },
+  "THE-EQL-056": {
+   "from": "2fd3afce7b90e3936ebca8cbef90c8798593dafab24d36fbfdd6918b782f3e14",
+   "to": "d8ed50a5faa82f6c8f3dbde88bd2582f8ae9ce8c7b654e7ad3be1bbdeab5cb68",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "idea"
+   ],
+   "reason": "考え方のまとめで、両方に結合する阻害剤の見かけの最大速度が (1+[I]/Ki) 倍になると書いていたが、正しくは 1/(1+[I]/Ki) 倍（見かけの K の方は (1+[I]/Ki) 倍）。解説・答えの欄は正しく、変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "007e3091866a14c3115d755f0a011541209327d743a37f5f2b2aaa7859addf82"
+  },
+  "THE-EQL-070": {
+   "from": "1950c231a74260efb4f9507ffca0c52f992a54b5bf6415293200916be8574ab7",
+   "to": "76c5a41711bc208fba90a70011042ff0d21383ee147393810c06bb72f815fbd5",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文の √0.95＝0.975 を使うと (3) は 0.080 となり、答え 0.079 と合わなかった（解説の中でだけ 0.9747 に言いかえていた）。問題文と解説を 0.9747 にそろえた。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "31f17d3ac79e72ea3dd1fb374a9fefd13e9fd7ae1146f0bb98ae881f1e7f39ed"
+  },
+  "THE-EQL-085": {
+   "from": "67c3e93399bbbf001cd4b840a46de51d4b83b58a16ab0faffc74c2135ccac10e",
+   "to": "44480f36377e0921aa68b50a810ed635dc65fbc0e72fd6b8b5967cbcbc1465a4",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の確かめの式に余分な「×4」があり、計算すると 0.40 Pa になって書いてある 0.20 Pa と合わなかった。取り除いた。f(0.075) の値も −1.5×10⁻⁵ から −1.6×10⁻⁵（−1.56×10⁻⁵）に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "5412ac3d7ad0793f4c660b882d61cffeed8bae95fc9891deee84a7dead3df7d7"
+  },
+  "THE-EQL-143": {
+   "from": "3def8f047ce249b7cec47db0c214c7963534340f2e47182f68bf815972f74e0e",
+   "to": "53ce79e29154826a3e6c293a07693621508d6be340559fb4998559396aa2b5a3",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "問題文の √6＝2.45 は (3) の √(6.0×10⁻⁹) にそのまま使えない（必要なのは √60）。√60＝7.746 に直し、途中の値も 7.746×10⁻⁵・1.549×10¹³ と桁を増やした（7.75 のままだと 1.55×10¹³ で、答え 1.5×10¹³ への丸めがあいまいになる）。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "c3c295e899f5de3edfbaf7ea1d725318ac543819d26a83768ed5ea059a9e2001"
   }
  }
 }

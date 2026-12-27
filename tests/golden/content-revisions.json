@@ -2214,6 +2214,52 @@
    "history": "keep",
    "human": null,
    "body_to": "273acc3f80b9e3dc92ae20cd688f37df2b1367fab8228fb0ebf9af0f9aae1688"
+  },
+  "ORG-CBX-066": {
+   "from": "eb598926bcadb0ebbe79effc7657766de9f98f28368292a4d0bae5eed84a4f8f",
+   "to": "b78bd20375db465d4c80e29af3b0d0a1938d97d474ca03f7777e87ba3996c480",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "W が「フェーリング液を還元せず，ヨードホルム反応も示さない」だけでは，第一級アルコール（1-ペンタノールなど）がカルボン酸まで酸化された場合も当てはまり，Z が 3-ペンタノールに決まらなかった。問題文に W が中性の化合物であることを足し，(3) の解説もカルボン酸を除く理由を書くように直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "fab64f0f43fb696cd288b017f798d215d7bc241f1f30262355e15b6c253fc2d9"
+  },
+  "ORG-CBX-043": {
+   "from": "d3e7a99ec67069e147d26e2e73190f8d186c6dbe8f13698dfc5ec1ebde05c354",
+   "to": "1f916068f64126aaf8758f02d0659c59f1ca4a578ecbadb396b824de89ed8739",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(1) の解説で，セッケンの塩析の理由を「表面電荷の効果が打ち消されて」と書いていたが，これは疎水コロイドの凝析の説明である。セッケンのコロイド粒子は親水コロイドなので，水和している水が奪われて析出すると直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "0da5c84b987b167a56cac9179b7912181e417765572741bd8a43e1ad61e13a35"
+  },
+  "ORG-CBX-077": {
+   "from": "a0c95da08d671d4931e9684422c5ebe1fd58391944e10203a944ebc42cfccc2d",
+   "to": "ed3595b7fb68c8bf5a64daf3db7ea08c3368f07a2ec8a82c911ebcda1e0495e5",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説で A を「平面分子」としていたが，A は $\\ce{CH3}$ と $\\ce{CH2OH}$ をもち，分子全体は平面ではない。平面なのは C=C のまわりなので，そのように直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9363efed7550e3b7b51409c3eaca57ba9abeb7d75520b1b1ef0fab3a265484c8"
   }
  }
 }

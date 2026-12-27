@@ -2411,6 +2411,36 @@
    "history": "keep",
    "human": null,
    "body_to": "4506310540a038cb1a403f985de2fcf2ddd7478d224d11334972546b5d3a626e"
+  },
+  "POL-SUG-010": {
+   "from": "99af804684ef9e4c401ca8270ea6bd42060b5367c5c353a29cbf162eaa8ab176",
+   "to": "3799ba8bb603c3f95f29e595b3a5612b766521e80170df98ba03242e60f3a7c4",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "idea"
+   ],
+   "reason": "ねらいの文が「マルトースは加水分解前でも 1 mol あたり還元剤として働くが」となっていて，どれだけ働くかが抜け，後の「2 mol の還元性単糖になる」と比べられなかった。加水分解前は 1 mol 分として働く，という文に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "9ae67807e0468937ac541b7591b395e4be21fcded5e28d72327db382aca5468b"
+  },
+  "POL-SUG-037": {
+   "from": "0fa57c5602cedcb695a94fb354cbe7abf7e6ccf284e2170981e19f8b2ab99b00",
+   "to": "c0c8383c31218339c4c983d34129d92b85d889c7d4b7b8d12a7c558f878e459e",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "還元生成物がメソ体になる条件の説明が「180° 回転すると C2 と C5，C3 と C4 が入れかわり，左右も入れかわる。したがって同じ側のとき」となっていて，鏡像と比べる段階が抜けていた。回転してもとと重なる条件と読むと「反対側」になり，結論と逆になる。鏡像が，左右の入れかわりを経てもとと重なるという段階を補った。結論と答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "63cabdcd0c98707820015c14d78e2a55eff66732ef82ec99fe040a9b254d5065"
   }
  }
 }

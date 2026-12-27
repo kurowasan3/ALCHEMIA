@@ -2184,6 +2184,36 @@
    "history": "keep",
    "human": null,
    "body_to": "bc9d3c3023ea8bb9daa04dcfcaa35225677ea11570d45ec2e1c8690ddec48249"
+  },
+  "ORG-STR-012": {
+   "from": "30fe205bfda193e2784b4df31c4aae2f0c0b28fd0baf984d5c58f766533099b9",
+   "to": "2fc87962b128945c716a1a2d5afd0e88936e9a47b7a3624867bd609c90f76de1",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(2) で，シス-トランス異性・鏡像異性・水素付加の条件だけを満たす「化合物」をすべて挙げさせていたが，この条件だけなら $\\ce{CH3CH=C(CH3)OC2H5}$ などのエーテル 4 種も当てはまり，答えの 3 種と合わなかった。A は実験 1 からアルコールとわかっているので，挙げるものを「アルコール」に限った。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "c7d76101f808436da489e06b96dc2d56a1b0499daf3771a9d686e4226d625c34"
+  },
+  "ORG-STR-054": {
+   "from": "cf233587e3a9c101e22c9c5b864078a4f58904dd0cbd450dc073dcf7fb0a8767",
+   "to": "668a3a0f64797268bc867d036610ce4564b8456c1bba42d8d2779a2103e165c1",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説で，シス-1,3-ジメチルシクロヘキサンの対称面を「2 個のメチル基を通る」としていた。C2 と C5 を通る対称面は 2 個のメチル基の間を通り，メチル基どうしを入れかえる面なので，そのように直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "273acc3f80b9e3dc92ae20cd688f37df2b1367fab8228fb0ebf9af0f9aae1688"
   }
  }
 }

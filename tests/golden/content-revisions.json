@@ -2107,6 +2107,67 @@
    "history": "keep",
    "human": null,
    "body_to": "edb6ce1faab02bc0ee5fc6d02d9f4b6e106135b3b76c68ff479852c32047320b"
+  },
+  "ORG-DET-032": {
+   "from": "315ed43f4d283c9cedbeba199efd8b0bbfa3a38deee74001b6f4b98e58546bd8",
+   "to": "24982207aa78a5a9a9aad6f53eded4e38c7a115fb9ab50693ff8ecd452086a7e",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(1) の解説で，エンジオールからアルデヒドができるときの H の移る向きが逆だった。左の炭素の OH の H が右の炭素へ移ると，もとのヒドロキシアセトンに戻る。CH₃CH(OH)CHO ができるのは，右の炭素の OH の H が左の炭素へ移るとき。書き直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "472ad7ede302bcd087f8c28c1e8646c6c73454e04bade70f6e859510d15bae54"
+  },
+  "ORG-DET-015": {
+   "from": "98adf1e46daf11b8d03b2f8e263f37d830cf567c09860cf50c3107e501685848",
+   "to": "505570af98b60e0a9423d10f43bb2cc1693ab6f93fcf4cab75053ee095ef06e6",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が，臭素水の脱色を付加反応だけで説明していて，正答のサリチル酸とアニリンが脱色する理由になっていなかった。ベンゼン環への置換反応であることを足した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "466aaf7f70c60a07ce165def358a0eed86027898035baa7e5d6e8b9bf657bf94"
+  },
+  "ORG-DET-007": {
+   "from": "70a1a51b6619316e1091b7c2ece4930540dde2ffa7397eab916a509f2ae82ea5",
+   "to": "b612369627c3c134c90b6051d8a19774cad6b4a3213ce1915608c622638046fa",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説が「ホルミル基に陽性」とだけ書いていて，ケトンであるフルクトースが陽性になる理由になっていなかった。塩基性でホルミル基をもつ構造に変わることを足した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "91cc7d12e52342e34d60ba0bc0c2e433e6696f5dc352ef7a51d31d517dc8d5c4"
+  },
+  "ORG-DET-013": {
+   "from": "f43539a6f6dc461f7de46cfeec02741e35925054cc02d550eab719fac3e00606",
+   "to": "a9acaee6d04e75d9d0e5c963fdef0d6fe4a9c9f257a94987b73e8dd47d3223ad",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "選択肢のアセチレンも，三重結合の炭素に結合した H がナトリウムと反応して水素を発生しうるので，正答が 1 通りに決まらなかった。問題文に「炭素原子に直接結合した H の反応は考えない」という条件を足し，解説にもふれた。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ccd97a6799959ed901a78685739b9ad68de3bab36a95e89a2aa9379572d6c2af"
   }
  }
 }

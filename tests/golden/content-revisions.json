@@ -2351,6 +2351,36 @@
    "history": "keep",
    "human": null,
    "body_to": "3fa2ea8fb6e3d215fb59204401062e82441f49f090ea7d57010144f821eed040"
+  },
+  "POL-FIB-013": {
+   "from": "91fdef96cca03250fe6a6f4bbb9f386439ae7c718feb07a9702fce33fdc77342",
+   "to": "279a95fb9b6828385a18d8290abd3b082f1d3d60ee906844b0e976516052c2e1",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説で，炭素の質量パーセントが増える理由を「O を含まない $\\ce{CH2}$ が加わり $\\ce{H2O}$ が抜けるため」としていた。加わるのは $\\ce{HCHO}$ で，$\\ce{CH2}$ が加わって $\\ce{H2O}$ が抜けるのでは式量の変化（2 単位で +12）と合わない。差し引きで C 原子だけが増える，という説明に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e3be458f796eb0703368fb5e7982bdbc417d2b6d56351fabb323aa4811ba5745"
+  },
+  "POL-FIB-016": {
+   "from": "dcd41325d2616ed167c1b203f3da0dfaa14af9b0be91ce4c4c88017652170a3c",
+   "to": "311b30301e8dd5bc87c9dd2fc558cb586acda57c2d59f3e624c294af989599be",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説が，アラミドとナイロン 6 のアミド結合の密度の比較の根拠として，アラミドを計算していない (3) を指していた。アラミドの値がある (1) に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "58b1072ce737f920875b36e8de012fef9d3377f42b75e51fdecf7559bdf78e83"
   }
  }
 }

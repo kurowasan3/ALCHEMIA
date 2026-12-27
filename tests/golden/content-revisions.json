@@ -1,6 +1,6 @@
 {
  "schema": "alchemia.content-revisions/1",
- "note": "phase1-baseline.json（v0.5.5 の problem.json・本体のハッシュ。書きかえない）のあとに、理由があって直した問題の台帳。from は基準のハッシュ、to は今のハッシュ。kind：error＝誤り、rounding＝途中の値の丸め。history：keep＝問われていること・答え・採点が同じなので学習履歴はそのまま。答えや問いを変える改訂は、履歴の扱いを決めてから載せる。by が ai のものは人の確認ではない（human は人が確認したときに人が書く）。",
+ "note": "phase1-baseline.json（v0.5.5 の problem.json・本体のハッシュ。書きかえない）のあとに、理由があって直した問題の台帳。from は基準のハッシュ、to は今のハッシュ。kind：error＝誤り、rounding＝途中の値の丸め。history：keep＝問われていること・答え・採点が同じなので学習履歴はそのまま。答えや問いを変える改訂は、履歴の扱いを決めてから載せる。by が ai のものは人の確認ではない（human は人が確認したときに人が書く）。答えの文の誤りだけを直し、問い・結論・採点が同じものは、history_decision（履歴を残すと決めた人・日付）を書いたときに限り answer_changed: true のまま keep にできる。自動採点のある問題には使えない。",
  "revisions": {
   "THE-ATM-029": {
    "from": "72bdf12f77d5b76bcf32217315fc9fc6b4b61544431e96095a97518f94c7a6e1",
@@ -1847,18 +1847,24 @@
   },
   "THE-ION-118": {
    "from": "7ccf1f5a191ae92f8d5403fb63f55122c1cfe8b772c9588dcb421cb0ca1dca80",
-   "to": "e71b17811f392684c5a5983ed0f8c1d51cee92b4f23d312da5afdb79eec42388",
+   "to": "c13dce60bad583da45c0298e351de248cf617da67060b230d56cbcca792e66b0",
    "date": "2026-12-27",
    "by": "ai",
    "kind": "error",
    "fields": [
+    "answer",
     "solutions"
    ],
-   "reason": "(3) の M²⁺ の減少の確かめが二核イオンの分だけで、MOH⁺ の分（C＝1.0×10⁻³ で約 0.2 %）を落としていた。合わせて約 0.5 % と解説に書き足した。(1) の途中の値 2.05 は 2.051 と桁を増やした。答えの欄は変えていない（「0.3 % 程度」は人の判断待ち）。",
-   "answer_changed": false,
+   "reason": "(3) の M²⁺ の減少の確かめが二核イオンの分だけで、MOH⁺ の分（C＝1.0×10⁻³ で約 0.2 %）を落としていた。合わせて約 0.5 % と解説に書き足した。(1) の途中の値 2.05 は 2.051 と桁を増やした。答えの欄は変えていない（「0.3 % 程度」は人の判断待ち）。／(3) の答えの欄の M²⁺ の減少「0.3 % 程度」は二核イオンの分だけの値だった。MOH⁺ の分も合わせた「0.5 % 程度」に直した。「無視できる」という結論と pH は変わらない。",
+   "answer_changed": true,
    "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-27",
+    "note": "答えの文だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
    "human": null,
-   "body_to": "5ddf392edde5eec172aedabb9254b103bc4b8dae8071dea62ebcb7158d8ae933"
+   "body_to": "4864912e2bde883ff2125298f50acadd968489659eba013dea8158198724f2aa"
   },
   "THE-EQL-017": {
    "from": "2a7ad3d6bf96b01e0ef4f28654210514d91824250d8e6315d1d5cfe7785f98fa",
@@ -1924,19 +1930,25 @@
   },
   "THE-EQL-048": {
    "from": "77b16f2c3bf1adda723e07d7e1d61095ad565a190be912b9c6791bbdcd7314cc",
-   "to": "5d7ac844d3229765db158ff401a79a96edd9cad4b92659df9a223e47f3dae31f",
+   "to": "94433f83686f6ebe7d8f65bf0fbc88c5162eae33d4e8a233d4acc51768b25c42",
    "date": "2026-12-27",
    "by": "ai",
-   "kind": "rounding",
+   "kind": "error",
    "fields": [
     "statement",
+    "answer",
     "solutions"
    ],
-   "reason": "問題文の √1.48＝1.22 は (2) の √(1.48×10⁻¹³) にそのまま使えない（必要なのは √0.148 か √14.8）。√0.148＝0.3847 に直し、解説に途中の形を足した。答えの欄は変わらない。",
-   "answer_changed": false,
+   "reason": "問題文の √1.48＝1.22 は (2) の √(1.48×10⁻¹³) にそのまま使えない（必要なのは √0.148 か √14.8）。√0.148＝0.3847 に直し、解説に途中の形を足した。答えの欄は変わらない。／(4) の答えの欄のかっこ書き「H₂O を除く反応で」は「O₂ を除く反応で」の誤り（H₂O は O₂ を除いて生じるもの）。理由と反応式は変わらない。",
+   "answer_changed": true,
    "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-27",
+    "note": "答えの文だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
    "human": null,
-   "body_to": "752d555d68c1ff459fdb2c287fa1aa8b4280560450ddbf27263b992cb51b4ecb"
+   "body_to": "e2d8482bc4001918c47583b1b1acc4c2bb1d9272540e9463fc24002a33b2376f"
   },
   "THE-EQL-055": {
    "from": "a89ff45c3340d466f6d791f2e7aa6c11651862ba810a56695872cfb8929fff28",
@@ -2014,6 +2026,26 @@
    "history": "keep",
    "human": null,
    "body_to": "c3c295e899f5de3edfbaf7ea1d725318ac543819d26a83768ed5ea059a9e2001"
+  },
+  "THE-ATM-016": {
+   "from": "43dcc99ee0f85f21d751ab58f720904739b6869b8bc88353ae054129a977f56d",
+   "to": "e042ef7c53e3925b523838fe629b50075ffc4232fbdc8bed17c2e8f772711e27",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(3) の答えの理由で、Q の生成の速さが崩壊より大きいように書いていた。実際は逆で、比が一定になったとき崩壊の速さは生成の速さの約 1.1 倍。結論（(a)、1/9、T_Q/T_P より大きい）は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-27",
+    "note": "答えの文だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "human": null,
+   "body_to": "8c587942d99dd8fd543563ec39765e5c7d7bb6127a1ac51175cb2829cc0bfbd7"
   }
  }
 }

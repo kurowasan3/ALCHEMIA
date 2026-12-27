@@ -29,7 +29,9 @@ for (const d of dirs) {
   if (h === (r ? r.to : G.problem_json[id]) && (!r || r.from === G.problem_json[id])) same++; else changed.push(id);
 }
 ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じか、台帳どおり（違う：${changed.slice(0, 5)}）`);
-const GRADED = new Set(dirs.filter(d => JSON.parse(fs.readFileSync(path.join(d, 'problem.json'), 'utf8')).grading).map(d => path.basename(d)));
+const GRADED = new Set(dirs.filter(d => JSON.parse(fs.readFileSync(path.join(d, 'problem.json'), 'utf8')).answer.parts.some(p => 'grading' in p)).map(d => path.basename(d)));
+const nIn = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.filter(e => e.in).length;
+ok(GRADED.size > 0 && GRADED.size === nIn, `自動採点のある問題を数え落としていない（${GRADED.size}・${nIn}）`);
 for (const [id, r] of Object.entries(REV)) {
   ok(G.ids.includes(id) && r.from !== r.to && r.reason && r.date, `${id}：台帳に基準・今のハッシュ・理由・日付がある`);
   // 問いと答えが同じ改訂だけが、学習履歴をそのまま引き継ぐ

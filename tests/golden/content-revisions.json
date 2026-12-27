@@ -2168,6 +2168,22 @@
    "history": "keep",
    "human": null,
    "body_to": "ccd97a6799959ed901a78685739b9ad68de3bab36a95e89a2aa9379572d6c2af"
+  },
+  "ORG-CBX-053": {
+   "from": "b1fe7d9bc5c563ce208bf85e7e9f5156a5fc32136b161760294e834357bb5825",
+   "to": "3f45564083061039deff28ddfae26c35cc1efd47b9b9f7a7a27ba0645aa3dcfa",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(4) で，与えられた量からは Y の分子量が「72×エステル結合の数」としか決まらず，乳酸 3 分子の環状エステル（分子量 216）などでもデータに合うため，答えが 1 つに決まらなかった。問題文に「Y の分子にはエステル結合が 2 個だけ含まれる」という条件を足し，それを量から導いたように書いていた解説も直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "bc9d3c3023ea8bb9daa04dcfcaa35225677ea11570d45ec2e1c8690ddec48249"
   }
  }
 }

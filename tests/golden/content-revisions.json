@@ -1362,6 +1362,156 @@
    "history": "keep",
    "human": null,
    "body_to": "12a823ea03da2dea6948f3e06f5d00356756b696fae050dad4b156ac1b841394"
+  },
+  "THE-SOL-034": {
+   "from": "28d54713ef16f62fc124cc146bc4e58ddec2b80b3c9275b822e52449e3a2deab",
+   "to": "15e80b0ff1504f9652232db2f2d5103dc459196a477cf3ad00878a000c3ed42f",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説が、pH 8 での分配の比を「およそ 2/6400 以下になり」としていた。比は (2＋800c)/6400 で、2/6400 より小さくはならない（c がごく小さいとき 2/6400 に近づく）。上限ではなく近い値であると直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ea5b3fe2c643c5346bfc78c7d92afed4f3cd6551e6717072d272a32a14e126cd"
+  },
+  "THE-SOL-058": {
+   "from": "4f5566c806e8c43a35046668ea7b7030e263a16491c404c7a52782c1bdaf2f98",
+   "to": "f75cdf842c6ca7c9c96793e8df1af22cefa7958eb38df91dcae021a88164ef76",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の補足が、ミセルの寄与を無視したモデルの β を「やや大きめに見積もられる」としていた。ミセルも電気を運ぶなら、傾き 20 のうち自由な Na⁺ の分 50(1−β) は 20 より小さく、真の β は 0.60 より大きい。モデルの値は小さめである。向きを直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4105e36d7cc9e68000862954083d66c1d54715b6f11151debca86a66f852f01a"
+  },
+  "THE-SOL-068": {
+   "from": "264fc7a119fc7b4ccb03bec149d16b52332579e38ff3521517def78f92736065",
+   "to": "abf36ce1460794d04656470175d3bc2119fd64f78db0dd3106eb36f34a4d2c02",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(1) の補足が、溶けた CO₂ が約 0.045 mol（全体 0.10 mol）なのに「半分近くが気相に残っている」としていた。残るのは約 0.055 mol で半分より多い。言い方を直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "57768be6f527642d8330185acaf5582f804b61640b2873873043ec657ce5ff96"
+  },
+  "THE-SOL-077": {
+   "from": "0265d0f869e3f4b4ac5623a691bccdf2914914894408da086e5574364863856f",
+   "to": "0e5be40326e3cf82bdbcd64d66b55725139e799934cd758ecd00f326f8992eae",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説の文が「イオン強度が同じでも…同程度だが」とねじれていて、意味が逆に読めた。「同じなら」に直した。あわせて (4) の log₁₀0.90 の桁を増やし、表示した値から 8.38×10⁻³ が出るようにした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "b64bbf90637e4f0e2523bd37868f79086912deba5b16512d4af70e06c76533d6"
+  },
+  "THE-SOL-032": {
+   "from": "baaf499cd67c49b404cf24cdb408762d85713e8b860bc15954e639865dde5ef6",
+   "to": "b49041cb3da6cf11a5f6c1a5f425b8203dfe95e1cacedd69acad59768fd25a20",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の途中の値 0.667・0.610・0.416 からは 109.3・160.3 になり、書いてある 109.2・160.2 と合わなかった。桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d69d0fc3f1a9fcba62af683d70f8f2cdc37e812e5e344fe3018946537eb1c16e"
+  },
+  "THE-SOL-043": {
+   "from": "ca1d53de3b65c79efb905cbab966525a024cb0db086d3256ef71bef7faa32365",
+   "to": "5a82f6d0e96c1909cd5fd7133f2f3fe4ace3b5be1beea4fb100ea618471a4eec",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 3.3×10⁻⁸ に 2.49×10⁶ を掛けると 0.082 で、答えの 0.083 と合わなかった。3.33×10⁻⁸ に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "88bb7edbaf3585a1a890a498ef83e5349912b12116b914671cb0c1fa14b9aa83"
+  },
+  "THE-SOL-047": {
+   "from": "3c40e4add8638c048dcfa9d0dcae634aac201e3e852127af9667ad5489c2f481",
+   "to": "ba984ceaacf21f9269138731bdc5efb944d0e2074a773246e9536cbbca3e4b26",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の途中の値 36.9 からは 29.2 になり、書いてある 29.3 と合わなかった。桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "01e1f2b3d656614ba865872f20cec3ec2f93f1cf8a8deb523d3f93c8b7c942bf"
+  },
+  "THE-SOL-090": {
+   "from": "cd6c651265dc91439fc976880f3e12dbe8ef3613cc6bb0d7e756b1cb56b63499",
+   "to": "60eb1ce455dc3447248fd564c8532158f83b3f5151f20c4884be584535b8f50f",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 0.01575 を百分率にして四捨五入すると 1.58 % で、答えの 1.57 % と合わなかった。0.015748 に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "428d34fc8c64c539a99243a3ad547d37a350ba3b7a711b96ee28241f2e5dbd3d"
+  },
+  "THE-SOL-094": {
+   "from": "105842960078d47928f802bd9e286c7240b59a1bd0359f662aefb14c6310468d",
+   "to": "10e7b52b50b5c98709441b1ee84b93231ee16361e4b6ea5bcc9b633e9c748c56",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値が、書いてある 2.04 のままでは n＝3 で 2.12 になり、書いてある 2.13 と合わなかった。n＝4 の 4.35 は正しくは 4.34 である。比を 2.0417 と書き、4.34 に直した。割合と答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "cd865935ebe13c4c2ed1ff1943b7904fa24282d9de147482fbcd39cad9dd5743"
+  },
+  "THE-SOL-096": {
+   "from": "3ae2c189bb834d8e625113b0268e3c0776461e5f1e56cd224578c60e28ee37a5",
+   "to": "4efdfb2969dae31a7b6707143e95e32ffda98a57ae2f2df0832c7314ce4a79f8",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 0.0200/0.0412 は 0.485 で、書いてある 0.486 と合わなかった。水の量を 0.04117 kg に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "f4c2c88c600f241327c01e08386f9cfc98e57802927369a15364dd32b00b91de"
   }
  }
 }

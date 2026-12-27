@@ -667,18 +667,18 @@
   },
   "POL-RES-018": {
    "from": "f9d3405e9a2f7dcbd7de5e71f5886185272dea0595a1e8cf1be9a2b1bc6358f4",
-   "to": "57d40dbd17e059cdfaa441cde26344d8acad1a8852470bd51aa5d4ff7e2bea38",
-   "date": "2026-12-26",
+   "to": "9a9d958dd99c170f62413869fdaee1da98c3081d3bd02ffb467fea3a8279f4e2",
+   "date": "2026-12-27",
    "by": "ai",
-   "kind": "rounding",
+   "kind": "error",
    "fields": [
     "solutions"
    ],
-   "reason": "(4) で 2.25×10⁴ と書いてから 2.2×10⁴ に丸めていた。丸める前は 2.249×10⁴ で、答えは正しい",
+   "reason": "(4) で 2.25×10⁴ と書いてから 2.2×10⁴ に丸めていた。丸める前は 2.249×10⁴ で、答えは正しい／(5) の解説で「質量の大部分は平均重合度付近の分子が担っている」としていたが，$p=0.990$ の分布では重合度 50〜150 の分子の質量は全体の約 36 %，50〜200 でも約 51 % で，大部分とはいえない。質量の割合が最大になるのが平均重合度付近であること，分布が広いことを書くように直した。答えは変わらない。",
    "answer_changed": false,
    "history": "keep",
    "human": null,
-   "body_to": "6041a803352fa6f5bc23b3cbc80e42b1e268fba0adedcd92aac674855fcb58f8"
+   "body_to": "c6d36678e42131f43afd8cb54c92ca3dc886f5c9bb7da8e73f339d47a5588006"
   },
   "THE-ACB-012": {
    "from": "3fd823d6df9d6ef92302de154d539724d9a906eeca5685e3375a965c7b7b49a0",

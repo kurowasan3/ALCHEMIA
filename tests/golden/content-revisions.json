@@ -1512,6 +1512,141 @@
    "history": "keep",
    "human": null,
    "body_to": "f4c2c88c600f241327c01e08386f9cfc98e57802927369a15364dd32b00b91de"
+  },
+  "THE-BND-033": {
+   "from": "5083e2a5b178bbaa528a14c0813f12fc7e4fbdf7e8bdf066e4bac33333c236a0",
+   "to": "c8a2b202862355e885f6c714a7619f9683bb84272812ed8759b1ea8e9eff249c",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の途中の値 0.414×0.124 は 0.0513 で、書いてある 0.0514 と合わなかった。√2−1 を 0.4142 と桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "75165db159f4b84eeefaff22fe79fe52fb5e76f6a30c0047d393694b581f6bf7"
+  },
+  "THE-BND-044": {
+   "from": "2321837ace250b5a7a0fedf56382efa67645ca2765b364a2a842699886f3fb98",
+   "to": "fcf1e5e7df8d105ad1ba4416c789b7868fa669b7ae5d52b8f86c2ce302eafa96",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の途中の値 2.616×10⁻² に 0.335 を掛けると 8.764×10⁻³ で、書いてある 8.765×10⁻³ と合わなかった。2.6163×10⁻² に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "6550ef762482566670ff06738519adebfdf38e5a65bdedcf81a73b04eabf4641"
+  },
+  "THE-BND-060": {
+   "from": "dec79760a7c4271528926278d27692c0a62e36bcdaf864e74abc3b29c1b5e8a1",
+   "to": "4951e7b60270fb00e8ae99e729deadc0a767c92bc906b9d0f5aed65a56702d73",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の途中の値 3.80×10⁻² に 22.4 を掛けると 0.851 で、書いてある 0.850 と合わなかった。体積 1.756×10⁻²²、密度 1.670、物質量 3.796×10⁻² に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "2af81017b32ca91b22e877baf0a46d533d0d1eb28fd54bdde4e073f5d7fcfeae"
+  },
+  "THE-BND-070": {
+   "from": "c9c458105ebbf784b2712bb2461332d59af1184a24f0efc399cb3308632d87e0",
+   "to": "2bb4a76ed61f9fa8ae654a13890c1cd328100e480224cd5c97f36335ae271a34",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 0.562/1.41 は 0.399 で、書いてある 0.398 と合わなかった。0.399 に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "8f854e06d37bf4d8b12ce4a0a5e33faa44a9ca4c5bf5fcab881c9dad11b872a5"
+  },
+  "THE-BND-098": {
+   "from": "648aac1b3aa5a1ac9c8eb8cca78bcd86572df6979aeb5a4d578cbf08e98d15fa",
+   "to": "62165ff87c592727faa84b1d44ae0ae6bd23fa26680e9d406392b4dd384691f0",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 1.78/0.941 の平方根は 1.38、(3) の 3660/1.37 は 2.67×10³ で、書いてある 1.37・2.66×10³ と合わなかった。1.778・0.9412・1.374 に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "adc6ae941b6cdb4c2c0d3cd49ea9918196d86b4e5642b7185775feb805544f43"
+  },
+  "THE-BND-099": {
+   "from": "d0a734686d9c104e33835e361e146c8eb94a6833dbec5e7867b8650391027a14",
+   "to": "dbba2ba5d7dc63c91875b1d7884a981ace64d31b1f4858b61609ee88d60dd630",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の六角柱の体積は 2.505×10⁻²² で、書いてある 2.50×10⁻²² からは密度が 6.65 になり、書いてある 6.64 と合わなかった。2.505 に桁を増やし、(3) の途中の値を 15.0 に直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "c6b458e1f6ec8a8301e6169b39601a2bbe356c4115f22bf2e621100d8a3daf61"
+  },
+  "THE-BND-106": {
+   "from": "f106f3180b45e915981449892aed83afeb1dd452981114121c30ae764684ed6a",
+   "to": "59a5395a751dd6230404868a48de51b95929bb12fc9b56db9f4b8442c573577c",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の途中の値 1.278/2.147 は 0.595 で、書いてある 0.596 と合わなかった。1.2784・2.1467 に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "8db94260faadebc1f9835e13b218104d6fc37599479346157e3830e85b3ca49e"
+  },
+  "THE-BND-107": {
+   "from": "3d8bb89f7b8a43049c844662bdfda577749c005a5f2c86a6630a8d47994db745",
+   "to": "35b4ba49007e786224a76d0be8839caae737621c5c585bf0c922b2435f88aad3",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "換算質量の最後の桁が切り捨てになっていた（0.97975・0.98124）。四捨五入した 0.97976・0.98125 に直した。波数・力の定数と答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "932f437c26d7f2758d2bea8a641207ac18a678ef82a4a9a4d4d75ec638703719"
+  },
+  "THE-BND-113": {
+   "from": "ba71e0925e8e8d97c091c175d6a12b73b325662a71b799d2f93b48711e232be7",
+   "to": "25a80451687933818ad6f40ca9eea1925b70b7ded2096733e31287c9fccbb6d0",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の途中の値 154/0.2447 は 629.3 で、書いてある 629.2 と合わなかった。0.24474 に桁を増やした。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "90c05fce227c84e981eaf77c59dce35b406edf81381ada00023c08c943ace05b"
   }
  }
 }

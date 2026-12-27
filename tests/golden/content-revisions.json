@@ -1197,6 +1197,171 @@
    "history": "keep",
    "human": null,
    "body_to": "45f249ca364d65e635865ace3fefc8f929504093d7d421172d07fec02c4433e9"
+  },
+  "THE-ELC-049": {
+   "from": "da7a97e9d08317f9f7dfc3d64bda9bc3bd83816e299d009155292b1bc1d610a8",
+   "to": "89ce75121f89cf8d626acedc433a641c7774e95ec9132800cfbc4ed8ab2b14da",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説が、チオ硫酸イオンが陽極で酸化されると「電気量の一部がこの反応に使われるので銀の回収の効率も下がる」としていた。陽極と陰極には同じ電気量が流れるので、陽極で何が酸化されても、それだけでは陰極の銀の析出は減らない。効率が下がるのは、生じた四チオン酸イオンが陰極に達して還元され、陰極の電気量の一部がそれに使われるからである。理由を直した。答えの欄の文はこの理由で成り立つので変えていない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "2ed843811dfe893a9f91049ec14ea6aa11f129d9a64300b77a9da52973f13152"
+  },
+  "THE-ELC-077": {
+   "from": "c1a4d17b31ebff497f1adc96bf95fb7311feadd0b8689b66abb35537968262a7",
+   "to": "99fa97dcd1e585b566a9dcf0a54ef86d4d46f8181c4ab87b9ad90cd65c737325",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説の文が「陽極が電極自身より酸化されにくいものしか溶液にないので」となっていて、何と何を比べているのか読み取れなかった。「陽極のアルミニウム自身より酸化されにくいもの」と直した。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "eecf504169a82cd4ddf84fb7de2a9f199200009f3246399c07c5a75525cc3109"
+  },
+  "THE-ELC-027": {
+   "from": "157ddc5654df11a4b50455efffaf901afb3157befefceeb891b47b2e421d214d",
+   "to": "14afad4c4da23c270649b8b42e0858d22ad63cf110b94ee560733f42adc8a345",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説の途中の値 0.0385 を有効数字 2 桁に丸めると 0.039 になり、答えの 0.038 と合わなかった。計算値は 0.03846 なので桁を増やした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "5d241b9c8e33232ab4c7901334f4062b1ff30e7fd819842cb829127fa1b901fa"
+  },
+  "THE-ELC-043": {
+   "from": "5007f293283bcf0fba76b4df5a7cba4bc3659f9daa842436a40bf484fd8867d7",
+   "to": "1799cb08c9580cd1e505408015dbed2336a02039fa3219832d55fd3730c58f99",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の 1.94×1.59 をそのまま計算すると 3.08 になり、答えの 3.07 と合わなかった。途中の値を 1.935×1.585 にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "bbdae1c75663d35cf4bd084806cd89fdf7c4039b3aec985234090af423550137"
+  },
+  "THE-ELC-050": {
+   "from": "97d86d2ea25fa0973daed876c30d9580b19c59b8affb07cf227c15576e9bdfed",
+   "to": "f044d5d7c7d7d0be0e5e9dda2f57c1ee2d3d7be779ce119f11c3bb946536ba10",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(4) の解説の 1−1.61/2.02 をそのまま計算すると 0.203 になり、示した 0.205 と合わなかった。途中の値を 1.608、2.023 にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d5b974927be97b31d3701e08659262736a81f30290a8b8f36048339f1712f292"
+  },
+  "THE-ELC-054": {
+   "from": "0418e4c88ee54f33697f684df3102650f8a35fa61543c59052e3bdf097531405",
+   "to": "5f2114d66033868e02fab9b39f4fc7558fc05143fdff2ecb8aaf339150046e61",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の 3.5×17 をそのまま計算すると 59.5 になり、答えの 59 と合わなかった。丸める前の値 3.53×16.8 で示した。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "2f667806a56475ec4c081aa970468dc5a5623bce7543a2752c4fe9d153b9521c"
+  },
+  "THE-ELC-055": {
+   "from": "fa0489964be60b3e7d1d158bce57487f6f961ce01b56530e007bea67676a02aa",
+   "to": "8c004b4334f02334fa8b32ebc960171a88239c08a34bade534112b27cafbdaca",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説の電子の物質量 1.49×10^-3 mol をそのまま使うと、亜鉛の減少は 4.87×10^-2 g になり、示した 4.88×10^-2 g と合わなかった。途中の値を 1.492×10^-3 mol にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d5cb5c989ccc58657a68cb99b1778b540c175b40300b3366809ce15edf5f7a45"
+  },
+  "THE-ELC-064": {
+   "from": "848ab3c6643db6b436bb3b64132b556e5f5a369a6da0fda8572751ba81efa0ea",
+   "to": "d596c80a9df3b72f53396ffc6572cb95914c6c22eea9e347a9a01d3beb85be5a",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の 1.1×10^-11×0.051 をそのまま計算すると 5.6×10^-13 になり、示した 5.5×10^-13 と合わなかった。途中の値を 1.08×10^-11 にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "7d93380b797bae493f11dc95428cd087f0f9f1e87aec9ba77d441ba657dc0c17"
+  },
+  "THE-ELC-073": {
+   "from": "bce864a1e990adb446d1da8724de648a4f7f269f66b3f255b277f74ef6115bcf",
+   "to": "f0a625c41361745f3632dfad9eb751c97ce9b3f3c4bd40375cb61c86e7a9ecf2",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説の a＋2b＝1.40×10^-2 をそのまま使うと b＝5.00×10^-3、a＝4.01×10^-3 になり、示した 5.01×10^-3、4.00×10^-3 と合わなかった。途中の値を 1.402×10^-2 にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "771172911b85ec31be8a2f4cfe7c64038e2fbf3dcbe2248f84d451e5c6be99bc"
+  },
+  "THE-ELC-082": {
+   "from": "47c7773f36d46f17e5b76f19e9f8838f93a1b3cffefb1a6cc28b94fd8cceadb2",
+   "to": "3f75bfb515cc61c89e858b4d22c7645245e57f3652a0b72617618ddd9cade88a",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説の 0.389 をそのまま使うと 2.65×10^-4 になり、答えの 2.64×10^-4 と合わなかった。計算値は 0.3889 なので桁を増やした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4e4fadb9900721f01ecec83375360109eb288aa2006a0b8c521f613a41f20a00"
+  },
+  "THE-ELC-088": {
+   "from": "66a87846eed75174dd4d46c96e46223a8d000aae8646a27cb825499658f42b6e",
+   "to": "60b559de275cddad761b57b161459840ce10107a614f98f41abd67c4fe74ea3a",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "rounding",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説の 4.03×10^-2×1800 をそのまま計算すると 72.5 C になり、示した 72.6 C と合わなかった。途中の値を 4.032×10^-2 にした。答えは変わらない",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "12a823ea03da2dea6948f3e06f5d00356756b696fae050dad4b156ac1b841394"
   }
  }
 }

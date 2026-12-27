@@ -2046,6 +2046,21 @@
    },
    "human": null,
    "body_to": "8c587942d99dd8fd543563ec39765e5c7d7bb6127a1ac51175cb2829cc0bfbd7"
+  },
+  "ORG-ALC-042": {
+   "from": "693b77e99f98e1acffe3543fa73ac753ed2ee5cc5cd0455546772835300a3660",
+   "to": "115ee709c5698123a056a6a442a39f5f3f3a2ef3d07f9458dd5f8455490f1d2a",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の 3-ヘキサノールの脱水で，二重結合の位置と生成物の対応が逆だった（C2–C3 間にできるのは 2-ヘキセン、C3–C4 間にできるのは 3-ヘキセン）。入れかえて直した。アルケンの数（4 種類）と答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "b98c55c868656174c2a544c0a79987217d3541f4ca04dabf801657be615c6b93"
   }
  }
 }

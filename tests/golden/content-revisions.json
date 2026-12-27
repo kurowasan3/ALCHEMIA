@@ -2061,6 +2061,52 @@
    "history": "keep",
    "human": null,
    "body_to": "b98c55c868656174c2a544c0a79987217d3541f4ca04dabf801657be615c6b93"
+  },
+  "ORG-HYD-042": {
+   "from": "2b72cc078d0bcf5cce5b3cd157c85a5ebc6c38da2a0d4551b8561d58ce0c04ec",
+   "to": "940b7159af2a6913f50226bd2f80b08036d12f24e645d373b17bc67a8b06e3cf",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説で，切れる結合と生成物の対応が逆だった。C1–C2（C4–C5）が切れると C1 は三員環の CH₂ になり，残りの 3 個の炭素が C5 にプロピル基としてつく。C2–C3（C3–C4）が切れると，メチル基とエチル基になる。入れかえて直した。4 種類という数と答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "add49466082a75c758a13a0e1568d8860f6866776f8b9093b4415b71d4430fab"
+  },
+  "ORG-HYD-047": {
+   "from": "1615b116e26bc8dd17e07d1f8b9010772fff7c06f14ce8e0c22990817be5718c",
+   "to": "d4f62a29948853ac4a07335e5c4415dc215696af2889a6b1ff258d83ed8fb14e",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(3) は答えが 1 つに決まらなかった。環にメチル基が 3 個ついた C₁₂H₁₈（1,4,7-トリメチル-1,4,7-シクロノナトリエンなど）でも，生成物は 1 種類（CH₃COCH₂CHO など）で，問題文の条件をすべて満たす。「炭素骨格に枝分かれがなく」という条件を足し，解説でもその条件を使うように直した。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "72d5a4816862b5d341f9b41dfbb4a6ea7c3a310ad2dc34eef0bf066047441b7e"
+  },
+  "ORG-HYD-029": {
+   "from": "fb34fb01abe6843a8f90aedc1080377ff65e31d34dbcdd6615743fe268fd8285",
+   "to": "8f102b99f87d73e2d86a1271137f2ae337ef24a7eca59a5c292f5967801bfd72",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説が，(1)・(2) の両方について「転位によって炭素骨格まで変わる」と読めた。(1) は H の転位なので炭素骨格は 2-メチルブタンのままで，骨格が変わるのはメチル基が移る (2) だけ。そう書き分けた。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "edb6ce1faab02bc0ee5fc6d02d9f4b6e106135b3b76c68ff479852c32047320b"
   }
  }
 }

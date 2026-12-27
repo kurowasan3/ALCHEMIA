@@ -2260,6 +2260,67 @@
    "history": "keep",
    "human": null,
    "body_to": "9363efed7550e3b7b51409c3eaca57ba9abeb7d75520b1b1ef0fab3a265484c8"
+  },
+  "ORG-ARO-006": {
+   "from": "5da9108ac888cc7874c1037b4e736472f4c0551b8c2ff9c440d66f84361d5cc5",
+   "to": "7644e90f6be8096bce61b9dc4bef270cd3699c471f56421828011ac52fd81efd",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(5) の問題文が「(5) の化合物」と自分自身の番号を指していた。サリチル酸メチルを答えるのは (4) なので「(4) の化合物」に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "129723083458923f2a514c6ce742e4c2374672d3df9c5f77f0cb20613c97c3a8"
+  },
+  "ORG-ARO-052": {
+   "from": "3c6e02d158d758e2f0bee958828eb2d0d06d5125d5a078eac29bde746081795b",
+   "to": "500613f120fb573266e728b0fe946a9d459282d990b56a7a6e54a6ecbfa66c59",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "(4) で 2 種類の $\\ce{C9H12}$ の物質量比 3:2 がどちらの異性体の順か書いておらず，$r$ が 1/2 と 2/9 の 2 通りに決まってしまった。(1) で多かった異性体・少なかった異性体の順であることを書き足した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "00e7375a6a6c5840453e7b6aca1f22de58c7cf00f8b6e3c6328b2ff36051231e"
+  },
+  "ORG-ARO-078": {
+   "from": "869a61da00152b6ead2c0b687af5556f7275dae83be31471e21895adade7a11e",
+   "to": "e031d2ad8b30b6a05b104da23f279ed2cadade0a9a14fb75838b1719475abb19",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "(4) で「酸素原子が導入される段階」を数えさせていたが，A（$\\ce{C7H8O2}$）から B（$\\ce{C7H6O2}$）への酸化では酸素原子は増えず，答えの 2 段階と合わなかった。数えるものを「$\\ce{O2}$ を酸化剤として使う段階」に改め，解説もそろえた。答えの欄は変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "61e1510ad3afd9cdd07dcd16f60d63e349d4daf350ee8db4d1e9d85c886a0f1d"
+  },
+  "ORG-ARO-080": {
+   "from": "fcc472e4a17bdbeeddab96d16c1bb6f6111483f30da1de6124fd3e9b7553ccfd",
+   "to": "049945f2183d0d6f915fdc08b350713e40d37c6166bef06ff97634ffe1ffcebe",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説で，同じ生成物になる理由を「$\\ce{NH2}$ と $\\ce{CH3}$ が配向を同じ位置にそろえる」としていたが，Br が入る 4・6 位は $\\ce{CH3}$ のメタ位で，$\\ce{CH3}$ の配向とはそろっていない。アミノ基のオルト・パラ位の 3 か所が互いにメタの関係にあることによる説明に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "327205d73cf703e63f9a0663de46b6a6ac262bc73443c76b4a4f27a205e20bb7"
   }
  }
 }

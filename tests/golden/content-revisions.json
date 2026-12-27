@@ -2381,6 +2381,36 @@
    "history": "keep",
    "human": null,
    "body_to": "58b1072ce737f920875b36e8de012fef9d3377f42b75e51fdecf7559bdf78e83"
+  },
+  "POL-RUB-018": {
+   "from": "630d9a8701b15a5a44a310d2fc4a166c33c82771e35ed36b8d44199fa54b43d6",
+   "to": "9bb77469fc306bcd57638083764e05d998ca64290da8a1ed9f0d800cf4b006b5",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "材料 B の説明が「長いポリスチレン鎖の両端に挟まれた長いポリブタジエン鎖」となっていて，文字どおりに読むと 1 本のポリスチレン鎖の両端の間にポリブタジエンがあることになり，続くかっこ内の並び（ポリスチレン–ポリブタジエン–ポリスチレン）と合わない。ポリブタジエン鎖の両端にポリスチレン鎖が結合している，という文に直した。問う内容と答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "b70824214c9fb7cdd6efd08cd67101adce9971a859bd66ce8b315fbf55aeb917"
+  },
+  "POL-RUB-029": {
+   "from": "04ef4b31c1ca11b679cd45b136255a033d67e673f30d2fadf648ed04fdc653ea",
+   "to": "978b580121b154ab09877c8ba04404b25d4c80079415574c6a64fd6e36a73eba",
+   "date": "2026-12-27",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説が酢酸を「強い酸」と書いていた。酢酸は弱酸で，ここで必要なのはフェノールより強いことなので，「フェノールより強い酸」に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4506310540a038cb1a403f985de2fcf2ddd7478d224d11334972546b5d3a626e"
   }
  }
 }

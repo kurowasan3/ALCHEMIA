@@ -1,6 +1,22 @@
 {
  "schema": "alchemia.content-revisions/1",
  "note": "phase1-baseline.json（v0.5.5 の problem.json・本体のハッシュ。書きかえない）のあとに、理由があって直した問題の台帳。from は基準のハッシュ、to は今のハッシュ。kind：error＝誤り、rounding＝途中の値の丸め。history：keep＝問われていること・答え・採点が同じなので学習履歴はそのまま。答えや問いを変える改訂は、履歴の扱いを決めてから載せる。by が ai のものは人の確認ではない（human は人が確認したときに人が書く）。答えの文の誤りだけを直し、問い・結論・採点が同じものは、history_decision（履歴を残すと決めた人・日付）を書いたときに限り answer_changed: true のまま keep にできる。自動採点のある問題には使えない。",
+ "replaced_note": "問いそのものを作り直した問題。前の問題は ID と中身を残して非表示（quality.status: hidden）にし、新しい問いには新しい ID を付ける。学習記録は前の ID に付いたままなので、新しい問いには引き継がれない（history: reset）。前の問題の中身は status のほか 1 バイトも変えない。",
+ "replaced": {
+  "INO-AMP-007": {
+   "to": "INO-AMP-022",
+   "date": "2026-12-29",
+   "by": "ai",
+   "reason": "INO-AMP-004 と反応式・空欄・答えが同じだったので、バイヤー法に固有の問い（不純物を除く理由、析出する沈殿、くり返し使う物質、強熱の反応）に作り直した。",
+   "history": "reset",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-29",
+    "note": "007 をバイヤー法固有の問いに変え、古い学習履歴は引き継がせない、という指示。内容の確認ではない"
+   },
+   "human": null
+  }
+ },
  "revisions": {
   "THE-ATM-029": {
    "from": "72bdf12f77d5b76bcf32217315fc9fc6b4b61544431e96095a97518f94c7a6e1",

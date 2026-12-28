@@ -31,6 +31,8 @@ function gradingSpec(parts) {
   const lines = parts.filter(p => 'grading' in p).map(p => (p.id === 'main' ? p.grading : `(${p.id}) ${p.grading}`));
   return lines.length ? lines.join('\n') : null;
 }
+// この日より後に足した問題の語句は、前からある問題の誤答に使わない（問題を足しても、前からある問題の選択肢が変わらないように）
+const BASE_DATE = '2026-11-11';
 const probs = [];
 for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
   const dir = path.join(content, 'problems', subj);
@@ -39,12 +41,14 @@ for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
     const f = path.join(dir, id, 'problem.json');
     if (!fs.existsSync(f)) continue;
     const p = JSON.parse(fs.readFileSync(f, 'utf8'));
-    if (p.quality && p.quality.status !== 'published') continue;
+    // 非表示（hidden）の問題は、選択肢は作らないが、語句は候補に残す（非表示にしても、ほかの問題の選択肢が変わらないように）
+    const hidden = p.quality?.status === 'hidden';
+    if (p.quality && p.quality.status !== 'published' && !hidden) continue;
     const spec = gradingSpec(p.answer.parts);
     if (!spec) continue;
     let parsed;
     try { parsed = parseSpec(spec); } catch { continue; }
-    probs.push({ id: p.id, unit: p.unit, field: p.field || p.unit.split('-')[0], spec, fields: parsed.parts.flatMap(pt => pt.fields) });
+    probs.push({ id: p.id, hidden, added: (p.provenance?.created || '') > BASE_DATE, unit: p.unit, field: p.field || p.unit.split('-')[0], spec, fields: parsed.parts.flatMap(pt => pt.fields) });
   }
 }
 
@@ -52,7 +56,7 @@ for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
 const isFormula = (w) => /^[A-Z\[(][A-Za-z0-9()\[\]+\-^·.=#{}]*$/.test(String(w).normalize('NFKC').replace(/\s+/g, ''));
 const kindOfWord = (w) => (isFormula(w) ? 'formula' : /[぀-ヿ一-鿿]/.test(w) ? 'ja' : 'other');
 const words = [];   // { id, unit, field, w, kind }
-for (const p of probs) for (const f of p.fields) if (f.kind === 'word') words.push({ id: p.id, unit: p.unit, field: p.field, w: f.accept[0], kind: kindOfWord(f.accept[0]) });
+for (const p of probs) for (const f of p.fields) if (f.kind === 'word') words.push({ id: p.id, added: p.added, unit: p.unit, field: p.field, w: f.accept[0], kind: kindOfWord(f.accept[0]) });
 
 const wrong = (f, text) => { const r = checkField(f, { mode: 'plain', text }); return r && r.ok === false && !r.syntax; };
 
@@ -66,7 +70,7 @@ function wordChoices(p, f, k) {
   // 日本語の語句は、分野が違うと見ただけで外せるので、同じ分野の中だけから選ぶ
   const tiers = kind === 'ja' ? [(x) => x.unit === p.unit, (x) => x.field === p.field] : [(x) => x.unit === p.unit, (x) => x.field === p.field, () => true];
   for (const inTier of tiers) {
-    const cand = shuffled(words.filter(x => x.id !== p.id && x.kind === kind && inTier(x)), r)
+    const cand = shuffled(words.filter(x => x.id !== p.id && (p.added || !x.added) && x.kind === kind && inTier(x)), r)
       .sort((a, b) => Math.abs([...a.w].length - len) - Math.abs([...b.w].length - len));
     for (const c of cand) {
       const n = normWord(c.w);
@@ -137,6 +141,7 @@ function exprChoices(p, f, k) {
 const result = {};
 let nFields = 0, nMade = 0;
 for (const p of probs) {
+  if (p.hidden) continue;
   const f = p.fields.map((fl, k) => {
     if (fl.kind === 'word') { nFields++; return wordChoices(p, fl, k); }
     if (fl.kind === 'approx') { nFields++; return approxChoices(p, fl, k); }

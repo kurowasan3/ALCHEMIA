@@ -2456,6 +2456,93 @@
    "history": "keep",
    "human": null,
    "body_to": "4da09cb960a8b166e98f557a9fa5a7ee37e26f86eae8f291d21639132e165190"
+  },
+  "ORG-STR-029": {
+   "from": "953d8e096357f50ad4aac6f66e111a3b697c02805b998e7e21ac878da598e83c",
+   "to": "71a3b5e9793df7e47a2a5028a22d75d671fd283ce00e44b2feff807cdc5a9801",
+   "date": "2026-12-29",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(2) の答えの理由が，メソ形の 2,3-ジメチルブタン二酸の炭素にも「同じ構造の 2 つの原子団」が結合していると読めた。実際は，結合している 4 つはもともとすべて異なる。メソ形は，2 つの半分が鏡像の関係にあり，一方だけをエステルにすると対称性が失われる，と分けて書いた。選ぶ化合物は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-29",
+    "note": "答えの欄の誤り4問だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "human": null,
+   "body_to": "52c6039aaee45430a2bcd42b0e4550e64be462caddb0dc8a234078607fe4f900"
+  },
+  "ORG-STR-062": {
+   "from": "3ac7e28814916294d877b81623b114131fdb8b26698941e32bc25abdd1970005",
+   "to": "710fdaca695ba3e2e3f64f60a09417ca3efe2fb089cf36bcc04b15ac9175a02d",
+   "date": "2026-12-29",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(1) の答えが「エステル結合の C=O だけで 2 になる」となっていたが，モノエステルでは C=O の 1 つは COOH のもの。解説と同じく，エステル結合と COOH をあわせて 2 つと直した。不飽和度 2 と結論は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-29",
+    "note": "答えの欄の誤り4問だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "human": null,
+   "body_to": "4ab7c417c2e4b35fc0384c6e5ffd56c544f7465b3c4e0c5433420f1241d2c976"
+  },
+  "ORG-ARO-043": {
+   "from": "dbb4f5d77021b8a9dff35c52155dcd4a2de3a708686cfc668fc7e96adb065917",
+   "to": "b174f99c594a16d03a7dd2e30094107e033c518eb7a6e8764a4fcf0b14da19ba",
+   "date": "2026-12-29",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(3) の答えで，エタノールが OH⁻ から H⁺ を「受けとる」と書いていたが，向きが逆。エタノールが OH⁻ に H⁺ を「与える」反応が進まない，に直した。結論と反応式は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-29",
+    "note": "答えの欄の誤り4問だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "human": null,
+   "body_to": "92483afccf4f48d069f3cfb62358e7584caa5daf83221d4ea48176c324a363ed"
+  },
+  "POL-FIB-004": {
+   "from": "c747ecd07f9bf62b3de65284e4cf2ccf38eb9a2b1e57272243784a90ce510d40",
+   "to": "c6a493634038878d9119d479a026b67d71eae323da969a0eb1eefd6fb9b8e82d",
+   "date": "2026-12-29",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(2) の採点の指定が 105.5 で，3 桁に丸めた選択式の正解が 106 g と表示され，答えの欄の 105 g と食い違っていた。計算値 105.4545… に合わせて 105.45 とした。答えの欄の文は変えていない。入力式で 105・106 が正解になるのは前と同じ。",
+   "answer_changed": true,
+   "history": "keep",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-29",
+    "note": "答えの欄の誤り4問だけを直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "grading": [
+    {
+     "part": "2",
+     "from": "約{105.5|3} [g]",
+     "to": "約{105.45|3} [g]"
+    }
+   ],
+   "human": null,
+   "body_to": "634d5d287886aa161cbdc4cb21f5b1dd4b894c96a61ddc1e8cd0fba116bd233b"
   }
  }
 }

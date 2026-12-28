@@ -88,10 +88,16 @@ delete bodies._meta;
 const withX = Object.keys(bodies).filter(id => bodies[id].x).sort();
 const explains = dirs.filter(d => fs.existsSync(path.join(d, 'explain.json'))).map(d => path.basename(d)).sort();
 ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `本体の x は explain.json のある問題だけ（${withX.join('・')}）`);
+ok(LEDGER.choices.history === 'keep' && LEDGER.choices.human === null && Object.keys(LEDGER.choices.from).every(id => bodies[id]), '選択肢の改訂の台帳：履歴は残す、人の確認は空、どれも今ある問題');
 let bodySame = 0, bodyDiff = [];
 for (const [id, b] of Object.entries(bodies)) {
   if (ADDED.includes(id)) continue;
   const { x, ...rest } = b;
+  const ch0 = LEDGER.choices.from[id];
+  if (ch0) {   // 誤答の選択肢だけを直した問題：正解と欄の数は同じ。前の選択肢にもどすと、本体は前と 1 バイトも違わない
+    ok(b.ch && b.ch.length === ch0.length && b.ch.every((f, k) => (f === null) === (ch0[k] === null) && (f === null || f[0] === ch0[k][0])) && canon(b.ch) !== canon(ch0), `${id}：選択肢は誤答だけが変わっている`);
+    rest.ch = ch0;
+  }
   if (sha(canon(rest)) === (REV[id] ? REV[id].body_to : G.body[id])) bodySame++; else bodyDiff.push(id);
 }
 ok(bodySame === 1861 - ADDED.length, `本体の x 以外（問題文・答え・解説・図・採点）が、作り直した問題のほかはすべて作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);

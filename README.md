@@ -83,6 +83,7 @@ content/                 正規データ（マスター。ここを編集する�
   problems/<分野>/<問題ID>/problem.json
 data/                    アプリ用（生成物。tools/build_data.py が作る。手で編集しない）
   choices.json           選択式の選択肢（tools/make_choices.mjs が作る）
+  distractors.json       手で決めた誤答（choices.json を作るときに使う）
   calc/themes.json       計算ワークベンチのテーマ（目的・解き方とテクニック・難易度の段階・関連）
 js/                      アプリ（app.js・zukan.js（図鑑）・cards.js（暗記カード）・workbench.js（計算ワークベンチの画面）・store.js（記録の保存）・catalog.js・answer.js（採点）・parser.js・sync.js …）
 js/calc/                 計算エンジン（画面を持たない純粋な関数）：core.js（数・有効数字・単位・計算過程の形）・chem.js（化学式・モル質量・反応式）・stoich.js（物質量・化学量論のツール）・gas.js（気体）・thermo.js（熱化学）・refdata.js（出典つきの参照データ）・extract.js（問題文からの取り出し）・chart.js（グラフ）・registry.js（ツールの一覧・問題とのつながり・練習の記録）

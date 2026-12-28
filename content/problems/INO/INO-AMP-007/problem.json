@@ -55,7 +55,7 @@
   "method": "ALCHEMIA 図鑑データから作成（Claude）"
  },
  "quality": {
-  "status": "published",
+  "status": "hidden",
   "checks": {
    "schema": true,
    "chemistry": true

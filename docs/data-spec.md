@@ -120,7 +120,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | `search.json` `collections.json` | 検索の索引（概念名・法則名も入る）、問題セット |
 | `assets/<問題ID>/` | 図のファイル。名前に中身のハッシュ（`q-setup-35755270.svg`）が付くので、図を直すとキャッシュも入れ替わる |
 
-選択式の選択肢は `content/choices.json`（`node tools/make_choices.mjs` が入力用の答えから作る。手で編集しない）。`{問題ID: {spec, f: [[正解, 誤答, 誤答, 誤答] | null, …]}}` で、`spec` が今の入力用の答えと違う問題は使わない。
+選択式の選択肢は `content/choices.json`（`node tools/make_choices.mjs` が入力用の答えから作る。手で編集しない）。`{問題ID: {spec, f: [[正解, 誤答, 誤答, 誤答] | null, …]}}` で、`spec` が今の入力用の答えと違う問題は使わない。 2026-11-11 より後に足した問題の語句は、前からある問題の誤答には使わない。非表示の問題の語句は候補に残す（どちらも、前からある問題の選択肢を変えないため）。
 
 ## 計算ワークベンチ（`content/calc/themes.json` → `data/calc.json`）
 
@@ -170,6 +170,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
   - `steps.tool`：計算ワークベンチへの案内。`content/calc/links.json` でその問題とその道具が結ばれているときだけ使える。
   - `figures[]`：図（段階 2 以降）。`component`＋`spec`＋`data`（数値の出所：`problem`・`model`・`ref:<SOURCES のキー>`）か、`smiles`（構造式）。
 - 既存の問題の本文を直したとき：`tests/golden/phase1-baseline.json` は書きかえず、`tests/golden/content-revisions.json`（改訂の台帳）に、直す前後のハッシュ・種類・理由・答えを変えたか・学習記録の扱いを足す。人が確認するまで `human` は `null`。答えの欄を変えた改訂は、ふつう学習記録を引き継げない（`history: "keep"` にできない）。例外は、答えの欄の誤りだけを直し、履歴を残すと利用者が決めたとき。その場合は `answer_changed: true` とし、`history_decision`（`by: "user"`・日付・内容）を書く。自動採点のある問題では、さらに `grading`（小問ごとの `part`・`from`・`to`）を書き、前に正解だった値がすべて今も正解になること（数値の欄だけ）を検査が確かめる。
+- 問いそのものを作り直したとき：同じ ID のまま中身を入れかえない（古い学習記録が、同期やバックアップの読み込みで新しい問いに付くため）。前の問題は中身を変えずに `quality.status` を `hidden` にし、新しい問いを新しい ID で足して、`tests/golden/content-revisions.json` の `replaced`（前の ID → `to`・日付・理由・`history: "reset"`・`history_decision`）に書く。前の ID の学習記録は消さない。
 - 数値の等式：`tools/check_arithmetic.py` が書かれた式を計算し直す。問題のない食い違いは `tools/arithmetic_allow.json` に理由をつけて足す。
 - 検査：`tools/check_schema.py`（スキーマ）、`tools/validate_content.py`（id・base のずれ・参照・小問・反応式のつり合い・verify・答えとの一致・計算ワークベンチの案内・図の参照と出所・人の確認の欄）、`tests/explain_validator_test.py`（わざと壊した補足を見逃さないか）。
 - 本体（`data/f-*.json`）：補足のある問題だけ `x = { sec: [...], prov: {by, created, model}, qa: {human, expert}, figs? }` を足す。ほかのキーは変わらない（`tests/explain.test.mjs` が作業前の基準 `tests/golden/phase1-baseline.json` と比べる）。

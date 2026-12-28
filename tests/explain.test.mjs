@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { explainHTML, ORDER, TITLE } = await import('../js/problem/explain.js');
+const { parseSpec, checkField } = await import('../js/answer.js');
 const G = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/phase1-baseline.json'), 'utf8'));
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -32,12 +33,29 @@ ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 
 const GRADED = new Set(dirs.filter(d => JSON.parse(fs.readFileSync(path.join(d, 'problem.json'), 'utf8')).answer.parts.some(p => 'grading' in p)).map(d => path.basename(d)));
 const nIn = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.filter(e => e.in).length;
 ok(GRADED.size > 0 && GRADED.size === nIn, `自動採点のある問題を数え落としていない（${GRADED.size}・${nIn}）`);
+// 数値の欄（約{値|桁}）で、前の指定で正解だった値（1つ下の桁までの全部）が、今の指定でも正解になるか
+const gradingWidens = (from, to) => {
+  const [a, b] = [from, to].map(s => { const f = parseSpec(s).parts.flatMap(p => p.fields); return f.length === 1 && f[0].kind === 'approx' ? f[0] : null; });
+  if (!a || !b || a.unit !== b.unit || a.sig !== b.sig || !(a.value > 0)) return false;
+  const u = 10 ** (Math.floor(Math.log10(a.value)) - a.sig), n0 = Math.round(a.value / u);
+  const hit = (f, n) => checkField(f, { mode: 'plain', text: String(+(n * u).toPrecision(a.sig + 2)) }).ok;
+  let seen = 0;
+  for (let n = n0 - 30; n <= n0 + 30; n++) if (hit(a, n)) { seen++; if (!hit(b, n)) return false; }
+  return seen > 0;
+};
+const keepsCorrect = (id, r) => {
+  const parts = JSON.parse(fs.readFileSync(path.join(dirs.find(d => path.basename(d) === id), 'problem.json'), 'utf8')).answer.parts;
+  return Array.isArray(r.grading) && r.grading.length > 0 && r.grading.every(g => parts.find(p => p.id === g.part)?.grading === g.to && gradingWidens(g.from, g.to));
+};
+ok(gradingWidens('約{105.5|3} [g]', '約{105.45|3} [g]') && !gradingWidens('約{105.5|3} [g]', '約{105|3} [g]') && !gradingWidens('約{105.5|3} [g]', '約{105.45|3} [kg]') && !gradingWidens('語{Na}', '語{K}'),
+  '採点の指定の変更で、前の正解が不正解になるものを見逃さない');
 for (const [id, r] of Object.entries(REV)) {
   ok(G.ids.includes(id) && r.from !== r.to && r.reason && r.date, `${id}：台帳に基準・今のハッシュ・理由・日付がある`);
   // 問いと答えが同じ改訂だけが、学習履歴をそのまま引き継ぐ
-  // 例外：答えの文の誤りだけを直したもの。履歴を残すと利用者が決めた記録があり、自動採点のない問題に限る
+  // 例外：答えの欄の誤りだけを直したもの。履歴を残すと利用者が決めた記録があり、自動採点がないか、
+  //       採点の指定を直しても、前に正解だった値がすべて今も正解になる問題に限る
   const textOnly = r.answer_changed === true && r.kind === 'error' && r.fields.includes('answer') && !r.fields.some(f => ['format', 'level'].includes(f))
-    && r.history_decision?.by === 'user' && !!r.history_decision.date && !!r.history_decision.note && !GRADED.has(id);
+    && r.history_decision?.by === 'user' && !!r.history_decision.date && !!r.history_decision.note && (!GRADED.has(id) || keepsCorrect(id, r));
   ok(r.history === 'keep' ? textOnly || (r.answer_changed === false && !r.fields.some(f => ['answer', 'format', 'level'].includes(f))) : r.history === 'reset', `${id}：学習履歴の扱いが改訂の中身と合う`);
   ok(r.by !== 'ai' || r.human === null, `${id}：AI の改訂を人の確認済みにしていない`);
 }

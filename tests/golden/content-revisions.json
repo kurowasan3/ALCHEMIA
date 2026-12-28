@@ -2441,6 +2441,21 @@
    "history": "keep",
    "human": null,
    "body_to": "63cabdcd0c98707820015c14d78e2a55eff66732ef82ec99fe040a9b254d5065"
+  },
+  "POL-PRT-057": {
+   "from": "9f1275d439b555f48aa6044cb549a09b651cf990080bb8391a7b044005599ee8",
+   "to": "2cf201b416fec3e68fe77c748f8ec523ccd07154ddd7455ac3974a1c10caa872",
+   "date": "2026-12-29",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "解説 (3) の補足が「鎖状と考えると，窒素との関係が整数比にならない」となっていたが，誤り。水 (n−1)m = 0.600，窒素 (n+l)m = 0.800，g = a には整数の組があり，分子量およそ 500 も満たす n = 7（Gly 3，Ala 3，Lys 1，m = 0.100）が残る。鎖状と合わないのは加水分解で得られる混合物の質量（63.8 mg で，実験1 の 62.0 mg と違う）なので，その説明に改めた。環状とする結論と答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "4da09cb960a8b166e98f557a9fa5a7ee37e26f86eae8f291d21639132e165190"
   }
  }
 }

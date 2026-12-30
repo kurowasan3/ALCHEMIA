@@ -21,7 +21,8 @@ const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
 const LEDGER = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/content-revisions.json'), 'utf8'));
 const REV = LEDGER.revisions;
 // 問いを作り直した問題：前の ID は非表示で残し、新しい ID を足す（学習記録は前の ID に付いたまま）
-const GONE = LEDGER.replaced, ADDED = Object.values(GONE).map(r => r.to);
+const GONE = LEDGER.replaced, NEW = LEDGER.added, ADDED = [...Object.values(GONE).map(r => r.to), ...Object.keys(NEW)];
+// NEW は新しく足した問題（前の問題の代わりではない）
 
 // 1. 既存の問題データ（problem.json）は、台帳にあるもの以外 1 バイトも変えていない
 const dirs = [];
@@ -77,7 +78,13 @@ for (const [id, r] of Object.entries(GONE)) {
   ok(r.by !== 'ai' || (r.human === null && !p.quality.checks.human && !p.quality.verified), `${r.to}：AI の作り直しを人の確認済みにしていない`);
 }
 
-// 2. 問題 ID の一覧が同じ（作り直した問題は、前の ID が消えて新しい ID が出る）
+for (const [id, r] of Object.entries(NEW)) {
+  const n = dirs.find(d => path.basename(d) === id), p = n && JSON.parse(fs.readFileSync(path.join(n, 'problem.json'), 'utf8'));
+  ok(!G.ids.includes(id) && p && r.reason && r.date, `${id}：足した問題は、前に使っていない ID で、理由と日付がある`);
+  ok(r.by !== 'ai' || (r.human === null && !p.quality.checks.human && !p.quality.verified), `${id}：AI が足した問題を人の確認済みにしていない`);
+}
+
+// 2. 問題 ID の一覧が同じ（作り直した問題は、前の ID が消えて新しい ID が出る。足した問題は台帳の added）
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
 ok(JSON.stringify(idx.problems.map(e => e.id)) === JSON.stringify([...G.ids.filter(id => !GONE[id]), ...ADDED].sort()), '問題 ID の一覧と並びが作業前と同じか、台帳どおり');
 
@@ -100,7 +107,7 @@ for (const [id, b] of Object.entries(bodies)) {
   }
   if (sha(canon(rest)) === (REV[id] ? REV[id].body_to : G.body[id])) bodySame++; else bodyDiff.push(id);
 }
-ok(bodySame === 1861 - ADDED.length, `本体の x 以外（問題文・答え・解説・図・採点）が、作り直した問題のほかはすべて作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);
+ok(bodySame === 1861 - Object.keys(GONE).length, `本体の x 以外（問題文・答え・解説・図・採点）が、作り直した問題のほかはすべて作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);
 
 // 4. 補足のデータ：AI 作成で、人・専門家の確認は空
 for (const id of explains) {

@@ -63,7 +63,7 @@ def main():
     ledger = json.loads((ROOT / 'tests/golden/content-revisions.json').read_text())['choices']
     hand = json.loads((ROOT / 'content/distractors.json').read_text())
     ids = sorted(i for i in new if i in old and new[i] != old[i])
-    if set(ids) != set(hand['items']) or any(old[i]['f'] != f for i, f in ledger['from'].items()) or not set(ledger['from']) <= set(ids):
+    if set(ids) != {i for i in hand['items'] if i in old} or any(old[i]['f'] != f for i, f in ledger['from'].items()) or not set(ledger['from']) <= set(ids):
         sys.exit('台帳・distractors.json と、実際に変わった問題が合わない')
     rows, count, units = [], Counter(), Counter()
     for i in ids:

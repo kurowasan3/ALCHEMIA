@@ -37,7 +37,11 @@ function run(c) {
 }
 
 // 1. 全件の判定
-const target = idx.filter(e => ['THE-05', 'THE-12'].includes(e.f)).map(e => e.id).sort();
+// A5 は当時の 166 問の記録なので、後から足した問題（台帳の added）は対象から外す。計算ボタンが出ないことだけは同じように確かめる
+const NEW = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/content-revisions.json'), 'utf8')).added;
+const inA5 = idx.filter(e => ['THE-05', 'THE-12'].includes(e.f));
+for (const e of inA5.filter(e => NEW[e.id])) ok(!L.problems[e.id] && linkForEntry(e, data) === null, `${e.id}（A5 の後に足した問題）：計算ボタンは出ない`);
+const target = inA5.filter(e => !NEW[e.id]).map(e => e.id).sort();
 const ids = A.problems.map(p => p.id).sort();
 ok(target.length === 166 && JSON.stringify(ids) === JSON.stringify(target), 'THE-05・THE-12 の 166 問すべてを判定している');
 const SUP = Object.keys(A.support);

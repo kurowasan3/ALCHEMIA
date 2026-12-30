@@ -1,0 +1,122 @@
+{
+ "id": "ORG-HYD-064",
+ "schema": "alchemia.problem/1",
+ "field": "ORG",
+ "unit": "ORG-02",
+ "topic": "エタン・エチレン・アセチレンの区別",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition",
+  "compare"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "気体 A〜C は，エタン，エチレン，アセチレンのいずれかである．\\\\ 実験 1　臭素水に通じると，A と B は臭素水を脱色したが，C は脱色しなかった．\\\\ 実験 2　アンモニア性硝酸銀水溶液に通じると，A だけが白色沈殿を生じた．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A〜C の名称"
+     },
+     {
+      "id": "2",
+      "tex": "$1\\,\\mathrm{mol}$ の A に付加できる臭素 $\\ce{Br2}$ は，最大で何 mol か．"
+     },
+     {
+      "id": "3",
+      "tex": "A〜C を $1\\,\\mathrm{mol}$ ずつ完全燃焼させるとき，必要な酸素の量が多い順に並べよ．"
+     },
+     {
+      "id": "4",
+      "tex": "A を発生させる方法"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "A アセチレン，B エチレン，C エタン",
+    "grading": "A：選ぶ{エタン|エチレン|アセチレン}=3 ; B：選ぶ{エタン|エチレン|アセチレン}=2 ; C：選ぶ{エタン|エチレン|アセチレン}=1"
+   },
+   {
+    "id": "2",
+    "tex": "$2\\,\\mathrm{mol}$",
+    "grading": "約{2|1} [mol]"
+   },
+   {
+    "id": "3",
+    "tex": "C，B，A",
+    "grading": "並べる{A|B|C}=3>2>1"
+   },
+   {
+    "id": "4",
+    "tex": "炭化カルシウムに水を加える",
+    "grading": "選ぶ{エタノールに濃硫酸を加えて約 170 ℃ に加熱する|酢酸ナトリウムと水酸化ナトリウムを加熱する|炭化カルシウムに水を加える|炭酸カルシウムに希塩酸を加える}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 臭素水を脱色するのは，不飽和結合をもつエチレンとアセチレンである．アンモニア性硝酸銀水溶液と反応して白色の銀アセチリドを生じるのは，三重結合の炭素に H が結合したアセチレンだけである．\\[\\ce{C2H2 + 2[Ag(NH3)2]+ -> Ag2C2 + 2NH3 + 2NH4+}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 三重結合には臭素が 2 段階で付加し，1,1,2,2-テトラブロモエタンになる．\\[\\ce{CH#CH ->[Br2] CHBr=CHBr ->[Br2] CHBr2-CHBr2}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 炭素の数が同じなので，水素の数が多いほど必要な酸素が多い．\\[\\ce{2C2H6 + 7O2 -> 4CO2 + 6H2O}\\]\\[\\ce{C2H4 + 3O2 -> 2CO2 + 2H2O}\\]\\[\\ce{2C2H2 + 5O2 -> 4CO2 + 2H2O}\\] $1\\,\\mathrm{mol}$ あたり，エタンは $3.5\\,\\mathrm{mol}$，エチレンは $3\\,\\mathrm{mol}$，アセチレンは $2.5\\,\\mathrm{mol}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) アセチレンは炭化カルシウム（カーバイド）に水を加えて発生させる．エタノールと濃硫酸を約 170 ℃ に加熱するとエチレン，酢酸ナトリウムと水酸化ナトリウムを加熱するとメタンが得られる．\\[\\ce{CaC2 + 2H2O -> Ca(OH)2 + C2H2}\\]"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "hydrocarbon"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "付加反応",
+  "検出反応"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ },
+ "zukan": {
+  "page": "organic",
+  "key": "acetylene"
+ }
+}

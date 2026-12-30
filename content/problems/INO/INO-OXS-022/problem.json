@@ -1,0 +1,142 @@
+{
+ "id": "INO-OXS-022",
+ "schema": "alchemia.problem/1",
+ "field": "INO",
+ "unit": "INO-02",
+ "topic": "硫黄の同素体の溶解度の比と転移温度",
+ "course": "化学",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "斜方硫黄と単斜硫黄は，どちらも $\\ce{S8}$ 分子からなり，溶媒に溶けるとどちらも $\\ce{S8}$ 分子になる．ある温度で，斜方硫黄の飽和溶液の濃度を $c_{\\mathrm r}$，単斜硫黄の飽和溶液の濃度を $c_{\\mathrm m}$ とする．溶液はどれも十分にうすいとする．\\\\ 斜方硫黄が単斜硫黄に変わる変化のエンタルピー変化を，$\\ce{S8}$ $1\\,\\mathrm{mol}$ あたり $\\Delta H$ とする．$\\Delta H$ が温度によらないとき，2 つの同素体が平衡になる温度（転移温度）を $T_0$ として，次の式が成り立つ．\\[\\log_e\\frac{c_{\\mathrm m}}{c_{\\mathrm r}}=\\frac{\\Delta H}{R}\\left(\\frac1T-\\frac1{T_0}\\right)\\] ある溶媒 A で測ると，$\\log_e\\dfrac{c_{\\mathrm m}}{c_{\\mathrm r}}$ は $300\\,\\mathrm K$ で $0.239$，$340\\,\\mathrm K$ で $0.088$ であった．気体定数は $R=8.31\\,\\mathrm{J/(K\\cdot mol)}$ とする．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$300\\,\\mathrm K$ で，溶媒 A では $c_{\\mathrm r}=0.100\\,\\mathrm{mol/L}$，$c_{\\mathrm m}=0.127\\,\\mathrm{mol/L}$ であった．別の溶媒 B では $c_{\\mathrm r}=0.0200\\,\\mathrm{mol/L}$ であった．溶媒 B での $c_{\\mathrm m}$（有効数字 2 桁）"
+     },
+     {
+      "id": "2",
+      "tex": "(1) のように求められる理由"
+     },
+     {
+      "id": "3",
+      "tex": "$300\\,\\mathrm K$ で，単斜硫黄の飽和溶液に，単斜硫黄と少量の斜方硫黄の結晶を入れて長く置いた．起こる変化"
+     },
+     {
+      "id": "4",
+      "tex": "$\\Delta H$（$\\ce{S8}$ $1\\,\\mathrm{mol}$ あたり，有効数字 2 桁）"
+     },
+     {
+      "id": "5",
+      "tex": "転移温度 $T_0$（有効数字 2 桁）"
+     },
+     {
+      "id": "6",
+      "tex": "$380\\,\\mathrm K$（どちらの硫黄も固体である）での関係"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$2.5\\times10^{-2}\\,\\mathrm{mol/L}$",
+    "grading": "約{2.54e-2|2} [mol/L]"
+   },
+   {
+    "id": "2",
+    "tex": "2 つの溶解平衡の差をとると，溶けた $\\ce{S8}$ と溶媒が消え，結晶どうしの変化だけが残るから",
+    "grading": "選ぶ{どの溶媒でも，溶けた $\\ce{S8}$ と溶媒の間の引力が等しいから|2 つの溶解平衡の差をとると，溶けた $\\ce{S8}$ と溶媒が消え，結晶どうしの変化だけが残るから|斜方硫黄と単斜硫黄は，溶けると別の分子になるから|飽和溶液の濃度は，結晶の種類によらず溶媒だけで決まるから}=2"
+   },
+   {
+    "id": "3",
+    "tex": "単斜硫黄が溶け，斜方硫黄が成長し，単斜硫黄がなくなると濃度は $c_{\\mathrm r}$ に近づく",
+    "grading": "選ぶ{どちらの結晶も変化せず，濃度は $c_{\\mathrm m}$ のままである|斜方硫黄が溶け，単斜硫黄が成長し，濃度は $c_{\\mathrm m}$ より大きくなる|どちらの結晶も溶け，濃度は $c_{\\mathrm r}+c_{\\mathrm m}$ に近づく|単斜硫黄が溶け，斜方硫黄が成長し，単斜硫黄がなくなると濃度は $c_{\\mathrm r}$ に近づく}=4"
+   },
+   {
+    "id": "4",
+    "tex": "$3.2\\,\\mathrm{kJ/mol}$",
+    "grading": "約{3.2|2} [kJ/mol]"
+   },
+   {
+    "id": "5",
+    "tex": "$3.7\\times10^{2}\\,\\mathrm K$",
+    "grading": "約{369|2} [K]"
+   },
+   {
+    "id": "6",
+    "tex": "$c_{\\mathrm m} < c_{\\mathrm r}$ で，単斜硫黄のほうが安定である",
+    "grading": "選ぶ{$c_{\\mathrm m} < c_{\\mathrm r}$ で，単斜硫黄のほうが安定である|$c_{\\mathrm m} < c_{\\mathrm r}$ で，斜方硫黄のほうが安定である|$c_{\\mathrm m} > c_{\\mathrm r}$ で，単斜硫黄のほうが安定である|$c_{\\mathrm m} > c_{\\mathrm r}$ で，斜方硫黄のほうが安定である}=1"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1)(2) 溶解平衡は \\[\\ce{S8}\\text{(斜方)}\\rightleftarrows\\ce{S8}\\text{(溶液)}\\quad K_{\\mathrm r}=c_{\\mathrm r}\\]\\[\\ce{S8}\\text{(単斜)}\\rightleftarrows\\ce{S8}\\text{(溶液)}\\quad K_{\\mathrm m}=c_{\\mathrm m}\\] である．差をとると $\\ce{S8}$(斜方) → $\\ce{S8}$(単斜) となり，溶液中の $\\ce{S8}$ が消える．したがって $\\dfrac{c_{\\mathrm r}}{c_{\\mathrm m}}$ は，2 つの結晶だけで決まり，溶媒によらない．溶媒 B では $c_{\\mathrm m}=0.0200\\times\\dfrac{0.127}{0.100}=0.0254\\,\\mathrm{mol/L}$．溶解度そのものは溶媒によって違うが，比は同じになる．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) $300\\,\\mathrm K$ では $c_{\\mathrm m} > c_{\\mathrm r}$ なので，単斜硫黄の飽和溶液は，斜方硫黄にとっては過飽和である．斜方硫黄が析出して濃度が下がると，単斜硫黄が溶けて補う．こうして溶液を通して単斜硫黄が斜方硫黄に変わり，最後は $c_{\\mathrm r}$ に近づく．溶けにくいほうの結晶が，その温度で安定な結晶である．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 2 つの温度の式の差をとると $T_0$ が消える．\\[0.239-0.088=\\frac{\\Delta H}{R}\\left(\\frac1{300}-\\frac1{340}\\right)\\] $\\dfrac1{300}-\\dfrac1{340}=3.92\\times10^{-4}\\,\\mathrm{K^{-1}}$ より $\\dfrac{\\Delta H}{R}=3.85\\times10^{2}\\,\\mathrm K$．$\\Delta H=3.85\\times10^{2}\\times8.31=3.2\\times10^{3}\\,\\mathrm{J/mol}$，すなわち $3.2\\,\\mathrm{kJ/mol}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) $T=T_0$ で $c_{\\mathrm m}=c_{\\mathrm r}$ になる．$\\dfrac1{T_0}=\\dfrac1{340}-\\dfrac{0.088}{385}=2.71\\times10^{-3}\\,\\mathrm{K^{-1}}$ より，$T_0$ は約 $369\\,\\mathrm K$ である．高温で起こる転移の温度を，低温での溶解度の測定だけから見積もれる．"
+    },
+    {
+     "type": "text",
+     "tex": "(6) $T>T_0$ では $\\log_e\\dfrac{c_{\\mathrm m}}{c_{\\mathrm r}}<0$ なので $c_{\\mathrm m} < c_{\\mathrm r}$．溶けにくい単斜硫黄のほうが安定になる．$\\Delta H>0$（吸熱）の変化が高温で進みやすいこととも合う．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "oxygen-sulfur",
+  "solubility-equilibrium",
+  "enthalpy"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "同素体",
+  "平衡",
+  "データの解釈"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。化学探究が手薄な分野の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

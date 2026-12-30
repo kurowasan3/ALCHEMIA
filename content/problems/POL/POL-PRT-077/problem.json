@@ -1,0 +1,117 @@
+{
+ "id": "POL-PRT-077",
+ "schema": "alchemia.problem/1",
+ "field": "POL",
+ "unit": "POL-05",
+ "topic": "アミノ酸の側鎖と検出反応",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "A〜C は，グリシン（側鎖 $\\ce{-H}$），チロシン（側鎖 $\\ce{-CH2-C6H4-OH}$），システイン（側鎖 $\\ce{-CH2-SH}$）のいずれかである．\\\\ 実験 1　濃硝酸を加えて加熱すると，A だけが黄色になった．\\\\ 実験 2　水酸化ナトリウム水溶液を加えて加熱し，酢酸鉛(II) 水溶液を加えると，B だけが黒色沈殿を生じた．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A〜C の名称"
+     },
+     {
+      "id": "2",
+      "tex": "鏡像異性体が存在しないもの"
+     },
+     {
+      "id": "3",
+      "tex": "A〜C のすべてで起こる呈色反応"
+     },
+     {
+      "id": "4",
+      "tex": "強い酸性の水溶液中での A〜C に共通するおもな構造（R は側鎖）"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "A チロシン，B システイン，C グリシン",
+    "grading": "A：選ぶ{グリシン|チロシン|システイン}=2 ; B：選ぶ{グリシン|チロシン|システイン}=3 ; C：選ぶ{グリシン|チロシン|システイン}=1"
+   },
+   {
+    "id": "2",
+    "tex": "C",
+    "grading": "選ぶ{A|B|C}=3"
+   },
+   {
+    "id": "3",
+    "tex": "ニンヒドリン反応",
+    "grading": "選ぶ{ビウレット反応|ニンヒドリン反応|ヨウ素デンプン反応|銀鏡反応}=2"
+   },
+   {
+    "id": "4",
+    "tex": "$\\ce{H3N+-CHR-COOH}$",
+    "grading": "選ぶ{$\\ce{H2N-CHR-COOH}$|$\\ce{H2N-CHR-COO-}$|$\\ce{H3N+-CHR-COO-}$|$\\ce{H3N+-CHR-COOH}$}=4"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 実験 1 はキサントプロテイン反応で，ベンゼン環がニトロ化されて黄色になるので，A はチロシン．実験 2 は硫黄の検出で，黒色の硫化鉛(II) $\\ce{PbS}$ が生じるので，B はシステイン．残る C はグリシンである．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) グリシンは中心の炭素に H が 2 個結合していて，不斉炭素原子をもたない．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) ニンヒドリン反応は，アミノ基をもつアミノ酸やタンパク質に共通の反応で，赤紫〜青紫色になる．ビウレット反応にはペプチド結合が 2 個以上必要なので，アミノ酸では起こらない．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 酸性では，アミノ基も，カルボキシ基から電離していた $\\ce{COO-}$ も $\\ce{H+}$ を受けとるので，全体として陽イオンになる．中性付近では双性イオン $\\ce{H3N+-CHR-COO-}$，塩基性では陰イオンが多い．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "protein-amino"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "検出反応",
+  "アミノ酸"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

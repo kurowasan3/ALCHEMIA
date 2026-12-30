@@ -2348,10 +2348,40 @@
    "reason": "入試基礎が手薄な単元の増問",
    "human": null
   },
+  "INO-CSI-020": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
   "INO-HAL-023": {
    "date": "2026-12-30",
    "by": "ai",
    "reason": "入試基礎が手薄な単元の増問",
+   "human": null
+  },
+  "INO-HAL-024": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "INO-OXS-021": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "INO-PPT-059": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "ORG-ALC-050": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
    "human": null
   },
   "ORG-CBX-078": {
@@ -2366,10 +2396,28 @@
    "reason": "入試基礎が手薄な単元の増問",
    "human": null
   },
+  "ORG-CBX-080": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
   "ORG-HYD-064": {
    "date": "2026-12-30",
    "by": "ai",
    "reason": "入試基礎が手薄な単元の増問",
+   "human": null
+  },
+  "ORG-HYD-065": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "ORG-STR-081": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
    "human": null
   },
   "POL-FIB-022": {
@@ -2378,10 +2426,40 @@
    "reason": "入試基礎が手薄な単元の増問",
    "human": null
   },
+  "POL-FIB-023": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "POL-PRT-077": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "POL-RES-036": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
   "POL-RUB-033": {
    "date": "2026-12-30",
    "by": "ai",
    "reason": "入試基礎が手薄な単元の増問",
+   "human": null
+  },
+  "POL-RUB-034": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "POL-SUG-057": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
    "human": null
   },
   "THE-ACB-045": {
@@ -2396,10 +2474,40 @@
    "reason": "入試基礎が手薄な単元の増問",
    "human": null
   },
+  "THE-ACB-047": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-ATM-034": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
   "THE-BND-115": {
    "date": "2026-12-30",
    "by": "ai",
    "reason": "入試基礎が手薄な単元の増問",
+   "human": null
+  },
+  "THE-BND-116": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-ELC-096": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-EQL-166": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
    "human": null
   },
   "THE-GAS-075": {
@@ -2414,10 +2522,40 @@
    "reason": "入試基礎が手薄な単元の増問",
    "human": null
   },
+  "THE-GAS-077": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-MOL-054": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
   "THE-PER-020": {
    "date": "2026-12-30",
    "by": "ai",
    "reason": "入試基礎が手薄な単元の増問",
+   "human": null
+  },
+  "THE-PER-021": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-RDX-057": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
+   "human": null
+  },
+  "THE-THC-075": {
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "入試基礎が2〜3問の単元の増問",
    "human": null
   }
  },

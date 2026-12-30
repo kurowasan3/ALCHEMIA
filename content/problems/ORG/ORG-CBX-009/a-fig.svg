@@ -96,7 +96,7 @@ Q 79.7 135.6, 81.5 135.6
 ' fill='currentColor'/>
 </g>
 <text x="130.0" y="188" text-anchor="middle">X</text>
-<text x="130.0" y="206" text-anchor="middle" font-size="13">マレイン酸メチルエチル（シス形）</text>
+<text x="130.0" y="206" text-anchor="middle" font-size="13">マレイン酸エチルメチル（シス形）</text>
 <g transform="translate(260,0)">
 <path d='M 172.7,69.3 L 153.5,80.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path d='M 170.6,65.7 L 151.4,76.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />

@@ -14,9 +14,9 @@
 <text x="304.31457505076196" y="318.0" text-anchor="middle">0.293</text>
 <text x="470.0" y="318.0" text-anchor="middle">0.500</text>
 <text x="294.0" y="340.0" text-anchor="middle">押し出した淡水の体積 v ［m³］</text>
-<text x="20" y="33.50205" >圧力［MPa］</text>
-<text x="358.0" y="139.6679">濃縮した海水の浸透圧</text>
-<text x="358.0" y="156.6679">Π = 2.80/(1−v)</text>
+<text x="20" y="20" >圧力［MPa］</text>
+<text x="318.0" y="170">濃縮した海水の浸透圧</text>
+<text x="318.0" y="187">Π = 2.80/(1−v)</text>
 <text x="118.0" y="49.335200000000015" fill="#c0392b">1段（5.60 MPa 一定）</text>
 <text x="86.0" y="120.41007436472273" fill="#1f5fbf">2段の1段目</text>
 </g>

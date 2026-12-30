@@ -132,7 +132,8 @@ def inline(page):
 
 
 def main():
-    revs = json.loads((ROOT / 'tests/golden/content-revisions.json').read_text())['revisions']
+    ledger = json.loads((ROOT / 'tests/golden/content-revisions.json').read_text())
+    revs, figs = ledger['revisions'], ledger['figures']
     paths = {p.parent.name: p for p in (ROOT / 'content/problems').glob('*/*/problem.json')}
     units = {}
     rows = []
@@ -157,10 +158,23 @@ def main():
                     f'<p class="meta"><span class="tag {kind}">{kinds}</span> {p1["unit"]}　Lv {p1["level"]}{human}</p>'
                     f'<div class="why">{reason}</div>'
                     f'<table><thead><tr><th></th><th>変更前</th><th>変更後</th></tr></thead><tbody>{body}</tbody></table></section>')
+    img = lambda b: f'<img alt="" src="data:image/svg+xml;base64,{base64.b64encode(b).decode()}">'
+    for i, r in sorted(figs.items()):
+        p, p1 = paths[i].parent / r['file'], json.loads(paths[i].read_bytes())
+        old = subprocess.run(['git', 'show', f'{BASE}:{p.relative_to(ROOT).as_posix()}'], cwd=ROOT, capture_output=True, check=True).stdout
+        new = p.read_bytes()
+        if sha(old) != r['from'] or sha(new) != r['to']:
+            sys.exit(f'{i}: 台帳のハッシュと図が合わない')
+        units.setdefault(p1['field'], []).append('figure')
+        human = '' if r['human'] is None else ' <span class="tag">人の確認の記録あり</span>'
+        rows.append(f'<section data-f="{p1["field"]}" data-k="figure" id="{i}"><h2>{i} <small>{html(p1["topic"], "ins")}</small></h2>'
+                    f'<p class="meta"><span class="tag">図だけ</span> {p1["unit"]}　Lv {p1["level"]}{human}</p>'
+                    f'<div class="why"><p>{esc(r["reason"])}</p></div>'
+                    f'<table><thead><tr><th></th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><th>図</th><td>{img(old)}</td><td>{img(new)}</td></tr></tbody></table></section>')
     kinds = Counter(k for ks in units.values() for k in ks)
-    unread = sum(r['human'] is None for r in revs.values())
+    unread = sum(r['human'] is None for r in [*revs.values(), *figs.values()])
     fopts = ''.join(f'<option value="{f}">{FIELD[f]}（{len(units[f])}）</option>' for f in FIELD if f in units)
-    kopts = ''.join(f'<option value="{k}">{n}（{kinds[k]}）</option>' for k, n in (('answer', '答えの文も直した'), ('error', '誤り'), ('rounding', '途中の丸め')))
+    kopts = ''.join(f'<option value="{k}">{n}（{kinds[k]}）</option>' for k, n in (('answer', '答えの文も直した'), ('error', '誤り'), ('rounding', '途中の丸め'), ('figure', '図だけ')))
     page = (TEMPLATE.replace('@@N@@', str(len(rows))).replace('@@U@@', str(unread)).replace('@@F@@', fopts)
                    .replace('@@K@@', kopts).replace('@@ROWS@@', '\n'.join(rows)))
     if sys.argv[1:2] == ['--standalone']:
@@ -184,7 +198,7 @@ select,input{font:inherit;padding:4px 8px;border:1px solid #9aa4b5;border-radius
 section{padding:20px 0;border-bottom:1px solid #cfd5df;scroll-margin-top:60px}
 .meta{margin:4px 0;color:#4d586b}.tag{font-size:13px;padding:1px 8px;border-radius:4px;background:#e6eaf1;color:#1d2433}
 .tag.error{background:#fde3c8}.tag.answer{background:#f8d0d0}.why p{margin:4px 0;max-width:62em}
-table{border-collapse:collapse}section>table{width:100%;table-layout:fixed;margin-top:10px}
+td>img{width:100%;height:auto}table{border-collapse:collapse}section>table{width:100%;table-layout:fixed;margin-top:10px}
 section>table>thead th,section>table>tbody>tr>th{font-size:13px;font-weight:600;text-align:left;color:#4d586b;vertical-align:top;padding:8px}
 section>table>thead th:first-child{width:76px}
 section>table>tbody>tr>td{vertical-align:top;padding:8px 12px;border:1px solid #cfd5df;overflow-x:auto}

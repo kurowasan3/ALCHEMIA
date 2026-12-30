@@ -16,9 +16,9 @@
   <!-- 曲線 B（溶液） -->
   <path d="M130 30 L192 170 L200 186 Q212 214 226 182 L380 214 L440 262" stroke-width="2"/>
   <!-- 外挿 -->
-  <line x1="226" y1="182" x2="186" y2="173.7" stroke-dasharray="4 3" opacity="0.5"/>
+  <line x1="226" y1="182" x2="194.8" y2="175.5" stroke-dasharray="4 3" opacity="0.5"/>
   <g fill="currentColor" stroke="none">
-    <circle cx="187.5" cy="174" r="3.5"/>
+    <circle cx="194.8" cy="175.5" r="3.5"/>
     <circle cx="226" cy="182" r="3.5"/>
     <circle cx="212" cy="199" r="3.5"/>
     <circle cx="380" cy="214" r="3.5"/>

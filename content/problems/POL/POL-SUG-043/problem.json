@@ -35,7 +35,7 @@
      },
      {
       "id": "4",
-      "tex": "もとの試料（操作1の前）を pH 3.5 と pH 5.5 の緩衝液にそれぞれ溶かしたとき，ガラクツロン酸の単位全体のうち $\\ce{-COO-}$ になっているものの割合 [%] を有効数字 2 けたで求めよ．カルボキシ基はすべて独立に電離し，その電離定数は $K_\\mathrm{a}=10^{-3.5}\\,\\mathrm{mol/L}$ とする．メチルエステルはこの条件では変化しない．"
+      "tex": "もとの試料（操作1の前）を pH 3.5 と pH 5.5 の緩衝液にそれぞれ溶かしたとき，ガラクツロン酸の単位全体のうち $\\ce{-COO^-}$ になっているものの割合 [%] を有効数字 2 けたで求めよ．カルボキシ基はすべて独立に電離し，その電離定数は $K_\\mathrm{a}=10^{-3.5}\\,\\mathrm{mol/L}$ とする．メチルエステルはこの条件では変化しない．"
      },
      {
       "id": "5",
@@ -54,7 +54,7 @@
    },
    {
     "id": "2",
-    "tex": "$\\ce{R-COOCH3 + NaOH ->[\\text{}] R-COONa + CH3OH}$．加えた塩酸は加えた NaOH と同じ物質量なので，けん化に使われた NaOH の分だけ塩酸が余り，それがけん化で生じた $\\ce{-COO-}$ と同じ物質量の $\\ce{-COOH}$ をつくる．これを再び滴定するから．$1.20\\times10^{-3}\\,\\mathrm{mol}$"
+    "tex": "$\\ce{R-COOCH3 + NaOH ->[\\text{}] R-COONa + CH3OH}$．加えた塩酸は加えた NaOH と同じ物質量なので，けん化に使われた NaOH の分だけ塩酸が余り，それがけん化で生じた $\\ce{-COO^-}$ と同じ物質量の $\\ce{-COOH}$ をつくる．これを再び滴定するから．$1.20\\times10^{-3}\\,\\mathrm{mol}$"
    },
    {
     "id": "3",
@@ -77,7 +77,7 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　フェノールフタレインの終点では遊離のカルボキシ基がすべて中和される．$0.100\\times16.0\\times10^{-3}=\\boldsymbol{1.60\\times10^{-3}\\,\\mathrm{mol}}$．\n\n\\textbf{(2)}　$\\ce{R-COOCH3 + NaOH ->[\\text{}] R-COONa + CH3OH}$．加えた NaOH $1.00\\times10^{-2}\\,\\mathrm{mol}$ のうち，エステルの物質量 $x$ がけん化に使われ，残り $(1.00\\times10^{-2}-x)$ が過剰に残る．塩酸 $1.00\\times10^{-2}\\,\\mathrm{mol}$ を加えると過剰の NaOH を中和したうえで $x\\,\\mathrm{mol}$ が余り，それが $\\ce{-COO-}$ に $\\ce{H+}$ を与えて $x\\,\\mathrm{mol}$ の $\\ce{-COOH}$ になる．したがって操作3の滴定量はけん化されたエステルの量を表す．$x=0.100\\times12.0\\times10^{-3}=\\boldsymbol{1.20\\times10^{-3}\\,\\mathrm{mol}}$．（過剰の NaOH を直接逆滴定するのと同じことを，終点を同じ指示薬でそろえて行っている．）\n\n\\textbf{(3)}　$\\dfrac{1.20}{1.60+1.20}\\times100=42.9$ → $\\boldsymbol{43\\,\\%}$．\n\n\\textbf{(4)}　電離している割合は $\\dfrac{[\\ce{-COO-}]}{[\\ce{-COOH}]+[\\ce{-COO-}]}=\\dfrac{K_\\mathrm{a}}{K_\\mathrm{a}+[\\ce{H+}]}$．\npH 3.5：$\\dfrac{1}{2}$ なので $1.60\\times10^{-3}\\times\\dfrac{1}{2}=8.0\\times10^{-4}\\,\\mathrm{mol}$，全単位 $2.80\\times10^{-3}\\,\\mathrm{mol}$ に対して $\\boldsymbol{29\\,\\%}$．\npH 5.5：$\\dfrac{1}{1+10^{-2}}=0.990$ なので $1.584\\times10^{-3}\\,\\mathrm{mol}$，$\\boldsymbol{57\\,\\%}$．pH をいくら上げても，エステル化された単位（43 %）は電離しないので 57 % を超えない．\n\n\\textbf{(5)}　$1.60\\times10^{-3}\\times176+1.20\\times10^{-3}\\times190=0.282+0.228=0.510\\,\\mathrm{g}$，$\\dfrac{0.510}{0.800}\\times100=63.7$ → $\\boldsymbol{64\\,\\%}$．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　フェノールフタレインの終点では遊離のカルボキシ基がすべて中和される．$0.100\\times16.0\\times10^{-3}=\\boldsymbol{1.60\\times10^{-3}\\,\\mathrm{mol}}$．\n\n\\textbf{(2)}　$\\ce{R-COOCH3 + NaOH ->[\\text{}] R-COONa + CH3OH}$．加えた NaOH $1.00\\times10^{-2}\\,\\mathrm{mol}$ のうち，エステルの物質量 $x$ がけん化に使われ，残り $(1.00\\times10^{-2}-x)$ が過剰に残る．塩酸 $1.00\\times10^{-2}\\,\\mathrm{mol}$ を加えると過剰の NaOH を中和したうえで $x\\,\\mathrm{mol}$ が余り，それが $\\ce{-COO^-}$ に $\\ce{H+}$ を与えて $x\\,\\mathrm{mol}$ の $\\ce{-COOH}$ になる．したがって操作3の滴定量はけん化されたエステルの量を表す．$x=0.100\\times12.0\\times10^{-3}=\\boldsymbol{1.20\\times10^{-3}\\,\\mathrm{mol}}$．（過剰の NaOH を直接逆滴定するのと同じことを，終点を同じ指示薬でそろえて行っている．）\n\n\\textbf{(3)}　$\\dfrac{1.20}{1.60+1.20}\\times100=42.9$ → $\\boldsymbol{43\\,\\%}$．\n\n\\textbf{(4)}　電離している割合は $\\dfrac{[\\ce{-COO^-}]}{[\\ce{-COOH}]+[\\ce{-COO^-}]}=\\dfrac{K_\\mathrm{a}}{K_\\mathrm{a}+[\\ce{H+}]}$．\npH 3.5：$\\dfrac{1}{2}$ なので $1.60\\times10^{-3}\\times\\dfrac{1}{2}=8.0\\times10^{-4}\\,\\mathrm{mol}$，全単位 $2.80\\times10^{-3}\\,\\mathrm{mol}$ に対して $\\boldsymbol{29\\,\\%}$．\npH 5.5：$\\dfrac{1}{1+10^{-2}}=0.990$ なので $1.584\\times10^{-3}\\,\\mathrm{mol}$，$\\boldsymbol{57\\,\\%}$．pH をいくら上げても，エステル化された単位（43 %）は電離しないので 57 % を超えない．\n\n\\textbf{(5)}　$1.60\\times10^{-3}\\times176+1.20\\times10^{-3}\\times190=0.282+0.228=0.510\\,\\mathrm{g}$，$\\dfrac{0.510}{0.800}\\times100=63.7$ → $\\boldsymbol{64\\,\\%}$．\\hfill$\\square$"
     }
    ]
   }

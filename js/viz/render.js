@@ -3,7 +3,7 @@
 //   energy-distribution 分子の運動エネルギーの分布（マクスウェル・ボルツマン分布。js/viz/models.js）
 // グラフは js/calc/chart.js の plot で描く（描画エンジンは 1 つだけ）
 // 戻り値 { html, meta }。meta はテスト用（描いた点と座標変換。グラフと計算が一致するかを確かめる）
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.8.2';
 import * as M from './models.js';
 import { plot } from '../calc/chart.js';
 import { KW25, ACID_KA, SI, SOURCES } from '../calc/refdata.js';

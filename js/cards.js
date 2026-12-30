@@ -3,7 +3,7 @@
 //   #deck=ID          デッキのカード一覧（覚えた・まだ）
 //   #study=ID|all     学習（表 → 答えを見る → もう一度・あいまい・覚えた）
 // 記録は state.cards[カードID] = { box, due, last, n }（box 0〜6。覚えるたびに次に出るまでの間隔がのびる）
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.8.2';
 
 const FIELD_NAME = { THE: '理論化学', INO: '無機化学', ORG: '有機化学', POL: '高分子化合物' };
 const DAY = 86400000;
@@ -56,7 +56,7 @@ function home(view) {
     </div>
     <label class="sw-toggle"><input type="checkbox" id="crev" ${C.prefs.reverse ? 'checked' : ''}> 裏から出す（答え → 名前）</label>
     ${groups.map(g => `<h2>${e(FIELD_NAME[g] || g)}</h2><div class="deck-list">${all.filter(x => x.d.field === g).map(({ d, s }) => `
-      <div class="deck-card">
+      <div class="deck-card fld-${e(d.field)}">
         <a class="deck-main" href="#deck=${e(d.id)}"><b>${e(d.name)}</b><span>${e(d.desc)}</span>
           <div class="deck-bar"><i style="width:${Math.round(100 * s.ok / s.n)}%"></i></div>
           <small>${s.ok} / ${s.n} 覚えた${s.due ? `・<em>復習 ${s.due}</em>` : ''}${s.nw ? `・未学習 ${s.nw}` : ''}</small></a>
@@ -78,12 +78,12 @@ function deckPage(view, id) {
     <p class="sub">${e(d.desc)}　${s.ok} / ${s.n} 覚えた</p>
     <div class="row-btns"><a class="btn primary" href="#study=${e(d.id)}">学習する</a><button class="btn ghost" id="dreset">このデッキの記録を消す</button></div>
     <input type="search" id="dq" class="deck-search" placeholder="カードを探す" autocomplete="off">
-    <div class="card-rows">${d.cards.map(c => `<details class="card-row" data-t="${e((c.f + ' ' + c.b).replace(/<[^>]+>|\$|\\ce|[{}]/g, ''))}">
-      <summary><span class="qhtml">${c.f}</span>${tag(c)}</summary>
-      <div class="qhtml cb">${c.b}${c.n ? `<p class="muted small">${e(c.n)}</p>` : ''}${c.link ? `<a class="linkbtn" href="${e(c.link)}">${c.link.startsWith('#law') ? '導出・根拠を見る' : '図鑑で見る'} ›</a>` : ''}</div></details>`).join('')}</div>
+    <div class="deck-rows">${d.cards.map((c, i) => `<details class="deck-row" data-t="${e((c.f + ' ' + c.b).replace(/<[^>]+>|\$|\\ce|[{}]/g, ''))}">
+      <summary><span class="dr-no">${i + 1}</span><span class="dr-title qhtml">${c.f}</span>${tag(c)}<span class="dr-chev" aria-hidden="true"></span></summary>
+      <div class="dr-back">${c.c ? `<span class="sw big" style="--c:${e(c.c)}"></span>` : ''}<div class="qhtml">${c.b}</div>${c.n ? `<p class="dr-note">${e(c.n)}</p>` : ''}${c.link ? `<a class="linkbtn" href="${e(c.link)}">${c.link.startsWith('#law') ? '導出・根拠を見る' : '図鑑で見る'} ›</a>` : ''}</div></details>`).join('')}</div>
   </div>`;
   C.math(view);
-  $('#dq').addEventListener('input', (ev) => { const q = ev.target.value.trim(); $$('.card-row', view).forEach(r => { r.hidden = q && !r.dataset.t.includes(q); }); });
+  $('#dq').addEventListener('input', (ev) => { const q = ev.target.value.trim(); $$('.deck-row', view).forEach(r => { r.hidden = q && !r.dataset.t.includes(q); }); });
   $('#dreset').addEventListener('click', () => {
     if (!confirm(`「${d.name}」の暗記の記録を消しますか？`)) return;
     for (const c of d.cards) delete C.state.cards[c.id];
@@ -123,8 +123,8 @@ function study(view, arg) {
     view.innerHTML = `<div class="fade-in study">
       <div class="study-top"><a class="close-x" href="${back}" aria-label="やめる">×</a><div class="progress"><i style="width:${Math.round(100 * done / total)}%"></i></div><span class="muted small">${done} / ${total}</span></div>
       <div class="chip plain">${e(cur.deck.name)}${r ? '' : '・新しいカード'}</div>
-      <div class="flash" id="flash" role="button" tabindex="0" aria-label="答えを見る">
-        <div class="fface qhtml">${rev ? cur.b : cur.f}</div>
+      <div class="flash fld-${e(cur.deck.field)}" id="flash" role="button" tabindex="0" aria-label="答えを見る">
+        <div class="fface"><span class="fband" aria-hidden="true"></span><div class="qhtml">${rev ? cur.b : cur.f}</div></div>
         <div class="fback" hidden>
           ${cur.c ? `<span class="sw big" style="--c:${e(cur.c)}"></span>` : ''}
           <div class="qhtml">${rev ? cur.f : cur.b}</div>

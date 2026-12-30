@@ -11,13 +11,17 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.8.2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const attr = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const memo = {};          // ツールごとの入力（この画面を開いている間だけ覚える）
 let usedOnce = new Set(); // このページを開いてから「使った」と記録したツール
+const folds = {};         // 折りたたみの開閉（この画面を開いている間だけ覚える）
+// 見出しつきの折りたたみ。最初に見せるのは入力と答えだけにして、ほかは開いたときに見る
+const fold = (key, title, body, open = false, cls = '') => `<details class="wb-fold ${cls}" data-fold="${key}" ${(folds[key] ?? open) ? 'open' : ''}><summary>${title}</summary><div class="wb-foldb">${body}</div></details>`;
+const bindFolds = (root) => $$('[data-fold]', root).forEach(d => d.addEventListener('toggle', () => { folds[d.dataset.fold] = d.open; }));
 
 export function renderWorkbench(view, data, arg, ctx) {
   const table = massTable(data.elements);
@@ -84,21 +88,22 @@ function renderTheme(view, S, ctx) {
         <a href="#calc=${theme.id}/${tool.id}/practice" class="${S.mode === 'practice' ? 'on' : ''}">練習する（途中式を入力）</a>
       </div>
       <div id="wbmain"></div>
+      <h2 class="wb-moreh">もっと学ぶ</h2>
       ${techHTML(theme, esc)}
       ${levelsHTML(theme, probs, LEVELS, esc)}
-      <h2>つながり</h2>
-      <div class="panel wb-links">
+      ${fold('links', 'つながり（法則・暗記カード・図鑑・練習の記録）', `<div class="panel wb-links">
         ${theme.laws.length ? `<div class="wb-lrow"><b>法則の説明（導出つき）</b>${theme.laws.map(id => ctx.lawName(id) ? `<a class="chip plain" href="#law=${id}">${esc(ctx.lawName(id))}</a>` : '').join('')}</div>` : ''}
         ${theme.cards.length ? `<div class="wb-lrow"><b>暗記カード</b>${theme.cards.map(c => `<a class="chip plain" href="#deck=${c.deck}">${esc(c.label)}</a>`).join('')}<span class="muted small">公式を覚えているかの確認用。使えるかどうかは、ここの練習で確かめる。</span></div>` : ''}
         ${theme.zukan.length ? `<div class="wb-lrow"><b>図鑑</b>${theme.zukan.map(z => `<a class="chip plain" href="${attr(z.href)}">${esc(z.label)}</a>`).join('')}</div>` : ''}
         <div class="wb-lrow"><b>練習の記録</b><span>${rec && rec.n ? `${rec.n}回（1回で正解 ${rec.ok}回）` : 'まだ練習していません'}</span>
           <button class="btn ghost small" id="wbmark">${rec && rec.mark ? '復習の予定から外す' : '復習に追加'}</button></div>
-      </div>
+      </div>`, false, 'big')}
       ${probs.length ? `<h2>関連する演習問題（${probs.length}問）</h2>
         <div class="wb-probs">${probs.slice(0, 6).map(e => `<button class="wb-prob" data-id="${attr(e.id)}"><span class="chip lv${e.lv}">${esc(LEVELS[e.lv])}</span><span>${esc(e.th)}</span></button>`).join('')}</div>
         <button class="btn primary block" id="wbprobs" style="margin-top:10px">関連する問題をまとめて解く（${Math.min(probs.length, 10)}問）</button>` : ''}
     </div>`;
   ctx.math(view);
+  bindFolds(view);
   $$('.wb-prob').forEach(b => b.addEventListener('click', () => ctx.openIds([b.dataset.id])));
   $('#wbprobs')?.addEventListener('click', () => ctx.openIds(probs.slice(0, 10).map(e => e.id)));
   $$('.wb-lvgo').forEach(b => b.addEventListener('click', () => ctx.openIds(probs.filter(e => e.lv === +b.dataset.lv).slice(0, 10).map(e => e.id))));
@@ -116,18 +121,18 @@ const TECH = [['fastest', '最短で解く方法'], ['standard', '標準的な�
 function techHTML(theme, esc) {
   const t = theme.tech;
   const body = (v) => (Array.isArray(v) ? `<ul>${v.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${v}</p>`);
-  const basics = theme.basics && theme.basics.length ? `<h2>基本の考え方</h2><dl class="wb-basics qhtml">${theme.basics.map(b => `<dt>${esc(b.term)}${b.adv ? ' <span class="chip adv">発展</span>' : ''}</dt><dd>${b.text}</dd>`).join('')}</dl>${theme.basics.some(b => b.adv) ? '<p class="muted small">「発展」は高校の教科書の範囲を超える内容です（入試の発展問題や大学で扱う）。</p>' : ''}` : '';
-  return `${basics}<h2>解き方とテクニック</h2><div class="wb-tech">${TECH.filter(([k]) => t[k]).map(([k, name], i) => `<details ${i < 2 ? 'open' : ''}><summary>${esc(name)}</summary><div class="qhtml">${body(t[k])}</div></details>`).join('')}
-    <p class="muted small">なぜその方法が使えるのかは、上の「計算」の「公式が成り立つ理由」と、法則のページの導出で確かめられます。</p></div>`;
+  const basics = theme.basics && theme.basics.length ? fold('basics', '基本の考え方', `<dl class="wb-basics qhtml">${theme.basics.map(b => `<dt>${esc(b.term)}${b.adv ? ' <span class="chip adv">発展</span>' : ''}</dt><dd>${b.text}</dd>`).join('')}</dl>${theme.basics.some(b => b.adv) ? '<p class="muted small">「発展」は高校の教科書の範囲を超える内容です（入試の発展問題や大学で扱う）。</p>' : ''}`, false, 'big') : '';
+  return `${basics}${fold('tech', '解き方とテクニック', `<div class="wb-tech">${TECH.filter(([k]) => t[k]).map(([k, name], i) => `<details ${i < 2 ? 'open' : ''}><summary>${esc(name)}</summary><div class="qhtml">${body(t[k])}</div></details>`).join('')}
+    <p class="muted small">なぜその方法が使えるのかは、上の計算の「条件・理由・単位の確認」と、法則のページの導出で確かめられます。</p></div>`, false, 'big')}`;
 }
 function levelsHTML(theme, probs, LEVELS, esc) {
   const tool = toolById.get(theme.tools[0]);
   const prac = new Set(theme.tools.flatMap(id => (toolById.get(id).practice || {}).levels || []));
-  return `<h2>難易度の段階</h2><ol class="wb-levels">${theme.levels.map(l => {
+  return fold('levels', '難易度の段階', `<ol class="wb-levels">${theme.levels.map(l => {
     const n = probs.filter(e => e.lv === l.lv).length;
     return `<li><span class="chip lv${l.lv}">${esc(LEVELS[l.lv])}</span><div class="qhtml">${l.text}</div>
       <div class="wb-lvacts">${prac.has(l.lv) ? `<a class="chip plain" href="#calc=${theme.id}/${theme.tools.find(id => (toolById.get(id).practice || {}).levels.includes(l.lv)) || tool.id}/practice?lv=${l.lv}">この段階を練習</a>` : ''}${n ? `<button class="chip plain wb-lvgo" data-lv="${l.lv}">この段階の問題（${n}問）</button>` : ''}</div></li>`;
-  }).join('')}</ol>`;
+  }).join('')}</ol>`, false, 'big');
 }
 
 // ---------------------------------------------------------------- 計算モード
@@ -148,19 +153,19 @@ function renderCalc(host, S, ctx) {
       <div class="wb-left">
         ${X ? `<div class="panel wb-fromp" id="wbfrom"></div>` : ''}
         <div class="panel wb-in" id="wbin"></div>
-        <div id="wbchart"></div>
       </div>
-      <div class="wb-right" id="wbout"></div>
+      <div class="wb-right"><div id="wbout"></div><div id="wbchart"></div></div>
     </div>`;
   let sig = '';
   const drawInputs = () => {
     const ins = tool.inputs(vals);
     sig = ins.map(i => `${i.key}:${i.type}:${(i.units || []).join(',')}:${(i.options || []).map(o => o[0]).join(',')}`).join('|');
-    $('#wbin', host).innerHTML = ins.map(i => inputHTML(i, vals, ctx, S)).join('') + `
+    $('#wbin', host).innerHTML = ins.map(i => inputHTML(i, vals, ctx, S)).join('') + fold('adv', `詳しい設定<small class="muted">（有効数字 ${sigSetting() === 'auto' ? '自動' : sigSetting() + ' 桁'}・原子量 ${String(vals._aw ?? '').trim() ? '指定あり' : '慣例の値'}）</small>`, `
       <div class="wb-field wb-sig"><label>有効数字</label><div class="segment small">${[['auto', '自動'], [2, '2 桁'], [3, '3 桁']].map(([k, n]) => `<button data-sig="${k}" class="${String(sigSetting()) === String(k) ? 'on' : ''}">${n}</button>`).join('')}</div>
       <span class="muted small">自動：与えられた数値の桁数のうち最も少ないもの</span></div>
-      <div class="wb-field wb-aw"><label for="wb-_aw">原子量を問題文に合わせる<small class="muted">（任意）</small></label><input id="wb-_aw" data-k="_aw" value="${attr(vals._aw ?? '')}" placeholder="例：Mg=24.3, O=16.0" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="muted small">空欄なら高校の慣例の値（H = 1.0、C = 12、Mg = 24 など）。問題文が別の値を指定するときに入れる</span></div>`;
+      <div class="wb-field wb-aw"><label for="wb-_aw">原子量を問題文に合わせる<small class="muted">（任意）</small></label><input id="wb-_aw" data-k="_aw" value="${attr(vals._aw ?? '')}" placeholder="例：Mg=24.3, O=16.0" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="muted small">空欄なら高校の慣例の値（H = 1.0、C = 12、Mg = 24 など）。問題文が別の値を指定するときに入れる</span></div>`, !!String(vals._aw ?? '').trim(), 'adv');
     ctx.math($('#wbin', host));
+    bindFolds($('#wbin', host));
     bindInputs();
     if (X) drawFrom();
   };
@@ -251,9 +256,11 @@ function renderCalc(host, S, ctx) {
     catch (e) { r = { ok: false, errors: [`計算できませんでした（${e.message}）`] }; }
     $('#wbout', host).innerHTML = reportHTML(r, ctx, tool);
     ctx.math($('#wbout', host));
+    bindFolds($('#wbout', host));
     $('#wbfix', host)?.addEventListener('click', () => { vals.eq = r.fix; drawInputs(); update(true); });
     const ch = $('#wbchart', host);
-    ch.innerHTML = r.ok && r.chart ? `<div class="panel wb-chartp"><b class="cb-label">グラフ</b>${chartHTML(r.chart)}</div>` : '';
+    ch.innerHTML = r.ok && r.chart ? fold('chart', 'グラフで見る（条件を変えると動く）', `<div class="wb-chartp">${chartHTML(r.chart)}</div>`, false, 'card') : '';
+    bindFolds(ch);
     if (r.ok && byUser && !usedOnce.has(tool.id)) { usedOnce.add(tool.id); recordUse(state, tool.id); ctx.save(); }
   };
   drawInputs();
@@ -308,7 +315,7 @@ function chartHTML(c) {
   return lineChart(c);
 }
 
-// 計算の報告：1 条件 → 2 求める量 → 3 法則 → 4 理由 → 5・6 代入と計算 → 7 単位 → 8 結果 → 9 意味と注意
+// 計算の報告：答え → 使う公式 → 注意（あれば）→ 途中式（折りたたみ）→ 条件・理由・単位・意味（折りたたみ）
 function reportHTML(r, ctx, tool) {
   const { esc } = ctx;
   if (!r.ok) {
@@ -318,19 +325,21 @@ function reportHTML(r, ctx, tool) {
   const T = (s) => attr(s);
   const conv = r.steps.filter(s => s.conv), calc = r.steps.filter(s => !s.conv);
   const stepList = (list) => `<ol class="wb-steps">${list.map(s => `<li><div class="wb-tex">\\[${T(s.tex)}\\]</div>${s.note ? `<p class="muted small qhtml">${T(s.note)}</p>` : ''}</li>`).join('')}</ol>`;
-  const sec = (n, title, body, cls = '') => `<section class="wb-sec ${cls}"><h3><i>${n}</i>${title}</h3>${body}</section>`;
+  const sec = (n, title, body, cls = '') => `<section class="wb-sec ${cls}"><h3>${n ? `<i>${n}</i>` : ''}${title}</h3>${body}</section>`;
+  const nSteps = (r.setup || []).length + conv.length + calc.length;
   return `<div class="panel wb-report">
-    ${sec(1, '与えられた条件', `<ul class="wb-given">${r.given.map(g => `<li><span>${esc(g.label)}</span> $${T(g.tex)}$</li>`).join('')}</ul>`)}
-    ${sec(2, '求める量', `<p class="qhtml">${T(r.target)}</p>`)}
-    ${sec(3, '使う法則・公式と適用条件', `<ul class="wb-laws">${r.laws.map(l => `<li><span>${l.law && ctx.lawName(l.law) ? `<a href="#law=${l.law}">${esc(l.name)}</a>` : esc(l.name)}</span> $\\displaystyle ${T(l.tex)}$</li>`).join('')}</ul>
-      ${(r.conditions || []).length ? `<div class="wb-cond"><b>適用条件</b><ul>${r.conditions.map(c => `<li class="qhtml">${T(c)}</li>`).join('')}</ul></div>` : ''}`)}
-    ${sec(4, '公式が成り立つ理由', `<p class="qhtml">${T(r.why)}</p>`)}
-    ${sec(5, '立式と代入（単位をそろえる）', `${(r.setup || []).length ? `<div class="wb-setup"><b class="muted small">立式</b>${stepList(r.setup)}</div>` : ''}${conv.length ? `<b class="muted small">単位をそろえる</b>${stepList(conv)}` : '<p>与えられた値は、公式の単位のまま代入できる。</p>'}`)}
-    ${sec(6, '計算過程', stepList(calc))}
-    ${sec(7, '単位の確認', `<p class="qhtml">${T(r.units)}</p>`)}
-    ${sec(8, '最終結果', `<div class="wb-results">${r.result.map(x => `<div class="wb-res"><span>${esc(x.label)}</span><b>$${T(x.tex)}$</b></div>`).join('')}</div>
-      ${r.massCheck ? `<p class="muted small">質量保存の確かめ：反応前 ${Number(r.massCheck.before.toPrecision(4))} g = 反応後 ${Number(r.massCheck.after.toPrecision(4))} g</p>` : ''}`, 'wb-final')}
-    ${sec(9, '結果の意味と注意', `<ul class="wb-notes">${r.notes.map(n => `<li class="qhtml">${T(n)}</li>`).join('')}${r.warnings.map(w => `<li class="wb-warn qhtml">${T(w)}</li>`).join('')}</ul>`)}
+    <section class="wb-answer wb-final"><div class="wb-results">${r.result.map(x => `<div class="wb-res"><span>${esc(x.label)}</span><b>$${T(x.tex)}$</b></div>`).join('')}</div>
+      ${r.massCheck ? `<p class="muted small">質量保存の確かめ：反応前 ${Number(r.massCheck.before.toPrecision(4))} g = 反応後 ${Number(r.massCheck.after.toPrecision(4))} g</p>` : ''}</section>
+    <section class="wb-use"><b class="muted small">使う公式</b><ul class="wb-laws">${r.laws.map(l => `<li><span>${l.law && ctx.lawName(l.law) ? `<a href="#law=${l.law}">${esc(l.name)}</a>` : esc(l.name)}</span> $\\displaystyle ${T(l.tex)}$</li>`).join('')}</ul></section>
+    ${r.warnings.length ? `<ul class="wb-notes">${r.warnings.map(w => `<li class="wb-warn qhtml">${T(w)}</li>`).join('')}</ul>` : ''}
+    ${fold('steps', `途中式を見る<small class="muted">（${nSteps} 段）</small>`, `${(r.setup || []).length ? `<div class="wb-setup"><b class="muted small">立式</b>${stepList(r.setup)}</div>` : ''}${conv.length ? `<b class="muted small">単位をそろえる</b>${stepList(conv)}` : '<p class="muted small">与えられた値は、公式の単位のまま代入できる。</p>'}<b class="muted small">計算</b>${stepList(calc)}`)}
+    ${fold('why', '条件・理由・単位の確認', `
+      ${sec(0, '与えられた条件', `<ul class="wb-given">${r.given.map(g => `<li><span>${esc(g.label)}</span> $${T(g.tex)}$</li>`).join('')}</ul>`)}
+      ${sec(0, '求める量', `<p class="qhtml">${T(r.target)}</p>`)}
+      ${(r.conditions || []).length ? sec(0, '公式の適用条件', `<ul>${r.conditions.map(c => `<li class="qhtml">${T(c)}</li>`).join('')}</ul>`) : ''}
+      ${sec(0, '公式が成り立つ理由', `<p class="qhtml">${T(r.why)}</p>`)}
+      ${sec(0, '単位の確認', `<p class="qhtml">${T(r.units)}</p>`)}
+      ${r.notes.length ? sec(0, '結果の意味と注意', `<ul class="wb-notes">${r.notes.map(n => `<li class="qhtml">${T(n)}</li>`).join('')}</ul>`) : ''}`)}
   </div>`;
 }
 

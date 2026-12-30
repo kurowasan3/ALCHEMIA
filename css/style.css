@@ -1,5 +1,5 @@
 :root {
-  --alchemia-version: '0.8.1';
+  --alchemia-version: '0.8.2';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -34,6 +34,8 @@
   --mascot-star: #f5b82e;
   --on-accent: #ffffff;
   --tube-water: #e9f3f6;
+  --rack-cover: #d9dde3;
+  --rack-wood: #c9a679;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -67,6 +69,8 @@
     --mascot-star: #f6c94f;
     --on-accent: #0b1f1c;
     --tube-water: #22313a;
+    --rack-cover: #343943;
+    --rack-wood: #6b5434;
   }
 }
 :root[data-theme="dark"] {
@@ -99,6 +103,8 @@
     --mascot-star: #f6c94f;
     --on-accent: #0b1f1c;
     --tube-water: #22313a;
+    --rack-cover: #343943;
+    --rack-wood: #6b5434;
 }
 :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: normal; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -771,8 +777,10 @@ figure.pfig .fig-plot { max-width: 520px; }
 .rx-card.sel, .test-card.sel, .poly-card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .rx-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 .rx-head b { font-family: var(--serif); font-size: 15.5px; }
-.rx-steps { margin: 6px 0; padding-left: 1.3em; }
-.rx-steps li { margin: 4px 0; }
+.rx-steps { margin: 6px 0; padding-left: 0; list-style: none; counter-reset: none; }
+.rx-steps li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
+.rx-steps li > div { flex: 1; min-width: 0; overflow-x: auto; }
+.rx-no { flex: none; font-size: 17px; font-weight: 700; color: var(--accent); line-height: 1; }
 .rx-steps small { display: block; }
 .rx-total { display: flex; gap: 8px; align-items: center; border-top: 1px dashed var(--line); padding-top: 6px; overflow-x: auto; }
 .gas-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -867,6 +875,10 @@ figure.pfig .fig-plot { max-width: 520px; }
 .card-hero span { font-size: 12px; color: var(--ink-2); }
 .card-hero .btn { grid-column: 1 / -1; }
 .deck-list { display: flex; flex-direction: column; gap: 8px; }
+.deck-card.fld-THE { --fld: #3b6fd8; } .deck-card.fld-INO { --fld: #11756a; } .deck-card.fld-ORG { --fld: #c2652a; } .deck-card.fld-POL { --fld: #8a54c7; }
+.deck-card { border-left: 4px solid var(--fld, var(--accent)) !important; transition: transform .15s; }
+.deck-card:active { transform: scale(.99); }
+.deck-card .deck-bar i { background: var(--fld, var(--accent)); }
 .deck-card { display: flex; align-items: stretch; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 12px 12px 14px; }
 .deck-main { flex: 1; display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit; min-width: 0; }
 .deck-main b { font-family: var(--serif); font-size: 15.5px; }
@@ -878,11 +890,26 @@ figure.pfig .fig-plot { max-width: 520px; }
 .deck-go { align-self: center; min-width: 64px; }
 .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .deck-search { width: 100%; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 12px; margin: 6px 0 10px; font-size: 15px; }
-.card-rows { display: flex; flex-direction: column; gap: 6px; }
-.card-row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.card-row summary { display: flex; align-items: center; gap: 8px; justify-content: space-between; cursor: pointer; list-style: none; }
-.card-row summary::-webkit-details-marker { display: none; }
-.card-row .cb { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; overflow-x: auto; }
+.deck-rows { display: flex; flex-direction: column; gap: 8px; }
+/* デッキのカード一覧：タップするとタイトルの帯が左から横に広がり、答えが下にすべり出る */
+.deck-row { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: box-shadow .25s, border-color .25s; }
+.deck-row[open] { border-color: var(--accent); box-shadow: 0 6px 18px rgba(17, 117, 106, .12); }
+.deck-row summary { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; isolation: isolate; }
+.deck-row summary::-webkit-details-marker { display: none; }
+.deck-row summary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 35%, var(--card))); transform: scaleX(0); transform-origin: left center; transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+.deck-row[open] summary::before { transform: scaleX(1); }
+.dr-no { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: var(--ink-3); background: var(--bg, rgba(0,0,0,.04)); border: 1px solid var(--line); transition: background .3s, color .3s, border-color .3s; }
+.deck-row[open] .dr-no { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.dr-title { flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.6; transition: font-size .3s, letter-spacing .3s; }
+.deck-row[open] .dr-title { font-size: 16.5px; font-weight: 700; letter-spacing: .02em; }
+.dr-title small { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+.dr-chev { flex: none; width: 9px; height: 9px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); margin: -4px 2px 0 0; transition: transform .3s; }
+.deck-row[open] .dr-chev { transform: rotate(225deg); margin-top: 4px; border-color: var(--accent); }
+.dr-back { position: relative; margin: 0 14px 14px 50px; padding: 10px 14px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent-soft) 40%, var(--card)); border-radius: 0 10px 10px 0; line-height: 1.85; overflow-x: auto; animation: dr-in .35s ease-out; }
+.dr-back .sw.big { float: right; margin: 2px 0 4px 10px; }
+.dr-note { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); }
+@keyframes dr-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .deck-row summary::before, .dr-title, .dr-chev { transition: none; } .dr-back { animation: none; } }
 .ctag { font-size: 10.5px; font-weight: 700; border-radius: 6px; padding: 1px 6px; white-space: nowrap; flex: none; }
 .ctag.new { color: var(--ink-3); border: 1px solid var(--line); }
 .ctag.ok { background: var(--good-soft); color: var(--good); }
@@ -893,8 +920,16 @@ figure.pfig .fig-plot { max-width: 520px; }
 .study-top .progress { flex: 1; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .study-top .progress i { display: block; height: 100%; background: var(--accent); }
 .flash { margin: 12px 0; min-height: 260px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.05); cursor: pointer; }
-.flash .fface { font-size: 19px; font-weight: 700; line-height: 1.7; }
+.flash { position: relative; overflow: hidden; border-top: 5px solid var(--fld, var(--accent)); }
+.flash.fld-THE { --fld: #3b6fd8; } .flash.fld-INO { --fld: #11756a; } .flash.fld-ORG { --fld: #c2652a; } .flash.fld-POL { --fld: #8a54c7; }
+.flash .fface { position: relative; isolation: isolate; align-self: stretch; font-size: 19px; font-weight: 700; line-height: 1.7; padding: 6px 14px; transition: font-size .35s, padding .35s; }
 .flash .fface small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+/* 答えを見ると、タイトルの帯が中央から横いっぱいに広がる */
+.flash .fband { position: absolute; z-index: -1; top: 0; bottom: 0; left: -8px; right: -8px; background: color-mix(in srgb, var(--fld, var(--accent)) 14%, var(--card)); transform: scaleX(0); transition: transform .42s cubic-bezier(.2, .8, .2, 1); border-radius: 10px; }
+.flash.open .fband { transform: scaleX(1); }
+.flash.open .fface { font-size: 17px; padding: 10px 14px; }
+.flash .fback { animation: dr-in .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .flash .fband, .flash .fface { transition: none; } .flash .fback { animation: none; } }
 .flash .fback { border-top: 1.5px dashed var(--line); padding-top: 14px; width: 100%; font-size: 16px; line-height: 1.8; overflow-x: auto; }
 .flash.open { cursor: default; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: sticky; bottom: calc(var(--tabbar-h, 64px) + 8px); }
@@ -1027,7 +1062,7 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .wb-steps li { margin: 2px 0 8px; }
 .wb-tex { overflow-x: auto; overflow-y: hidden; }
 .wb-tex .katex-display { margin: 4px 0; text-align: left; }
-.wb-final { background: var(--accent-soft); margin: 4px -16px 0; padding: 12px 16px 8px; border-top: 0; }
+.wb-final { background: var(--accent-soft); margin: 0 -16px; padding: 14px 16px 10px; border-top: 0; border-radius: 14px 14px 0 0; }
 .wb-results { display: grid; gap: 6px; }
 .wb-res { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .wb-res > span { font-size: 13px; color: var(--ink-2); min-width: 7em; }
@@ -1176,3 +1211,58 @@ figure.pfig .viz-body { max-width: 560px; text-align: left; }
 .viz svg .arr-h, .viz svg .rxn-h, .viz svg .ahead { fill: var(--ink); stroke: none; }
 .viz svg .vbox rect { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.2; }
 .viz svg .vbox text { fill: var(--ink); font-size: 11.5px; font-family: var(--sans); }
+
+/* ---------- 試験管立て（場所法） ---------- */
+.dropper-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.dropper { display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 11px 5px 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.dropper.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.dp-icon { width: 9px; height: 16px; flex: none; position: relative; display: inline-block; }
+.dp-icon::before { content: ''; position: absolute; left: 1px; top: 0; width: 7px; height: 6px; border-radius: 3px 3px 1px 1px; background: currentColor; opacity: .75; }
+.dp-icon::after { content: ''; position: absolute; left: 3px; top: 6px; width: 3px; height: 10px; border-radius: 0 0 2px 2px; background: currentColor; }
+.dp-icon.big { width: 12px; height: 22px; color: var(--accent); }
+.dp-icon.big::before { width: 10px; height: 8px; } .dp-icon.big::after { left: 4px; top: 8px; width: 4px; height: 13px; }
+.rack { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 8px 14px; overflow: hidden; }
+.rack-title { display: flex; align-items: center; gap: 8px; margin: 0 4px 8px; font-size: 14px; }
+.rack-title .chip { margin-left: auto; }
+.rack-tier { display: flex; justify-content: center; gap: 6px; position: relative; padding-bottom: 8px; margin-bottom: 10px; }
+.rack-tier::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border-radius: 4px; background: var(--rack-wood); box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
+.rack-group { display: flex; flex-direction: column; align-items: center; padding: 0 3px; border-radius: 10px; background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
+.rack-tubes { display: flex; gap: 1px; }
+.rack-gname { font-size: 11px; color: var(--ink-3); margin: 1px 0 2px; font-weight: 600; }
+.rslot { border: 0; background: none; padding: 2px 0 0; width: 31px; display: flex; flex-direction: column; align-items: center; color: var(--ink-2); border-radius: 8px; }
+.rslot.sel { background: var(--accent-soft); color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
+.rslot .mtube { width: 25px; height: 76px; }
+.rslot.na .mtube { opacity: .45; }
+.rslot.na .mtube path:first-of-type { stroke-dasharray: 3 2; }
+.rlab { font-size: 11px; line-height: 1.2; margin-top: 2px; white-space: nowrap; }
+.rlab .katex { font-size: 1em; }
+.rack.pour .mtube .lq { animation: rk-fill .5s ease-out both; }
+.rack.pour .mtube .pp { animation: rk-ppt .7s .25s ease-out both; }
+@keyframes rk-fill { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rk-ppt { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.rack-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.rack-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 2px 10px; }
+@media (prefers-reduced-motion: reduce) { .rack.pour .mtube .lq, .rack.pour .mtube .pp { animation: none; } }
+@media (max-width: 360px) { .rslot { width: 27px; } .rslot .mtube { width: 22px; height: 68px; } }
+
+/* ---------- 計算ワークベンチ：答えを先に、ほかは折りたたみ ---------- */
+.wb-fold { border-top: 1px solid var(--line); }
+.wb-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 11px 2px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+.wb-fold > summary::-webkit-details-marker { display: none; }
+.wb-fold > summary small { font-weight: 600; margin-left: 2px; }
+.wb-fold > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform .2s; flex: none; }
+.wb-fold[open] > summary::after { transform: rotate(-135deg); }
+.wb-fold[open] > summary { color: var(--accent); }
+.wb-foldb { padding: 0 0 10px; }
+.wb-fold.big { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 14px; margin: 10px 0; }
+.wb-fold.big > summary { font-size: 15px; color: var(--ink); }
+.wb-fold.card { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 14px; margin-top: 12px; }
+.wb-fold.adv { margin-top: 6px; }
+.wb-fold.adv > summary { font-size: 13px; padding: 9px 0; }
+.wb-moreh { margin-top: 22px; }
+.wb-report > .wb-answer { padding: 14px 16px 10px; margin: -4px -16px 0; }
+.wb-answer .wb-results { grid-template-columns: minmax(0, 1fr); }
+.wb-answer .wb-res > b { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.wb-use { border-top: 1px solid var(--line); padding: 10px 0 6px; }
+.wb-use .wb-laws { margin: 4px 0 0; }
+.wb-report > .wb-notes { margin: 4px 0 8px; }

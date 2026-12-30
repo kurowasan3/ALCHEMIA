@@ -9,7 +9,7 @@
 import { readQty, report, fail, fmt, fmtMid, qTeX, sigOfInputs, CONST, uTeX, convTeX, rng, strSig, unitLabel, cleanFloat, parseNum } from './core.js';
 import { molarMass, parseFormula, parseEquation, balanceCheck, balance, eqTeX, ceTeX } from './chem.js';
 
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.8.2';
 
 // 標準状態で気体の物質（高校化学で出るもの）。これ以外で体積を求めたときは注意を出す
 export const GASES = new Set(['H2', 'O2', 'N2', 'Cl2', 'F2', 'CO2', 'CO', 'NH3', 'CH4', 'C2H6', 'C3H8', 'C4H10', 'C2H4', 'C3H6', 'C2H2', 'HCl', 'HF', 'H2S', 'SO2', 'NO', 'NO2', 'N2O', 'He', 'Ne', 'Ar', 'Kr', 'O3', 'HCHO', 'CH3Cl']);
@@ -117,7 +117,7 @@ const mole = {
     if (kind === 'volume' && c.gasOnly) warnings.push(`${f} は標準状態（0 ℃）で気体ではないので、22.4 L/mol は使えません（液体・固体の体積は密度から求めます）。ここでは仮に気体として計算しています。水溶液の体積なら、「わかっている量」で「水溶液（モル濃度×体積）」を選んでください。`);
     return report({
       given: [soln ? { label: '水溶液', tex: `${ceTeX(f)}\\ ${qTeX(Cs.raw, Cs.sig, Cs.unit)}\\times${qTeX(Vs.raw, Vs.sig, Vs.unit)}` } : { label: `${KIND_NAME[kind]}`, tex: `${ceTeX(f)}\\ ${qTeX(g.raw, g.sig, g.unit)}` }],
-      target: `${ceTeX(f)} の物質量と、それを通して質量・粒子の数・気体の体積`,
+      target: `$${ceTeX(f)}$ の物質量と、それを通して質量・粒子の数・気体の体積`,
       laws: [
         { name: '物質量の定義', tex: 'n=\\dfrac{m}{M}=\\dfrac{N}{N_{\\mathrm A}}', law: 'mole-def' },
         { name: 'アボガドロ定数', tex: 'N_{\\mathrm A}=6.02\\times10^{23}\\,/\\mathrm{mol}', law: 'avogadro', card: 'constants' },
@@ -885,7 +885,7 @@ const dilute = {
       ],
       notes: [
         `実験では、もとの溶液をホールピペットで ${fmt(V1.value * 1000, 3)} mL とり、${fmt(v2 * 1000, 3)} mL のメスフラスコに入れて標線まで水を加える。`,
-        `加える水はおよそ ${fmt((v2 - V1.value) * 1000, 2)} mL だが、体積は正確には足し算にならないので「水を何 mL 加える」ではなく「全体を何 mL にする」で考える。`,
+        `加える水はおよそ $${fmt((v2 - V1.value) * 1000, 2)}\\,\\mathrm{mL}$ だが、体積は正確には足し算にならないので「水を何 mL 加える」ではなく「全体を何 mL にする」で考える。`,
       ],
       warnings: [ambiguousNote([C1, V1, V2, C2], ctx), lowConcNote(c2)].filter(Boolean),
       chart: { type: 'line', x: { label: '薄めた後の全体積', unit: 'mL', min: 0 }, y: { label: 'モル濃度', unit: 'mol/L', min: 0 },

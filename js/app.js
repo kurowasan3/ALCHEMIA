@@ -19,7 +19,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.8.1';
+const VERSION = '0.8.2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -378,19 +378,13 @@ function renderToday() {
         ${due ? `<button class="btn" id="review">復習だけ ${due}問</button>` : ''}
         ${marked.length ? `<button class="btn" id="bmset">★ ブックマーク ${marked.length}問</button>` : ''}
       </div>
-      <p class="sub" style="margin:12px 2px 0">解いた問題 ${solved(all)} / ${all.length}（選んだ難易度）</p>
       <form class="search" id="sform" role="search">
         <input type="search" id="sq" placeholder="問題を探す（例：錯イオン、アンモニアソーダ法、ヨードホルム）" enterkeyhint="search" autocomplete="off">
         <button class="btn" type="submit">検索</button>
       </form>
+      <p class="sub" style="margin:12px 2px 0">解いた問題 ${solved(all)} / ${all.length}（選んだ難易度）</p>
       <div id="cardsT"></div>
       <div id="calcT"></div>
-      <div id="sets"></div>
-      <h2>形式ごとに演習</h2>
-      <div class="fmt-grid">${FORMATS.map(fm => {
-        const list = pool({ formats: [fm.id], levels: pr.levels });
-        return `<button class="fmt-card" data-fm="${fm.id}" ${list.length ? '' : 'disabled'}><b>${esc(fm.name)}</b><span>${esc(fm.desc)}</span><i>${solved(list)} / ${list.length}</i></button>`;
-      }).join('')}</div>
       <h2>単元ごとに演習</h2>
       ${subjectsWithFields().map(sub => {
         const subAll = pool({ fields: sub.fields.map(f => f.key), levels: pr.levels });
@@ -408,6 +402,12 @@ function renderToday() {
         </div>`;
       }).join('')}
       <button class="btn ghost block" id="pick" style="margin-top:14px">複数の分野を組み合わせて選ぶ</button>
+      <h2>形式ごとに演習</h2>
+      <div class="fmt-grid">${FORMATS.map(fm => {
+        const list = pool({ formats: [fm.id], levels: pr.levels });
+        return `<button class="fmt-card" data-fm="${fm.id}" ${list.length ? '' : 'disabled'}><b>${esc(fm.name)}</b><span>${esc(fm.desc)}</span><i>${solved(list)} / ${list.length}</i></button>`;
+      }).join('')}</div>
+      <div id="sets"></div>
       <details class="howto">
         <summary>このアプリの学び方</summary>
         <ol style="margin:0;padding-left:1.2em">

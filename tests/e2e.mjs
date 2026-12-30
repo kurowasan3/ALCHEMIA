@@ -139,6 +139,18 @@ try {
     await page.goto(U + '#zukan'); await page.waitForTimeout(1200);
     ok(await page.locator('.zk-card').count() === 7, '図鑑のトップに7つのページ');
     await page.goto(U + '#zukan=ions'); await page.waitForTimeout(1200);
+    // 試験管立て（場所法）：17 本の場所は試薬を変えても同じ。スポイトで試薬を加え、過剰で 2 段目、かくして覚える
+    const order = async () => (await page.locator('.rslot').evaluateAll(bs => bs.map(b => b.dataset.i))).join(',');
+    const o1 = await order();
+    await page.locator('.dropper[data-r="NH3"]').click(); await page.waitForTimeout(300);
+    ok(await page.locator('.rslot').count() === 17 && await order() === o1 && o1.startsWith('Ag+,Pb^2+'), '試験管立て：17 本の場所は試薬を変えても同じ（第1属から順）');
+    await page.click('#rex'); await page.waitForTimeout(300);
+    await page.locator('.rslot[data-i="Cu^2+"]').click(); await page.waitForTimeout(300);
+    ok((await page.locator('#rdetail').innerText()).includes('テトラアンミン銅') && (await page.locator('.rslot[data-i="Cu^2+"]').innerText()).length >= 0 && await page.locator('.rslot[data-i="Cu^2+"] text', { hasText: '溶' }).count() === 1, '試験管立て：NH₃ 過剰で Cu²⁺ は「溶」、タップで錯イオン');
+    await page.check('#rhide2'); await page.waitForTimeout(300);
+    ok(await page.locator('.rslot svg rect[fill="var(--rack-cover)"]').count() >= 10, '試験管立て：かくして覚える');
+    await page.uncheck('#rhide2'); await page.waitForTimeout(200);
+    await page.locator('#imode button[data-t="table"]').click(); await page.waitForTimeout(300);
     ok(await page.locator('.ion-table tbody tr').count() === 17 && await page.locator('.ion-table thead th').count() === 14, '反応表：17イオン × 13試薬');
     await page.locator('.ion-table td[data-c="Cu^2+"][data-r="NH3-ex"]').click(); await page.waitForTimeout(300);
     ok((await page.locator('#idetail').innerText()).includes('テトラアンミン銅') && await page.locator('#idetail .katex').count() >= 2, '反応表：マスをタップすると錯イオンと反応式');
@@ -239,7 +251,10 @@ try {
     await page.goto(U + '#deck=flame'); await page.waitForTimeout(800);
     ok(await page.locator('.ctag.mid').count() === 7, '暗記：デッキの一覧で「学習中」になる');
     await page.goto(U + '#deck=laws'); await page.waitForTimeout(800);
-    await page.locator('.card-row summary').first().click(); await page.locator('.card-row .linkbtn').first().click(); await page.waitForTimeout(1000);
+    await page.locator('.deck-row summary').first().click(); await page.waitForTimeout(400);
+    { const r = await page.locator('.deck-row').first().evaluate(d => ({ row: d.getBoundingClientRect().width, title: d.querySelector('.dr-title').getBoundingClientRect().width, band: getComputedStyle(d.querySelector('summary'), '::before').transform }));
+      ok(r.title > r.row * 0.5, `暗記：開いたカードのタイトルが横に広がる（${Math.round(r.title)} / ${Math.round(r.row)} px）`); }
+    await page.locator('.deck-row .linkbtn').first().click(); await page.waitForTimeout(1000);
     ok(page.url().includes('#law=') && await page.locator('.law-page').count() === 1, '暗記：「定義・法則」のカードから導出・根拠のページへ');
     await page.goto(U + '#cards'); await page.waitForTimeout(600);
     await page.check('#crev');
@@ -308,7 +323,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.1'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.2'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -444,7 +459,9 @@ try {
     await W.goto(U + '#calc'); await W.waitForTimeout(1800);
     ok((await W.locator('h1').innerText()) === '何を求めたい？' && await W.locator('.wb-theme').count() === 12 && await W.locator('.tabbar a.on').innerText() === '計算', '計算ワークベンチ：目的から選ぶホーム（12 テーマ：物質量・気体・熱化学）');
     await W.goto(U + '#calc=stoich'); await W.waitForTimeout(1800);
-    ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-sec h3').allInnerTexts()).join('|').includes('公式が成り立つ理由'), '計算過程：条件・求める量・法則・理由・代入・計算・単位・結果・注意の 9 段');
+    ok(await W.locator('.wb-report > .wb-final').count() === 1 && await W.locator('.wb-report > .wb-use').count() === 1 && await W.locator('.wb-fold[data-fold="steps"]:not([open])').count() === 1 && (await W.locator('.wb-fold[data-fold="why"] .wb-sec h3').allTextContents()).join('|').includes('公式が成り立つ理由'), '計算の報告：答え → 使う公式を先に、途中式と「条件・理由・単位」は折りたたみ');
+    await W.click('.wb-fold[data-fold="steps"] > summary'); await W.waitForTimeout(200);
+    ok(await W.locator('.wb-fold[data-fold="steps"] .wb-tex .katex').first().isVisible(), '「途中式を見る」を開くと途中式が見える');
     ok((await W.locator('.wb-final').innerText()).includes('限定反応物') && await W.locator('#wbchart svg').count() === 1 && await W.locator('.wb-tex .katex').count() >= 4, '過不足：限定反応物・反応表・グラフ');
     await W.fill('#wb-a1', '64'); await W.waitForTimeout(800);
     ok((await W.locator('.wb-final').innerText()).includes('36'), '条件を変えるとすぐに計算し直す（O2 64 g → H2 が限定、H2O 36 g）');
@@ -466,7 +483,7 @@ try {
     await W.goto(U + '#calc=mole'); await W.waitForTimeout(1500);
     await W.fill('#wb-formula', 'O2'); await W.click('[data-key="kind"][data-opt="volume"]'); await W.waitForTimeout(400);
     await W.fill('#wb-q', '560'); await W.selectOption('[data-k="q@u"]', 'mL'); await W.waitForTimeout(800);
-    ok((await W.locator('.wb-final').innerText()).includes('0.0250') && (await W.locator('.wb-sec').nth(4).innerText()).includes('0.560'), '単位の換算：560 mL → 0.560 L → 0.0250 mol');
+    ok((await W.locator('.wb-final').innerText()).includes('0.0250') && (await W.locator('.wb-fold[data-fold="steps"]').textContent()).includes('0.560'), '単位の換算：560 mL → 0.560 L → 0.0250 mol');
     ok((await LS(W)).calc.mole.u >= 1, '使った計算ツールを記録する');
     await W.fill('#wb-q', '-3'); await W.waitForTimeout(800);
     ok((await W.locator('.wb-err').innerText()).includes('負'), '負の量は受け付けない');
@@ -488,7 +505,7 @@ try {
     await W.goto(U + '#calc=conc'); await W.waitForTimeout(1500);
     ok(await W.locator('.wb-links a[href^="#law="]').count() >= 1 && await W.locator('.wb-links a[href^="#deck="]').count() >= 1 && await W.locator('.wb-prob').count() >= 5, 'テーマから法則の説明・暗記カード・関連問題へ');
     ok(await W.locator('.wb-tools a').count() === 2 && await W.locator('.wb-tech details').count() === 8 && await W.locator('.wb-levels li').count() === 6, '1 テーマに複数のツール・8 つの解き方の観点・6 段階の難易度');
-    await W.click('#wbmark'); await W.waitForTimeout(400);
+    await W.click('.wb-fold[data-fold="links"] > summary'); await W.click('#wbmark'); await W.waitForTimeout(400);
     ok((await LS(W)).calc.conc.mark === true, '復習に追加できる');
     await W.goto(U + '#today'); await W.waitForTimeout(1500);
     ok((await W.locator('.calc-teaser').innerText()).includes('練習の復習'), '今日の画面に計算練習の復習');
@@ -611,22 +628,22 @@ try {
     const v1 = await W.locator('.wb-final').innerText();
     await W.click('[data-key="sys"][data-opt="SI"]'); await W.waitForTimeout(800);
     const v2 = await W.locator('.wb-final').innerText();
-    ok(v1.includes('12') && v2.includes('12') && (await W.locator('.wb-sec').nth(6).innerText()).includes('m³'), 'PV=nRT：R を SI（m³）にしても 12 L（単位の確認に m³）');
-    ok(await W.locator('.wb-sec').count() === 9 && (await W.locator('.wb-cond').innerText()).includes('理想気体'), '9 段の計算過程と適用条件（理想気体）');
+    ok(v1.includes('12') && v2.includes('12') && (await W.locator('.wb-sec', { hasText: '単位の確認' }).textContent()).includes('m³'), 'PV=nRT：R を SI（m³）にしても 12 L（単位の確認に m³）');
+    ok((await W.locator('.wb-sec', { hasText: '公式の適用条件' }).textContent()).includes('理想気体'), '公式の適用条件（理想気体）');
     await W.fill('#wb-T', '-300'); await W.waitForTimeout(800);
     ok((await W.locator('.wb-err').innerText()).includes('0 K'), '0 K より低い温度は計算せずに理由を出す');
     // 水上置換：水蒸気圧の表と出典、帯グラフ
     await W.goto(U + '#calc=gas-mix'); await W.waitForTimeout(1800);
-    const wt = await W.locator('#wbout').innerText();
+    const wt = await W.locator('#wbout').textContent();
     ok(wt.includes('CRC') && wt.includes('補間') && await W.locator('#wbchart .seg').count() === 2, '水上置換：水蒸気圧（CRC の表・補間）と全圧の内訳のグラフ');
-    ok((await W.locator('.wb-basics').innerText()).includes('飽和蒸気圧'), '基本の考え方');
+    ok((await W.locator('.wb-basics').textContent()).includes('飽和蒸気圧'), '基本の考え方');
     // 気体の反応と体積：体積の棒グラフ
     await W.goto(U + '#calc=gas-rxn'); await W.waitForTimeout(1800);
-    ok((await W.locator('.wb-final').innerText()).includes('5.0') && (await W.locator('#wbchart').innerText()).includes('体積') && (await W.locator('.wb-warn').innerText()).includes('液体の水'), '体積比：反応後 5.0 mL・体積のグラフ・液体の水の注意');
+    ok((await W.locator('.wb-final').innerText()).includes('5.0') && (await W.locator('#wbchart').textContent()).includes('体積') && (await W.locator('.wb-warn').innerText()).includes('液体の水'), '体積比：反応後 5.0 mL・体積のグラフ・液体の水の注意');
     // ヘスの法則：エンタルピー図・発展の印・解き方の観点（導出・連立・検算）
     await W.goto(U + '#calc=thermo-eq/hess'); await W.waitForTimeout(1800);
     ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-111') && await W.locator('#wbchart .lvl').count() === 2, 'ヘスの法則：−111 kJ とエンタルピー図');
-    ok(await W.locator('.wb-basics .chip.adv').count() >= 1 && (await W.locator('.wb-tech summary').allInnerTexts()).join('|').includes('連立方程式で解く'), '発展の印・連立方程式の解き方');
+    ok(await W.locator('.wb-basics .chip.adv').count() >= 1 && (await W.locator('.wb-tech summary').allTextContents()).join('|').includes('連立方程式で解く'), '発展の印・連立方程式の解き方');
     // 熱量：比熱の単位を誤ったときの注意（エラーと注意を分ける）
     await W.goto(U + '#calc=heat'); await W.waitForTimeout(1800);
     ok((await W.locator('.wb-final').innerText()).replace(/\u2212/g, '-').includes('-28'), '溶解エンタルピー −28 kJ/mol');
@@ -701,7 +718,7 @@ try {
     await W.locator('[data-from]').nth(c3.findIndex(t => t.includes('気体定数'))).click(); await W.waitForTimeout(400);
     ok((await W.inputValue('#wb-Rc')) === '8.3×10^3', '問題文の R（8.3×10³）を候補から入れられる');
     await W.goto(U + '#calc=thermo-eq/hess'); await W.waitForTimeout(1800);
-    const hn = await W.locator('#wbout').innerText();
+    const hn = await W.locator('#wbout').textContent();
     ok(['①', '④', '⑤', '⑦'].every(k => hn.includes(k)) && hn.includes('一致'), 'ヘスの法則：判断の 7 段（照合まで）');
     // PC・スマートフォン × ライト・ダーク：はみ出し・グラフ・数式
     for (const [w, h] of [[1280, 900], [390, 844]]) for (const scheme of ['light', 'dark']) {

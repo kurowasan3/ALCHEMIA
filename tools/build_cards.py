@@ -89,7 +89,7 @@ def build_cards(content):
              f'{g["color"]}・{g["smell"]}・{g["nature"]}，{g["sol"]}<br>捕集：{g["collect"] or "—"}　乾燥剤：{"・".join(g["dry"]) or "—"}', g.get('test') or None)
         for f, g in G.items()])
     deck('industry', '工業的製法', 'INO', '工業的製法の条件（触媒）と反応', [
-        card(r['id'], r['title'], (f'{r["cond"]}<br>' if r['cond'] else '') + '<br>'.join(ce(s['eq']) for s in r['steps']) + (f'<br>全体：{ce(r["total"])}' if r.get('total') else ''),
+        card(r['id'], r['title'], (f'{r["cond"]}<br>' if r['cond'] else '') + '<br>'.join(f'{chr(0x2460 + i)} {ce(s["eq"])}' for i, s in enumerate(r['steps'])) + (f'<br>全体：{ce(r["total"])}' if r.get('total') else ''),
              link=f'#zukan=reactions/{r["id"]}')
         for r in R['reactions'] if r['cat'] == 'industry'])
     deck('inorg-rx', '無機の反応式', 'INO', '元素ごとの反応：左辺から右辺を思い出す', [
@@ -111,6 +111,18 @@ def build_cards(content):
         card(t['id'], f'{t["name"]}<br><small>{t["reagent"]}</small>', f'<b>{t["obs"]}</b><br>反応する構造：{t["target"]}<br>陽性の例：' + '，'.join(comp[k]['name'] for k in t['pos']),
              link=f'#zukan=tests/{t["id"]}')
         for t in C['tests']['tests']])
+    # 化合物ごと：どの検出反応で陽性になるか（図鑑の「化合物 × 反応」の表から）
+    TS = C['tests']['tests']
+    deck('tests-by-compound', '化合物ごとの検出反応', 'ORG', '化合物名から、陽性になる検出反応を思い出す（図鑑の「化合物 × 反応」から）', [
+        card(k, f'{comp[k]["name"]}<br><small>陽性になる検出反応は？</small>',
+             ('<b>' + '，'.join(t['name'] + (f'（{t["pos"][k]}）' if t['pos'][k] else '') for t in TS if k in t['pos']) + '</b>' if any(k in t['pos'] for t in TS) else '<b>どれも陽性にならない</b>')
+             + ''.join(f'<br><small>△ {t["name"]}：{v}</small>' for t in TS for kk, v in t.get('tri', {}).items() if kk == k),
+             '陰性：' + '，'.join(t['name'] for t in TS if k in t.get('scope', []) and k not in t['pos'] and k not in t.get('tri', {})) if any(k in t.get('scope', []) and k not in t['pos'] for t in TS) else None,
+             link='#zukan=tests')
+        for k in dict.fromkeys(k for t in TS for k in t.get('scope', []) + list(t['pos'])) if k in comp])
+    deck('org-class', '有機化合物の分類', 'ORG', '化合物名から、分類と特徴を思い出す', [
+        card(c['id'], f'{c["name"]}<br><small>分類と特徴は？</small>', f'<b>{c["cls"]}</b>' + (f'<br>{c["note"]}' if c.get('note') else ''), link=f'#zukan=organic/{c["id"]}')
+        for c in O['compounds'] if c.get('cls') and c['cls'] not in ('無機', '高分子')])
 
     # ---- 高分子
     deck('polymers', '高分子の単量体と重合', 'POL', '単量体・重合の種類・結合', [
@@ -118,6 +130,11 @@ def build_cards(content):
              '単量体：' + '＋'.join(m['name'] for m in p['monomers']) + f'<br>{p["poly"]}' + (f'　{p["bond"]}' if p.get('bond') else '') + (f'　{p["heat"]}' if p.get('heat') else ''),
              p.get('props'), link=f'#zukan=polymers/{p["id"]}')
         for p in C['polymers']['polymers']])
+    deck('polymer-uses', '高分子の性質と用途', 'POL', '名前から、分類・性質・用途を思い出す', [
+        card(p['id'], f'{p["name"]}' + (f'（{p["abbr"]}）' if p.get('abbr') else '') + '<br><small>性質と用途は？</small>',
+             f'<b>{p.get("cls", "")}</b>' + (f'<br>{p["props"]}' if p.get('props') else '') + (f'<br>用途：{p["uses"]}' if p.get('uses') else ''),
+             link=f'#zukan=polymers/{p["id"]}')
+        for p in C['polymers']['polymers'] if p.get('props') or p.get('uses')])
 
     # ---- 理論：元素・法則・誤概念
     E = C['elements']['elements']
@@ -125,6 +142,10 @@ def build_cards(content):
         card(e['sym'], f'{ce(e["sym"])}（原子番号 {e["z"]}）', f'<b>{e["ja"]}</b>　{e["period"]}周期 {e["group"]}族<br>' + ' '.join(f'{"KLMN"[i]}{n}' for i, n in enumerate(e['shells'])),
              link=f'#zukan=elements/{e["sym"]}')
         for e in E if e['z'] <= 36])
+    deck('elements-more', '元素記号と原子量（37番以降）', 'THE', '入試で原子量が与えられる、原子番号 37 以降の元素', [
+        card(e['sym'], f'{ce(e["sym"])}（原子番号 {e["z"]}）', f'<b>{e["ja"]}</b>　{e["period"]}周期 {e["group"] or ""}{"族" if e["group"] else ""}<br>原子量の概数 {e["exam"]:g}',
+             link=f'#zukan=elements/{e["sym"]}')
+        for e in E if e['z'] > 36 and e.get('exam')])
     ORIGIN = {'fundamental': '出発点となる法則', 'empirical': '実験から得た法則', 'derived': '導出できる法則', 'definition': '定義'}
     deck('laws', '定義・法則', 'THE', '名前から式と成り立つ条件を思い出す（タップで導出・根拠へ）', [
         card(l['id'], f'{l["name"]}<br><small>{ORIGIN.get(l["origin"], "")}</small>', f'${l["tex"]}$<br><small>{l["conditions"]}</small>', link=f'#law={l["id"]}')

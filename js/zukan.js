@@ -9,7 +9,7 @@
 // データは data/zukan.json（tools/build_data.py が content/chem/ から作る）。構造式は data/struct/*.svg
 import { sanitizeSVG } from './problem/figures.js';
 
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.8.2';
 
 let Z = null, C = null;   // 図鑑のデータ、アプリから渡される道具（esc・math・toast・prefs・save・problemsFor・openIds）
 const $ = (s, el = document) => el.querySelector(s);
@@ -106,13 +106,13 @@ const KIND = { ppt: '沈殿', dissolve: '溶ける', remain: '溶けない', non
 
 function ionsPage(view, key) {
   const I = Z.ions;
-  const mode = (C.prefs.ionsMode) || 'table';
-  view.innerHTML = `<div class="fade-in zk-ions">${head('沈殿・錯イオン・呈色反応', '無機化学', '金属イオンの水溶液に試薬を加えたときに起こることを、表・試験管・系統分析の3通りで確かめられます。')}
-    ${tabs('imode', [['table', '反応表'], ['tube', '試験管'], ['sys', '系統分析'], ['flame', '炎色反応']], mode)}
+  const mode = (C.prefs.ionsMode) || 'rack';
+  view.innerHTML = `<div class="fade-in zk-ions">${head('沈殿・錯イオン・呈色反応', '無機化学', '金属イオンの水溶液に試薬を加えたときに起こることを、試験管立て・表・試験管・系統分析で確かめられます。')}
+    ${tabs('imode', [['rack', '試験管立て'], ['table', '反応表'], ['tube', '試験管'], ['sys', '系統分析'], ['flame', '炎色反応']], mode)}
     <div id="ibody"></div>
     <div id="iprob">${probButton('ions', null, '沈殿・錯イオンの問題を解く')}</div>
   </div>`;
-  const draw = (m) => { C.prefs.ionsMode = m; C.save(); ({ table: ionTable, tube: ionTube, sys: ionSystematic, flame: ionFlame })[m]($('#ibody'), key); };
+  const draw = (m) => { C.prefs.ionsMode = m; C.save(); (({ rack: ionRack, table: ionTable, tube: ionTube, sys: ionSystematic, flame: ionFlame })[m] || ionRack)($('#ibody'), key); };
   bindTabs('imode', draw);
   draw(mode);
   done(view);
@@ -164,6 +164,88 @@ function showIon(cid, rid) {
   const d = $('#idetail');
   d.innerHTML = ionResultHTML(cid, rid);
   C.math(d);
+}
+
+// 試験管立て（場所法）：17 本の試験管の場所を、系統分析の属の順に固定する。どの試薬でも同じイオンは同じ場所。
+// 試薬（スポイト）を選ぶと、全部の試験管にいっせいに加える。NaOH・NH₃ は「さらに過剰に」で 2 段目。
+// 「かくして覚える」では、場所だけを見て色を思い出し、タップで確かめる。
+const RACK_TIERS = [[1, 2, 3], [4, 5, 6]];   // 上の段：第1〜3属、下の段：第4〜6属
+function rackState(ion, rid, ex) {
+  const I = Z.ions, c = I.cations.find(x => x.id === ion), v = I.results[ion][rid];
+  const w = ex ? I.results[ion][rid + '-ex'] : null;
+  if (v.kind === 'na') return { liquid: null, ppt: null, na: true, v };
+  if (w && w.kind === 'dissolve') return { liquid: w.color, ppt: null, mark: '溶', v: w };
+  if (v.kind === 'ppt') return { liquid: c.aq, ppt: v.color, v: w && w.kind === 'remain' ? w : v, mark: w && w.kind === 'remain' ? '残' : null };
+  if (v.kind === 'solution') return { liquid: v.color, ppt: null, v };
+  return { liquid: c.aq, ppt: null, v };
+}
+function miniTube(st, hide, revealed) {
+  const hex = (n) => (n && Z.ions.colors[n]) || null;
+  const lq = hex(st.liquid), pp = st.ppt ? hex(st.ppt) || '#ccc' : null;
+  const covered = hide && !revealed && !st.na;
+  const id = 'rc' + Math.random().toString(36).slice(2, 8);
+  return `<svg viewBox="0 0 30 92" aria-hidden="true" class="mtube ${st.na ? 'na' : ''}">
+    <defs><clipPath id="${id}"><path d="M7 8 V74 a8 8 0 0 0 16 0 V8 Z"/></clipPath></defs>
+    <g clip-path="url(#${id})">
+      ${covered ? '<rect x="0" y="34" width="30" height="60" fill="var(--rack-cover)"/><text x="15" y="66" text-anchor="middle" font-size="12" fill="var(--ink-3)">?</text>'
+        : `<rect class="lq" x="0" y="34" width="30" height="60" fill="${st.na ? 'transparent' : lq || 'var(--tube-water)'}" opacity="${lq ? 0.6 : 1}"/>
+      ${pp ? `<ellipse class="pp" cx="15" cy="80" rx="10" ry="6" fill="${pp}" stroke="var(--ink-3)" stroke-width=".5"/>` : ''}`}
+    </g>
+    <path d="M7 8 V74 a8 8 0 0 0 16 0 V8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M4 8 h22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    ${st.mark && !covered ? `<text x="15" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">${st.mark}</text>` : ''}
+  </svg>`;
+}
+function ionRack(box, key) {
+  const I = Z.ions;
+  const base = I.reagents.filter(r => !r.id.endsWith('-ex'));
+  let rid = C.prefs.rackReagent && I.results['Ag+'][C.prefs.rackReagent] ? C.prefs.rackReagent : 'NaOH';
+  let ex = false, sel = key && I.results[key] ? key : null;
+  const revealed = new Set();
+  const draw = (anim) => {
+    const hide = !!C.prefs.rackHide;
+    const r = I.reagents.find(x => x.id === rid);
+    const canEx = I.reagents.some(x => x.id === rid + '-ex');
+    const tier = (gs) => `<div class="rack-tier">${gs.map(g => {
+      const ions = I.cations.filter(c => c.group === g);
+      return `<div class="rack-group"><div class="rack-tubes">${ions.map(c => {
+        const st = rackState(c.id, rid, ex);
+        return `<button class="rslot ${sel === c.id ? 'sel' : ''} ${st.na ? 'na' : ''}" data-i="${e(c.id)}" aria-label="${e(c.name)}（${e(r.name)}${ex ? '・過剰' : ''}）">
+          ${miniTube(st, hide, revealed.has(c.id))}<span class="rlab">${ce(c.id)}</span></button>`;
+      }).join('')}</div><div class="rack-gname">第${g}属</div></div>`;
+    }).join('')}</div>`;
+    box.innerHTML = `
+      <p class="muted small" style="margin:4px 0 8px">試験管の<b>場所</b>はいつも同じです（系統分析の属の順）。場所と色を結びつけて覚え、「かくして覚える」で場所だけを見て思い出します。</p>
+      <div class="dropper-row" role="group" aria-label="加える試薬">${base.map(x => `<button class="dropper ${x.id === rid ? 'on' : ''}" data-r="${e(x.id)}"><span class="dp-icon" aria-hidden="true"></span>${e(SHORT[x.id] || x.name)}</button>`).join('')}</div>
+      <div class="rack ${anim ? 'pour' : ''}">
+        <div class="rack-title"><span class="dp-icon big" aria-hidden="true"></span><b>${e(r.name.replace(/（少量）$/, ''))}</b>${canEx ? `<span class="chip plain">${ex ? '過剰に加えた' : '少量'}</span>` : ''}</div>
+        ${RACK_TIERS.map(tier).join('')}
+        <div class="rack-board" aria-hidden="true"></div>
+      </div>
+      <div class="zk-toolbar rack-tools">
+        ${canEx ? `<button class="btn ${ex ? '' : 'primary'}" id="rex">${ex ? '少量にもどす' : `さらに${e(SHORT[rid + '-ex'] || '過剰に')}`}</button>` : ''}
+        <label class="sw-toggle"><input type="checkbox" id="rhide2" ${hide ? 'checked' : ''}> かくして覚える（タップで確かめる）</label>
+        ${hide ? '<button class="linkbtn" id="rquiz">場所を1つ選んで出題</button>' : ''}
+      </div>
+      <div class="rack-legend muted small"><span>溶＝過剰で溶ける（錯イオンなど）</span><span>残＝過剰でも溶けない</span><span>点線＝高校では扱わない組み合わせ</span></div>
+      <div id="rdetail" class="panel zk-detail">${sel ? ionResultHTML(sel, ex && I.results[sel][rid + '-ex'] ? rid + '-ex' : rid) : '<span class="muted">試験管をタップすると、何が起きたか（沈殿の名前・色・反応式）が出ます。</span>'}</div>`;
+    C.math(box);
+    $$('.dropper', box).forEach(b => b.addEventListener('click', () => { rid = b.dataset.r; ex = false; C.prefs.rackReagent = rid; C.save(); revealed.clear(); draw(true); }));
+    $('#rex')?.addEventListener('click', () => { ex = !ex; revealed.clear(); draw(true); });
+    $('#rhide2').addEventListener('change', (ev) => { C.prefs.rackHide = ev.target.checked; C.save(); revealed.clear(); draw(false); });
+    $('#rquiz')?.addEventListener('click', () => {
+      const cand = I.cations.filter(c => !revealed.has(c.id) && rackState(c.id, rid, ex).na !== true);
+      if (!cand.length) { revealed.clear(); draw(false); return; }
+      sel = cand[Math.floor(Math.random() * cand.length)].id;
+      draw(false);
+      const d = $('#rdetail'); d.innerHTML = `<div class="zk-dhead">この場所（${e(I.cations.find(c => c.id === sel).name)}）の試験管は？</div><p class="muted small">色と、沈殿か溶液かを思い出してから、試験管をタップして確かめます。</p>`;
+    });
+    $$('.rslot', box).forEach(b => b.addEventListener('click', () => {
+      sel = b.dataset.i; revealed.add(sel); draw(false);
+      $('#rdetail')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }));
+  };
+  draw(false);
 }
 
 // 試験管：イオンを選んで試薬を加える。少量で沈殿 → 「さらに過剰に」
@@ -288,6 +370,8 @@ function reactionsPage(view, key) {
   draw(mode);
   done(view);
 }
+// 反応の順番の番号（①〜⑳）。20 を超えたら数字のまま
+export function circled(n) { return n >= 1 && n <= 20 ? String.fromCodePoint(0x2460 + n - 1) : `(${n})`; }
 function unitName(u) {
   return { 'INO-01': 'ハロゲン', 'INO-02': '酸素・硫黄', 'INO-03': '窒素・リン', 'INO-04': '炭素・ケイ素', 'INO-05': 'アルカリ金属・アルカリ土類金属',
     'INO-06': 'アルミニウム・亜鉛・スズ', 'INO-07': '遷移元素', 'INO-09': '気体の製法', 'ORG-03': '有機化合物' }[u] || u;
@@ -305,7 +389,7 @@ function eqHTML(eq, hide) {
 function rxCard(r, hide, key) {
   const T = Z.reactions.types;
   const g = r.gas && Z.reactions.gases[r.gas];
-  const steps = r.steps ? `<ol class="rx-steps">${r.steps.map(s => `<li>${eqHTML(s.eq, hide)}${s.note ? `<small class="muted">${e(s.note)}</small>` : ''}</li>`).join('')}</ol>${r.total ? `<div class="rx-total"><span class="muted small">全体</span>${eqHTML(r.total, hide)}</div>` : ''}` : `<div class="zk-eq">${eqHTML(r.eq, hide)}</div>`;
+  const steps = r.steps ? `<ol class="rx-steps">${r.steps.map((s, i) => `<li><span class="rx-no" aria-label="${i + 1}番目">${circled(i + 1)}</span><div>${eqHTML(s.eq, hide)}${s.note ? `<small class="muted">${e(s.note)}</small>` : ''}</div></li>`).join('')}</ol>${r.total ? `<div class="rx-total"><span class="muted small">全体</span>${eqHTML(r.total, hide)}</div>` : ''}` : `<div class="zk-eq">${eqHTML(r.eq, hide)}</div>`;
   return `<div class="rx-card ${key === r.id ? 'sel' : ''}" data-rx="${e(r.id)}">
     <div class="rx-head"><b>${e(r.title)}</b>${r.type ? `<span class="chip plain">${e(T[r.type] || r.type)}</span>` : ''}</div>
     ${r.cond ? `<div class="muted small">条件：${e(r.cond)}</div>` : ''}

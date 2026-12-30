@@ -96,6 +96,13 @@ const withX = Object.keys(bodies).filter(id => bodies[id].x).sort();
 const explains = dirs.filter(d => fs.existsSync(path.join(d, 'explain.json'))).map(d => path.basename(d)).sort();
 ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `本体の x は explain.json のある問題だけ（${withX.join('・')}）`);
 ok(LEDGER.choices.history === 'keep' && LEDGER.choices.human === null && Object.keys(LEDGER.choices.from).every(id => bodies[id]), '選択肢の改訂の台帳：履歴は残す、人の確認は空、どれも今ある問題');
+// 図だけを直した問題：problem.json は変えない。図の版（ファイルの中身のハッシュ）が本体に入るので、本体のハッシュを台帳で受ける
+const FIGS = LEDGER.figures;
+for (const [id, f] of Object.entries(FIGS)) {
+  const p = dirs.find(z => path.basename(z) === id);
+  ok(p && !REV[id] && f.reason && f.date && f.from !== f.to && sha(fs.readFileSync(path.join(p, f.file))) === f.to, `${id}：図の台帳に前後のハッシュ・理由・日付があり、今の図と合う`);
+  ok(f.history === 'keep' && f.by === 'ai' && f.human === null, `${id}：図の改訂は学習履歴を残し、人の確認は空`);
+}
 let bodySame = 0, bodyDiff = [];
 for (const [id, b] of Object.entries(bodies)) {
   if (ADDED.includes(id)) continue;
@@ -105,7 +112,7 @@ for (const [id, b] of Object.entries(bodies)) {
     ok(b.ch && b.ch.length === ch0.length && b.ch.every((f, k) => (f === null) === (ch0[k] === null) && (f === null || f[0] === ch0[k][0])) && canon(b.ch) !== canon(ch0), `${id}：選択肢は誤答だけが変わっている`);
     rest.ch = ch0;
   }
-  if (sha(canon(rest)) === (REV[id] ? REV[id].body_to : G.body[id])) bodySame++; else bodyDiff.push(id);
+  if (sha(canon(rest)) === ((REV[id] || FIGS[id])?.body_to || G.body[id])) bodySame++; else bodyDiff.push(id);
 }
 ok(bodySame === 1861 - Object.keys(GONE).length, `本体の x 以外（問題文・答え・解説・図・採点）が、作り直した問題のほかはすべて作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);
 

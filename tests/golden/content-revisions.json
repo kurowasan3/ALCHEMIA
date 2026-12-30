@@ -2601,6 +2601,64 @@
    "human": null
   }
  },
+ "figures_note": "図のファイルだけを直した問題。problem.json は変えない。from・to は図のファイルのハッシュ、body_to は本体（図の版を含む）のハッシュ。問いと答えは変わらないので学習履歴は残す。",
+ "figures": {
+  "ORG-CBX-009": {
+   "file": "a-fig.svg",
+   "from": "b9817d970544f6fc4e29385df8b3c8fa521f7ba9da65bdd333d48157e8561a3e",
+   "to": "2f7120d014397cbb0084e632f4f139b76f88d73ec018e0615e53d8ecc83af539",
+   "body_to": "fc74895dda333e60ed23a1cab5053460c5709c2c395229bed248b8775235b82e",
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "解答の図の化合物名「マレイン酸メチルエチル」を、ほかの問題の書き方（エチルメチルエーテルなど）とそろえて「マレイン酸エチルメチル」にした。",
+   "history": "keep",
+   "human": null
+  },
+  "THE-SOL-024": {
+   "file": "q-fig.svg",
+   "from": "f82c27c904e27854942117c9fce12eb21639811d714670777b4ae5fba26641ce",
+   "to": "3aef6d3e515211ddb8f303ff5311eb889e95a34e7b9b84e2ea852dceab94331a",
+   "body_to": "26b65d0c0eea9da4a98e7338181fddee8bbc49a1778bcd4a87ea11ac0afa5a5c",
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "問題の図で、点 T₁ が冷却曲線 B の上になく、左にずれていた。T₂〜T₄ を左へのばした線と曲線 B の交点に動かした。問いと答えは変わらない。",
+   "history": "keep",
+   "human": null
+  },
+  "THE-SOL-025": {
+   "file": "a-fig.svg",
+   "from": "c8f0ef3755cdaa4a8dd1ba3c69e91aec63e8a77e1c2c714f29c14cc825032aa4",
+   "to": "8621b3b90219dd121667e6c9ef40c07043e303a5dd1e49a6fec2868fbc91ba5b",
+   "body_to": "a5628bd286ffe9cd704f25f58246269774737df56e9e8f21bcb415f0dd4962be",
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "解答の図で、「液体＋ビフェニル（固）」の文字が液相線に重なり、位置も液体の領域にかかっていた。線の下に動かした。",
+   "history": "keep",
+   "human": null
+  },
+  "THE-SOL-111": {
+   "file": "a-fig.svg",
+   "from": "3ded5074bdd8634efb6d23d2d24f2f1598d52010754a4792b4636190ac03c810",
+   "to": "f84ffa48a93f9caf6dafa0a1449588430d1b2d352dd850ac12e200fdc87e4984",
+   "body_to": "223e1d449a52f21a74eb75778bacf1e2f6b08cb520c23c30b39b855f951c88f6",
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "解答の図で、曲線の説明の文字が縦の線に、「圧力［MPa］」の文字が縦軸に重なっていた。重ならない位置に動かした。",
+   "history": "keep",
+   "human": null
+  },
+  "THE-SOL-113": {
+   "file": "q-fig.svg",
+   "from": "ab5e717b226ef9a88539bdc921f99b4580897890bd28a92307f493989d85fa96",
+   "to": "b0f97ec81fe1636a3b764ba2a14d54656c7391dc0b79526b4968ab7223eb86d3",
+   "body_to": "99756864ea18a6f55e245849428afbf1c6a283c36e7db5b56dbacf4b694a52da",
+   "date": "2026-12-30",
+   "by": "ai",
+   "reason": "問題の図で、「10 ℃」と「C′」の文字が線に重なっていた。重ならない位置に動かした。点と線の位置は変えていない。",
+   "history": "keep",
+   "human": null
+  }
+ },
  "revisions": {
   "THE-ATM-029": {
    "from": "72bdf12f77d5b76bcf32217315fc9fc6b4b61544431e96095a97518f94c7a6e1",
@@ -5599,6 +5657,141 @@
    "history": "keep",
    "human": null,
    "body_to": "098df88cdb52eaea2a6159f44ba4eaafb38869b5f1f83901c4eae06c1fdc8947"
+  },
+  "INO-NIT-019": {
+   "from": "86f3bd80a12b1eefe04feb91f5916c781d89409fd05f7d579c6c9f889cd6bbc8",
+   "to": "94ba557dfa9ad2cc0acc33a69dacf93748c51fca1a3a0e520274d2d83f0be54a",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "MgO（白色）と Mg₃N₂（黄緑色）の混合物を「白色の固体」と書いていた。解くのに要らず、確かめられない色なので除いた。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "165fa77c46b6c80c5bd482a05bf11ae803d9af47f564b23e59561592a8fd6f77"
+  },
+  "ORG-ARO-072": {
+   "from": "71dfd3d3afce70d0b83247811e6dfe301c6825c2c20ae41867bd0d51255947b4",
+   "to": "4f61177ffc4a62125e2349d01cb82f87beb37f1367824115e3461ea0387bd69d",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "常温で液体の A（エチニルベンゼン）を水溶液に「通じる」と、気体のように書いていた。「加える」に直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "5dd1925eef5a4907bd465c85e8201947419a5e0d524e1d4f672e43ad8faf8d5a"
+  },
+  "ORG-CBX-027": {
+   "from": "0275389b75d9e8de4d92523315085feab8166cf1f8d6499e2f925d166a5d2034",
+   "to": "96c10f13950669c3bc4a8f0eb4ce78a930ab4e0e0a463f7c71e9e9bee6f694e1",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "シス形の折れ曲がりの角度を、この問題は約 30°、ORG-CBX-076 は約 60° と書き、食い違っていた。測り方で変わる値で、答えに使わないので除いた。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "12840a7f36314b10ea839f3a3e70c17648fe1b18f898177a9c31a274cbe8ec76"
+  },
+  "ORG-CBX-076": {
+   "from": "73b9c89e53da538b9631bc313a1e3105e7cb68b2e4b287b439e2b5f60db85dc8",
+   "to": "22a05e90605b3eb0efd9b5d13da62890364c73ae53dcf8d8f9f7b4e598230369",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "シス形の折れ曲がりの角度を、この問題は約 60°、ORG-CBX-027 は約 30° と書き、食い違っていた。測り方で変わる値で、答えに使わないので除いた。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "d6ebbff6b465e28a74cdc7b6e658fa55df3c25d789ffbf1f7339b54ce2918fdc"
+  },
+  "ORG-DET-025": {
+   "from": "a5769948259a35cab4f7394db845c84c013453b20232b4190067ec419cbf22b6",
+   "to": "1845ebfec35410f37e23e561a70cf772cff91f88119c96ac11c711e2c37b5f20",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(3) の解説が、長く加熱したときの D（アセトアニリド）の加水分解にふれていなかった。エステルより反応しにくいこと、アニリンは水層に移らないことを足した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "b99caa01e211aec44d6b67cbb20614911979d4fbbaff8786a74ecaff4b498150"
+  },
+  "ORG-STR-059": {
+   "from": "c724014999f195d5b63a861877347d00db0584cf934b5bf8f4fbb5e4e3084d22",
+   "to": "c6f4e5955e4823ff103545001cedead533c855c8cf90d0ebb3f62976b58d5cd7",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(5) の解説の「鏡像の関係にない相手（光学活性な触媒）」の意味が取りにくかった。相手自身が鏡像と重ならない構造をもつとき、と書き直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "bc08e37c5b8326a10cc734af519479306f586fa82397dea86116d0f05eaf540c"
+  },
+  "THE-PER-003": {
+   "from": "3e04a20105b94b4b088a84dc68b02cd00e7f24f549f2f735fc81d5cd40e2a58a",
+   "to": "031a98b9bf0fd0114d39ed96eaac0081fb15ecc212ef57ec66ccea49df2ccf66",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "原子半径を「220.0 pm」のように小数第 1 位まで書いていた。もとの値はそこまで細かくないので整数にした。順番と答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "175fd19ad196b9133f429da6715b85177620a0977cc5cbc73151763f3fea90d3"
+  },
+  "THE-RDX-038": {
+   "from": "55b349e7f38d3a51bdbce23d41614b1587dcbd582dd9c92f92bc5eaf20e7f46d",
+   "to": "b488d0c7787c2c1f4eb1dfeeaeec23021d22e949784785c70a65832fcd9473a0",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "(2) の解説が「H₂S は水によく溶ける」としていた。水への溶解度は約 0.1 mol/L で、教科書でも「水に少し溶ける」とされる。溶液に残る理由と合わせて直した。答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "a110764a6861696bdd138c23e8b2e0a5a980f0e1d4828eb720821757f10cc3c0"
+  },
+  "THE-THC-072": {
+   "from": "bcb58d95634aae776cd41c330491da0d0ab246c2e7f2a0b0668d0d15c630638f",
+   "to": "54f387ce994cb10db3c5c508655e2706b41454c864a8552758dc62ec008d2e54",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "波長 600 nm の光を「赤色光」と書いていた。可視光の区分では橙色にあたるので「橙色光」に直した。波長の値と答えは変わらない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "e371f0ce29d1e5693d56587eb8c2860aae4799b393193f7822049719032def29"
   }
  }
 }

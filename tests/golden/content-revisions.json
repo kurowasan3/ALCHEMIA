@@ -3987,18 +3987,24 @@
   },
   "THE-SOL-058": {
    "from": "4f5566c806e8c43a35046668ea7b7030e263a16491c404c7a52782c1bdaf2f98",
-   "to": "f75cdf842c6ca7c9c96793e8df1af22cefa7958eb38df91dcae021a88164ef76",
-   "date": "2026-12-27",
+   "to": "c49a8965d7991a28b4f698e7533bc3bbdbdbd29285d263294bd2da9d2c662740",
+   "date": "2026-12-30",
    "by": "ai",
    "kind": "error",
    "fields": [
-    "solutions"
+    "solutions",
+    "answer"
    ],
-   "reason": "(3) の補足が、ミセルの寄与を無視したモデルの β を「やや大きめに見積もられる」としていた。ミセルも電気を運ぶなら、傾き 20 のうち自由な Na⁺ の分 50(1−β) は 20 より小さく、真の β は 0.60 より大きい。モデルの値は小さめである。向きを直した。答えの欄は変わらない。",
-   "answer_changed": false,
+   "reason": "(3) の補足が、ミセルの寄与を無視したモデルの β を「やや大きめに見積もられる」としていた。ミセルも電気を運ぶなら、傾き 20 のうち自由な Na⁺ の分 50(1−β) は 20 より小さく、真の β は 0.60 より大きい。モデルの値は小さめである。向きを直した。答えの欄は変わらない。／−OSO₃⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": true,
    "history": "keep",
    "human": null,
-   "body_to": "4105e36d7cc9e68000862954083d66c1d54715b6f11151debca86a66f852f01a"
+   "body_to": "01176a34c8767fb9f58b7bcaaec0f3590fb8181017bc492f1902252cb594041d",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-30",
+    "note": "−SO₃⁻ などの負号の書き方だけを直し、答えと学習履歴は変えない、という指示。内容の確認ではない"
+   }
   },
   "THE-SOL-068": {
    "from": "264fc7a119fc7b4ccb03bec149d16b52332579e38ff3521517def78f92736065",
@@ -5212,33 +5218,39 @@
   },
   "ORG-ARO-053": {
    "from": "93c465824b0cb0ed644f62d0bfc1f8ebd62c49cf653bf623ab65aa4fdba51b06",
-   "to": "ccd9fe19eb916f75cee214912e934602778276bec60e56d07b0ac46f12925c55",
+   "to": "2350382793bbea5b52d7707dec457cd30b2994977fa6da7b4eb48d70a3f47c59",
    "date": "2026-12-30",
    "by": "ai",
    "kind": "error",
    "fields": [
-    "solutions"
+    "solutions",
+    "answer"
    ],
-   "reason": "−COO⁻ の負号が、書き方（\\ce{-COO-}）のために結合の線として表示されていた。\\ce{-COO^-} に直した。言葉・数値・答えの中身は変えていない。",
-   "answer_changed": false,
+   "reason": "−COO⁻ の負号が、書き方（\\ce{-COO-}）のために結合の線として表示されていた。\\ce{-COO^-} に直した。言葉・数値・答えの中身は変えていない。／−SO₃⁻・−O⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": true,
    "history": "keep",
    "human": null,
-   "body_to": "1e78a1c7fa5331e8547e46ef35412fe15463e5353b452c6d090c1964038b6b68"
+   "body_to": "8c11ed3b887203f16afac177294f467ba3fe4732bf969a0cef82311d8da39722",
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-30",
+    "note": "−SO₃⁻ などの負号の書き方だけを直し、答えと学習履歴は変えない、という指示。内容の確認ではない"
+   }
   },
   "ORG-CBX-025": {
    "from": "484a746cc24aa1d1f264a901662cf7e1a5882b6d0c7d2fe1ce719f25c64ed233",
-   "to": "08f483089b4cf52b924626d63de9c97421cec2436c1375dde38d065623c63947",
+   "to": "944889a7ced93c0942ef81625af89c3c5bb015f05238009f2e2b740dd8e7add9",
    "date": "2026-12-30",
    "by": "ai",
    "kind": "error",
    "fields": [
     "solutions"
    ],
-   "reason": "−COO⁻ の負号が、書き方（\\ce{-COO-}）のために結合の線として表示されていた。\\ce{-COO^-} に直した。言葉・数値・答えの中身は変えていない。",
+   "reason": "−COO⁻ の負号が、書き方（\\ce{-COO-}）のために結合の線として表示されていた。\\ce{-COO^-} に直した。言葉・数値・答えの中身は変えていない。／−OSO₃⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
    "answer_changed": false,
    "history": "keep",
    "human": null,
-   "body_to": "970ef1080f837913316641eb10a706d289bd35bd652df82885af862989154929"
+   "body_to": "faf2f568349bec56ecd2b0e1fb4499a1c3d727f6fa626501eb57e64c97b92919"
   },
   "ORG-CBX-030": {
    "from": "8426359e0d1b63b436707356d605c2940eac84465a4231ca997cfcbfd7619bc1",
@@ -5510,6 +5522,83 @@
    "history": "keep",
    "human": null,
    "body_to": "c69ba813b233502a9bb96f597a52cf3817ed23cab26b09037631f90e943f6ea6"
+  },
+  "INO-PPT-019": {
+   "from": "77eaaa8db81a732eebfb33811102d784856d03788bb24b0af81c6a958ce6c460",
+   "to": "a6084e77f51d230a4d88ec8f22ae60c2b35eefde692e34e4f9973edcadc08749",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "X⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "07c82aa9ebc00c1e6fc5fe4356011c5644846b236ab56ee1b3f71ff50311f92d"
+  },
+  "ORG-STR-077": {
+   "from": "180badfe594307c5622b94ee4ae702f524eb92958d229ac673b5032b99c41b59",
+   "to": "a1457f90a7137e05010f75c7c050afbbf893063491923477313a28d2e1f60d39",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement"
+   ],
+   "reason": "−O⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "454e3010f503c41e9269e6190a914a724ccacf5b36a1545e1b56794107846d52"
+  },
+  "POL-PRT-033": {
+   "from": "bd6f12fcb00202b080b7f7a608b0cd159f924599553509c1e8d9e175e7925112",
+   "to": "812218be12d23a7efe9f93206c3e38e12e64dcb9cca00b9b6a974b75b92327fd",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "−NH₃⁺Cl⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "75f470e21590191dc1ed826dbfe41f9103c84ff68e3b34d4bb7167e99b826b1b"
+  },
+  "THE-ELC-076": {
+   "from": "e9a90b265a7b3578329d2eb15e96595463facfd62e9fa96d5a4605d0976e6f20",
+   "to": "97033f81892afb5cd88d522d9f9c6c76c054986bd5e2c522a36a6bb9ea15a26b",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "solutions"
+   ],
+   "reason": "−SO₃⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "ac6cc338b83b1a3652bc1b6c9431c1ced12b5d0a2df9079fcb974e9d98861309"
+  },
+  "THE-SOL-056": {
+   "from": "2f9ed9031f97ad956ca4687412c328a079df8f5d467a990790af0d3043383742",
+   "to": "a9cb0138bcbed97cc19459d99e05595fb2fccf699e9d5c7c3acf6a2e966a21ee",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "statement",
+    "solutions"
+   ],
+   "reason": "−OSO₃⁻ の負号が、\\ce の中の書き方のために結合の線として表示されていた。負号になる書き方（^-）に直した。言葉・数値・答えの中身は変えていない。",
+   "answer_changed": false,
+   "history": "keep",
+   "human": null,
+   "body_to": "098df88cdb52eaea2a6159f44ba4eaafb38869b5f1f83901c4eae06c1fdc8947"
   }
  }
 }

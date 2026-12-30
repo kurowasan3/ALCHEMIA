@@ -374,6 +374,55 @@ for f, cs, cu, vs, vu in [('NaCl', '0.200', 'mol/L', '500', 'mL'), ('NaOH', '0.1
     n = val(cs) * CU[cu] * val(vs) * VU[vu]
     add('soln', 'mole', {'formula': f, 'kind': 'soln', 'c': cs, 'c@u': cu, 'q': vs, 'q@u': vu}, {'ask': 'm'}, n * M(f), f'{f} {cs} {cu} × {vs} {vu} の溶質の質量 = cV × M')
 
+# ---------------------------------------------------------------- 11. 電気分解・電池（v0.9.0）
+# 既存の件を変えないよう、別の乱数列を使う。反応ごとの「電子 1 mol あたりの変化」を、ここで手で書いた係数から計算する
+rng3 = random.Random(20261226)
+FC = 96500.0
+# (反応式, 装置, 物質, 電子の係数, 物質の係数, 気体か, 電極の固体の増減 [(化学式, 係数)] または None, 極)
+HALVES = [('Cu^2+ + 2e- -> Cu', 'elec', 'Cu', 2, 1, False, [('Cu', 1)], '陰極'), ('Ag+ + e- -> Ag', 'elec', 'Ag', 1, 1, False, [('Ag', 1)], '陰極'),
+          ('Al^3+ + 3e- -> Al', 'elec', 'Al', 3, 1, False, [('Al', 1)], '陰極'), ('Cu -> Cu^2+ + 2e-', 'elec', 'Cu', 2, 1, False, [('Cu', -1)], '陽極'),
+          ('2H2O -> O2 + 4H+ + 4e-', 'elec', 'O2', 4, 1, True, None, '陽極'), ('2Cl- -> Cl2 + 2e-', 'elec', 'Cl2', 2, 1, True, None, '陽極'),
+          ('2H2O + 2e- -> H2 + 2OH-', 'elec', 'H2O', 2, 2, False, None, '陰極'), ('1/2O2 + H2O + 2e- -> 2OH-', 'cell', 'O2', 2, F(1, 2), True, None, '正極'),
+          ('Pb + SO4^2- -> PbSO4 + 2e-', 'cell', 'PbSO4', 2, 1, False, [('PbSO4', 1), ('Pb', -1)], '負極'),
+          ('PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O', 'cell', 'PbO2', 2, 1, False, [('PbSO4', 1), ('PbO2', -1)], '正極'),
+          ('Ag2O + H2O + 2e- -> 2Ag + 2OH-', 'cell', 'Ag', 2, 2, False, [('Ag', 2), ('Ag2O', -1)], '正極')]
+IU = {'A': 1.0, 'mA': 1e-3}
+for k in range(66):
+    eq, dev, sp, z, nu, gas, solid, pole = HALVES[k % len(HALVES)]
+    iu = rng3.choice(list(IU)); amp = rng3.choice([0.200, 0.500, 1.00, 2.50, 9.65]); istr = num(amp / IU[iu], 3)
+    sec = rng3.choice([600, 965, 1930, 3661, 7720, 9000]); form = rng3.choice(['s', 'min', 'h', 'jp'])
+    if form == 's': ts, tu = str(sec), 's'
+    elif form == 'min': sec = 60 * (sec // 60); ts, tu = str(sec // 60), 'min'
+    elif form == 'h': sec = 3600 * max(1, sec // 3600); ts, tu = str(sec // 3600), 'h'
+    else: ts, tu = (f'{sec // 3600}時間' if sec >= 3600 else '') + f'{sec % 3600 // 60}分{sec % 60}秒', 's'
+    eff = rng3.choice([None, None, 90.0, 62.5])
+    charge = val(istr) * IU[iu] * sec
+    used = charge * (eff / 100 if eff else 1)
+    ne = used / FC
+    n = ne * float(F(nu) / z)
+    vals = {'dev': dev, 'eq': eq, 'sp': sp, 'dir': 'fwd', 'src': 'It', 'I': istr, 'I@u': iu, 't': ts, 't@u': tu, 'eff': num(eff, 3) if eff else ''}
+    lab = f'{eq}：{istr} {iu} × {ts} {tu}' + (f'、電流効率 {eff} %' if eff else '')
+    add('electro', 'faraday', dict(vals), {'ask': 'Q'}, charge, lab + ' の電気量')
+    add('electro', 'faraday', dict(vals), {'ask': 'n'}, n, lab + f' の {sp} の物質量')
+    add('electro', 'faraday', dict(vals), {'ask': 'm'}, n * M(sp), lab + f' の {sp} の質量')
+    if gas: add('electro', 'faraday', dict(vals), {'ask': 'V'}, n * 22.4, lab + f' の {sp} の体積')
+    if solid: add('electro', 'faraday', dict(vals), {'result': f'{pole}の質量変化'}, ne / z * sum(a * M(f) for f, a in solid), lab + f' の{pole}の質量変化')
+    # 逆算：量 → 時間・電流・電流効率
+    g = num(n * M(sp), 4); need = val(g) / M(sp) * float(F(z) / F(nu)) * FC
+    inv = dict(vals, dir='inv', a=g, **{'a@u': 'g'})
+    if k % 3 == 0: add('electro', 'faraday', dict(inv, t=''), {'ask': 't'}, need / (eff / 100 if eff else 1) / (val(istr) * IU[iu]), lab + ' を逆算した時間')
+    if k % 3 == 1: add('electro', 'faraday', dict(inv, I=''), {'ask': 'I'}, need / (eff / 100 if eff else 1) / sec, lab + ' を逆算した電流')
+    if k % 3 == 2: add('electro', 'faraday', dict(inv, eff=''), {'ask': 'eff'}, need / charge * 100, lab + ' から求めた電流効率')
+for k in range(30):
+    a, b = rng3.sample(HALVES, 2)
+    g = num(rng3.choice([0.108, 0.635, 1.08, 2.54, 5.00]), 3)
+    e = val(g) / M(a[2]) * float(F(a[3]) / F(a[4])); n2 = e * float(F(b[4]) / F(b[3]))
+    vals = {'eq1': a[0], 's1': a[2], 'a': g, 'a@u': 'g', 'eq2': b[0], 's2': b[2]}
+    add('electro', 'series', dict(vals), {'ask': 'ne'}, e, f'直列：{a[2]} {g} g の電子（{a[0]}）')
+    add('electro', 'series', dict(vals), {'ask': 'm2'}, n2 * M(b[2]), f'直列：{a[2]} {g} g → {b[2]} の質量（{b[0]}）')
+for vals, why in [({'eq': 'Cu^2+ + e- -> Cu'}, '電荷がつり合わない'), ({'eq': 'Zn + Cu^2+ -> Zn^2+ + Cu'}, '電子がない'), ({'eq': 'Cu^2+ + 2e- -> Cu', 'I': '0'}, '電流 0'), ({'eq': 'Cu^2+ + 2e- -> Cu', 'eff': '100.1'}, '電流効率 > 100 %')]:
+    add('error', 'faraday', {'dev': 'elec', 'dir': 'fwd', 'src': 'It', 'I': '1.0', 'I@u': 'A', 't': '100', 't@u': 's', 'eff': '', **vals}, None, 'error', why)
+
 OUT.write_text(json.dumps({'generator': 'tools/verify_calc_independent.py', 'seed': 20261212, 'cases': cases}, ensure_ascii=False, indent=1), encoding='utf-8')
 from collections import Counter
 print(f'{len(cases)} 件を {OUT.relative_to(ROOT)} に書きました', dict(Counter(c['family'] for c in cases)))

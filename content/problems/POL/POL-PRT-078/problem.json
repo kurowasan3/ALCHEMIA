@@ -1,0 +1,145 @@
+{
+ "id": "POL-PRT-078",
+ "schema": "alchemia.problem/1",
+ "field": "POL",
+ "unit": "POL-05",
+ "topic": "合成 RNA を使ったアミノ酸の暗号の解読",
+ "course": "化学",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "condition",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "タンパク質の合成では，RNA の塩基が 3 個ずつ順に読まれ，1 組が 1 個のアミノ酸を指定する．塩基がウラシル（U）とグアニン（G）だけの RNA を合成し，タンパク質をつくるしくみに加えた．読み始めの位置は決まっておらず，どの塩基からも読み始められるとする．UUU はフェニルアラニン（Phe）を指定することがわかっている．\\\\ 実験 1　U と G を物質量の比 $3:1$ で，順序が不規則になるように結合させた RNA では，取りこまれたアミノ酸の数の比は，Phe を 100 とすると，ロイシン（Leu）33，システイン（Cys）33，バリン（Val）44，トリプトファン（Trp）11，グリシン（Gly）15 であった．\\\\ 実験 2　UG がくり返す RNA（$\\cdots$UGUGUG$\\cdots$）では，Cys と Val が交互に並んだポリペプチドが生じた．\\\\ 実験 3　UUUG がくり返す RNA では，Phe−Val−Cys−Leu（左が N 末端）がくり返すポリペプチドが生じた．\\\\ 実験 4　UGGG がくり返す RNA では，Trp−Val−Gly−Gly（左が N 末端）がくり返すポリペプチドが生じた．\\\\ RNA は左から右へ読まれ，アミノ酸は N 末端から順につながる．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "実験 1 の RNA で，連続する 3 個の塩基が UUU である割合（有効数字 2 桁）"
+     },
+     {
+      "id": "2",
+      "tex": "実験 1 からわかる，Val を指定する組の塩基の組成"
+     },
+     {
+      "id": "3",
+      "tex": "実験 1 と実験 2 からわかる，UGU と GUG が指定するアミノ酸"
+     },
+     {
+      "id": "4",
+      "tex": "実験 3 も合わせてわかる，GUU と UUG が指定するアミノ酸"
+     },
+     {
+      "id": "5",
+      "tex": "Gly を指定する組をすべて選べ．"
+     },
+     {
+      "id": "6",
+      "tex": "UUG がくり返す RNA を加えたときに生じるもの"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$0.42$",
+    "grading": "約{0.42|2}"
+   },
+   {
+    "id": "2",
+    "tex": "U 2 個と G 1 個の組が 1 種類と，U 1 個と G 2 個の組が 1 種類",
+    "grading": "選ぶ{U 2 個と G 1 個の組が 1 種類だけ|U 1 個と G 2 個の組が 4 種類|U 2 個と G 1 個の組が 1 種類と，U 1 個と G 2 個の組が 1 種類|U 2 個と G 1 個の組が 1 種類と，GGG}=3"
+   },
+   {
+    "id": "3",
+    "tex": "UGU は Cys，GUG は Val",
+    "grading": "UGU：選ぶ{Phe|Leu|Val|Cys}=4 ; GUG：選ぶ{Phe|Leu|Val|Cys}=3"
+   },
+   {
+    "id": "4",
+    "tex": "GUU は Val，UUG は Leu",
+    "grading": "GUU：選ぶ{Phe|Leu|Val|Cys}=3 ; UUG：選ぶ{Phe|Leu|Val|Cys}=2"
+   },
+   {
+    "id": "5",
+    "tex": "GGU，GGG",
+    "grading": "すべて選ぶ{UGG|GGU|GUG|GGG}=2,4"
+   },
+   {
+    "id": "6",
+    "tex": "Leu だけ，Cys だけ，Val だけからなる 3 種類のポリペプチド",
+    "grading": "選ぶ{Leu，Cys，Val がこの順にくり返すポリペプチド|Leu だけからなるポリペプチドだけ|Leu，Cys，Val が不規則に並んだポリペプチド|Leu だけ，Cys だけ，Val だけからなる 3 種類のポリペプチド}=4"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) U である確率は $\\dfrac34$ なので，$\\left(\\dfrac34\\right)^3=\\dfrac{27}{64}=0.42$．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 1 種類の組が現れる割合は，UUU を 100 とすると，U 2 個と G 1 個の組が $\\dfrac13$ の 33，U 1 個と G 2 個の組が $\\dfrac19$ の 11，GGG が $\\dfrac1{27}$ の 3.7 である．Val の 44 は $33+11$ なので，U 2 個と G 1 個の組 1 種類と，U 1 個と G 2 個の組 1 種類に指定される．U 1 個と G 2 個の組は，全部で 3 種類しかない．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) UG のくり返しは，どこから読んでも UGU と GUG が交互に現れる．(2) と同じように考えると，Cys の 33 は U 2 個と G 1 個の組 1 種類だけである．したがって UGU が Cys，残る GUG が Val を指定する．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) UUUG のくり返しは，UUU，GUU，UGU，UUG の順に読まれ，これがくり返される．UUU が Phe，UGU が Cys なので，Phe−Val−Cys−Leu と対応させると，GUU が Val，UUG が Leu を指定する．Val の組が GUU と GUG の 2 種類であることは，(2) と合う．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) UGGG のくり返しは，UGG，GUG，GGU，GGG の順に読まれる．GUG が Val なので，Trp−Val−Gly−Gly と対応させると，UGG が Trp，GGU と GGG が Gly を指定する．実験 1 の Gly の 15 が $11+3.7$ であることとも合う．"
+    },
+    {
+     "type": "text",
+     "tex": "(6) UUG のくり返しは，読み始めの位置によって，UUG だけ，UGU だけ，GUU だけが続く 3 通りの読み方になる．途中で読む位置はずれないので，Leu だけ，Cys だけ，Val だけの 3 種類のポリペプチドができる．くり返しの長さが 3 の倍数でない実験 2〜4 では，読み始めの位置によらず同じ並びになる．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "nucleic-acid",
+  "protein-amino"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "推論",
+  "確率",
+  "核酸"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。化学探究が手薄な分野の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

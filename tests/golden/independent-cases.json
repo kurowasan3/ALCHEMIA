@@ -7965,6 +7965,8034 @@
    },
    "expect": 0.8176,
    "why": "HCl 1.00 mol/L × 22.4 mL の溶質の質量 = cV × M"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 720.0,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 1 h、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00233160621761658,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 1 h、電流効率 62.5 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.14805699481865284,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 1 h、電流効率 62.5 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.14805699481865284,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 1 h、電流効率 62.5 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "",
+    "t@u": "h",
+    "eff": "62.5",
+    "a": "0.1481",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 3601.045669291339,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 1 h、電流効率 62.5 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 300.0,
+   "why": "Ag+ + e- -> Ag：0.500 A × 10分0秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0031088082901554403,
+   "why": "Ag+ + e- -> Ag：0.500 A × 10分0秒 s の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.33575129533678755,
+   "why": "Ag+ + e- -> Ag：0.500 A × 10分0秒 s の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.33575129533678755,
+   "why": "Ag+ + e- -> Ag：0.500 A × 10分0秒 s の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.3358",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.5000725308641976,
+   "why": "Ag+ + e- -> Ag：0.500 A × 10分0秒 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 22500.0,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 2時間30分0秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.07772020725388601,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 2時間30分0秒 s の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 2.098445595854922,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 2時間30分0秒 s の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 2.098445595854922,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 2時間30分0秒 s の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "2.098",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 99.97876543209877,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 2時間30分0秒 s から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 5790.0,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 600 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.03,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 600 s の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 1.905,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 600 s の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -1.905,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 600 s の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "1.905",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 600.0,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 600 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "128",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 19200.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 128 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "128",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.049740932642487044,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 128 min の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "128",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 1.5917098445595854,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 128 min の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "128",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 1.1141968911917097,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 128 min の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "128",
+    "t@u": "min",
+    "eff": "",
+    "a": "1.592",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.5004557291666667,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 128 min を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 482.5,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 965 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00225,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 965 s、電流効率 90.0 % の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.15974999999999998,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 965 s、電流効率 90.0 % の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.05039999999999999,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 965 s、電流効率 90.0 % の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.1597",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 89.9718309859155,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 965 s、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 120.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：0.200 A × 600 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.001243523316062176,
+   "why": "2H2O + 2e- -> H2 + 2OH-：0.200 A × 600 s の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.02238341968911917,
+   "why": "2H2O + 2e- -> H2 + 2OH-：0.200 A × 600 s の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.02238",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 599.9083333333332,
+   "why": "2H2O + 2e- -> H2 + 2OH-：0.200 A × 600 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 965.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：1.00 A × 965 s、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0015625,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：1.00 A × 965 s、電流効率 62.5 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.05,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：1.00 A × 965 s、電流効率 62.5 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.034999999999999996,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：1.00 A × 965 s、電流効率 62.5 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "62.5",
+    "a": "0.05000",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 1.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：1.00 A × 965 s、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 86850.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：9650 mA × 150 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.45,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：9650 mA × 150 min の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 136.35,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：9650 mA × 150 min の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 43.2,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：9650 mA × 150 min の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "",
+    "a": "136.3",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 99.96332966629997,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：9650 mA × 150 min から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 193.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：200 mA × 16分5秒 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0009000000000000001,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：200 mA × 16分5秒 s、電流効率 90.0 % の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.2151,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：200 mA × 16分5秒 s、電流効率 90.0 % の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 0.057600000000000005,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：200 mA × 16分5秒 s、電流効率 90.0 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "0.2151",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 965.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：200 mA × 16分5秒 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "32",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 4800.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 32 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "32",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.049740932642487044,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 32 min の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "32",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 5.372020725388601,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 32 min の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "32",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -0.39792746113989635,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 32 min の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "32",
+    "t@u": "min",
+    "eff": "",
+    "a": "5.372",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.499990354938271,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 32 min を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 34740.0,
+   "why": "Cu^2+ + 2e- -> Cu：9650 mA × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.18,
+   "why": "Cu^2+ + 2e- -> Cu：9650 mA × 1 h の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 11.43,
+   "why": "Cu^2+ + 2e- -> Cu：9650 mA × 1 h の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 11.43,
+   "why": "Cu^2+ + 2e- -> Cu：9650 mA × 1 h の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "11.43",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.0,
+   "why": "Cu^2+ + 2e- -> Cu：9650 mA × 1 h から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9000.0,
+   "why": "Ag+ + e- -> Ag：1000 mA × 9000 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.08393782383419689,
+   "why": "Ag+ + e- -> Ag：1000 mA × 9000 s、電流効率 90.0 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 9.065284974093263,
+   "why": "Ag+ + e- -> Ag：1000 mA × 9000 s、電流効率 90.0 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 9.065284974093263,
+   "why": "Ag+ + e- -> Ag：1000 mA × 9000 s、電流効率 90.0 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "9.065",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 8999.7170781893,
+   "why": "Ag+ + e- -> Ag：1000 mA × 9000 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1830.0,
+   "why": "Al^3+ + 3e- -> Al：0.500 A × 61 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.003950777202072538,
+   "why": "Al^3+ + 3e- -> Al：0.500 A × 61 min、電流効率 62.5 % の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.10667098445595853,
+   "why": "Al^3+ + 3e- -> Al：0.500 A × 61 min、電流効率 62.5 % の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.10667098445595856,
+   "why": "Al^3+ + 3e- -> Al：0.500 A × 61 min、電流効率 62.5 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5",
+    "a": "0.1067",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.5001360048573164,
+   "why": "Al^3+ + 3e- -> Al：0.500 A × 61 min、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "32",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 384.0,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 32 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "32",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.001243523316062176,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 32 min、電流効率 62.5 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "32",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.07896373056994818,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 32 min、電流効率 62.5 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "32",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -0.07896373056994818,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 32 min、電流効率 62.5 % の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "32",
+    "t@u": "min",
+    "eff": "",
+    "a": "0.07896",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.497047244094496,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 32 min、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "2時間8分40秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 74498.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9650 mA × 2時間8分40秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "2時間8分40秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.193,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9650 mA × 2時間8分40秒 s の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "2時間8分40秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 6.176,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9650 mA × 2時間8分40秒 s の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "2時間8分40秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 4.3232,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9650 mA × 2時間8分40秒 s の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "6.176",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 7720.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9650 mA × 2時間8分40秒 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 120.0,
+   "why": "2Cl- -> Cl2 + 2e-：200 mA × 600 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.000621761658031088,
+   "why": "2Cl- -> Cl2 + 2e-：200 mA × 600 s の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.04414507772020725,
+   "why": "2Cl- -> Cl2 + 2e-：200 mA × 600 s の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.013927461139896371,
+   "why": "2Cl- -> Cl2 + 2e-：200 mA × 600 s の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.04415",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.20002230046948358,
+   "why": "2Cl- -> Cl2 + 2e-：200 mA × 600 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 482.5,
+   "why": "2H2O + 2e- -> H2 + 2OH-：500 mA × 16分5秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.005,
+   "why": "2H2O + 2e- -> H2 + 2OH-：500 mA × 16分5秒 s の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.09,
+   "why": "2H2O + 2e- -> H2 + 2OH-：500 mA × 16分5秒 s の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.09000",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：500 mA × 16分5秒 s から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 2412.5,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：2500 mA × 965 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.005625,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：2500 mA × 965 s、電流効率 90.0 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.18,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：2500 mA × 965 s、電流効率 90.0 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.126,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：2500 mA × 965 s、電流効率 90.0 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "0.1800",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 965.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：2500 mA × 965 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 22500.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2500 mA × 9000 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.10492227979274611,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2500 mA × 9000 s、電流効率 90.0 % の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 31.791450777202073,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2500 mA × 9000 s、電流効率 90.0 % の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 10.072538860103627,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2500 mA × 9000 s、電流効率 90.0 % の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "31.79",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.4998859145173777,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2500 mA × 9000 s、電流効率 90.0 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 3600.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 1 h、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.016787564766839378,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 1 h、電流効率 90.0 % の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 4.012227979274611,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 1 h、電流効率 90.0 % の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 1.0744041450777202,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 1 h、電流効率 90.0 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "4.012",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 89.9948860994886,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 1 h、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9312.25,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 965 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.08685,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 965 s、電流効率 90.0 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 9.3798,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 965 s、電流効率 90.0 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "965",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -0.6948,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 965 s、電流効率 90.0 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "9.380",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 965.0205761316872,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 965 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1440.0,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 2 h、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00466321243523316,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 2 h、電流効率 62.5 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.2961139896373057,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 2 h、電流効率 62.5 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.2961139896373057,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 2 h、電流効率 62.5 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5",
+    "a": "0.2961",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.19999055118110234,
+   "why": "Cu^2+ + 2e- -> Cu：0.200 A × 2 h、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 7200.0,
+   "why": "Ag+ + e- -> Ag：1000 mA × 2 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.07461139896373056,
+   "why": "Ag+ + e- -> Ag：1000 mA × 2 h の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 8.0580310880829,
+   "why": "Ag+ + e- -> Ag：1000 mA × 2 h の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 8.0580310880829,
+   "why": "Ag+ + e- -> Ag：1000 mA × 2 h の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "",
+    "a": "8.058",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 99.99961419753087,
+   "why": "Ag+ + e- -> Ag：1000 mA × 2 h から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1500.0,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 600 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00466321243523316,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 600 s、電流効率 90.0 % の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.12590673575129532,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 600 s、電流効率 90.0 % の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.12590673575129535,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 600 s、電流効率 90.0 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "0.1259",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 599.967901234568,
+   "why": "Al^3+ + 3e- -> Al：2500 mA × 600 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 18624.5,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 32分10秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0965,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 32分10秒 s の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 6.12775,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 32分10秒 s の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -6.12775,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 32分10秒 s の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "6.128",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 9.6503937007874,
+   "why": "Cu -> Cu^2+ + 2e-：9650 mA × 32分10秒 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 120.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：0.200 A × 600 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00027979274611398966,
+   "why": "2H2O -> O2 + 4H+ + 4e-：0.200 A × 600 s、電流効率 90.0 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.00895336787564767,
+   "why": "2H2O -> O2 + 4H+ + 4e-：0.200 A × 600 s、電流効率 90.0 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.0062673575129533685,
+   "why": "2H2O -> O2 + 4H+ + 4e-：0.200 A × 600 s、電流効率 90.0 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "600",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.008953",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 89.99630208333332,
+   "why": "2H2O -> O2 + 4H+ + 4e-：0.200 A × 600 s、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1830.0,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 61 min、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.008533678756476685,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 61 min、電流効率 90.0 % の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.6058911917098446,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 61 min、電流効率 90.0 % の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.19115440414507773,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 61 min、電流効率 90.0 % の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.500",
+    "I@u": "A",
+    "t": "",
+    "t@u": "min",
+    "eff": "90.0",
+    "a": "0.6059",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 3660.053208137715,
+   "why": "2Cl- -> Cl2 + 2e-：0.500 A × 61 min、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1800.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：200 mA × 9000 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.01865284974093264,
+   "why": "2H2O + 2e- -> H2 + 2OH-：200 mA × 9000 s の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.33575129533678755,
+   "why": "2H2O + 2e- -> H2 + 2OH-：200 mA × 9000 s の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.3358",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.200029012345679,
+   "why": "2H2O + 2e- -> H2 + 2OH-：200 mA × 9000 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1800.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00466321243523316,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 1 h の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.14922279792746113,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 1 h の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.10445595854922278,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 1 h の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "0.1492",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 99.98472222222222,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 1 h から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "128",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 3840.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 128 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "128",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.012435233160621761,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 128 min、電流効率 62.5 % の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "128",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 3.7678756476683937,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 128 min、電流効率 62.5 % の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "128",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 1.193782383419689,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 128 min、電流効率 62.5 % の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "min",
+    "eff": "62.5",
+    "a": "3.768",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 7680.253465346534,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 128 min、電流効率 62.5 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9000.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2.50 A × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.046632124352331605,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2.50 A × 1 h の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 11.145077720207254,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2.50 A × 1 h の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 2.9844559585492227,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2.50 A × 1 h の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "11.15",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.5011041376104135,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2.50 A × 1 h を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9000.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：1.00 A × 2時間30分0秒 s、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.05829015544041451,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：1.00 A × 2時間30分0秒 s、電流効率 62.5 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 6.295336787564767,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：1.00 A × 2時間30分0秒 s、電流効率 62.5 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -0.46632124352331605,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：1.00 A × 2時間30分0秒 s、電流効率 62.5 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "6.295",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.496656378600825,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：1.00 A × 2時間30分0秒 s、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1500.0,
+   "why": "Cu^2+ + 2e- -> Cu：2.50 A × 10分0秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.007772020725388601,
+   "why": "Cu^2+ + 2e- -> Cu：2.50 A × 10分0秒 s の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.49352331606217614,
+   "why": "Cu^2+ + 2e- -> Cu：2.50 A × 10分0秒 s の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.49352331606217614,
+   "why": "Cu^2+ + 2e- -> Cu：2.50 A × 10分0秒 s の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.4935",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 599.9716535433071,
+   "why": "Cu^2+ + 2e- -> Cu：2.50 A × 10分0秒 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "16",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 2400.0,
+   "why": "Ag+ + e- -> Ag：2500 mA × 16 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "16",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.024870466321243522,
+   "why": "Ag+ + e- -> Ag：2500 mA × 16 min の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "16",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 2.6860103626943004,
+   "why": "Ag+ + e- -> Ag：2500 mA × 16 min の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "16",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 2.6860103626943004,
+   "why": "Ag+ + e- -> Ag：2500 mA × 16 min の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "16",
+    "t@u": "min",
+    "eff": "",
+    "a": "2.686",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.499990354938271,
+   "why": "Ag+ + e- -> Ag：2500 mA × 16 min を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 74498.0,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 7720 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.2573333333333333,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 7720 s の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 6.9479999999999995,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 7720 s の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 6.948,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 7720 s の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": "",
+    "a": "6.948",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.0,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 7720 s から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 386.0,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 1930 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.002,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 1930 s の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.127,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 1930 s の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -0.127,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 1930 s の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.1270",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 1930.0,
+   "why": "Cu -> Cu^2+ + 2e-：0.200 A × 1930 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9000.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 1 h、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.014572538860103627,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 1 h、電流効率 62.5 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.46632124352331605,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 1 h、電流効率 62.5 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.32642487046632124,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 1 h、電流効率 62.5 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5",
+    "a": "0.4663",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.499886111111111,
+   "why": "2H2O -> O2 + 4H+ + 4e-：2.50 A × 1 h、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1800.0,
+   "why": "2Cl- -> Cl2 + 2e-：500 mA × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00932642487046632,
+   "why": "2Cl- -> Cl2 + 2e-：500 mA × 1 h の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.6621761658031088,
+   "why": "2Cl- -> Cl2 + 2e-：500 mA × 1 h の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.20891191709844556,
+   "why": "2Cl- -> Cl2 + 2e-：500 mA × 1 h の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "0.6622",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.0035993740219,
+   "why": "2Cl- -> Cl2 + 2e-：500 mA × 1 h から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1930.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：1000 mA × 1930 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.02,
+   "why": "2H2O + 2e- -> H2 + 2OH-：1000 mA × 1930 s の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.36,
+   "why": "2H2O + 2e- -> H2 + 2OH-：1000 mA × 1930 s の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.3600",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 1930.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：1000 mA × 1930 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 120.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 10分0秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.000310880829015544,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 10分0秒 s の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.009948186528497409,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 10分0秒 s の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.0069637305699481854,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 10分0秒 s の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "10分0秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.009948",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.19999625,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 10分0秒 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 2412.5,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2.50 A × 16分5秒 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.01125,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2.50 A × 16分5秒 s、電流効率 90.0 % の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 3.40875,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2.50 A × 16分5秒 s、電流効率 90.0 % の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 1.08,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2.50 A × 16分5秒 s、電流効率 90.0 % の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "16分5秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "3.409",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 90.006600660066,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：2.50 A × 16分5秒 s、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9000.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 150 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.046632124352331605,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 150 min の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 11.145077720207254,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 150 min の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 2.9844559585492227,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 150 min の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "1000",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "min",
+    "eff": "",
+    "a": "11.15",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 9003.974895397489,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：1000 mA × 150 min を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 18000.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 2 h、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.11658031088082901,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 2 h、電流効率 62.5 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 12.590673575129534,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 2 h、電流効率 62.5 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -0.9326424870466321,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 2 h、電流効率 62.5 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "2",
+    "t@u": "h",
+    "eff": "62.5",
+    "a": "12.59",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.499866255144033,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：2500 mA × 2 h、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1800.0,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 150 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.005829015544041451,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 150 min、電流効率 62.5 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.3701424870466321,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 150 min、電流効率 62.5 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.3701424870466321,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 150 min、電流効率 62.5 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "150",
+    "t@u": "min",
+    "eff": "",
+    "a": "0.3701",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.4928258967629,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 150 min、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 86850.0,
+   "why": "Ag+ + e- -> Ag：9.65 A × 150 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.5625,
+   "why": "Ag+ + e- -> Ag：9.65 A × 150 min、電流効率 62.5 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 60.75,
+   "why": "Ag+ + e- -> Ag：9.65 A × 150 min、電流効率 62.5 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 60.75,
+   "why": "Ag+ + e- -> Ag：9.65 A × 150 min、電流効率 62.5 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "",
+    "t@u": "min",
+    "eff": "62.5",
+    "a": "60.75",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 9000.0,
+   "why": "Ag+ + e- -> Ag：9.65 A × 150 min、電流効率 62.5 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 86850.0,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 2時間30分0秒 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.27,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 2時間30分0秒 s、電流効率 90.0 % の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 7.290000000000001,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 2時間30分0秒 s、電流効率 90.0 % の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 7.290000000000001,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 2時間30分0秒 s、電流効率 90.0 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "7.290",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 9.65,
+   "why": "Al^3+ + 3e- -> Al：9.65 A × 2時間30分0秒 s、電流効率 90.0 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 2412.5,
+   "why": "Cu -> Cu^2+ + 2e-：2.50 A × 965 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0125,
+   "why": "Cu -> Cu^2+ + 2e-：2.50 A × 965 s の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.7937500000000001,
+   "why": "Cu -> Cu^2+ + 2e-：2.50 A × 965 s の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -0.7937500000000001,
+   "why": "Cu -> Cu^2+ + 2e-：2.50 A × 965 s の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "965",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.7938",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.00629921259842,
+   "why": "Cu -> Cu^2+ + 2e-：2.50 A × 965 s から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 35319.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9.65 A × 61 min、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0571875,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9.65 A × 61 min、電流効率 62.5 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 1.83,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9.65 A × 61 min、電流効率 62.5 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "61",
+    "t@u": "min",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 1.281,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9.65 A × 61 min、電流効率 62.5 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "",
+    "t@u": "min",
+    "eff": "62.5",
+    "a": "1.830",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 3660.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：9.65 A × 61 min、電流効率 62.5 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 3600.0,
+   "why": "2Cl- -> Cl2 + 2e-：1.00 A × 1 h、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.016787564766839378,
+   "why": "2Cl- -> Cl2 + 2e-：1.00 A × 1 h、電流効率 90.0 % の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 1.1919170984455958,
+   "why": "2Cl- -> Cl2 + 2e-：1.00 A × 1 h、電流効率 90.0 % の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.376041450777202,
+   "why": "2Cl- -> Cl2 + 2e-：1.00 A × 1 h、電流効率 90.0 % の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0",
+    "a": "1.192",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 1.0000695531211963,
+   "why": "2Cl- -> Cl2 + 2e-：1.00 A × 1 h、電流効率 90.0 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 4825.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2500 mA × 1930 s、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.03125,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2500 mA × 1930 s、電流効率 62.5 % の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.5625,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2500 mA × 1930 s、電流効率 62.5 % の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.5625",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.5,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2500 mA × 1930 s、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "3661",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1830.5,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 3661 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "3661",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00426800518134715,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 3661 s、電流効率 90.0 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "3661",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.1365761658031088,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 3661 s、電流効率 90.0 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "3661",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.09560331606217616,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 3661 s、電流効率 90.0 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "0.1366",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 3661.6388888888887,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：500 mA × 3661 s、電流効率 90.0 % を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1440.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：0.200 A × 2 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.007461139896373057,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：0.200 A × 2 h の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 2.260725388601036,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：0.200 A × 2 h の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 0.7162694300518134,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：0.200 A × 2 h の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "2",
+    "t@u": "h",
+    "eff": "",
+    "a": "2.261",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.20002429409607628,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：0.200 A × 2 h を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 22500.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2500 mA × 9000 s、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.07286269430051813,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2500 mA × 9000 s、電流効率 62.5 % の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 17.414183937823832,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2500 mA × 9000 s、電流効率 62.5 % の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 4.66321243523316,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2500 mA × 9000 s、電流効率 62.5 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "2500",
+    "I@u": "mA",
+    "t": "9000",
+    "t@u": "s",
+    "eff": "",
+    "a": "17.41",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.48498372849838,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：2500 mA × 9000 s、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 86850.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9.65 A × 150 min の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.9,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9.65 A × 150 min の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 97.2,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9.65 A × 150 min の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "150",
+    "t@u": "min",
+    "eff": ""
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -7.2,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9.65 A × 150 min の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "9.65",
+    "I@u": "A",
+    "t": "",
+    "t@u": "min",
+    "eff": "",
+    "a": "97.20",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 9000.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9.65 A × 150 min を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 386.0,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 32分10秒 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0018000000000000002,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 32分10秒 s、電流効率 90.0 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.11430000000000001,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 32分10秒 s、電流効率 90.0 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "200",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.11430000000000001,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 32分10秒 s、電流効率 90.0 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu^2+ + 2e- -> Cu",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "32分10秒",
+    "t@u": "s",
+    "eff": "90.0",
+    "a": "0.1143",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 0.19999999999999998,
+   "why": "Cu^2+ + 2e- -> Cu：200 mA × 32分10秒 s、電流効率 90.0 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1時間1分1秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 9152.5,
+   "why": "Ag+ + e- -> Ag：2.50 A × 1時間1分1秒 s、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1時間1分1秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.085360103626943,
+   "why": "Ag+ + e- -> Ag：2.50 A × 1時間1分1秒 s、電流効率 90.0 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1時間1分1秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 9.218891191709844,
+   "why": "Ag+ + e- -> Ag：2.50 A × 1時間1分1秒 s、電流効率 90.0 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1時間1分1秒",
+    "t@u": "s",
+    "eff": "90.0"
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 9.218891191709844,
+   "why": "Ag+ + e- -> Ag：2.50 A × 1時間1分1秒 s、電流効率 90.0 % の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Ag+ + e- -> Ag",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1時間1分1秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "9.219",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 90.00106224771616,
+   "why": "Ag+ + e- -> Ag：2.50 A × 1時間1分1秒 s、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1544.0,
+   "why": "Al^3+ + 3e- -> Al：0.200 A × 7720 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.005333333333333333,
+   "why": "Al^3+ + 3e- -> Al：0.200 A × 7720 s の Al の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.144,
+   "why": "Al^3+ + 3e- -> Al：0.200 A × 7720 s の Al の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "陰極の質量変化"
+   },
+   "expect": 0.144,
+   "why": "Al^3+ + 3e- -> Al：0.200 A × 7720 s の陰極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Al^3+ + 3e- -> Al",
+    "sp": "Al",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "0.1440",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 7720.0,
+   "why": "Al^3+ + 3e- -> Al：0.200 A × 7720 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1930.0,
+   "why": "Cu -> Cu^2+ + 2e-：1.00 A × 1930 s、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.00625,
+   "why": "Cu -> Cu^2+ + 2e-：1.00 A × 1930 s、電流効率 62.5 % の Cu の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.39687500000000003,
+   "why": "Cu -> Cu^2+ + 2e-：1.00 A × 1930 s、電流効率 62.5 % の Cu の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.00",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "陽極の質量変化"
+   },
+   "expect": -0.39687500000000003,
+   "why": "Cu -> Cu^2+ + 2e-：1.00 A × 1930 s、電流効率 62.5 % の陽極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "Cu -> Cu^2+ + 2e-",
+    "sp": "Cu",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": "62.5",
+    "a": "0.3969",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 1.0000629921259843,
+   "why": "Cu -> Cu^2+ + 2e-：1.00 A × 1930 s、電流効率 62.5 % を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 1800.0,
+   "why": "2H2O -> O2 + 4H+ + 4e-：500 mA × 1 h、電流効率 90.0 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0041968911917098445,
+   "why": "2H2O -> O2 + 4H+ + 4e-：500 mA × 1 h、電流効率 90.0 % の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.13430051813471502,
+   "why": "2H2O -> O2 + 4H+ + 4e-：500 mA × 1 h、電流効率 90.0 % の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "90.0"
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.0940103626943005,
+   "why": "2H2O -> O2 + 4H+ + 4e-：500 mA × 1 h、電流効率 90.0 % の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O -> O2 + 4H+ + 4e-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "0.1343",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 89.99965277777778,
+   "why": "2H2O -> O2 + 4H+ + 4e-：500 mA × 1 h、電流効率 90.0 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 4825.0,
+   "why": "2Cl- -> Cl2 + 2e-：2.50 A × 1930 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.025,
+   "why": "2Cl- -> Cl2 + 2e-：2.50 A × 1930 s の Cl2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 1.7750000000000001,
+   "why": "2Cl- -> Cl2 + 2e-：2.50 A × 1930 s の Cl2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "1930",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.5599999999999999,
+   "why": "2Cl- -> Cl2 + 2e-：2.50 A × 1930 s の Cl2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2Cl- -> Cl2 + 2e-",
+    "sp": "Cl2",
+    "dir": "inv",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "1.775",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 1930.0,
+   "why": "2Cl- -> Cl2 + 2e-：2.50 A × 1930 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 22500.0,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2.50 A × 2時間30分0秒 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.23316062176165803,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2.50 A × 2時間30分0秒 s の H2O の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "fwd",
+    "src": "It",
+    "I": "2.50",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 4.196891191709844,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2.50 A × 2時間30分0秒 s の H2O の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "eq": "2H2O + 2e- -> H2 + 2OH-",
+    "sp": "H2O",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "A",
+    "t": "2時間30分0秒",
+    "t@u": "s",
+    "eff": "",
+    "a": "4.197",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 2.500064814814815,
+   "why": "2H2O + 2e- -> H2 + 2OH-：2.50 A × 2時間30分0秒 s を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 720.0,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.0018652849740932642,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 1 h の O2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 0.059689119170984455,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 1 h の O2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "V"
+   },
+   "expect": 0.041782383419689116,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 1 h の O2 の体積"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "1/2O2 + H2O + 2e- -> 2OH-",
+    "sp": "O2",
+    "dir": "inv",
+    "src": "It",
+    "I": "0.200",
+    "I@u": "A",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "0.05969",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 100.00147569444444,
+   "why": "1/2O2 + H2O + 2e- -> 2OH-：0.200 A × 1 h から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 3860.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 7720 s の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.02,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 7720 s の PbSO4 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 6.0600000000000005,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 7720 s の PbSO4 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "fwd",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "7720",
+    "t@u": "s",
+    "eff": ""
+   },
+   "pick": {
+    "result": "負極の質量変化"
+   },
+   "expect": 1.92,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 7720 s の負極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "sp": "PbSO4",
+    "dir": "inv",
+    "src": "It",
+    "I": "500",
+    "I@u": "mA",
+    "t": "",
+    "t@u": "s",
+    "eff": "",
+    "a": "6.060",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "t"
+   },
+   "expect": 7720.0,
+   "why": "Pb + SO4^2- -> PbSO4 + 2e-：500 mA × 7720 s を逆算した時間"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 34740.0,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：9650 mA × 1 h の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.18,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：9650 mA × 1 h の PbO2 の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 43.019999999999996,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：9650 mA × 1 h の PbO2 の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": ""
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": 11.52,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：9650 mA × 1 h の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "sp": "PbO2",
+    "dir": "inv",
+    "src": "It",
+    "I": "",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "43.02",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "I"
+   },
+   "expect": 9.650000000000002,
+   "why": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O：9650 mA × 1 h を逆算した電流"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "Q"
+   },
+   "expect": 34740.0,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 1 h、電流効率 62.5 % の電気量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "n"
+   },
+   "expect": 0.225,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 1 h、電流効率 62.5 % の Ag の物質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "ask": "m"
+   },
+   "expect": 24.3,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 1 h、電流効率 62.5 % の Ag の質量"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "fwd",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "62.5"
+   },
+   "pick": {
+    "result": "正極の質量変化"
+   },
+   "expect": -1.8,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 1 h、電流効率 62.5 % の正極の質量変化"
+  },
+  {
+   "family": "electro",
+   "tool": "faraday",
+   "vals": {
+    "dev": "cell",
+    "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "sp": "Ag",
+    "dir": "inv",
+    "src": "It",
+    "I": "9650",
+    "I@u": "mA",
+    "t": "1",
+    "t@u": "h",
+    "eff": "",
+    "a": "24.30",
+    "a@u": "g"
+   },
+   "pick": {
+    "ask": "eff"
+   },
+   "expect": 62.5,
+   "why": "Ag2O + H2O + 2e- -> 2Ag + 2OH-：9650 mA × 1 h、電流効率 62.5 % から求めた電流効率"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2Cl- -> Cl2 + 2e-",
+    "s1": "Cl2",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.07154929577464789,
+   "why": "直列：Cl2 2.54 g の電子（2Cl- -> Cl2 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2Cl- -> Cl2 + 2e-",
+    "s1": "Cl2",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 7.727323943661972,
+   "why": "直列：Cl2 2.54 g → Ag の質量（Ag2O + H2O + 2e- -> 2Ag + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.15748031496062992,
+   "why": "直列：Cu 5.00 g の電子（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 17.00787401574803,
+   "why": "直列：Cu 5.00 g → Ag の質量（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.15748031496062992,
+   "why": "直列：Cu 5.00 g の電子（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 23.858267716535433,
+   "why": "直列：Cu 5.00 g → PbSO4 の質量（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.1411111111111111,
+   "why": "直列：H2O 2.54 g の電子（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 5.009444444444444,
+   "why": "直列：H2O 2.54 g → Cl2 の質量（2Cl- -> Cl2 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.016765676567656766,
+   "why": "直列：PbSO4 2.54 g の電子（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 1.8106930693069307,
+   "why": "直列：PbSO4 2.54 g → Ag の質量（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2Cl- -> Cl2 + 2e-",
+    "s1": "Cl2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.030422535211267608,
+   "why": "直列：Cl2 1.08 g の電子（2Cl- -> Cl2 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2Cl- -> Cl2 + 2e-",
+    "s1": "Cl2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.9659154929577466,
+   "why": "直列：Cl2 1.08 g → Cu の質量（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.07055555555555555,
+   "why": "直列：Al 0.635 g の電子（Al^3+ + 3e- -> Al）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.5644444444444444,
+   "why": "直列：Al 0.635 g → O2 の質量（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.135,
+   "why": "直列：O2 1.08 g の電子（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 20.4525,
+   "why": "直列：O2 1.08 g → PbSO4 の質量（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.006,
+   "why": "直列：H2O 0.108 g の電子（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.1905,
+   "why": "直列：H2O 0.108 g → Cu の質量（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.135,
+   "why": "直列：O2 1.08 g の電子（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 4.28625,
+   "why": "直列：O2 1.08 g → Cu の質量（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O -> O2 + 4H+ + 4e-",
+    "s1": "O2",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Al^3+ + 3e- -> Al",
+    "s2": "Al"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.3175,
+   "why": "直列：O2 2.54 g の電子（2H2O -> O2 + 4H+ + 4e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O -> O2 + 4H+ + 4e-",
+    "s1": "O2",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "Al^3+ + 3e- -> Al",
+    "s2": "Al"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 2.8575,
+   "why": "直列：O2 2.54 g → Al の質量（Al^3+ + 3e- -> Al）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.0135,
+   "why": "直列：O2 0.108 g の電子（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu^2+ + 2e- -> Cu",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.428625,
+   "why": "直列：O2 0.108 g → Cu の質量（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.060000000000000005,
+   "why": "直列：H2O 1.08 g の電子（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 6.48,
+   "why": "直列：H2O 1.08 g → Ag の質量（Ag2O + H2O + 2e- -> 2Ag + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.0034015748031496064,
+   "why": "直列：Cu 0.108 g の電子（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.108,
+   "why": "直列：Cu 0.108 g → Cu の質量（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.001,
+   "why": "直列：Ag 0.108 g の電子（Ag2O + H2O + 2e- -> 2Ag + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.035500000000000004,
+   "why": "直列：Ag 0.108 g → Cl2 の質量（2Cl- -> Cl2 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "2H2O -> O2 + 4H+ + 4e-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.625,
+   "why": "直列：O2 5.00 g の電子（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s1": "O2",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "2H2O -> O2 + 4H+ + 4e-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 5.0,
+   "why": "直列：O2 5.00 g → O2 の質量（2H2O -> O2 + 4H+ + 4e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.03401574803149607,
+   "why": "直列：Cu 1.08 g の電子（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu -> Cu^2+ + 2e-",
+    "s1": "Cu",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 3.6737007874015752,
+   "why": "直列：Cu 1.08 g → Ag の質量（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.02351851851851852,
+   "why": "直列：Ag 2.54 g の電子（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "2Cl- -> Cl2 + 2e-",
+    "s2": "Cl2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.8349074074074074,
+   "why": "直列：Ag 2.54 g → Cl2 の質量（2Cl- -> Cl2 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.0034015748031496064,
+   "why": "直列：Cu 0.108 g の電子（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.3673700787401575,
+   "why": "直列：Cu 0.108 g → Ag の質量（Ag2O + H2O + 2e- -> 2Ag + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.0034015748031496064,
+   "why": "直列：Cu 0.108 g の電子（Cu^2+ + 2e- -> Cu）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Cu^2+ + 2e- -> Cu",
+    "s1": "Cu",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.3673700787401575,
+   "why": "直列：Cu 0.108 g → Ag の質量（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s1": "Ag",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.00587962962962963,
+   "why": "直列：Ag 0.635 g の電子（Ag2O + H2O + 2e- -> 2Ag + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+    "s1": "Ag",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.8907638888888889,
+   "why": "直列：Ag 0.635 g → PbSO4 の質量（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.5555555555555556,
+   "why": "直列：Al 5.00 g の電子（Al^3+ + 3e- -> Al）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "5.00",
+    "a@u": "g",
+    "eq2": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s2": "PbSO4"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 84.16666666666667,
+   "why": "直列：Al 5.00 g → PbSO4 の質量（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.0007128712871287129,
+   "why": "直列：PbSO4 0.108 g の電子（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.08518811881188118,
+   "why": "直列：PbSO4 0.108 g → PbO2 の質量（PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.12,
+   "why": "直列：Al 1.08 g の電子（Al^3+ + 3e- -> Al）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Ag+ + e- -> Ag",
+    "s2": "Ag"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 12.959999999999999,
+   "why": "直列：Al 1.08 g → Ag の質量（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "2H2O + 2e- -> H2 + 2OH-",
+    "s2": "H2O"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.007128712871287129,
+   "why": "直列：PbSO4 1.08 g の電子（Pb + SO4^2- -> PbSO4 + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Pb + SO4^2- -> PbSO4 + 2e-",
+    "s1": "PbSO4",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "2H2O + 2e- -> H2 + 2OH-",
+    "s2": "H2O"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.12831683168316832,
+   "why": "直列：PbSO4 1.08 g → H2O の質量（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "2H2O + 2e- -> H2 + 2OH-",
+    "s2": "H2O"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.001,
+   "why": "直列：Ag 0.108 g の電子（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "2H2O + 2e- -> H2 + 2OH-",
+    "s2": "H2O"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.018000000000000002,
+   "why": "直列：Ag 0.108 g → H2O の質量（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.060000000000000005,
+   "why": "直列：H2O 1.08 g の電子（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "1.08",
+    "a@u": "g",
+    "eq2": "Cu -> Cu^2+ + 2e-",
+    "s2": "Cu"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 1.9050000000000002,
+   "why": "直列：H2O 1.08 g → Cu の質量（Cu -> Cu^2+ + 2e-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.07055555555555555,
+   "why": "直列：Al 0.635 g の電子（Al^3+ + 3e- -> Al）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Al^3+ + 3e- -> Al",
+    "s1": "Al",
+    "a": "0.635",
+    "a@u": "g",
+    "eq2": "1/2O2 + H2O + 2e- -> 2OH-",
+    "s2": "O2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.5644444444444444,
+   "why": "直列：Al 0.635 g → O2 の質量（1/2O2 + H2O + 2e- -> 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.001,
+   "why": "直列：Ag 0.108 g の電子（Ag+ + e- -> Ag）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "Ag+ + e- -> Ag",
+    "s1": "Ag",
+    "a": "0.108",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 0.11950000000000001,
+   "why": "直列：Ag 0.108 g → PbO2 の質量（PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "ne"
+   },
+   "expect": 0.1411111111111111,
+   "why": "直列：H2O 2.54 g の電子（2H2O + 2e- -> H2 + 2OH-）"
+  },
+  {
+   "family": "electro",
+   "tool": "series",
+   "vals": {
+    "eq1": "2H2O + 2e- -> H2 + 2OH-",
+    "s1": "H2O",
+    "a": "2.54",
+    "a@u": "g",
+    "eq2": "PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O",
+    "s2": "PbO2"
+   },
+   "pick": {
+    "ask": "m2"
+   },
+   "expect": 16.862777777777776,
+   "why": "直列：H2O 2.54 g → PbO2 の質量（PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O）"
+  },
+  {
+   "family": "error",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.0",
+    "I@u": "A",
+    "t": "100",
+    "t@u": "s",
+    "eff": "",
+    "eq": "Cu^2+ + e- -> Cu"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "電荷がつり合わない"
+  },
+  {
+   "family": "error",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.0",
+    "I@u": "A",
+    "t": "100",
+    "t@u": "s",
+    "eff": "",
+    "eq": "Zn + Cu^2+ -> Zn^2+ + Cu"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "電子がない"
+  },
+  {
+   "family": "error",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "dir": "fwd",
+    "src": "It",
+    "I": "0",
+    "I@u": "A",
+    "t": "100",
+    "t@u": "s",
+    "eff": "",
+    "eq": "Cu^2+ + 2e- -> Cu"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "電流 0"
+  },
+  {
+   "family": "error",
+   "tool": "faraday",
+   "vals": {
+    "dev": "elec",
+    "dir": "fwd",
+    "src": "It",
+    "I": "1.0",
+    "I@u": "A",
+    "t": "100",
+    "t@u": "s",
+    "eff": "100.1",
+    "eq": "Cu^2+ + 2e- -> Cu"
+   },
+   "pick": null,
+   "expect": "error",
+   "why": "電流効率 > 100 %"
   }
  ]
 }

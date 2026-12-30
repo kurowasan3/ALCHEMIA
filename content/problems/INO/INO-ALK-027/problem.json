@@ -1,0 +1,148 @@
+{
+ "id": "INO-ALK-027",
+ "schema": "alchemia.problem/1",
+ "field": "INO",
+ "unit": "INO-05",
+ "topic": "格子エネルギーのモデルで考える炭酸塩の熱分解のしやすさ",
+ "course": "化学",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "2 族元素 M の炭酸塩の熱分解 \\[\\ce{MCO3}\\text{(固)}\\longrightarrow\\ce{MO}\\text{(固)}+\\ce{CO2}\\text{(気)}\\] のエンタルピー変化 $\\Delta H$ を，次のモデルで考える．\\\\ ・格子エネルギー $U$（結晶 $1\\,\\mathrm{mol}$ を気体のイオンに分けるのに必要なエネルギー）は，陽イオンの半径 $r_+$ と陰イオンの半径 $r_-$ から $U=\\dfrac{8.00\\times10^{5}}{r_++r_-}$ で求められる（$U$ は $\\mathrm{kJ/mol}$，半径は $\\mathrm{pm}$）．\\\\ ・気体のイオンの変化 $\\ce{CO3^2-}\\text{(気)}\\longrightarrow\\ce{O^2-}\\text{(気)}+\\ce{CO2}\\text{(気)}$ のエンタルピー変化を $C$ とする．\\\\ ・イオン半径は，$\\ce{Ca^2+}$ が $100\\,\\mathrm{pm}$，$\\ce{Ba^2+}$ が $135\\,\\mathrm{pm}$，$\\ce{O^2-}$ が $140\\,\\mathrm{pm}$，$\\ce{CO3^2-}$ が $178\\,\\mathrm{pm}$ とする．\\\\ $\\ce{CaCO3}$ の $\\Delta H$ の実測値は $178\\,\\mathrm{kJ}$ である．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\Delta H$ を表す式"
+     },
+     {
+      "id": "2",
+      "tex": "$\\ce{CaCO3}$ の実測値を用いて求めた $C$ の値（有効数字 2 桁）"
+     },
+     {
+      "id": "3",
+      "tex": "このモデルで求めた $\\ce{BaCO3}$ の $\\Delta H$（有効数字 2 桁）"
+     },
+     {
+      "id": "4",
+      "tex": "平衡での $\\ce{CO2}$ の圧力が $1.0\\times10^{5}\\,\\mathrm{Pa}$ になる温度 $T$ では，エントロピー変化 $\\Delta S$ との間に $\\Delta H=T\\Delta S$ が成り立つ．$\\Delta S$ を $175\\,\\mathrm{J/K}$ として，(3) の値から求めた $\\ce{BaCO3}$ の $T$（有効数字 2 桁）"
+     },
+     {
+      "id": "5",
+      "tex": "陽イオンが大きいほど炭酸塩が分解しにくくなることの，このモデルによる説明"
+     },
+     {
+      "id": "6",
+      "tex": "同じ考え方を 1 族元素の炭酸塩にあてはめたとき，最も低い温度で分解すると考えられるもの"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$C+U(\\ce{MCO3})-U(\\ce{MO})$",
+    "grading": "選ぶ{$C-U(\\ce{MCO3})-U(\\ce{MO})$|$C-U(\\ce{MCO3})+U(\\ce{MO})$|$C+U(\\ce{MCO3})-U(\\ce{MO})$|$C+U(\\ce{MCO3})+U(\\ce{MO})$}=3"
+   },
+   {
+    "id": "2",
+    "tex": "$6.3\\times10^{2}\\,\\mathrm{kJ/mol}$",
+    "grading": "約{633.6|2} [kJ/mol]"
+   },
+   {
+    "id": "3",
+    "tex": "$2.8\\times10^{2}\\,\\mathrm{kJ}$",
+    "grading": "約{280|2} [kJ]"
+   },
+   {
+    "id": "4",
+    "tex": "$1.6\\times10^{3}\\,\\mathrm K$",
+    "grading": "約{1600|2} [K]"
+   },
+   {
+    "id": "5",
+    "tex": "陽イオンが大きいほど，酸化物になることで増える格子エネルギーの分が小さくなるから",
+    "grading": "選ぶ{陽イオンが大きいほど，炭酸塩の格子エネルギーが大きくなるから|陽イオンが大きいほど，$C$ の値が大きくなるから|陽イオンが大きいほど，酸化物と炭酸塩の格子エネルギーの差が大きくなるから|陽イオンが大きいほど，酸化物になることで増える格子エネルギーの分が小さくなるから}=4"
+   },
+   {
+    "id": "6",
+    "tex": "$\\ce{Li2CO3}$",
+    "grading": "選ぶ{$\\ce{Li2CO3}$|$\\ce{Na2CO3}$|$\\ce{K2CO3}$|$\\ce{Cs2CO3}$}=1"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 次の 3 段階に分ける．① $\\ce{MCO3}$ の結晶を気体のイオンに分ける（$+U(\\ce{MCO3})$）．② 気体の $\\ce{CO3^2-}$ を $\\ce{O^2-}$ と $\\ce{CO2}$ に分ける（$+C$）．③ 気体の $\\ce{M^2+}$ と $\\ce{O^2-}$ から $\\ce{MO}$ の結晶をつくる（$-U(\\ce{MO})$）．ヘスの法則より $\\Delta H=C+U(\\ce{MCO3})-U(\\ce{MO})$．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) $U(\\ce{CaCO3})=\\dfrac{8.00\\times10^{5}}{278}=2878$，$U(\\ce{CaO})=\\dfrac{8.00\\times10^{5}}{240}=3333$（$\\mathrm{kJ/mol}$）．$C=178-2878+3333=633\\,\\mathrm{kJ/mol}$．有効数字 2 桁で $6.3\\times10^{2}\\,\\mathrm{kJ/mol}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) $U(\\ce{BaCO3})=\\dfrac{8.00\\times10^{5}}{313}=2556$，$U(\\ce{BaO})=\\dfrac{8.00\\times10^{5}}{275}=2909$（$\\mathrm{kJ/mol}$）．$\\Delta H=633+2556-2909=280\\,\\mathrm{kJ}$．有効数字 2 桁で $2.8\\times10^{2}\\,\\mathrm{kJ}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) $T=\\dfrac{\\Delta H}{\\Delta S}=\\dfrac{280\\times10^{3}}{175}=1.60\\times10^{3}\\,\\mathrm K$．$\\ce{CaCO3}$ でも $\\Delta S$ が同じだとすると $\\dfrac{178\\times10^{3}}{175}=1.02\\times10^{3}\\,\\mathrm K$ なので，$\\ce{BaCO3}$ のほうがずっと高い温度が必要である．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) $C$ は陽イオンによらない．陰イオンが大きな $\\ce{CO3^2-}$ から小さな $\\ce{O^2-}$ に変わると，イオン間の距離が縮まって格子エネルギーが増え，その分だけ分解が有利になる．この増える分 $U(\\ce{MO})-U(\\ce{MCO3})$ は，$\\ce{Ca}$ で約 $456$，$\\ce{Ba}$ で約 $353\\,\\mathrm{kJ/mol}$ である．陽イオンが大きいと，陰イオンが小さくなってもイオン間の距離の縮む割合が小さいので，増える分も小さい．"
+    },
+    {
+     "type": "text",
+     "tex": "(6) 陽イオンが最も小さい $\\ce{Li+}$ の炭酸塩が，酸化物になったときに格子エネルギーが最も大きく増えるので，最も分解しやすい．実際にも，$\\ce{Li2CO3}$ はほかの 1 族元素の炭酸塩より低い温度で分解する．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "alkali-metals",
+  "enthalpy",
+  "crystal"
+ ],
+ "laws": [
+  "hess"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "モデル",
+  "格子エネルギー",
+  "熱分解"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。化学探究が手薄な分野の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

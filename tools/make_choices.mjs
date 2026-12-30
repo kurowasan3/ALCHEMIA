@@ -6,6 +6,7 @@
 //   語{ }  … 同じ単元（足りなければ同じ分野・全体）のほかの問題の答えから、正解と同じ種類（化学式どうし・日本語の語句どうし）を選ぶ
 //   約{ }  … 正解の数値を 2倍・1/2・10倍・1/10 などにして、同じ有効数字で書く
 //   数（係数など）… 正解の数を ±1・2倍などに変える
+//   content/distractors.json に誤答が書いてある欄は、それを使う（種類の違う語や、ありえない数値が並ぶのを避けるため）
 //   どれも、アプリの採点（answer.js の checkField）で「不正解」になり、候補どうし・正解と重ならないことを確かめる。
 //   選ぶ{ }・並べる{ }・すべて選ぶ{ } と自己採点の欄は、そのままの形で出すので選択肢を作らない（null）。
 // choices.json：{ 問題ID: { spec: 入力用の答え, f: [ [正解, 誤答, …] | null, …（欄の順） ] } }
@@ -31,6 +32,8 @@ function gradingSpec(parts) {
   const lines = parts.filter(p => 'grading' in p).map(p => (p.id === 'main' ? p.grading : `(${p.id}) ${p.grading}`));
   return lines.length ? lines.join('\n') : null;
 }
+// この日より後に足した問題の語句は、前からある問題の誤答に使わない（問題を足しても、前からある問題の選択肢が変わらないように）
+const BASE_DATE = '2026-11-11';
 const probs = [];
 for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
   const dir = path.join(content, 'problems', subj);
@@ -39,12 +42,14 @@ for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
     const f = path.join(dir, id, 'problem.json');
     if (!fs.existsSync(f)) continue;
     const p = JSON.parse(fs.readFileSync(f, 'utf8'));
-    if (p.quality && p.quality.status !== 'published') continue;
+    // 非表示（hidden）の問題は、選択肢は作らないが、語句は候補に残す（非表示にしても、ほかの問題の選択肢が変わらないように）
+    const hidden = p.quality?.status === 'hidden';
+    if (p.quality && p.quality.status !== 'published' && !hidden) continue;
     const spec = gradingSpec(p.answer.parts);
     if (!spec) continue;
     let parsed;
     try { parsed = parseSpec(spec); } catch { continue; }
-    probs.push({ id: p.id, unit: p.unit, field: p.field || p.unit.split('-')[0], spec, fields: parsed.parts.flatMap(pt => pt.fields) });
+    probs.push({ id: p.id, hidden, added: (p.provenance?.created || '') > BASE_DATE, unit: p.unit, field: p.field || p.unit.split('-')[0], spec, fields: parsed.parts.flatMap(pt => pt.fields) });
   }
 }
 
@@ -52,7 +57,7 @@ for (const subj of fs.readdirSync(path.join(content, 'problems')).sort()) {
 const isFormula = (w) => /^[A-Z\[(][A-Za-z0-9()\[\]+\-^·.=#{}]*$/.test(String(w).normalize('NFKC').replace(/\s+/g, ''));
 const kindOfWord = (w) => (isFormula(w) ? 'formula' : /[぀-ヿ一-鿿]/.test(w) ? 'ja' : 'other');
 const words = [];   // { id, unit, field, w, kind }
-for (const p of probs) for (const f of p.fields) if (f.kind === 'word') words.push({ id: p.id, unit: p.unit, field: p.field, w: f.accept[0], kind: kindOfWord(f.accept[0]) });
+for (const p of probs) for (const f of p.fields) if (f.kind === 'word') words.push({ id: p.id, added: p.added, unit: p.unit, field: p.field, w: f.accept[0], kind: kindOfWord(f.accept[0]) });
 
 const wrong = (f, text) => { const r = checkField(f, { mode: 'plain', text }); return r && r.ok === false && !r.syntax; };
 
@@ -66,7 +71,7 @@ function wordChoices(p, f, k) {
   // 日本語の語句は、分野が違うと見ただけで外せるので、同じ分野の中だけから選ぶ
   const tiers = kind === 'ja' ? [(x) => x.unit === p.unit, (x) => x.field === p.field] : [(x) => x.unit === p.unit, (x) => x.field === p.field, () => true];
   for (const inTier of tiers) {
-    const cand = shuffled(words.filter(x => x.id !== p.id && x.kind === kind && inTier(x)), r)
+    const cand = shuffled(words.filter(x => x.id !== p.id && (p.added || !x.added) && x.kind === kind && inTier(x)), r)
       .sort((a, b) => Math.abs([...a.w].length - len) - Math.abs([...b.w].length - len));
     for (const c of cand) {
       const n = normWord(c.w);
@@ -134,10 +139,33 @@ function exprChoices(p, f, k) {
   return out.length >= 2 ? [right, ...out] : null;
 }
 
+// ---- 手で決めた誤答（content/distractors.json）。採点で不正解にならないもの・重なり・使われない指定があれば止める
+const HAND = fs.existsSync(path.join(content, 'distractors.json')) ? JSON.parse(fs.readFileSync(path.join(content, 'distractors.json'), 'utf8')).items : {};
+const used = new Set();
+function handChoices(p, f, k) {
+  const h = HAND[p.id] || {}, key = f.kind === 'word' ? f.accept[0] : `@${k}`;
+  if (!h[key]) return undefined;
+  used.add(`${p.id} ${key}`);
+  const right = f.kind === 'word' ? key : numTeX(f.value, f.sig, f.unit);
+  const show = (w) => {
+    if (f.kind === 'word') return w;
+    const v = Number(w);   // 整数の答えには、整数のまま並べる（12 に対して 6.0 としない）
+    return Number.isInteger(v) && Number.isInteger(f.value) && !right.includes('.') ? `$${v}${unitTeX(f.unit)}$` : numTeX(v, f.sig, f.unit);
+  };
+  const out = h[key].map(show);
+  const same = f.kind === 'word' ? out.map(normWord) : out;
+  if (!['word', 'approx'].includes(f.kind) || out.length !== 3 || new Set([...same, f.kind === 'word' ? normWord(right) : right]).size !== 4 || !h[key].every(w => wrong(f, w)))
+    throw new Error(`${p.id} ${key}：distractors.json の誤答が使えません（3つで、重ならず、採点で不正解になるもの）：${h[key].join('・')}`);
+  return [right, ...out];
+}
+
 const result = {};
 let nFields = 0, nMade = 0;
 for (const p of probs) {
+  if (p.hidden) continue;
   const f = p.fields.map((fl, k) => {
+    const hand = handChoices(p, fl, k);
+    if (hand) { nFields++; return hand; }
     if (fl.kind === 'word') { nFields++; return wordChoices(p, fl, k); }
     if (fl.kind === 'approx') { nFields++; return approxChoices(p, fl, k); }
     if (fl.kind === 'expr') { nFields++; return exprChoices(p, fl, k); }
@@ -146,6 +174,7 @@ for (const p of probs) {
   nMade += f.filter(Boolean).length;
   if (f.some(Boolean)) result[p.id] = { spec: p.spec, f };
 }
+for (const [id, h] of Object.entries(HAND)) for (const key of Object.keys(h)) if (!used.has(`${id} ${key}`)) throw new Error(`distractors.json の ${id} ${key} に当たる欄がありません`);
 const sorted = Object.fromEntries(Object.keys(result).sort().map(k => [k, result[k]]));
 const text = JSON.stringify(sorted, null, 1) + '\n';
 const out = path.join(content, 'choices.json');

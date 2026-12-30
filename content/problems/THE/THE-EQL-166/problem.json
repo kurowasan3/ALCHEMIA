@@ -1,0 +1,118 @@
+{
+ "id": "THE-EQL-166",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-11",
+ "topic": "平衡の移動の判断（圧力・温度・固体）",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "次のア〜エの反応が，それぞれ平衡状態にある．\\\\ ア　$\\ce{N2}\\text{(気)}+\\ce{3H2}\\text{(気)}\\rightleftarrows\\ce{2NH3}\\text{(気)}$\\\\ イ　$\\ce{H2}\\text{(気)}+\\ce{I2}\\text{(気)}\\rightleftarrows\\ce{2HI}\\text{(気)}$\\\\ ウ　$\\ce{N2O4}\\text{(気)}\\rightleftarrows\\ce{2NO2}\\text{(気)}$　$\\Delta H=57\\,\\mathrm{kJ}$\\\\ エ　$\\ce{C}\\text{(固)}+\\ce{H2O}\\text{(気)}\\rightleftarrows\\ce{CO}\\text{(気)}+\\ce{H2}\\text{(気)}$"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "温度を保って圧縮すると，平衡が左へ移動するものをすべて選べ．"
+     },
+     {
+      "id": "2",
+      "tex": "温度を保ってイの混合気体を圧縮したときの，気体の赤紫色"
+     },
+     {
+      "id": "3",
+      "tex": "体積を保ってウの温度を上げたときの，気体の赤褐色"
+     },
+     {
+      "id": "4",
+      "tex": "温度と気体の体積を保って，エに固体の炭素を加えたときの平衡"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "ウ，エ",
+    "grading": "すべて選ぶ{ア|イ|ウ|エ}=3,4"
+   },
+   {
+    "id": "2",
+    "tex": "平衡は移動しないが，ヨウ素の濃度が大きくなるので，濃くなる",
+    "grading": "選ぶ{平衡が右へ移動するので，うすくなる|平衡が移動しないので，変わらない|平衡が左へ移動するので，濃くなる|平衡は移動しないが，ヨウ素の濃度が大きくなるので，濃くなる}=4"
+   },
+   {
+    "id": "3",
+    "tex": "濃くなる",
+    "grading": "選ぶ{濃くなる|うすくなる|変わらない}=1"
+   },
+   {
+    "id": "4",
+    "tex": "移動しない",
+    "grading": "選ぶ{右へ移動する|移動しない|左へ移動する}=2"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 圧縮すると，気体の分子の数が減る向きに平衡が移動する．気体の係数の和は，アが左 4・右 2，イが左 2・右 2，ウが左 1・右 2，エが左 1（固体の炭素は数えない）・右 2．左へ移動するのはウとエで，アは右へ移動し，イは移動しない．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) イは両辺の気体の分子の数が等しいので，圧縮しても平衡は移動しない．しかし，体積が小さくなった分だけ $\\ce{I2}$ の濃度が大きくなるので，色は濃くなる．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) ウの正反応は吸熱反応（$\\Delta H>0$）なので，温度を上げると右へ移動し，赤褐色の $\\ce{NO2}$ が増えて色が濃くなる．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 固体の濃度は一定とみなせ，平衡定数の式に入らない．固体の量を増やしても，平衡は移動しない．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "chemical-equilibrium"
+ ],
+ "laws": [
+  "le-chatelier"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "平衡の移動"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

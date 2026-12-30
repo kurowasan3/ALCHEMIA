@@ -1,0 +1,114 @@
+{
+ "id": "ORG-CBX-080",
+ "schema": "alchemia.problem/1",
+ "field": "ORG",
+ "unit": "ORG-04",
+ "topic": "ギ酸・酢酸・シュウ酸の識別",
+ "course": "化学",
+ "level": 2,
+ "minutes": 5,
+ "format": [
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "A〜C は，ギ酸 $\\ce{HCOOH}$，酢酸 $\\ce{CH3COOH}$，シュウ酸 $\\ce{(COOH)2}$ のいずれかの水溶液である．\\\\ 実験 1　アンモニア性硝酸銀水溶液を加えて温めると，A だけが銀鏡反応を示した．\\\\ 実験 2　硫酸酸性の過マンガン酸カリウム水溶液を加えて温めると，A と B では赤紫色が消えたが，C では消えなかった．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A〜C に含まれる酸"
+     },
+     {
+      "id": "2",
+      "tex": "A が銀鏡反応を示す理由"
+     },
+     {
+      "id": "3",
+      "tex": "$1\\,\\mathrm{mol}$ を完全に中和するのに水酸化ナトリウムが $2\\,\\mathrm{mol}$ 必要なもの"
+     },
+     {
+      "id": "4",
+      "tex": "純粋な C の酸は，冬に室温が下がると凝固することがある．この状態の純粋な酸のよび名"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "A ギ酸，B シュウ酸，C 酢酸",
+    "grading": "A：選ぶ{ギ酸|酢酸|シュウ酸}=1 ; B：選ぶ{ギ酸|酢酸|シュウ酸}=3 ; C：選ぶ{ギ酸|酢酸|シュウ酸}=2"
+   },
+   {
+    "id": "2",
+    "tex": "分子の中にホルミル基の構造をもつから",
+    "grading": "選ぶ{分子の中にホルミル基の構造をもつから|カルボキシ基を 2 個もつから|分子の中に C=C 結合をもつから|酸の強さが 3 つの中で最も弱いから}=1"
+   },
+   {
+    "id": "3",
+    "tex": "B の酸",
+    "grading": "選ぶ{A の酸|B の酸|C の酸}=2"
+   },
+   {
+    "id": "4",
+    "tex": "氷酢酸",
+    "grading": "語{氷酢酸}"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1)(2) ギ酸は，カルボキシ基とともにホルミル基 $\\ce{-CHO}$ の構造をもつので，還元性があり，銀鏡反応を示す．シュウ酸も過マンガン酸カリウムには酸化されて二酸化炭素になるが，銀鏡反応は示さない．酢酸は酸化されにくく，どちらの反応も示さない．\\[\\ce{(COOH)2 -> 2CO2 + 2H+ + 2e-}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(3) シュウ酸はカルボキシ基を 2 個もつ 2 価の酸である．\\[\\ce{(COOH)2 + 2NaOH -> (COONa)2 + 2H2O}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 純粋な酢酸の融点は約 $17\\,^\\circ\\mathrm C$ なので，冬には凝固する．このため，純度の高い酢酸を氷酢酸という．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "carboxylic-ester",
+  "organic-test"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "カルボン酸",
+  "還元性"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

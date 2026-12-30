@@ -1,0 +1,133 @@
+{
+ "id": "THE-ELC-096",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-07",
+ "topic": "硫酸銅(II) 水溶液の電気分解（白金電極と銅電極の違い）",
+ "course": "化学",
+ "level": 2,
+ "minutes": 7,
+ "format": [
+  "compare",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "硫酸銅(II) 水溶液を，A では両極とも白金電極，B では両極とも銅電極を用いて電気分解した．銅の原子量は 64 とする．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A の陽極で発生する気体の化学式"
+     },
+     {
+      "id": "2",
+      "tex": "B の陽極で起こる変化"
+     },
+     {
+      "id": "3",
+      "tex": "電気分解を続けたときの水溶液の青色"
+     },
+     {
+      "id": "4",
+      "tex": "A の水溶液の pH の変化"
+     },
+     {
+      "id": "5",
+      "tex": "B で電子 $0.0200\\,\\mathrm{mol}$ が流れたとき，陽極の質量の減少量（有効数字 3 桁）"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\ce{O2}$",
+    "grading": "語{O2|酸素}"
+   },
+   {
+    "id": "2",
+    "tex": "銅が溶けて銅(II) イオンになる",
+    "grading": "選ぶ{銅が析出する|銅が溶けて銅(II) イオンになる|酸素が発生する|水素が発生する}=2"
+   },
+   {
+    "id": "3",
+    "tex": "A はうすくなり，B は変わらない",
+    "grading": "選ぶ{A も B もうすくなる|A は変わらず，B はうすくなる|A はうすくなり，B は変わらない|A も B も変わらない}=3"
+   },
+   {
+    "id": "4",
+    "tex": "小さくなる",
+    "grading": "選ぶ{小さくなる|大きくなる|変わらない}=1"
+   },
+   {
+    "id": "5",
+    "tex": "$0.640\\,\\mathrm g$",
+    "grading": "約{0.640|3} [g]"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 白金は溶けず，硫酸イオンも酸化されにくいので，A の陽極では水が酸化されて酸素が発生する．\\[\\ce{2H2O -> O2 + 4H+ + 4e-}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 陽極が銅のときは，水よりも先に電極の銅が酸化されて溶ける．\\[\\ce{Cu -> Cu^2+ + 2e-}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 陰極では，A でも B でも銅が析出する．\\[\\ce{Cu^2+ + 2e- -> Cu}\\] A では $\\ce{Cu^2+}$ が減るので青色がうすくなる．B では，陰極で減る量と陽極で溶け出す量が等しいので，$\\ce{Cu^2+}$ の濃度は変わらない．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) A の陽極では $\\ce{H+}$ が生じるので，水溶液は酸性が強くなり，pH が小さくなる．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) 銅 $1\\,\\mathrm{mol}$ が溶けると電子 $2\\,\\mathrm{mol}$ が生じる．溶けた銅は $\\dfrac{0.0200}{2}\\times64=0.640\\,\\mathrm g$．陰極の質量は同じだけ増える．銅の電解精錬は，この変化を利用している．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "electrolysis"
+ ],
+ "laws": [
+  "faraday"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "電気分解",
+  "比較問題"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

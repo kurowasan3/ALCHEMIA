@@ -1,5 +1,5 @@
 // 問題 → 計算ワークベンチの対応表（content/calc/links.json）の検証
-//   1. 気体・熱化学（THE-08・THE-10）148 問と物質量・化学量論（THE-04）53 問、計 201 問すべてに support（full / partial / concept_only / unsupported）がある
+//   1. 気体・熱化学（THE-08・THE-10）152 問と物質量・化学量論（THE-04）54 問、計 206 問すべてに support（full / partial / concept_only / unsupported）がある
 //   4. 品質保証の状態（qa）：AI 監査・計算の再現・人の確認・専門家の確認は互いに独立。reproduced は check の有無と一致し、人・専門家の確認は記録がない限り null
 //   2. full と分類した問題は、ツールで正答を再現する入力（check）を持ち、ツールの出力を正答の桁で丸めると正答に一致する
 //   3. partial の check（ツールで確かめられる工程）も同じく一致する
@@ -58,13 +58,17 @@ export function runCheck(c) {
 
 const gt = idx.filter(e => ['THE-04', 'THE-08', 'THE-10'].includes(e.f));
 const SUP = Object.keys(L.support);
-ok(gt.length === 201 && gt.every(e => L.problems[e.id] && SUP.includes(L.problems[e.id].support)), '201 問すべてに support がある');
+ok(gt.length === 206 && gt.every(e => L.problems[e.id] && SUP.includes(L.problems[e.id].support)), '206 問すべてに support がある');
 for (const e of gt) {
   const q = L.problems[e.id].qa || {};
   ok(typeof q.ai_audit === 'string' && q.reproduced === !!L.problems[e.id].check && q.human === null && q.expert === null, `${e.id}：品質保証の状態（AI 監査の版・計算の再現は check と一致・人と専門家の確認は未記録）`);
 }
+// 電気分解・電池（THE-07）は、1 問ずつ判定したものだけを載せる（残りはタグからの自動の対応）
+const extra = idx.filter(e => L.problems[e.id] && !gt.includes(e));
+ok(extra.length === 16 && extra.every(e => e.f === 'THE-07') && Object.keys(L.problems).length === gt.length + extra.length, `電気分解・電池 16 問（${extra.length}）`);
+for (const e of extra) { const q = L.problems[e.id].qa; ok(q.reproduced === !!L.problems[e.id].check && q.human === null && q.expert === null, `${e.id}：品質保証の状態`); }
 const rows = [];
-for (const e of gt) {
+for (const e of [...gt, ...extra]) {
   const x = L.problems[e.id];
   if (x.support === 'unsupported') { ok(!x.tool && linkForEntry(e, data) === null, `${e.id}：unsupported はツールにつながない`); continue; }
   ok(toolById.has(x.tool), `${e.id}：ツール ${x.tool} がある`);

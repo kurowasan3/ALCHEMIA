@@ -1,0 +1,119 @@
+{
+ "id": "THE-MOL-054",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-04",
+ "topic": "同じ質量・同じ体積の気体の比較",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "compare",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水素 $\\ce{H2}$，メタン $\\ce{CH4}$，酸素 $\\ce{O2}$，二酸化炭素 $\\ce{CO2}$ がある．原子量は H = 1.0，C = 12，O = 16 とする．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "それぞれ $1.0\\,\\mathrm g$ ずつとったとき，水素の分子の数は酸素の分子の数の何倍か（有効数字 2 桁）．"
+     },
+     {
+      "id": "2",
+      "tex": "メタン，酸素，二酸化炭素を $1.0\\,\\mathrm g$ ずつとったとき，含まれる原子の総数の多い順に並べよ．"
+     },
+     {
+      "id": "3",
+      "tex": "同温・同圧で $1.0\\,\\mathrm L$ ずつとったとき，含まれる分子の数の関係"
+     },
+     {
+      "id": "4",
+      "tex": "同温・同圧で $1.0\\,\\mathrm L$ ずつとったとき，質量が最も大きいもの"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$16$ 倍",
+    "grading": "約{16|2}"
+   },
+   {
+    "id": "2",
+    "tex": "メタン，二酸化炭素，酸素",
+    "grading": "並べる{メタン|酸素|二酸化炭素}=1>3>2"
+   },
+   {
+    "id": "3",
+    "tex": "4 種類とも等しい",
+    "grading": "選ぶ{水素が最も多い|二酸化炭素が最も多い|メタンが最も多い|4 種類とも等しい}=4"
+   },
+   {
+    "id": "4",
+    "tex": "二酸化炭素",
+    "grading": "選ぶ{水素|メタン|二酸化炭素|酸素}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 質量が同じなら，分子の数は分子量に反比例する．$\\dfrac{32}{2.0}=16$ 倍．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 原子の物質量は，分子の物質量に 1 分子の原子の数をかけて求める．メタンは $\\dfrac{1.0}{16}\\times5=0.31\\,\\mathrm{mol}$，酸素は $\\dfrac{1.0}{32}\\times2=0.063\\,\\mathrm{mol}$，二酸化炭素は $\\dfrac{1.0}{44}\\times3=0.068\\,\\mathrm{mol}$．分子の数は酸素のほうが二酸化炭素より多いが，原子の総数では逆になる．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) アボガドロの法則より，同温・同圧・同体積の気体には，種類によらず同じ数の分子が含まれる．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 分子の数が等しいので，質量は分子量に比例する．分子量は二酸化炭素が $44$ で最も大きい．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "mole"
+ ],
+ "laws": [
+  "avogadro"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "比較問題",
+  "物質量"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

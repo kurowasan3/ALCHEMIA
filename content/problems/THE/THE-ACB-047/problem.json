@@ -1,0 +1,120 @@
+{
+ "id": "THE-ACB-047",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-05",
+ "topic": "中和の途中での水溶液中のイオンの量",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "$0.10\\,\\mathrm{mol/L}$ の塩酸 $10\\,\\mathrm{mL}$ に，$0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液を少しずつ加えた．水の電離で生じるイオンは無視する．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "水酸化ナトリウム水溶液を $4.0\\,\\mathrm{mL}$ 加えたとき，水溶液中のイオンを物質量の大きい順に並べよ．"
+     },
+     {
+      "id": "2",
+      "tex": "加えはじめてから中和点までの，水溶液中のイオンの総数の変化"
+     },
+     {
+      "id": "3",
+      "tex": "水酸化ナトリウム水溶液を $15\\,\\mathrm{mL}$ 加えたとき，水溶液中の $\\ce{OH-}$ の物質量（有効数字 2 桁）"
+     },
+     {
+      "id": "4",
+      "tex": "加えはじめてから中和点を過ぎても，物質量が変わらないイオン"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\ce{Cl-}$，$\\ce{H+}$，$\\ce{Na+}$",
+    "grading": "並べる{$\\ce{H+}$|$\\ce{Na+}$|$\\ce{Cl-}$}=3>1>2"
+   },
+   {
+    "id": "2",
+    "tex": "変わらない",
+    "grading": "選ぶ{しだいに減り，中和点で 0 になる|変わらない|しだいに増える|いったん減ってから増える}=2"
+   },
+   {
+    "id": "3",
+    "tex": "$5.0\\times10^{-4}\\,\\mathrm{mol}$",
+    "grading": "約{5.0e-4|2} [mol]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\ce{Cl-}$",
+    "grading": "選ぶ{$\\ce{H+}$|$\\ce{Na+}$|$\\ce{Cl-}$|$\\ce{OH-}$}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) はじめの $\\ce{H+}$ と $\\ce{Cl-}$ は，それぞれ $0.10\\times\\dfrac{10}{1000}=1.0\\times10^{-3}\\,\\mathrm{mol}$．$4.0\\,\\mathrm{mL}$ 加えると，$\\ce{Na+}$ は $4.0\\times10^{-4}\\,\\mathrm{mol}$，$\\ce{H+}$ は同じ量だけ減って $6.0\\times10^{-4}\\,\\mathrm{mol}$．$\\ce{Cl-}$ は $1.0\\times10^{-3}\\,\\mathrm{mol}$ のままである．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 起こっている変化は $\\ce{H+ + OH- -> H2O}$ である．$\\ce{H+}$ が 1 個減るごとに，加えた $\\ce{Na+}$ が 1 個増えるので，中和点まではイオンの総数は変わらない．中和点を過ぎると，$\\ce{Na+}$ と $\\ce{OH-}$ が増えていく．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 加えた $\\ce{OH-}$ は $1.5\\times10^{-3}\\,\\mathrm{mol}$ で，$1.0\\times10^{-3}\\,\\mathrm{mol}$ が中和に使われる．残りは $5.0\\times10^{-4}\\,\\mathrm{mol}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) $\\ce{Cl-}$ は反応せず，加えられることもないので，物質量は変わらない（濃度は，体積が増えるので小さくなる）．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "acid-base"
+ ],
+ "laws": [
+  "neutralization"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "中和",
+  "イオンの量"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "ORG-HYD-065",
+ "schema": "alchemia.problem/1",
+ "field": "ORG",
+ "unit": "ORG-02",
+ "topic": "燃焼前後の体積から炭化水素を決める",
+ "course": "化学",
+ "level": 2,
+ "minutes": 7,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "気体の炭化水素 X $10\\,\\mathrm{mL}$ と酸素 $80\\,\\mathrm{mL}$ を混合し，X を完全燃焼させた．もとの温度・圧力にもどすと，気体の体積は $60\\,\\mathrm{mL}$ になった．この気体を水酸化ナトリウム水溶液に通すと，残った気体は $30\\,\\mathrm{mL}$ であった．生じた水はすべて液体で，その体積は無視できるとする．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "生じた二酸化炭素の体積（有効数字 2 桁）"
+     },
+     {
+      "id": "2",
+      "tex": "X の燃焼に使われた酸素の体積（有効数字 2 桁）"
+     },
+     {
+      "id": "3",
+      "tex": "X の分子式"
+     },
+     {
+      "id": "4",
+      "tex": "X の性質として正しいもの"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$30\\,\\mathrm{mL}$",
+    "grading": "約{30|2} [mL]"
+   },
+   {
+    "id": "2",
+    "tex": "$50\\,\\mathrm{mL}$",
+    "grading": "約{50|2} [mL]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\ce{C3H8}$",
+    "grading": "語{C3H8}"
+   },
+   {
+    "id": "4",
+    "tex": "臭素と混ぜて光を当てると，置換反応が起こる",
+    "grading": "選ぶ{臭素水に通じると，臭素水がすぐに脱色される|アンモニア性硝酸銀水溶液に通じると，白色沈殿が生じる|水によく溶け，水溶液は弱い酸性を示す|臭素と混ぜて光を当てると，置換反応が起こる}=4"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 水酸化ナトリウム水溶液に吸収されるのは二酸化炭素である．$60-30=30\\,\\mathrm{mL}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 残った $30\\,\\mathrm{mL}$ は，反応しなかった酸素である．使われた酸素は $80-30=50\\,\\mathrm{mL}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 同温・同圧では，体積の比は物質量の比に等しい．X を $\\ce{C_{x}H_{y}}$ とすると，X : $\\ce{O2}$ : $\\ce{CO2}$ $=1:5:3$ なので $x=3$．酸素は $x+\\dfrac{y}{4}=5$ より $y=8$．分子式は $\\ce{C3H8}$．\\[\\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(4) $\\ce{C3H8}$ はアルカン（プロパン）である．付加反応はしないが，光を当てるとハロゲンと置換反応をする．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "hydrocarbon",
+  "mole"
+ ],
+ "laws": [
+  "gas-reaction"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "計算",
+  "分子式の決定",
+  "燃焼"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

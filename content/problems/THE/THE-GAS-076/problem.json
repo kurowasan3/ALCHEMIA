@@ -1,0 +1,121 @@
+{
+ "id": "THE-GAS-076",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-08",
+ "topic": "圧力・体積・温度を順に変える気体の変化",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "一定量の理想気体が，状態 A（$1.0\\times10^{5}\\,\\mathrm{Pa}$，$2.0\\,\\mathrm L$，$300\\,\\mathrm K$）にある．この気体を次の順に変化させた．\\\\ ①　圧力を一定に保って $600\\,\\mathrm K$ まで加熱し，状態 B にした．\\\\ ②　体積を一定に保って $300\\,\\mathrm K$ まで冷却し，状態 C にした．\\\\ ③　温度を一定に保って圧縮し，状態 A にもどした．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "状態 B の体積（有効数字 2 桁）"
+     },
+     {
+      "id": "2",
+      "tex": "状態 C の圧力（有効数字 2 桁）"
+     },
+     {
+      "id": "3",
+      "tex": "気体の密度の大小関係"
+     },
+     {
+      "id": "4",
+      "tex": "横軸に絶対温度 $T$，縦軸に体積 $V$ をとったグラフで，②の変化を表す線"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$4.0\\,\\mathrm L$",
+    "grading": "約{4.0|2} [L]"
+   },
+   {
+    "id": "2",
+    "tex": "$5.0\\times10^{4}\\,\\mathrm{Pa}$",
+    "grading": "約{5.0e4|2} [Pa]"
+   },
+   {
+    "id": "3",
+    "tex": "A ＞ B ＝ C",
+    "grading": "選ぶ{A ＝ B ＞ C|A ＝ C ＞ B|A ＞ B ＞ C|A ＞ B ＝ C}=4"
+   },
+   {
+    "id": "4",
+    "tex": "横軸に平行な線分",
+    "grading": "選ぶ{原点を通る直線の一部|横軸に平行な線分|縦軸に平行な線分|右下がりの曲線}=2"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 圧力が一定なので，体積は絶対温度に比例する．$2.0\\times\\dfrac{600}{300}=4.0\\,\\mathrm L$．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 体積が一定なので，圧力は絶対温度に比例する．$1.0\\times10^{5}\\times\\dfrac{300}{600}=5.0\\times10^{4}\\,\\mathrm{Pa}$．③で A にもどることからも，$1.0\\times10^{5}\\times2.0=5.0\\times10^{4}\\times4.0$ となり，ボイルの法則に合う．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 気体の質量は変わらないので，密度は体積だけで決まる．体積は A が $2.0\\,\\mathrm L$，B と C が $4.0\\,\\mathrm L$ なので，A ＞ B ＝ C．②で温度と圧力が変わっても，体積が同じなら密度は同じである．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) ②では $V$ が一定のまま $T$ だけが変わるので，横軸に平行な線分になる．①は原点を通る直線の一部，③は縦軸に平行な線分になる．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "ideal-gas"
+ ],
+ "laws": [
+  "boyle",
+  "charles",
+  "boyle-charles"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "計算",
+  "グラフ"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

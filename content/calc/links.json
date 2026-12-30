@@ -14,7 +14,7 @@
   "multi": "複数段階（ツールは一部の段階）",
   "none": "ツールとの接続が教育的に不要"
  },
- "note": "問題 → 計算ワークベンチの対応表。気体・熱化学（THE-08・THE-10）148 問と物質量・化学量論（THE-04）53 問、計 201 問。support はツールでどこまで計算できるか、step はツールで確かめられる工程、expected はその工程の正答の値、check はツールで正答を再現する入力。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類、audit-v0.5.3＝v0.5.3 で分類。qa は互いに独立した確認項目（AI 監査・計算の再現・人の確認・専門家の確認）。タグ・法則からの自動の対応は、この表にない問題の候補を出すだけで、ここに載せるには 1 問ずつの判定が要る。",
+ "note": "問題 → 計算ワークベンチの対応表。気体・熱化学（THE-08・THE-10）152 問と物質量・化学量論（THE-04）54 問、計 206 問と、電気分解・電池（THE-07）のうち 1 問ずつ判定した 16 問。support はツールでどこまで計算できるか、step はツールで確かめられる工程、expected はその工程の正答の値、check はツールで正答を再現する入力。origin：auto＝v0.5.0 のタグ・法則からの自動の対応を監査したもの、curated-v0.5.1＝v0.5.1 で分類、audit-v0.5.3＝v0.5.3 で分類、curated-v0.9.0＝v0.9.0 で分類。qa は互いに独立した確認項目（AI 監査・計算の再現・人の確認・専門家の確認）。タグ・法則からの自動の対応は、この表にない問題の候補を出すだけで、ここに載せるには 1 問ずつの判定が要る。",
  "problems": {
   "THE-GAS-001": {
    "support": "full",
@@ -4303,6 +4303,666 @@
    "origin": "audit-v0.5.3",
    "qa": {
     "ai_audit": "v0.5.3",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-002": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "電極の質量変化",
+   "expected": "負極 9.6 g 増加",
+   "note": "両極の質量変化は 1 つずつ計算できる。硫酸の濃度の増減は、全体の反応式から判断する",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "cell",
+     "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+     "sp": "PbSO4",
+     "dir": "fwd",
+     "src": "ne",
+     "ne": "0.20",
+     "ne@u": "mol"
+    },
+    "pick": {
+     "result": "負極の質量変化"
+    },
+    "expect": "9.6",
+    "why": "正答「負極 9.6 g 増加」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-004": {
+   "support": "full",
+   "tool": "faraday",
+   "category": "explicit",
+   "step": "n(e⁻) = It/F → 析出量",
+   "expected": "0.635 g",
+   "note": "(3) の酸素は、反応の式を 2H2O -> O2 + 4H+ + 4e- に替えて求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Cu^2+ + 2e- -> Cu",
+     "sp": "Cu",
+     "dir": "fwd",
+     "src": "It",
+     "I": "2.00",
+     "t": "965",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "m"
+    },
+    "expect": "0.635",
+    "why": "正答「0.635 g」",
+    "also": [
+     {
+      "pick": {
+       "ask": "ne"
+      },
+      "expect": "2.00×10^-2"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-005": {
+   "support": "partial",
+   "tool": "series",
+   "category": "multi",
+   "step": "直列：n(e⁻) が等しい",
+   "expected": "0.318 g",
+   "note": "(3) の時間は「電気量と物質の量」の逆算で求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "series",
+    "vals": {
+     "eq1": "Ag+ + e- -> Ag",
+     "s1": "Ag",
+     "a": "1.08",
+     "a@u": "g",
+     "eq2": "Cu^2+ + 2e- -> Cu",
+     "s2": "Cu"
+    },
+    "pick": {
+     "ask": "m2"
+    },
+    "expect": "0.318",
+    "why": "正答「0.318 g」",
+    "also": [
+     {
+      "pick": {
+       "ask": "ne"
+      },
+      "expect": "1.00×10^-2"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-009": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "陽極の Cl₂ の体積",
+   "expected": "1.12 L",
+   "note": "NaOH の質量は、OH⁻ の物質量（= 電子の物質量）から求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "2Cl- -> Cl2 + 2e-",
+     "sp": "Cl2",
+     "dir": "fwd",
+     "src": "It",
+     "I": "10.0",
+     "t": "965",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "V"
+    },
+    "expect": "1.12",
+    "why": "正答「1.12 L」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-011": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "電極の質量変化",
+   "expected": "負極 24.0 g 増加",
+   "note": "電解液の濃度は、硫酸の減少と水の増加から別に計算する",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "cell",
+     "eq": "Pb + SO4^2- -> PbSO4 + 2e-",
+     "sp": "PbSO4",
+     "dir": "fwd",
+     "src": "Q",
+     "Q": "4.825×10^4",
+     "Q@u": "C_"
+    },
+    "pick": {
+     "result": "負極の質量変化"
+    },
+    "expect": "24.0",
+    "why": "正答「負極 24.0 g 増加」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-015": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "Q = It（回路全体）",
+   "expected": "965 C",
+   "note": "並列なので、電解槽 I の銀から求めた電気量を全体から引く",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Ag+ + e- -> Ag",
+     "sp": "Ag",
+     "dir": "fwd",
+     "src": "It",
+     "I": "0.500",
+     "t": "32分10秒",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "Q"
+    },
+    "expect": "965",
+    "why": "正答「965 C」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-016": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "析出した銅 → n(e⁻)",
+   "expected": "2.00×10⁻² mol",
+   "note": "亜鉛の析出に使われた割合と気体の体積は、電子の収支で分ける",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Cu^2+ + 2e- -> Cu",
+     "sp": "Cu",
+     "dir": "inv",
+     "src": "It",
+     "a": "0.635",
+     "a@u": "g"
+    },
+    "pick": {
+     "ask": "ne"
+    },
+    "expect": "2.00×10^-2",
+    "why": "正答「2.00×10⁻² mol」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-017": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "電極の質量変化",
+   "expected": "負極 1.7 g 増加",
+   "note": "正極も、反応の式を替えて求められる",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "cell",
+     "eq": "Cd + 2OH- -> Cd(OH)2 + 2e-",
+     "sp": "Cd(OH)2",
+     "dir": "fwd",
+     "src": "ne",
+     "ne": "0.10",
+     "ne@u": "mol"
+    },
+    "pick": {
+     "result": "負極の質量変化"
+    },
+    "expect": "1.7",
+    "why": "正答「負極 1.7 g 増加」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-036": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "Q = It",
+   "expected": "965 C",
+   "note": "この問題はファラデー定数そのものを求める。ツールは F = 9.65×10⁴ C/mol を使うので、(2) の確かめには使えない",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Cu^2+ + 2e- -> Cu",
+     "sp": "Cu",
+     "dir": "fwd",
+     "src": "It",
+     "I": "0.500",
+     "t": "32分10秒",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "Q"
+    },
+    "expect": "965",
+    "why": "正答「965 C」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-055": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "電気量と正極の質量変化",
+   "expected": "144 C、正極 12 mg 減少",
+   "note": "OH⁻ の増減は全体の反応式から考える",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "cell",
+     "eq": "Ag2O + H2O + 2e- -> 2Ag + 2OH-",
+     "sp": "Ag2O",
+     "dir": "fwd",
+     "src": "It",
+     "I": "0.20",
+     "I@u": "mA",
+     "t": "200",
+     "t@u": "h"
+    },
+    "pick": {
+     "result": "正極の質量変化"
+    },
+    "expect": "-0.012",
+    "why": "正答「正極 12 mg 減少」",
+    "also": [
+     {
+      "pick": {
+       "ask": "Q"
+      },
+      "expect": "144"
+     }
+    ],
+    "aw": "O=16.0"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-061": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "亜鉛の析出の電流効率",
+   "expected": "80.0 %",
+   "note": "先に X の銀の減少から電流を求める。気体の体積は残りの電子から求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Zn^2+ + 2e- -> Zn",
+     "sp": "Zn",
+     "dir": "inv",
+     "src": "It",
+     "a": "0.312",
+     "I": "0.600",
+     "t": "1930",
+     "I@u": "A",
+     "t@u": "s",
+     "a@u": "g"
+    },
+    "pick": {
+     "ask": "eff"
+    },
+    "expect": "80.0",
+    "why": "正答「80.0 %」（電流は (1) の正答 0.600 A）",
+    "aw": "Zn=65"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-063": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "電流効率",
+   "expected": "90.0 %",
+   "note": "析出した銅の物質量は、滴定の結果から別に求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Cu^2+ + 2e- -> Cu",
+     "sp": "Cu",
+     "dir": "inv",
+     "src": "It",
+     "a": "0.0900",
+     "a@u": "mol",
+     "I": "5.00",
+     "t": "3860",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "eff"
+    },
+    "expect": "90.0",
+    "why": "正答「90.0 %」（析出した銅は正答 0.0900 mol）"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-069": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "n(e⁻) = It/F",
+   "expected": "4.00×10⁻³ mol",
+   "note": "金属の種類は、電子 1 mol あたりの質量から判断する",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Cu^2+ + 2e- -> Cu",
+     "sp": "Cu",
+     "dir": "fwd",
+     "src": "It",
+     "I": "0.100",
+     "t": "64分20秒",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "ne"
+    },
+    "expect": "4.00×10^-3",
+    "why": "正答「4.00×10⁻³ mol」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-071": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "気体の体積 → 電流",
+   "expected": "0.500 A",
+   "note": "両極の気体の体積は等しい（H₂ 0.224 L、Cl₂ 0.224 L）。カリウムと中和は別に計算する",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "2H2O + 2e- -> H2 + 2OH-",
+     "sp": "H2",
+     "dir": "inv",
+     "src": "It",
+     "a": "0.224",
+     "a@u": "L",
+     "t": "3860",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "I"
+    },
+    "expect": "0.500",
+    "why": "正答「0.500 A」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-077": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "n(e⁻) と陽極の質量変化",
+   "expected": "6.00×10⁻² mol、0.54 g 減少",
+   "note": "Cu²⁺ の濃度の変化は、析出した量から別に求める",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "elec",
+     "eq": "Al -> Al^3+ + 3e-",
+     "sp": "Al",
+     "dir": "fwd",
+     "src": "It",
+     "I": "2.00",
+     "t": "48分15秒",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "result": "陽極の質量変化"
+    },
+    "expect": "-0.54",
+    "why": "正答「陽極の質量の減少量 0.54 g」",
+    "also": [
+     {
+      "pick": {
+       "ask": "ne"
+      },
+      "expect": "6.00×10^-2"
+     }
+    ]
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-ELC-081": {
+   "support": "partial",
+   "tool": "faraday",
+   "category": "multi",
+   "step": "取り込む O₂ の質量",
+   "expected": "0.32 g",
+   "note": "電池全体の質量の増加は、取り込んだ酸素の質量に等しい",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "faraday",
+    "vals": {
+     "dev": "cell",
+     "eq": "O2 + 2H2O + 4e- -> 4OH-",
+     "sp": "O2",
+     "dir": "fwd",
+     "src": "It",
+     "I": "0.50",
+     "t": "2時間8分40秒",
+     "I@u": "A",
+     "t@u": "s"
+    },
+    "pick": {
+     "ask": "m"
+    },
+    "expect": "0.32",
+    "why": "正答「0.32 g 増加」"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-GAS-075": {
+   "support": "unsupported",
+   "category": "none",
+   "step": "—",
+   "expected": "—",
+   "note": "分子の熱運動の定性的な理解（計算は絶対温度の比だけ）",
+   "origin": "curated-v0.9.0",
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-GAS-076": {
+   "support": "partial",
+   "tool": "gaslaw",
+   "category": "multi",
+   "step": "(1) シャルル：2.0×600/300",
+   "expected": "(1) 4.0 L",
+   "note": "(2) は体積一定の変化、(3)(4) は密度の比較とグラフの形",
+   "origin": "curated-v0.9.0",
+   "check": {
+    "tool": "gaslaw",
+    "vals": {
+     "law": "charles",
+     "unk": "V",
+     "V1": "2.0",
+     "V1@u": "L",
+     "T1": "300",
+     "T1@u": "K",
+     "T2": "600",
+     "T2@u": "K"
+    },
+    "pick": {
+     "result": "変化後"
+    },
+    "expect": "4.0",
+    "why": "(1)"
+   },
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": true,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-GAS-077": {
+   "support": "unsupported",
+   "category": "none",
+   "step": "—",
+   "expected": "—",
+   "note": "飽和蒸気圧と凝縮の判断が中心。(4) は液体と共存する水蒸気を含み、気体の法則のツールをそのまま当てると誤る",
+   "origin": "curated-v0.9.0",
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-THC-075": {
+   "support": "unsupported",
+   "category": "none",
+   "step": "—",
+   "expected": "—",
+   "note": "反応エンタルピーのよび名の見分け（計算なし）",
+   "origin": "curated-v0.9.0",
+   "qa": {
+    "ai_audit": "v0.9.0",
+    "reproduced": false,
+    "human": null,
+    "expert": null
+   }
+  },
+  "THE-MOL-054": {
+   "support": "unsupported",
+   "category": "none",
+   "step": "—",
+   "expected": "—",
+   "note": "同じ質量・同じ体積の比較（分子量の比で判断し、ツールを開くまでもない）",
+   "origin": "curated-v0.9.0",
+   "qa": {
+    "ai_audit": "v0.9.0",
     "reproduced": false,
     "human": null,
     "expert": null

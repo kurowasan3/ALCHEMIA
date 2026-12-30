@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { explainHTML, ORDER, TITLE } = await import('../js/problem/explain.js');
+const { parseSpec, checkField } = await import('../js/answer.js');
 const G = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/phase1-baseline.json'), 'utf8'));
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -16,19 +17,76 @@ const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
   : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v);
 // Python は数の 1.0 を 1.0 と書くが、JS は 1 と書く。本体の数は整数だけなので、そのまま比べられる（違えば下のテストが落ちる）
 
-// 1. 既存の問題データ（problem.json）を 1 バイトも変えていない
+// 理由があって直した問題の台帳（基準は書きかえず、直した問題だけを from → to で登録する）
+const LEDGER = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/content-revisions.json'), 'utf8'));
+const REV = LEDGER.revisions;
+// 問いを作り直した問題：前の ID は非表示で残し、新しい ID を足す（学習記録は前の ID に付いたまま）
+const GONE = LEDGER.replaced, NEW = LEDGER.added, ADDED = [...Object.values(GONE).map(r => r.to), ...Object.keys(NEW)];
+// NEW は新しく足した問題（前の問題の代わりではない）
+
+// 1. 既存の問題データ（problem.json）は、台帳にあるもの以外 1 バイトも変えていない
 const dirs = [];
 for (const f of fs.readdirSync(path.join(root, 'content/problems'))) for (const id of fs.readdirSync(path.join(root, 'content/problems', f))) dirs.push(path.join(root, 'content/problems', f, id));
 let same = 0, changed = [];
 for (const d of dirs) {
-  const id = path.basename(d), h = sha(fs.readFileSync(path.join(d, 'problem.json')));
-  if (h === G.problem_json[id]) same++; else changed.push(id);
+  const id = path.basename(d);
+  if (ADDED.includes(id)) continue;
+  let raw = fs.readFileSync(path.join(d, 'problem.json'), 'utf8');
+  if (GONE[id]) {   // 非表示にしただけで、中身は前と同じ
+    ok(JSON.parse(raw).quality.status === 'hidden', `${id}：作り直した前の問題は非表示`);
+    raw = raw.replace('"status": "hidden"', '"status": "published"');
+  }
+  const h = sha(raw);
+  const r = REV[id];
+  if (h === (r ? r.to : G.problem_json[id]) && (!r || r.from === G.problem_json[id])) same++; else changed.push(id);
 }
-ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じ（違う：${changed.slice(0, 5)}）`);
+ok(dirs.length === 1861 + ADDED.length && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じか、台帳どおり（違う：${changed.slice(0, 5)}）`);
+const GRADED = new Set(dirs.filter(d => !GONE[path.basename(d)]).filter(d => JSON.parse(fs.readFileSync(path.join(d, 'problem.json'), 'utf8')).answer.parts.some(p => 'grading' in p)).map(d => path.basename(d)));
+const nIn = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.filter(e => e.in).length;
+ok(GRADED.size > 0 && GRADED.size === nIn, `自動採点のある問題を数え落としていない（${GRADED.size}・${nIn}）`);
+// 数値の欄（約{値|桁}）で、前の指定で正解だった値（1つ下の桁までの全部）が、今の指定でも正解になるか
+const gradingWidens = (from, to) => {
+  const [a, b] = [from, to].map(s => { const f = parseSpec(s).parts.flatMap(p => p.fields); return f.length === 1 && f[0].kind === 'approx' ? f[0] : null; });
+  if (!a || !b || a.unit !== b.unit || a.sig !== b.sig || !(a.value > 0)) return false;
+  const u = 10 ** (Math.floor(Math.log10(a.value)) - a.sig), n0 = Math.round(a.value / u);
+  const hit = (f, n) => checkField(f, { mode: 'plain', text: String(+(n * u).toPrecision(a.sig + 2)) }).ok;
+  let seen = 0;
+  for (let n = n0 - 30; n <= n0 + 30; n++) if (hit(a, n)) { seen++; if (!hit(b, n)) return false; }
+  return seen > 0;
+};
+const keepsCorrect = (id, r) => {
+  const parts = JSON.parse(fs.readFileSync(path.join(dirs.find(d => path.basename(d) === id), 'problem.json'), 'utf8')).answer.parts;
+  return Array.isArray(r.grading) && r.grading.length > 0 && r.grading.every(g => parts.find(p => p.id === g.part)?.grading === g.to && gradingWidens(g.from, g.to));
+};
+ok(gradingWidens('約{105.5|3} [g]', '約{105.45|3} [g]') && !gradingWidens('約{105.5|3} [g]', '約{105|3} [g]') && !gradingWidens('約{105.5|3} [g]', '約{105.45|3} [kg]') && !gradingWidens('語{Na}', '語{K}'),
+  '採点の指定の変更で、前の正解が不正解になるものを見逃さない');
+for (const [id, r] of Object.entries(REV)) {
+  ok(G.ids.includes(id) && r.from !== r.to && r.reason && r.date, `${id}：台帳に基準・今のハッシュ・理由・日付がある`);
+  // 問いと答えが同じ改訂だけが、学習履歴をそのまま引き継ぐ
+  // 例外：答えの欄の誤りだけを直したもの。履歴を残すと利用者が決めた記録があり、自動採点がないか、
+  //       採点の指定を直しても、前に正解だった値がすべて今も正解になる問題に限る
+  const textOnly = r.answer_changed === true && r.kind === 'error' && r.fields.includes('answer') && !r.fields.some(f => ['format', 'level'].includes(f))
+    && r.history_decision?.by === 'user' && !!r.history_decision.date && !!r.history_decision.note && (!GRADED.has(id) || keepsCorrect(id, r));
+  ok(r.history === 'keep' ? textOnly || (r.answer_changed === false && !r.fields.some(f => ['answer', 'format', 'level'].includes(f))) : r.history === 'reset', `${id}：学習履歴の扱いが改訂の中身と合う`);
+  ok(r.by !== 'ai' || r.human === null, `${id}：AI の改訂を人の確認済みにしていない`);
+}
 
-// 2. 問題 ID の一覧が同じ
+for (const [id, r] of Object.entries(GONE)) {
+  const n = dirs.find(d => path.basename(d) === r.to), p = n && JSON.parse(fs.readFileSync(path.join(n, 'problem.json'), 'utf8'));
+  ok(G.ids.includes(id) && !G.ids.includes(r.to) && p && p.quality.status === 'published', `${id} → ${r.to}：新しい問いは、前に使っていない ID で出ている`);
+  ok(r.history === 'reset' && r.history_decision?.by === 'user' && r.reason && r.date, `${id}：理由・日付と、履歴を引き継がないと決めた記録がある`);
+  ok(r.by !== 'ai' || (r.human === null && !p.quality.checks.human && !p.quality.verified), `${r.to}：AI の作り直しを人の確認済みにしていない`);
+}
+
+for (const [id, r] of Object.entries(NEW)) {
+  const n = dirs.find(d => path.basename(d) === id), p = n && JSON.parse(fs.readFileSync(path.join(n, 'problem.json'), 'utf8'));
+  ok(!G.ids.includes(id) && p && r.reason && r.date, `${id}：足した問題は、前に使っていない ID で、理由と日付がある`);
+  ok(r.by !== 'ai' || (r.human === null && !p.quality.checks.human && !p.quality.verified), `${id}：AI が足した問題を人の確認済みにしていない`);
+}
+
+// 2. 問題 ID の一覧が同じ（作り直した問題は、前の ID が消えて新しい ID が出る。足した問題は台帳の added）
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
-ok(JSON.stringify(idx.problems.map(e => e.id)) === JSON.stringify(G.ids), '問題 ID の一覧と並びが作業前と同じ');
+ok(JSON.stringify(idx.problems.map(e => e.id)) === JSON.stringify([...G.ids.filter(id => !GONE[id]), ...ADDED].sort()), '問題 ID の一覧と並びが作業前と同じか、台帳どおり');
 
 // 3. 本体：x 以外は作業前と同じ。x は explain.json のある問題だけ
 const bodies = {};
@@ -37,12 +95,19 @@ delete bodies._meta;
 const withX = Object.keys(bodies).filter(id => bodies[id].x).sort();
 const explains = dirs.filter(d => fs.existsSync(path.join(d, 'explain.json'))).map(d => path.basename(d)).sort();
 ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `本体の x は explain.json のある問題だけ（${withX.join('・')}）`);
+ok(LEDGER.choices.history === 'keep' && LEDGER.choices.human === null && Object.keys(LEDGER.choices.from).every(id => bodies[id]), '選択肢の改訂の台帳：履歴は残す、人の確認は空、どれも今ある問題');
 let bodySame = 0, bodyDiff = [];
 for (const [id, b] of Object.entries(bodies)) {
+  if (ADDED.includes(id)) continue;
   const { x, ...rest } = b;
-  if (sha(canon(rest)) === G.body[id]) bodySame++; else bodyDiff.push(id);
+  const ch0 = LEDGER.choices.from[id];
+  if (ch0) {   // 誤答の選択肢だけを直した問題：正解と欄の数は同じ。前の選択肢にもどすと、本体は前と 1 バイトも違わない
+    ok(b.ch && b.ch.length === ch0.length && b.ch.every((f, k) => (f === null) === (ch0[k] === null) && (f === null || f[0] === ch0[k][0])) && canon(b.ch) !== canon(ch0), `${id}：選択肢は誤答だけが変わっている`);
+    rest.ch = ch0;
+  }
+  if (sha(canon(rest)) === (REV[id] ? REV[id].body_to : G.body[id])) bodySame++; else bodyDiff.push(id);
 }
-ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前と同じ（違う：${bodyDiff.slice(0, 5)}）`);
+ok(bodySame === 1861 - Object.keys(GONE).length, `本体の x 以外（問題文・答え・解説・図・採点）が、作り直した問題のほかはすべて作業前と同じか、台帳どおり（違う：${bodyDiff.slice(0, 5)}）`);
 
 // 4. 補足のデータ：AI 作成で、人・専門家の確認は空
 for (const id of explains) {

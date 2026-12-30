@@ -11,7 +11,7 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.8.1';
+export const FILE_VERSION = '0.9.0';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -273,10 +273,10 @@ function inputHTML(i, vals, ctx, S) {
       <div class="wb-prev" id="prev-${i.key}"></div>${help}</div>`;
   }
   if (i.type === 'equation') {
-    const rx = (S.data.reactions || []);
+    const rx = i.presets || S.data.reactions || [], rxl = i.presetLabel || '図鑑の反応式から選ぶ';
     return `<div class="wb-field"><label for="${id}">${esc(i.label)}</label><input id="${id}" data-k="${i.key}" data-prev="equation" value="${attr(vals[i.key] ?? '')}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="wb-prev" id="prev-${i.key}"></div>
-      ${rx.length ? `<select data-preset="${i.key}" aria-label="図鑑の反応式から選ぶ"><option value="">図鑑の反応式から選ぶ…</option>${rx.map(r => `<option value="${attr(r.eq)}">${esc(r.title)}：${esc(r.eq.replace(/->/, '→').replace(/<=>/, '⇄'))}</option>`).join('')}</select>` : ''}${help}</div>`;
+      ${rx.length ? `<select data-preset="${i.key}" aria-label="${esc(rxl)}"><option value="">${esc(rxl)}…</option>${rx.map(r => `<option value="${attr(r.eq)}">${esc(r.title)}：${esc(r.eq.replace(/->/, '→').replace(/<=>/, '⇄'))}</option>`).join('')}</select>` : ''}${help}</div>`;
   }
   if (i.type === 'text') {
     return `<div class="wb-field"><label for="${id}">${esc(i.label)}${i.optional ? '<small class="muted">（任意）</small>' : ''}</label><input id="${id}" data-k="${i.key}" value="${attr(vals[i.key] ?? '')}" autocomplete="off" autocapitalize="off" spellcheck="false">${help}</div>`;

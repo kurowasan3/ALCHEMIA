@@ -415,7 +415,7 @@ const __p10 = pass;
   const ent = (id) => idx.find(x => x.id === id);
   const pick = (id) => { const t = R2.themesForEntry(ent(id), data.themes)[0]; return t ? `${t.id}/${R2.toolForEntry(ent(id), t)}` : null; };
   ok(pick('THE-GAS-001') === 'gas-state/gaslaw' && pick('THE-THC-002') === 'thermo-eq/hess' && pick('THE-THC-003') === 'bond/bond', '問題から、テーマとツールを選ぶ（ボイル → 気体の法則、ヘス → ヘスの法則）');
-  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.8.1'), '計算エンジンのすべてのファイルが同じ版');
+  ok(Object.values(R2.MODULE_VERSIONS()).every(v => v === '0.9.0'), '計算エンジンのすべてのファイルが同じ版');
   // ---- 新しいテーマ（気体・熱化学）
   for (const id of ['gas-state', 'gas-mix', 'gas-rxn', 'heat', 'thermo-eq', 'bond']) {
     const t = data.themes.find(x => x.id === id);
@@ -434,6 +434,58 @@ const __p10 = pass;
     const g = toolById.get('stoich').practice.gen(lv, Core.rng(k * 7 + lv));
     const rr = run('stoich', g.vals);
     ok(rr.ok && g.asks.every(key => stepAsk(rr, key)), `化学量論の練習 段階 ${lv}（${k}）：計算でき、問う段がそろう`);
+  }
+}
+
+// ---------------------------------------------------------------- 10b. 電気分解・電池（v0.9.0）
+{
+  const { readHalf, HALF } = await import('../js/calc/electro.js');
+  const X = await import('../js/calc/extract.js');
+  const ask = (r, key) => (r.steps.find(st => st.ask && st.ask.key === key) || {}).ask;
+  const D = toolById.get('faraday').defaults, S = toolById.get('series').defaults;
+  const far = (o) => run('faraday', { ...D, ...o });
+  // 用意した反応：電荷もつり合い、酸化・還元の向きが読める
+  for (const h of HALF) { const r = readHalf(h.eq); ok(!r.error && r.z > 0 && r.ox === /\+ (\d*)e-$/.test(h.eq), `電極の反応「${h.title}」がつり合う`); }
+  let r = far({});
+  ok(r.ok && near(ask(r, 'Q').value, 1930) && near(ask(r, 'ne').value, 0.02) && near(ask(r, 'm').value, 0.635), '2.00 A・965 s → 1930 C・0.0200 mol・Cu 0.635 g');
+  // 極の名前：同じ反応でも、電気分解と電池で変わる
+  const pole = (o) => { const a = ask(far(o), 'pole'); return a.options[a.value]; };
+  ok(pole({}) === '陰極' && pole({ dev: 'cell' }) === '正極', '還元：電気分解では陰極、電池では正極');
+  ok(pole({ eq: '2Cl- -> Cl2 + 2e-' }) === '陽極' && pole({ dev: 'cell', eq: 'Zn -> Zn^2+ + 2e-' }) === '負極', '酸化：電気分解では陽極、電池では負極');
+  // 鉛蓄電池：電子 2 mol で負極 +96 g・正極 +64 g
+  r = far({ dev: 'cell', eq: 'Pb + SO4^2- -> PbSO4 + 2e-', src: 'ne', ne: '2.00' }); ok(near(res(r, '負極の質量変化'), 96), '鉛蓄電池の負極 +96 g');
+  r = far({ dev: 'cell', eq: 'PbO2 + 4H+ + SO4^2- + 2e- -> PbSO4 + 2H2O', src: 'ne', ne: '2.00' }); ok(near(res(r, '正極の質量変化'), 64), '鉛蓄電池の正極 +64 g');
+  r = far({ eq: 'Cu -> Cu^2+ + 2e-', sp: 'Cu' }); ok(near(res(r, '陽極の質量変化'), -0.635), '溶ける陽極は質量が減る');
+  r = far({ eq: '2H2O -> O2 + 4H+ + 4e-', sp: 'O2' }); ok(near(ask(r, 'V').value, 0.112) && res(r, '陽極の質量変化') === undefined, '酸素 0.112 L。気体だけの極に質量変化は出さない');
+  // 時間の書き方
+  for (const [t, u] of [['1930', 's'], ['32分10秒', 's'], ['３２分１０秒', 's'], ['32 分 10 秒', 'min']]) ok(near(ask(far({ t, 't@u': u }), 'Q').value, 3860), `時間「${t}」= 1930 s`);
+  ok(near(ask(far({ t: '2', 't@u': 'h' }), 'Q').value, 14400) && far({ t: '5', 't@u': 'min' }).result[0].sig === 3, '時間・分の換算。整数の時間は有効数字に数えない');
+  ok(far({ t: '1.5', 't@u': 'h' }).result[0].sig === 2, '小数点のある時間は有効数字に数える');
+  // 逆算：もとの条件に戻る
+  for (const eff of ['', '80.0']) {
+    const f = far({ eff }), m = String(ask(f, 'm').value);
+    ok(near(ask(far({ dir: 'inv', a: m, t: '', eff }), 't').value, 965, 1e-9) && near(ask(far({ dir: 'inv', a: m, I: '', eff }), 'I').value, 2, 1e-9), `逆算で時間・電流に戻る（電流効率 ${eff || 100} %）`);
+    ok(near(ask(far({ dir: 'inv', a: m, eff: '' }), 'eff').value, eff ? 80 : 100, 1e-9), '電流と時間の両方があれば電流効率');
+  }
+  ok(far({ dir: 'inv', a: '1.00' }).warnings.length === 1, '100 % をこえる電流効率は注意を出す');
+  // 直列：等しいのは電子
+  r = run('series', S); ok(near(ask(r, 'n1').value, 0.01) && near(ask(r, 'ne').value, 0.01) && near(ask(r, 'm2').value, 0.3175), '直列：Ag 1.08 g → Cu 0.3175 g');
+  ok(ask(r, 'n2').alts.some(a => /電子の物質量/.test(a.why)), '直列：物質の物質量を等しいとした誤りを見分ける');
+  // 拒否する入力
+  for (const [o, why] of [[{ eq: 'Cu^2+ -> Cu' }, '電子がない'], [{ eq: 'Cu^2+ + e- -> Cu' }, 'つり合わない'], [{ eq: 'Cu + 2e- -> Cu + 2e-' }, '電子が両辺'], [{ eq: '' }, '式がない'], [{ I: '0' }, '電流 0'], [{ I: '-1.0' }, '負の電流'], [{ t: '0秒' }, '時間 0'], [{ t: 'abc' }, '読めない時間'], [{ eff: '120' }, '電流効率 120 %'], [{ eff: '0' }, '電流効率 0'],
+    [{ dir: 'inv', a: '', t: '' }, '量がない'], [{ dir: 'inv', a: '1.0', 'a@u': 'L' }, '金属の体積'], [{ I: '1.0', 'I@u': 'g' }, '違う種類の単位']]) ok(!far(o).ok, `計算しない：${why}`);
+  ok(far({ eq: 'Cu^2+ + e- -> Cu' }).fix === 'Cu^2+ + 2e- -> Cu', '電子の係数を直した式を示す');
+  // 式を変えたら、前の式にない物質の選択は選び直す
+  const vv = { ...D, eq: '2H2O -> O2 + 4H+ + 4e-' }; toolById.get('faraday').inputs(vv); ok(vv.sp === 'O2', '式を変えると、量を考える物質を選び直す');
+  // 問題文から取り出す
+  const f7 = JSON.parse(fs.readFileSync(path.join(root, 'data/f-THE-07.json'), 'utf8'));
+  const ex = (id) => X.extractProblem(f7[id].q).quantities.map(q => `${q.value} ${q.unit}`);
+  ok(ex('THE-ELC-004').join() === '2.00 A,965 s' && ex('THE-ELC-015').includes('32分10秒 s') && ex('THE-ELC-055').join() === '0.20 mA,200 h' && ex('THE-ELC-081').includes('2時間8分40秒 s'), `電流と時間を取り出す（${ex('THE-ELC-055')}／${ex('THE-ELC-081')}）`);
+  ok(X.extractProblem('水を 5 分 30 秒加熱した').quantities.length === 0, '電流のない問題の時間は取り出さない');
+  // 練習：すべての段階で計算でき、問う段がそろう
+  for (const id of ['faraday', 'series']) for (const lv of toolById.get(id).practice.levels) for (let k = 1; k <= 25; k++) {
+    const g = toolById.get(id).practice.gen(lv, Core.rng(k * 31 + lv)), rr = run(id, g.vals);
+    ok(rr.ok && g.asks.every(key => ask(rr, key)) && !rr.warnings.length, `${id} の練習 段階 ${lv}（${k}）`);
   }
 }
 
@@ -482,7 +534,7 @@ const __p10 = pass;
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems;
   const gt = idx.filter(e => ['THE-08', 'THE-10'].includes(e.f));
   const undecided = gt.filter(e => !(data.links[e.id] && ['full', 'partial', 'concept_only', 'unsupported'].includes(data.links[e.id].support)));
-  ok(gt.length === 148 && undecided.length === 0, `気体・熱化学の 148 問すべてに、つなぐかつながないかの判断がある（未判断 ${undecided.map(e => e.id)}）`);
+  ok(gt.length === 152 && undecided.length === 0, `気体・熱化学の 152 問すべてに、つなぐかつながないかの判断がある（未判断 ${undecided.map(e => e.id)}）`);
   ok(Object.values(data.links).every(x => x.support === 'unsupported' ? !x.tool : toolById.has(x.tool)), '対応表のツールが正しい（unsupported はツールなし）');
   const ent = (id) => idx.find(x => x.id === id);
   const l1 = R2.linkForEntry(ent('THE-THC-001'), data), l2 = R2.linkForEntry(ent('THE-GAS-007'), data), l3 = R2.linkForEntry(ent('THE-GAS-001'), data);

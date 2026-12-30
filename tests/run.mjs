@@ -15,6 +15,8 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'alchemia-'));
 const steps = [
   ['正規データの Schema（問題・概念・法則・誤概念・問題セット）', py, ['tools/check_schema.py']],
   ['正規データの整合（ID の台帳・図の参照と漏れ・SVG の安全性・反応式のつり合い・図鑑のデータ・参照・単位）', py, ['tools/validate_content.py']],
+  ['問題文・答え・解説の数値の等式を計算し直して一致（7,000 本以上。食い違いは理由つきの許容表だけ）', py, ['tools/check_arithmetic.py']],
+  ['等式の検査が誤りを見逃さない（わざと壊した式・正しい式）', py, ['tests/arithmetic_test.py']],
   ['構造式の SVG が SMILES から作り直したものと同じ（RDKit があるとき）', py, ['tools/structgen.py', '--check']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import filecmp, sys
@@ -41,7 +43,7 @@ sys.exit(0 if ok else 1)`]],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['catalog.js の単体テスト（共通ビュー・図・概念・図鑑・出題形式・検索・問題セット）', 'node', ['tests/catalog.test.mjs']],
   ['計算ワークベンチの計算エンジン（数と有効数字・単位・化学式と反応式・既知の計算・境界値・答え合わせ・KaTeX・記録）', 'node', ['tests/calc.test.mjs']],
-  ['問題 → 計算ツールの対応表（物質量・気体・熱化学 201 問の分類、full と工程ごとの正答をツールで再現）', 'node', ['tests/calc-links.test.mjs']],
+  ['問題 → 計算ツールの対応表（物質量・気体・熱化学 206 問と電気分解・電池 16 問の分類、full と工程ごとの正答をツールで再現）', 'node', ['tests/calc-links.test.mjs']],
   ['解説の補足（Phase 1）：既存の problem.json・本体・ID が作業前と同じ、補足の表示', 'node', ['tests/explain.test.mjs']],
   ['解説の補足の検査が誤りを見逃さない（わざと壊した補足 31 通り。Phase 2 の図の spec を含む）', py, ['tests/explain_validator_test.py']],
   ['G1・G2（量の種類・水溶液の物質量・はじめ／反応／残り）・H1 の回帰・H2（希釈の適用範囲）', 'node', ['tests/g1-g2.test.mjs']],

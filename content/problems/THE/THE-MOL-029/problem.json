@@ -50,7 +50,7 @@
    },
    {
     "id": "2",
-    "tex": "A $200\\,\\mathrm{mL}$ と水 $200\\,\\mathrm{mL}$．A と B だけでは $0.20\\,\\mathrm{mol/L}<c<1.00\\,\\mathrm{mol/L}$ の範囲しかつくれない．"
+    "tex": "A $200\\,\\mathrm{mL}$ と水 $200\\,\\mathrm{mL}$（または B $40\\,\\mathrm{mL}$ と水 $360\\,\\mathrm{mL}$）．A と B だけでは $0.20\\,\\mathrm{mol/L}<c<1.00\\,\\mathrm{mol/L}$ の範囲しかつくれない．"
    },
    {
     "id": "3",

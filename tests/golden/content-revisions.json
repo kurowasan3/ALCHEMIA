@@ -5792,6 +5792,67 @@
    "history": "keep",
    "human": null,
    "body_to": "e371f0ce29d1e5693d56587eb8c2860aae4799b393193f7822049719032def29"
+  },
+  "ORG-STR-065": {
+   "from": "126dac558d54e1c6258344d1f44f749861bc27760d470e24cd86b2997ae7faa7",
+   "to": "d0592d3f8167554f624e489adb5ec0e494da4d03980dcc4c8100b5cdbd8b6bfd",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer",
+    "solutions"
+   ],
+   "reason": "(4) の名称「5-ヒドロキシ-δ-バレロラクトン」は、環の番号の付け方とラクトンの慣用名が混ざっていた（慣用名の番号なら OH は 4 位）。答えと解説から名称を除き、構造だけにした。化合物は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "human": null,
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-30",
+    "note": "答えの欄の 3 問を案のとおり直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "body_to": "d221b6c82a443d82b0e9ba53b43605919a1c3d69aa075c9d45e432c2c0bedb5f"
+  },
+  "THE-MOL-029": {
+   "from": "f0ee672327ea50645eb2311a5c86be023ff00a3d45ce802ad5059bdaeab36fcf",
+   "to": "af7806065c0d3d943b4d563325b2bae48c9c635e09b7a2939fe75e8a70906407",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(2) の答えの欄に、もう 1 つの正解（B 40 mL と水 360 mL）がなかった。解説には「どちらも正解としてよい」とあるので、答えの欄にも書いた。もとの答えはそのまま。",
+   "answer_changed": true,
+   "history": "keep",
+   "human": null,
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-30",
+    "note": "答えの欄の 3 問を案のとおり直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "body_to": "011eefb2abd03c2fc00e693c32861372e13a87003fe3ca558572d69b87989b77"
+  },
+  "THE-SOL-063": {
+   "from": "f34d34997ab3c34ef5bf3d38024c52145bf4141e3f7f8241014167fca6dc3b2f",
+   "to": "3bb3fc8c7c3525c9e7837446331267d07c872ff8f5877de195bd19eaca32a67a",
+   "date": "2026-12-30",
+   "by": "ai",
+   "kind": "error",
+   "fields": [
+    "answer"
+   ],
+   "reason": "(1) の答えが、Π/c は c に「比例して」増えるとしていた。Π/c＝30.0＋0.80c で c＝0 でも 0 にならないので比例ではない。「直線的に増える」に直した。計算値・外挿値は変わらない。",
+   "answer_changed": true,
+   "history": "keep",
+   "human": null,
+   "history_decision": {
+    "by": "user",
+    "date": "2026-12-30",
+    "note": "答えの欄の 3 問を案のとおり直し、学習履歴は残す、という指示。内容の確認ではない"
+   },
+   "body_to": "834b1b1bff37a1f20090444b0a12d6e8a973e8ac0364358ba997080cbedbf592"
   }
  }
 }

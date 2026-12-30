@@ -50,7 +50,7 @@
    },
    {
     "id": "3",
-    "tex": "$\\mathrm{G_1}$（Ala-Glu-Tyr）は Glu の側鎖の $\\ce{-COO-}$ のため全体で負の電荷をもち陽極側へ，$\\mathrm{G_2}$（Lys-Cys-Gly）は Lys の側鎖の $\\ce{-NH3+}$ のため全体で正の電荷をもち陰極側へ移動する．"
+    "tex": "$\\mathrm{G_1}$（Ala-Glu-Tyr）は Glu の側鎖の $\\ce{-COO^-}$ のため全体で負の電荷をもち陽極側へ，$\\mathrm{G_2}$（Lys-Cys-Gly）は Lys の側鎖の $\\ce{-NH3+}$ のため全体で正の電荷をもち陰極側へ移動する．"
    }
   ]
  },
@@ -61,7 +61,7 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 亜硝酸は $\\ce{-NH2}$ を $\\ce{-OH}$ に変える（$\\ce{N2}$ が発生する）．ペプチド中で $\\alpha$-アミノ基が遊離しているのは N 末端だけである．乳酸 $\\ce{CH3CH(OH)COOH}$ は $\\ce{CH3CH(NH2)COOH}$（アラニン）の $\\ce{-NH2}$ が $\\ce{-OH}$ になったものなので，N 末端は $\\boldsymbol{\\text{Ala}}$．\\\\\n\\textbf{(2)} ② 不斉炭素原子がないのは Gly だけなので C 末端は Gly．\\\\\n③ 酵素 X は Lys の C 側で切る．$\\mathrm{F_2}$ はビウレット反応を示さないのでジペプチド以下で，S を含むので Cys を含む．C 末端側の断片なので $\\mathrm{F_2}$ ＝ Cys-Gly，Lys は 4 番目．\\\\\n④ 酵素 Y は Tyr の C 側で切る．2 つのトリペプチドになるので Tyr は 3 番目．残る Glu は 2 番目．\\\\\nよって $\\boldsymbol{\\text{Ala-Glu-Tyr-Lys-Cys-Gly}}$（$\\mathrm{F_1}$ ＝ Ala-Glu-Tyr-Lys，$\\mathrm{G_1}$ ＝ Ala-Glu-Tyr（Tyr を含みキサントプロテイン反応陽性），$\\mathrm{G_2}$ ＝ Lys-Cys-Gly）．\\\\\n\\textbf{(3)} pH 7 では，末端の $\\ce{-NH3+}$ と $\\ce{-COO-}$ の電荷は打ち消し合う．$\\mathrm{G_1}$ は Glu の側鎖 $\\ce{-COO-}$ の分だけ負に帯電し $\\boldsymbol{\\text{陽極側}}$ へ，$\\mathrm{G_2}$ は Lys の側鎖 $\\ce{-NH3+}$ の分だけ正に帯電し $\\boldsymbol{\\text{陰極側}}$ へ移動する．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 亜硝酸は $\\ce{-NH2}$ を $\\ce{-OH}$ に変える（$\\ce{N2}$ が発生する）．ペプチド中で $\\alpha$-アミノ基が遊離しているのは N 末端だけである．乳酸 $\\ce{CH3CH(OH)COOH}$ は $\\ce{CH3CH(NH2)COOH}$（アラニン）の $\\ce{-NH2}$ が $\\ce{-OH}$ になったものなので，N 末端は $\\boldsymbol{\\text{Ala}}$．\\\\\n\\textbf{(2)} ② 不斉炭素原子がないのは Gly だけなので C 末端は Gly．\\\\\n③ 酵素 X は Lys の C 側で切る．$\\mathrm{F_2}$ はビウレット反応を示さないのでジペプチド以下で，S を含むので Cys を含む．C 末端側の断片なので $\\mathrm{F_2}$ ＝ Cys-Gly，Lys は 4 番目．\\\\\n④ 酵素 Y は Tyr の C 側で切る．2 つのトリペプチドになるので Tyr は 3 番目．残る Glu は 2 番目．\\\\\nよって $\\boldsymbol{\\text{Ala-Glu-Tyr-Lys-Cys-Gly}}$（$\\mathrm{F_1}$ ＝ Ala-Glu-Tyr-Lys，$\\mathrm{G_1}$ ＝ Ala-Glu-Tyr（Tyr を含みキサントプロテイン反応陽性），$\\mathrm{G_2}$ ＝ Lys-Cys-Gly）．\\\\\n\\textbf{(3)} pH 7 では，末端の $\\ce{-NH3+}$ と $\\ce{-COO^-}$ の電荷は打ち消し合う．$\\mathrm{G_1}$ は Glu の側鎖 $\\ce{-COO^-}$ の分だけ負に帯電し $\\boldsymbol{\\text{陽極側}}$ へ，$\\mathrm{G_2}$ は Lys の側鎖 $\\ce{-NH3+}$ の分だけ正に帯電し $\\boldsymbol{\\text{陰極側}}$ へ移動する．\\hfill$\\square$"
     }
    ]
   }

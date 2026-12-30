@@ -1,0 +1,121 @@
+{
+ "id": "THE-ACB-046",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-05",
+ "topic": "同じ濃度の塩酸・酢酸・硫酸（pH と中和に必要な量の違い）",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "compare",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "モル濃度がどれも $0.10\\,\\mathrm{mol/L}$ の塩酸 A，酢酸水溶液 B，希硫酸 C がある．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A〜C を，pH の小さい順に並べよ．"
+     },
+     {
+      "id": "2",
+      "tex": "A〜C を $10\\,\\mathrm{mL}$ ずつとり，$0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液で中和する．必要な体積の関係"
+     },
+     {
+      "id": "3",
+      "tex": "B の酢酸の電離度を 0.013 とすると，B の水素イオン濃度は何 mol/L か（有効数字 2 桁）．"
+     },
+     {
+      "id": "4",
+      "tex": "B を水酸化ナトリウム水溶液でちょうど中和した水溶液の性質"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "C，A，B",
+    "grading": "並べる{A|B|C}=3>1>2"
+   },
+   {
+    "id": "2",
+    "tex": "A と B は同じで，C はその 2 倍",
+    "grading": "選ぶ{A と B は同じで，C はその 2 倍|B が最も少なく，A，C の順に多い|A〜C はすべて同じ|A と C は同じで，B はそれより少ない}=1"
+   },
+   {
+    "id": "3",
+    "tex": "$1.3\\times10^{-3}\\,\\mathrm{mol/L}$",
+    "grading": "約{1.3e-3|2} [mol/L]"
+   },
+   {
+    "id": "4",
+    "tex": "塩基性",
+    "grading": "選ぶ{酸性|中性|塩基性}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 塩酸はほぼ完全に電離し，$[\\ce{H+}]=0.10\\,\\mathrm{mol/L}$．硫酸は 2 価の強酸で，これより $[\\ce{H+}]$ が大きい．酢酸は一部しか電離しないので $[\\ce{H+}]$ が最も小さい．$[\\ce{H+}]$ が大きいほど pH は小さい．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 中和に必要な塩基の量は，酸の強弱ではなく，酸の価数と物質量で決まる．酢酸も，中和されて $\\ce{H+}$ が減ると次々に電離するので，塩酸と同じ $10\\,\\mathrm{mL}$ が必要である．2 価の硫酸は $20\\,\\mathrm{mL}$ が必要である．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) $[\\ce{H+}]=0.10\\times0.013=1.3\\times10^{-3}\\,\\mathrm{mol/L}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 生じる酢酸ナトリウムは弱酸と強塩基の塩で，酢酸イオンの一部が水と反応して $\\ce{OH-}$ を生じるので，水溶液は塩基性になる．\\[\\ce{CH3COO- + H2O <=> CH3COOH + OH-}\\]"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "acid-base",
+  "ph"
+ ],
+ "laws": [
+  "neutralization"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "比較問題",
+  "中和",
+  "電離度"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

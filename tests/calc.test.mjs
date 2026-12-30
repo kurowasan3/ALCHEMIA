@@ -534,7 +534,7 @@ const __p10 = pass;
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems;
   const gt = idx.filter(e => ['THE-08', 'THE-10'].includes(e.f));
   const undecided = gt.filter(e => !(data.links[e.id] && ['full', 'partial', 'concept_only', 'unsupported'].includes(data.links[e.id].support)));
-  ok(gt.length === 148 && undecided.length === 0, `気体・熱化学の 148 問すべてに、つなぐかつながないかの判断がある（未判断 ${undecided.map(e => e.id)}）`);
+  ok(gt.length === 150 && undecided.length === 0, `気体・熱化学の 150 問すべてに、つなぐかつながないかの判断がある（未判断 ${undecided.map(e => e.id)}）`);
   ok(Object.values(data.links).every(x => x.support === 'unsupported' ? !x.tool : toolById.has(x.tool)), '対応表のツールが正しい（unsupported はツールなし）');
   const ent = (id) => idx.find(x => x.id === id);
   const l1 = R2.linkForEntry(ent('THE-THC-001'), data), l2 = R2.linkForEntry(ent('THE-GAS-007'), data), l3 = R2.linkForEntry(ent('THE-GAS-001'), data);

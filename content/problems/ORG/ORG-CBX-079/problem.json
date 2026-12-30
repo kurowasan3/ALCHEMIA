@@ -1,0 +1,119 @@
+{
+ "id": "ORG-CBX-079",
+ "schema": "alchemia.problem/1",
+ "field": "ORG",
+ "unit": "ORG-04",
+ "topic": "油脂への水素の付加（硬化）と必要な水素の量",
+ "course": "化学",
+ "level": 2,
+ "minutes": 7,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "リノール酸 $\\ce{C17H31COOH}$ だけを構成脂肪酸とする油脂 A（分子量 878）がある．A にニッケルを触媒として水素を完全に付加させると，油脂 B になった．標準状態での気体のモル体積は $22.4\\,\\mathrm{L/mol}$ とする．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A 1 分子に含まれる炭素原子間の二重結合 C=C の数"
+     },
+     {
+      "id": "2",
+      "tex": "$4.39\\,\\mathrm g$ の A に完全に付加する水素の，標準状態での体積（有効数字 3 桁）"
+     },
+     {
+      "id": "3",
+      "tex": "B を構成する脂肪酸の名称"
+     },
+     {
+      "id": "4",
+      "tex": "A と比べた B の性質"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$6$ 個",
+    "grading": "約{6|1} [個]"
+   },
+   {
+    "id": "2",
+    "tex": "$0.672\\,\\mathrm L$",
+    "grading": "約{0.672|3} [L]"
+   },
+   {
+    "id": "3",
+    "tex": "ステアリン酸",
+    "grading": "語{ステアリン酸|C17H35COOH}"
+   },
+   {
+    "id": "4",
+    "tex": "融点が高く，室温で固体になりやすい",
+    "grading": "選ぶ{融点が低く，室温で液体になりやすい|融点が低く，臭素水を脱色しやすい|融点が高く，室温で固体になりやすい|融点が高く，臭素水を脱色しやすい}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 炭素数が同じ飽和脂肪酸は $\\ce{C17H35COOH}$ で，リノール酸は H が 4 個少ないので C=C を 2 個もつ．油脂 1 分子は脂肪酸 3 分子からできているので，C=C は $2\\times3=6$ 個．エステル結合の C=O には，この条件では水素は付加しない．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) A は $\\dfrac{4.39}{878}=5.00\\times10^{-3}\\,\\mathrm{mol}$．C=C 1 個に水素 1 分子が付加するので，水素は $5.00\\times10^{-3}\\times6=3.00\\times10^{-2}\\,\\mathrm{mol}$．体積は $3.00\\times10^{-2}\\times22.4=0.672\\,\\mathrm L$．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) C=C がすべて単結合になるので，構成脂肪酸はステアリン酸 $\\ce{C17H35COOH}$ になる．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) シス形の C=C による折れ曲がりがなくなり，分子が規則正しく並びやすくなるので，融点が高くなる．このようにして固まった油脂を硬化油という．C=C がないので臭素水は脱色しない．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "carboxylic-ester",
+  "mole"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "計算",
+  "油脂",
+  "付加反応"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

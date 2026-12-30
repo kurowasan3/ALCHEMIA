@@ -1,0 +1,124 @@
+{
+ "id": "INO-CSI-019",
+ "schema": "alchemia.problem/1",
+ "field": "INO",
+ "unit": "INO-04",
+ "topic": "赤熱した炭素と二酸化炭素の反応による体積の変化",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "calc",
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "二酸化炭素 $1.00\\,\\mathrm L$ を赤熱した炭素に触れさせると，一部が一酸化炭素に変わり，気体の体積は合計 $1.60\\,\\mathrm L$ になった．体積はすべて同温・同圧で測り，ほかの反応は起こらないとする．\\[\\ce{CO2 + C -> 2CO}\\]"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "反応した二酸化炭素の体積（有効数字 2 桁）"
+     },
+     {
+      "id": "2",
+      "tex": "反応後の気体に占める一酸化炭素の体積の割合（有効数字 2 桁）"
+     },
+     {
+      "id": "3",
+      "tex": "反応後の気体から二酸化炭素だけを除くために通じる液体"
+     },
+     {
+      "id": "4",
+      "tex": "一酸化炭素の性質として正しいもの"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$0.60\\,\\mathrm L$",
+    "grading": "約{0.60|2} [L]"
+   },
+   {
+    "id": "2",
+    "tex": "$75\\,\\%$",
+    "grading": "約{75|2} [%]"
+   },
+   {
+    "id": "3",
+    "tex": "水酸化ナトリウム水溶液",
+    "grading": "選ぶ{濃硫酸|希塩酸|塩化ナトリウム水溶液|水酸化ナトリウム水溶液}=4"
+   },
+   {
+    "id": "4",
+    "tex": "水に溶けにくく，高温で金属の酸化物を還元する",
+    "grading": "選ぶ{水によく溶け，水溶液は弱い酸性を示す|水に溶けにくく，高温で金属の酸化物を還元する|水に溶けにくく，石灰水を白くにごらせる|空気より重く，赤褐色で刺激臭がある}=2"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) $\\ce{CO2}$ が $x$ [L] 反応すると，$\\ce{CO}$ が $2x$ [L] 生じる．炭素は固体なので体積に入れない．全体は $(1.00-x)+2x=1.00+x=1.60$ となり，$x=0.60\\,\\mathrm L$．"
+    },
+    {
+     "type": "text",
+     "tex": "(2) $\\ce{CO}$ は $2\\times0.60=1.20\\,\\mathrm L$．割合は $\\dfrac{1.20}{1.60}\\times100=75\\,\\%$．"
+    },
+    {
+     "type": "text",
+     "tex": "(3) $\\ce{CO2}$ は酸性酸化物なので塩基の水溶液に吸収される．$\\ce{CO}$ は塩基とも反応せず，水にも溶けにくいので残る．\\[\\ce{CO2 + 2NaOH -> Na2CO3 + H2O}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(4) $\\ce{CO}$ は無色・無臭で水に溶けにくい有毒な気体で，高温で還元作用を示す．鉄の製錬では酸化鉄を還元する．水溶液が弱い酸性を示すことと，石灰水を白くにごらせることは，$\\ce{CO2}$ の性質である．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "carbon-silicon",
+  "mole"
+ ],
+ "laws": [
+  "gas-reaction"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "計算",
+  "気体の反応"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ },
+ "zukan": {
+  "page": "reactions",
+  "key": "c-c-co2"
+ }
+}

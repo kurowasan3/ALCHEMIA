@@ -1,0 +1,136 @@
+{
+ "id": "THE-THC-075",
+ "schema": "alchemia.problem/1",
+ "field": "THE",
+ "unit": "THE-10",
+ "topic": "反応エンタルピーの種類の見分け方",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "次の (1)〜(4) の式で表される変化の反応エンタルピーは，何とよばれるか．(5)，(6) にも答えよ．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\ce{C}\\text{(黒鉛)}+\\ce{2H2}\\text{(気)}\\longrightarrow\\ce{CH4}\\text{(気)}$（メタンの □）"
+     },
+     {
+      "id": "2",
+      "tex": "$\\ce{CH4}\\text{(気)}+\\ce{2O2}\\text{(気)}\\longrightarrow\\ce{CO2}\\text{(気)}+\\ce{2H2O}\\text{(液)}$（メタンの □）"
+     },
+     {
+      "id": "3",
+      "tex": "$\\ce{NaOH}\\text{(固)}+\\text{aq}\\longrightarrow\\ce{NaOH}\\,\\text{aq}$（水酸化ナトリウムの □）"
+     },
+     {
+      "id": "4",
+      "tex": "$\\ce{H+}\\,\\text{aq}+\\ce{OH-}\\,\\text{aq}\\longrightarrow\\ce{H2O}\\text{(液)}$"
+     },
+     {
+      "id": "5",
+      "tex": "$\\ce{H2}\\text{(気)}+\\dfrac12\\ce{O2}\\text{(気)}\\longrightarrow\\ce{H2O}\\text{(液)}$ の反応エンタルピーのよび名として正しいものをすべて選べ．"
+     },
+     {
+      "id": "6",
+      "tex": "一酸化炭素の生成エンタルピーを表す式"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "生成エンタルピー",
+    "grading": "選ぶ{燃焼エンタルピー|生成エンタルピー|中和エンタルピー|溶解エンタルピー}=2"
+   },
+   {
+    "id": "2",
+    "tex": "燃焼エンタルピー",
+    "grading": "選ぶ{燃焼エンタルピー|生成エンタルピー|中和エンタルピー|溶解エンタルピー}=1"
+   },
+   {
+    "id": "3",
+    "tex": "溶解エンタルピー",
+    "grading": "選ぶ{燃焼エンタルピー|生成エンタルピー|中和エンタルピー|溶解エンタルピー}=4"
+   },
+   {
+    "id": "4",
+    "tex": "中和エンタルピー",
+    "grading": "選ぶ{燃焼エンタルピー|生成エンタルピー|中和エンタルピー|溶解エンタルピー}=3"
+   },
+   {
+    "id": "5",
+    "tex": "水素の燃焼エンタルピー，水（液）の生成エンタルピー",
+    "grading": "すべて選ぶ{水素の燃焼エンタルピー|水の蒸発エンタルピー|酸素の燃焼エンタルピー|水（液）の生成エンタルピー}=1,4"
+   },
+   {
+    "id": "6",
+    "tex": "$\\ce{C}\\text{(黒鉛)}+\\dfrac12\\ce{O2}\\text{(気)}\\longrightarrow\\ce{CO}\\text{(気)}$",
+    "grading": "選ぶ{$\\ce{CO2}\\text{(気)}+\\ce{C}\\text{(黒鉛)}\\longrightarrow\\ce{2CO}\\text{(気)}$|$\\ce{2C}\\text{(黒鉛)}+\\ce{O2}\\text{(気)}\\longrightarrow\\ce{2CO}\\text{(気)}$|$\\ce{C}\\text{(黒鉛)}+\\dfrac12\\ce{O2}\\text{(気)}\\longrightarrow\\ce{CO}\\text{(気)}$|$\\ce{C}\\text{(黒鉛)}+\\ce{O}\\text{(気)}\\longrightarrow\\ce{CO}\\text{(気)}$}=3"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1)(2) 生成エンタルピーは，化合物 $1\\,\\mathrm{mol}$ がその成分元素の単体から生じるときの反応エンタルピー，燃焼エンタルピーは，物質 $1\\,\\mathrm{mol}$ が完全燃焼するときの反応エンタルピーである．(1) は生じるメタン，(2) は燃えるメタンの $1\\,\\mathrm{mol}$ が基準になっている．"
+    },
+    {
+     "type": "text",
+     "tex": "(3)(4) 溶解エンタルピーは，物質 $1\\,\\mathrm{mol}$ が多量の水に溶けるとき，中和エンタルピーは，酸と塩基が中和して水 $1\\,\\mathrm{mol}$ が生じるときの反応エンタルピーである．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) 水素 $1\\,\\mathrm{mol}$ が完全燃焼する式であり，水（液）$1\\,\\mathrm{mol}$ が単体から生じる式でもある．どちらのよび名も正しい．"
+    },
+    {
+     "type": "text",
+     "tex": "(6) 生じる一酸化炭素が $1\\,\\mathrm{mol}$ で，反応物がすべて単体の式を選ぶ．$\\ce{CO2}$ は単体ではなく，酸素の単体は O 原子ではなく $\\ce{O2}$ である．2 mol 生じる式の反応エンタルピーは，生成エンタルピーの 2 倍になる．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "enthalpy"
+ ],
+ "laws": [
+  "formation-enthalpy"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "反応エンタルピー"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

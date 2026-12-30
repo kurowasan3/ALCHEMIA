@@ -1,0 +1,122 @@
+{
+ "id": "INO-PPT-059",
+ "schema": "alchemia.problem/1",
+ "field": "INO",
+ "unit": "INO-08",
+ "topic": "沈殿の性質から金属イオンを決める",
+ "course": "化学",
+ "level": 2,
+ "minutes": 5,
+ "format": [
+  "condition"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "ある金属イオン X を 1 種類だけ含む無色の水溶液がある．X は $\\ce{Ag+}$，$\\ce{Pb^2+}$，$\\ce{Ba^2+}$，$\\ce{Zn^2+}$ のいずれかである．\\\\ 実験 1　希塩酸を加えると白色沈殿が生じ，この沈殿は熱湯に溶けた．\\\\ 実験 2　水酸化ナトリウム水溶液を少量加えると白色沈殿が生じ，過剰に加えると沈殿は溶けた．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "X のイオン"
+     },
+     {
+      "id": "2",
+      "tex": "X を含む水溶液にクロム酸カリウム水溶液を加えたときに生じる沈殿の色"
+     },
+     {
+      "id": "3",
+      "tex": "X を含む水溶液に硫化水素を通じたときに生じる黒色沈殿の化学式"
+     },
+     {
+      "id": "4",
+      "tex": "実験 2 で，過剰の水酸化ナトリウム水溶液に沈殿が溶けた理由"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\ce{Pb^2+}$",
+    "grading": "選ぶ{$\\ce{Ag+}$|$\\ce{Ba^2+}$|$\\ce{Pb^2+}$|$\\ce{Zn^2+}$}=3"
+   },
+   {
+    "id": "2",
+    "tex": "黄色",
+    "grading": "選ぶ{黄色|赤褐色|白色|青白色}=1"
+   },
+   {
+    "id": "3",
+    "tex": "$\\ce{PbS}$",
+    "grading": "語{PbS|硫化鉛(II)|硫化鉛}"
+   },
+   {
+    "id": "4",
+    "tex": "沈殿が両性水酸化物で，水酸化物イオンと錯イオンをつくったから",
+    "grading": "選ぶ{沈殿が水和して，もとの陽イオンにもどったから|沈殿が酸化されて，溶けやすい物質になったから|沈殿がアンモニアと錯イオンをつくったから|沈殿が両性水酸化物で，水酸化物イオンと錯イオンをつくったから}=4"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 希塩酸で白色沈殿ができるのは $\\ce{Ag+}$ と $\\ce{Pb^2+}$．$\\ce{AgCl}$ は熱湯に溶けないが，$\\ce{PbCl2}$ は熱湯に溶けるので，X は $\\ce{Pb^2+}$．$\\ce{Zn^2+}$ も実験 2 では同じ変化を示すが，希塩酸では沈殿しない．\\[\\ce{Pb^2+ + 2Cl- -> PbCl2}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(2) 黄色のクロム酸鉛(II) が沈殿する．\\[\\ce{Pb^2+ + CrO4^2- -> PbCrO4}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(3) 黒色の硫化鉛(II) $\\ce{PbS}$ が沈殿する．$\\ce{Pb^2+}$ は酸性でも硫化物が沈殿する．"
+    },
+    {
+     "type": "text",
+     "tex": "(4) 水酸化鉛(II) は両性水酸化物で，過剰の水酸化ナトリウム水溶液には錯イオンをつくって溶ける．\\[\\ce{Pb(OH)2 + 2OH- -> [Pb(OH)4]^2-}\\]"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "precipitation",
+  "amphoteric"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "イオンの推定",
+  "沈殿"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ },
+ "zukan": {
+  "page": "ions",
+  "key": "Pb^2+"
+ }
+}

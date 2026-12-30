@@ -1,0 +1,131 @@
+{
+ "id": "POL-RUB-034",
+ "schema": "alchemia.problem/1",
+ "field": "POL",
+ "unit": "POL-03",
+ "topic": "イオン交換樹脂で純水をつくる",
+ "course": "化学",
+ "level": 2,
+ "minutes": 6,
+ "format": [
+  "condition",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "塩化ナトリウム水溶液を，スルホ基をもつ陽イオン交換樹脂（H 形）を詰めた管 I に通し，続いて，その流出液を陰イオン交換樹脂（OH 形）を詰めた管 II に通すと，純水が得られた．どちらの樹脂も十分な量がある．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "管 I の流出液に含まれるおもなイオン"
+     },
+     {
+      "id": "2",
+      "tex": "管 II で $\\ce{Cl-}$ と交換されて出てくるイオンの化学式"
+     },
+     {
+      "id": "3",
+      "tex": "管 II の流出液が純水になる理由"
+     },
+     {
+      "id": "4",
+      "tex": "塩化カルシウム $1.0\\times10^{-3}\\,\\mathrm{mol}$ を含む水溶液を管 I に通したとき，出てくる $\\ce{H+}$ の物質量（有効数字 2 桁）"
+     },
+     {
+      "id": "5",
+      "tex": "使い終わった管 II の樹脂をもとの OH 形にもどすために流す水溶液"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\ce{H+}$ と $\\ce{Cl-}$",
+    "grading": "選ぶ{$\\ce{Na+}$ と $\\ce{OH-}$|$\\ce{Na+}$ と $\\ce{Cl-}$|$\\ce{H+}$ と $\\ce{Cl-}$|$\\ce{H+}$ と $\\ce{OH-}$}=3"
+   },
+   {
+    "id": "2",
+    "tex": "$\\ce{OH-}$",
+    "grading": "語{OH-|水酸化物イオン}"
+   },
+   {
+    "id": "3",
+    "tex": "出てきた陰イオンが，管 I で生じた陽イオンと結びついて水になるから",
+    "grading": "選ぶ{出てきた陰イオンが，管 I で生じた陽イオンと結びついて水になるから|管 II が水以外のものをろ過して除くから|塩化ナトリウムが管 II の中で沈殿するから|塩化水素が気体になって出ていくから}=1"
+   },
+   {
+    "id": "4",
+    "tex": "$2.0\\times10^{-3}\\,\\mathrm{mol}$",
+    "grading": "約{2.0e-3|2} [mol]"
+   },
+   {
+    "id": "5",
+    "tex": "水酸化ナトリウム水溶液",
+    "grading": "選ぶ{希塩酸|塩化ナトリウム水溶液|希硫酸|水酸化ナトリウム水溶液}=4"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 管 I では $\\ce{Na+}$ が樹脂の $\\ce{H+}$ と交換され，流出液は塩酸になる．\\[\\ce{R-SO3H + Na+ -> R-SO3Na + H+}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(2)(3) 管 II では $\\ce{Cl-}$ が樹脂の $\\ce{OH-}$ と交換される．出てきた $\\ce{OH-}$ は $\\ce{H+}$ と結びついて水になるので，イオンがほとんどなくなる．\\[\\ce{H+ + OH- -> H2O}\\]"
+    },
+    {
+     "type": "text",
+     "tex": "(4) $\\ce{Ca^2+}$ は 2 価なので，1 個につき $\\ce{H+}$ 2 個と交換される．$1.0\\times10^{-3}\\times2=2.0\\times10^{-3}\\,\\mathrm{mol}$．"
+    },
+    {
+     "type": "text",
+     "tex": "(5) イオン交換は可逆なので，濃い $\\ce{OH-}$ を流すと，$\\ce{Cl-}$ が追い出されて OH 形にもどる．"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  "functional-polymer",
+  "acid-base"
+ ],
+ "laws": [],
+ "misconceptions": [],
+ "tags": [
+  "条件判断",
+  "イオン交換樹脂"
+ ],
+ "provenance": {
+  "created": "2026-12-30",
+  "method": "AI生成（Claude）。入試基礎が手薄な単元の増問"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "chemistry": true,
+   "human": false
+  },
+  "verified": false
+ },
+ "zukan": {
+  "page": "polymers",
+  "key": "anion-exchange"
+ }
+}

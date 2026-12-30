@@ -183,6 +183,8 @@ def check_problem(d, p, K, R, ids_seen):
 
     # 単位
     for x in p['answer']['parts']:
+        if re.search(r'<[A-Za-z]', x.get('grading', '')):
+            R.err(where, f'({x["id"]}) 選択肢の < のすぐ後に英字があり、HTML のタグとして読まれます（< の後に空白を入れます）')
         for u in re.findall(r'\[([^\[\]]+)\]\s*$', x.get('grading', '')):
             if u.strip() not in UNITS:
                 R.err(where, f'({x["id"]}) の単位 [{u}] が単位表にありません（tools/validate_content.py の UNITS）')

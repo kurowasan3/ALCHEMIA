@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-08",
- "topic": "温度の異なる連結容器での気体の分配",
+ "topic": "温度の異なる 2 球をつないだ気体温度計（物質量の配分と測れる圧力の上限）",
  "course": "化学",
  "level": 3,
  "minutes": 18,
@@ -16,30 +16,30 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "容積 $2.0\\,\\mathrm L$ の容器 A と容積 $3.0\\,\\mathrm L$ の容器 B がコックでつながれている．コックを閉じて A にメタン $0.040\\,\\mathrm{mol}$，B に酸素 $0.20\\,\\mathrm{mol}$ を入れ，ともに 27 ℃ に保った．$R=8.3\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，27 ℃ の水の飽和蒸気圧を $3.6\\times10^{3}\\,\\mathrm{Pa}$ とし，連結部の容積と容器の熱膨張，液体の水の体積は無視する．答えは有効数字2桁で示せ．"
+    "tex": "容積 $2.0\\,\\mathrm L$ のガラス球 A と容積 $1.0\\,\\mathrm L$ のガラス球 B を細い管でつなぎ，27 ℃ で圧力が $1.0\\times10^{5}\\,\\mathrm{Pa}$ になるようにヘリウムを封入して密閉した．A には圧力計がついている．この装置を温度計として使うため，A はつねに 27 ℃ の水槽に入れておき，B だけを温度を測りたい場所に置く．\n管の容積とガラスの熱膨張は無視し，気体は理想気体とする．$R=8.3\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，絶対温度は $T\\,[\\mathrm K]=t\\,[{}^\\circ\\mathrm C]+273$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "A 内の圧力は何 Pa か．"
+      "tex": "封入したヘリウムは何 mol か．有効数字2桁で答えよ．"
      },
      {
       "id": "2",
-      "tex": "27 ℃ のままコックを開いて十分に時間がたったとき，メタンの分圧は何 Pa か．"
+      "tex": "B を 327 ℃ の電気炉に入れ，十分に時間がたった．圧力計の示す圧力は何 Pa か．また，このとき B の中にあるヘリウムは何 mol か．有効数字2桁で答えよ．"
      },
      {
       "id": "3",
-      "tex": "コックを開いたまま，A を 27 ℃，B を 227 ℃ に保った．十分に時間がたったときの圧力は何 Pa か．また，このとき A 内にある気体は何 mol か．A に入っている気体の割合は，A の容積の割合 $\\dfrac{2.0}{5.0}$ と比べて大きいか小さいか．"
+      "tex": "B を温度のわからない炉に入れると，圧力計は $1.25\\times10^{5}\\,\\mathrm{Pa}$ を示した．炉の温度は何 ℃ か．"
      },
      {
       "id": "4",
-      "tex": "次に A，B をともに 227 ℃ にしてメタンを完全燃焼させた．燃焼後の 227 ℃ での圧力は何 Pa か．水はすべて気体であったとする．"
+      "tex": "B をどれほど高温にしても，圧力計の示す値はある値をこえない．その値は何 Pa か．有効数字2桁で答え，理由を述べよ．"
      },
      {
       "id": "5",
-      "tex": "(4) の後でコックを閉じ，B だけを 27 ℃ まで冷却した．B 内で液体として存在する水は何 mol か．"
+      "tex": "A の容積だけを $0.50\\,\\mathrm L$ に変えた装置をつくり，同様に 27 ℃ で $1.0\\times10^{5}\\,\\mathrm{Pa}$ になるようにヘリウムを封入した．B を 327 ℃ にしたときの圧力は何 Pa か．有効数字2桁で答えよ．また，B の温度の変化を圧力の変化として大きく読み取るには，A の容積を大きくするのと小さくするのとどちらがよいか．"
      }
     ]
    }
@@ -50,23 +50,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$5.0\\times10^{4}\\,\\mathrm{Pa}$"
+    "tex": "$0.12\\,\\mathrm{mol}$",
+    "grading": "約{0.12|2} [mol]"
    },
    {
     "id": "2",
-    "tex": "$2.0\\times10^{4}\\,\\mathrm{Pa}$"
+    "tex": "圧力 $1.2\\times10^{5}\\,\\mathrm{Pa}$，B の中のヘリウム $0.024\\,\\mathrm{mol}$",
+    "grading": "圧力：約{1.2e5|2} [Pa] ; B の中：約{0.024|2} [mol]"
    },
    {
     "id": "3",
-    "tex": "$1.6\\times10^{5}\\,\\mathrm{Pa}$，$0.13\\,\\mathrm{mol}$，大きい"
+    "tex": "477 ℃（$750\\,\\mathrm K$）",
+    "grading": "約{477|3} [℃]"
    },
    {
     "id": "4",
-    "tex": "$2.0\\times10^{5}\\,\\mathrm{Pa}$"
+    "tex": "$1.5\\times10^{5}\\,\\mathrm{Pa}$．B が高温になるほど B に入っていられるヘリウムは少なくなり，極限ではほぼすべてが A（27 ℃，$2.0\\,\\mathrm L$）に集まるので，圧力は A に全量が入ったときの値に近づくだけでこえることはない．",
+    "grading": "約{1.5e5|2} [Pa] ; 理由：記述"
    },
    {
     "id": "5",
-    "tex": "$0.044\\,\\mathrm{mol}$"
+    "tex": "$1.5\\times10^{5}\\,\\mathrm{Pa}$．A の容積を小さくするほうがよい．",
+    "grading": "圧力：約{1.5e5|2} [Pa] ; A の容積：選ぶ{大きくする|小さくする}=2"
    }
   ]
  },
@@ -77,37 +82,38 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　$P=\\dfrac{0.040\\times8.3\\times10^{3}\\times300}{2.0}=4.98\\times10^{4}\\approx\\boldsymbol{5.0\\times10^{4}\\,\\mathrm{Pa}}$．\n\n\\textbf{(2)}　メタンが $5.0\\,\\mathrm L$ に広がるので $\\dfrac{0.040\\times8.3\\times10^{3}\\times300}{5.0}=1.99\\times10^{4}\\approx\\boldsymbol{2.0\\times10^{4}\\,\\mathrm{Pa}}$．\n\n\\textbf{(3)}　コックが開いているので A と B の圧力 $P$ は等しい．各容器の物質量は $n=\\dfrac{PV}{RT}$ なので\n\\[\\dfrac{P}{R}\\left(\\dfrac{2.0}{300}+\\dfrac{3.0}{500}\\right)=0.24\\quad\\Rightarrow\\quad P=\\dfrac{0.24\\times8.3\\times10^{3}}{0.01267}=1.57\\times10^{5}\\approx\\boldsymbol{1.6\\times10^{5}\\,\\mathrm{Pa}}\\]\nA 内は $n_\\mathrm A=\\dfrac{1.57\\times10^{5}\\times2.0}{8.3\\times10^{3}\\times300}=0.126\\approx\\boldsymbol{0.13\\,\\mathrm{mol}}$．全体の $\\dfrac{0.126}{0.24}=53\\,\\%$ で，容積の割合 $40\\,\\%$ より\\textbf{大きい}．同じ圧力なら低温の容器ほど単位体積あたりの物質量が多い（$n/V\\propto1/T$）からである．\n\n\\textbf{(4)}　$\\ce{CH4 + 2O2 -> CO2 + 2H2O}$ で気体の総物質量は変わらず $0.24\\,\\mathrm{mol}$．\n\\[P=\\dfrac{0.24\\times8.3\\times10^{3}\\times500}{5.0}=1.99\\times10^{5}\\approx\\boldsymbol{2.0\\times10^{5}\\,\\mathrm{Pa}}\\]\n\n\\textbf{(5)}　燃焼で生じた水は $0.080\\,\\mathrm{mol}$．同じ温度で均一になっているので，B には容積の割合 $\\dfrac{3.0}{5.0}$ の $0.048\\,\\mathrm{mol}$ がある．27 ℃ で B に気体として存在できる水は\n\\[\\dfrac{3.6\\times10^{3}\\times3.0}{8.3\\times10^{3}\\times300}=4.3\\times10^{-3}\\,\\mathrm{mol}\\]\nしたがって液体は $0.048-0.0043=0.0437\\approx\\boldsymbol{0.044\\,\\mathrm{mol}}$．\\hfill$\\square$"
+     "tex": "つながった容器では，十分に時間がたつと各部の圧力 $P$ は等しく，温度の違う部分ごとに状態方程式が成り立つ．物質量の合計 $n$ は一定なので\n\\[n=\\frac{PV_\\mathrm A}{RT_\\mathrm A}+\\frac{PV_\\mathrm B}{RT_\\mathrm B}\\quad\\Longrightarrow\\quad P=\\frac{nR}{\\dfrac{V_\\mathrm A}{T_\\mathrm A}+\\dfrac{V_\\mathrm B}{T_\\mathrm B}}\\]\n各部の物質量は「容積／絶対温度」に比例して配分される．\n\n\\textbf{(1)}　$n=\\dfrac{1.0\\times10^{5}\\times3.0}{8.3\\times10^{3}\\times300}=0.120\\approx\\boldsymbol{0.12\\,\\mathrm{mol}}$．\n\n\\textbf{(2)}　はじめ $nR=\\dfrac{1.0\\times10^{5}\\times3.0}{300}$ と書けるので\n\\[P=\\frac{1.0\\times10^{5}\\times\\dfrac{3.0}{300}}{\\dfrac{2.0}{300}+\\dfrac{1.0}{600}}=1.0\\times10^{5}\\times\\frac{0.0100}{0.00833}=\\boldsymbol{1.2\\times10^{5}\\,\\mathrm{Pa}}\\]\nB の中のヘリウムは\n\\[n_\\mathrm B=\\frac{1.2\\times10^{5}\\times1.0}{8.3\\times10^{3}\\times600}=\\boldsymbol{0.024\\,\\mathrm{mol}}\\]\nはじめ B には $0.040\\,\\mathrm{mol}$（全体の $\\dfrac13$）あったので，$0.016\\,\\mathrm{mol}$ が A へ移った．\n\n\\textbf{(3)}　$\\dfrac{2.0}{300}+\\dfrac{1.0}{T_\\mathrm B}=\\dfrac{1.0\\times10^{5}\\times3.0/300}{1.25\\times10^{5}}=8.00\\times10^{-3}$ より $\\dfrac{1.0}{T_\\mathrm B}=1.33\\times10^{-3}$，$T_\\mathrm B=750\\,\\mathrm K$，すなわち $\\boldsymbol{477\\,{}^\\circ\\mathrm C}$．\n\n\\textbf{(4)}　$T_\\mathrm B\\to\\infty$ で $\\dfrac{V_\\mathrm B}{T_\\mathrm B}\\to0$ となり，\n\\[P\\to\\frac{nRT_\\mathrm A}{V_\\mathrm A}=1.0\\times10^{5}\\times\\frac{3.0}{2.0}=\\boldsymbol{1.5\\times10^{5}\\,\\mathrm{Pa}}\\]\n高温の B からは気体が追い出され，全量が 27 ℃ の A に集まった状態に近づくだけなので，これをこえない．B が高温になるほど，同じ温度差に対する圧力の変化は小さくなる（高温ほど目盛りがつまる）．\n\n\\textbf{(5)}　封入量は $n'R=\\dfrac{1.0\\times10^{5}\\times1.5}{300}$ なので\n\\[P=\\frac{1.0\\times10^{5}\\times\\dfrac{1.5}{300}}{\\dfrac{0.50}{300}+\\dfrac{1.0}{600}}=1.0\\times10^{5}\\times\\frac{0.00500}{0.00333}=\\boldsymbol{1.5\\times10^{5}\\,\\mathrm{Pa}}\\]\n同じ 327 ℃ でも圧力の上昇は (2) の $0.2\\times10^{5}$ に対して $0.5\\times10^{5}\\,\\mathrm{Pa}$ と大きい．A が小さいと，B から追い出された気体が狭い A に押し込まれるので，圧力の変化が大きくなる．よって A の容積は\\textbf{小さくする}ほうがよい．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "つながった容器では圧力が等しく，各容器の物質量は容積／絶対温度に比例して分配される．燃焼で気体の総物質量が変わらないことと，冷却した容器内で気体として残れる水の量（飽和蒸気圧）から凝縮量を求める．"
+  "tex": "温度の異なる容器をつないだとき，圧力は全体で等しく，各部の物質量は「容積／絶対温度」に比例して配分される．物質量の保存から圧力を求め，逆に圧力から高温部の温度を決める．高温部から追い出された気体が低温部に集まる極限を考えて，圧力の上限や装置の感度を判断する．"
  },
  "concepts": [
   "ideal-gas",
-  "mole",
-  "vapor-pressure"
+  "mole"
  ],
- "laws": [],
+ "laws": [
+  "ideal-gas-law",
+  "boyle-charles"
+ ],
  "misconceptions": [],
  "tags": [
   "気体の状態方程式",
   "連結容器",
   "温度差",
-  "燃焼",
-  "飽和蒸気圧"
+  "気体温度計"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

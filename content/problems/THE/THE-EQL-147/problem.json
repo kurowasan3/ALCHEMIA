@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "吸着平衡（ラングミュアの式）の直線化による飽和吸着量と比表面積・細孔による表面積の増大",
+ "topic": "活性炭への二酸化炭素の吸着平衡の温度変化（吸着の反応エンタルピーと，温度・圧力の切りかえによる回収量）",
  "course": "化学",
  "level": 3,
  "minutes": 20,
@@ -16,30 +16,30 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "固体の表面には気体分子を1個ずつ吸着できる場所（吸着点）があり，吸着点の総数のうち分子が吸着している割合 $\\theta$ は，気体の圧力を $p$，吸着平衡定数を $K$ として\n\\[ \\theta=\\frac{Kp}{1+Kp} \\]\nで表されるとする（吸着は1層だけ）．吸着した気体の体積（$0\\,^\\circ\\mathrm{C}$，$1.013\\times10^{5}\\,\\mathrm{Pa}$ に換算）を $V$，すべての吸着点が埋まったときの $V$ を $V_\\infty$ とすると $\\theta=V/V_\\infty$ である．ある多孔質の吸着剤 $2.00\\,\\mathrm{g}$ に $0\\,^\\circ\\mathrm{C}$ で気体 Z を吸着させ，次の結果を得た．\n\\[ \\begin{array}{c|ccc} p\\ [\\mathrm{Pa}] & 2.00\\times10^{4} & 5.00\\times10^{4} & 1.00\\times10^{5} \\\\ \\hline V\\ [\\mathrm{mL}] & 14.3 & 25.0 & 33.3 \\end{array} \\]\n標準状態の気体のモル体積は $22.4\\,\\mathrm{L/mol}$，アボガドロ定数は $6.02\\times10^{23}\\,/\\mathrm{mol}$ とする．"
+    "tex": "活性炭は二酸化炭素 $\\ce{CO2}$ を表面に吸着する．吸着は 1 層だけで，表面の吸着点のうち $\\ce{CO2}$ が占めている割合 $\\theta$ は，$\\ce{CO2}$ の圧力を $p$ として\n\\[ \\theta=\\frac{Kp}{1+Kp}\\qquad(K\\ \\text{は温度で決まる吸着平衡定数}) \\]\nで表されるとする．ある活性炭 $2.00\\,\\mathrm g$ が吸着する $\\ce{CO2}$ の体積（標準状態に換算した値）を $v$ とすると，$\\theta=\\dfrac{v}{v_\\infty}$ である．$v_\\infty$ はすべての吸着点が埋まったときの $v$ で，温度によらず $60.0\\,\\mathrm{mL}$ である．\nこの活性炭 $2.00\\,\\mathrm g$ を，$\\ce{CO2}$ の圧力 $2.00\\times10^{4}\\,\\mathrm{Pa}$ のもとで平衡にすると，吸着量 $v$ は $273\\,\\mathrm K$ で $30.0\\,\\mathrm{mL}$，$303\\,\\mathrm K$ で $12.0\\,\\mathrm{mL}$ であった．\n標準状態の気体のモル体積は $22.4\\,\\mathrm{L/mol}$，気体定数は $R=8.31\\,\\mathrm{J/(K\\cdot mol)}$，$\\log_e2=0.693$ とする．また，吸着平衡定数 $K$ は，吸着 $1\\,\\mathrm{mol}$ あたりの反応エンタルピー $\\Delta H$（温度によらないとする）を用いて\n\\[ \\log_e\\frac{K_2}{K_1}=-\\frac{\\Delta H}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right) \\]\n（$K_1$，$K_2$ は温度 $T_1$，$T_2$ での値）の関係を満たすものとする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "上の式を変形して，$\\dfrac{p}{V}$ が $p$ の1次式になることを示し，その傾きと切片を $K$，$V_\\infty$ で表せ．"
+      "tex": "$273\\,\\mathrm K$ と $303\\,\\mathrm K$ での吸着平衡定数 $K$〔$\\mathrm{Pa^{-1}}$〕をそれぞれ有効数字 2 桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "表の値から $V_\\infty$ と $K$ を有効数字2桁で求めよ．"
+      "tex": "$\\ce{CO2}$ の吸着の $\\Delta H$〔kJ/mol〕を有効数字 2 桁で求めよ．また，吸着が発熱になる理由を，吸着によって分子の動きがどう変わるかに注目して簡潔に述べよ．"
      },
      {
       "id": "3",
-      "tex": "吸着した Z 1分子が表面で占める面積を $2.0\\times10^{-19}\\,\\mathrm{m^2}$ として，この吸着剤 $1\\,\\mathrm{g}$ あたりの表面積（比表面積）を有効数字2桁で求めよ．"
+      "tex": "$\\ce{CO2}$ の圧力を $2.00\\times10^{4}\\,\\mathrm{Pa}$ に保ったまま，$273\\,\\mathrm K$ で平衡にした活性炭 $2.00\\,\\mathrm g$ を $303\\,\\mathrm K$ に温めると，放出される $\\ce{CO2}$ は標準状態で何 mL か．また，それは何 mol か．有効数字 2 桁で答えよ．"
      },
      {
       "id": "4",
-      "tex": "圧力を $1.00\\times10^{5}\\,\\mathrm{Pa}$ から2倍にすると，吸着量は何倍になるか（有効数字2桁）．また，$\\theta=0.90$ にするのに必要な圧力を有効数字2桁で求めよ．"
+      "tex": "$273\\,\\mathrm K$ で $\\theta=0.80$ にするのに必要な $\\ce{CO2}$ の圧力を有効数字 2 桁で求めよ．"
      },
      {
       "id": "5",
-      "tex": "この吸着剤の表面積が大きいのは細孔のためである．$1\\,\\mathrm{cm}\\times1\\,\\mathrm{cm}$，厚さ $2.0\\,\\mu\\mathrm{m}$ の膜を貫く半径 $3.0\\,\\mathrm{nm}$ の円筒形の細孔が，表面 $50\\,\\mathrm{nm^2}$ あたり1個あいているとする．細孔の内壁と膜の表裏の面の面積の和は，細孔のない同じ大きさの膜の表裏の面積の何倍か．有効数字2桁で求めよ（膜の側面は無視する）．"
+      "tex": "活性炭 $2.00\\,\\mathrm g$ に，「$273\\,\\mathrm K$・$\\ce{CO2}$ の圧力 (4) の値」で $\\ce{CO2}$ を吸着させたあと，「$303\\,\\mathrm K$・$2.00\\times10^{4}\\,\\mathrm{Pa}$」にして放出させる．1 回の操作で取り出せる $\\ce{CO2}$ は標準状態で何 mL か．また，それは (3) の何倍か．"
      }
     ]
    }
@@ -50,23 +50,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\dfrac{p}{V}=\\dfrac{1}{V_\\infty}\\,p+\\dfrac{1}{KV_\\infty}$．傾き $\\dfrac{1}{V_\\infty}$，切片 $\\dfrac{1}{KV_\\infty}$"
+    "tex": "$273\\,\\mathrm K$：$5.0\\times10^{-5}\\,\\mathrm{Pa^{-1}}$，$303\\,\\mathrm K$：$1.3\\times10^{-5}\\,\\mathrm{Pa^{-1}}$（$1.25\\times10^{-5}$）",
+    "grading": "273 K：約{5.0e-5|2} ; 303 K：約{1.3e-5|2}"
    },
    {
     "id": "2",
-    "tex": "$V_\\infty=50\\,\\mathrm{mL}$，$K=2.0\\times10^{-5}\\,\\mathrm{Pa^{-1}}$"
+    "tex": "$\\Delta H=-32\\,\\mathrm{kJ/mol}$．気体の分子が表面に捕らえられると自由に動き回れなくなる（乱雑さが減る）ので，それでも吸着が自然に起こるためには，分子と表面の間に引力がはたらいてエネルギーが下がる（発熱する）必要があるから．",
+    "grading": "ΔH：約{-32|2} [kJ/mol] ; 理由：記述"
    },
    {
     "id": "3",
-    "tex": "$1.3\\times10^{2}\\,\\mathrm{m^2/g}$"
+    "tex": "$18\\,\\mathrm{mL}$，$8.0\\times10^{-4}\\,\\mathrm{mol}$",
+    "grading": "体積：約{18|2} [mL] ; 物質量：約{8.0e-4|2} [mol]"
    },
    {
     "id": "4",
-    "tex": "$1.2$ 倍，$4.5\\times10^{5}\\,\\mathrm{Pa}$"
+    "tex": "$8.0\\times10^{4}\\,\\mathrm{Pa}$",
+    "grading": "約{8.0e4|2} [Pa]"
    },
    {
     "id": "5",
-    "tex": "$3.8\\times10^{2}$ 倍"
+    "tex": "$36\\,\\mathrm{mL}$，$2.0$ 倍",
+    "grading": "体積：約{36|2} [mL] ; 倍率：約{2.0|2} [倍]"
    }
   ]
  },
@@ -77,36 +82,42 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　$\\dfrac{V}{V_\\infty}=\\dfrac{Kp}{1+Kp}$ の逆数をとると $\\dfrac{V_\\infty}{V}=\\dfrac{1}{Kp}+1$．両辺に $\\dfrac{p}{V_\\infty}$ をかけて\n\\[ \\frac{p}{V}=\\frac{1}{V_\\infty}\\,p+\\frac{1}{KV_\\infty} \\]\n傾き $\\boldsymbol{\\dfrac{1}{V_\\infty}}$，切片 $\\boldsymbol{\\dfrac{1}{KV_\\infty}}$ の直線になる．\n\n\\textbf{(2)}　$\\dfrac{p}{V}$ は順に $1.40\\times10^{3}$，$2.00\\times10^{3}$，$3.00\\times10^{3}\\,\\mathrm{Pa/mL}$ で，3点は1直線上にある．傾きは $\\dfrac{3.00\\times10^{3}-1.40\\times10^{3}}{1.00\\times10^{5}-2.00\\times10^{4}}=2.0\\times10^{-2}\\,\\mathrm{mL^{-1}}$ なので $V_\\infty=\\boldsymbol{50\\,\\mathrm{mL}}$．切片は $1.40\\times10^{3}-2.0\\times10^{-2}\\times2.00\\times10^{4}=1.0\\times10^{3}\\,\\mathrm{Pa/mL}$ なので\n\\[ K=\\frac{1}{1.0\\times10^{3}\\times50}=\\boldsymbol{2.0\\times10^{-5}\\,\\mathrm{Pa^{-1}}} \\]\n\n\\textbf{(3)}　1層を埋める Z は $\\dfrac{50\\times10^{-3}}{22.4}=2.23\\times10^{-3}\\,\\mathrm{mol}$，分子数 $2.23\\times10^{-3}\\times6.02\\times10^{23}=1.34\\times10^{21}$．表面積は $1.34\\times10^{21}\\times2.0\\times10^{-19}=2.7\\times10^{2}\\,\\mathrm{m^2}$（$2.00\\,\\mathrm{g}$ あたり）なので，比表面積は $\\boldsymbol{1.3\\times10^{2}\\,\\mathrm{m^2/g}}$．\n\n\\textbf{(4)}　$p=1.00\\times10^{5}$ では $Kp=2.0$，$\\theta=\\dfrac{2.0}{3.0}=0.667$．$p=2.00\\times10^{5}$ では $Kp=4.0$，$\\theta=\\dfrac{4.0}{5.0}=0.80$．比は $\\dfrac{0.80}{0.667}=\\boldsymbol{1.2}$ 倍で，2倍にはならない．吸着点の数に限りがあるので，空いた吸着点 $(1-\\theta)$ が減るほど圧力を上げても増えにくくなる．\n$\\theta=0.90$ では $\\dfrac{Kp}{1+Kp}=0.90$ より $Kp=9.0$，$p=\\dfrac{9.0}{2.0\\times10^{-5}}=\\boldsymbol{4.5\\times10^{5}\\,\\mathrm{Pa}}$．\n\n\\textbf{(5)}　細孔の数は $\\dfrac{1\\times10^{-4}\\,\\mathrm{m^2}}{50\\times10^{-18}\\,\\mathrm{m^2}}=2.0\\times10^{12}$ 個．1個の内壁の面積は $2\\pi rL=2\\pi\\times3.0\\times10^{-9}\\times2.0\\times10^{-6}=3.77\\times10^{-14}\\,\\mathrm{m^2}$ なので，内壁の合計は $7.54\\times10^{-2}\\,\\mathrm{m^2}=754\\,\\mathrm{cm^2}$．表裏の面は穴の分（$\\pi r^2/50\\,\\mathrm{nm^2}=0.57$）だけ減り $2\\times(1-0.57)=0.87\\,\\mathrm{cm^2}$．合計 $755\\,\\mathrm{cm^2}$ を細孔のない膜の $2\\,\\mathrm{cm^2}$ で割って $\\boldsymbol{3.8\\times10^{2}}$ 倍．表面積のほとんどが細孔の内壁であり，吸着量は吸着点の総数（表面積）に比例するので，細孔の多い物質ほど吸着能力が大きい．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} $\\theta=\\dfrac{Kp}{1+Kp}$ を $K$ について解くと $K=\\dfrac{\\theta}{(1-\\theta)p}$．\n$273\\,\\mathrm K$：$\\theta=\\dfrac{30.0}{60.0}=0.500$，$K=\\dfrac{0.500}{0.500\\times2.00\\times10^{4}}=\\boldsymbol{5.0\\times10^{-5}\\,\\mathrm{Pa^{-1}}}$．\n$303\\,\\mathrm K$：$\\theta=\\dfrac{12.0}{60.0}=0.200$，$K=\\dfrac{0.200}{0.800\\times2.00\\times10^{4}}=\\boldsymbol{1.25\\times10^{-5}\\,\\mathrm{Pa^{-1}}}$．\n温度が高いほど $K$ が小さい（吸着しにくい）．\n\n\\textbf{(2)} $\\dfrac{K_2}{K_1}=\\dfrac{1.25\\times10^{-5}}{5.0\\times10^{-5}}=\\dfrac14$ なので $\\log_e\\dfrac{K_2}{K_1}=-2\\times0.693=-1.386$．\n\\[ \\frac1{303}-\\frac1{273}=-3.63\\times10^{-4}\\,\\mathrm{K^{-1}},\\qquad \\Delta H=-\\frac{R\\log_e(K_2/K_1)}{\\dfrac1{T_2}-\\dfrac1{T_1}}=-\\frac{8.31\\times(-1.386)}{-3.63\\times10^{-4}}=-3.2\\times10^{4}\\,\\mathrm{J/mol} \\]\n$\\Delta H=\\boldsymbol{-32\\,\\mathrm{kJ/mol}}$（発熱）．温度を上げると $K$ が小さくなること（平衡が吸熱の向き＝脱着の向きに移る）とも合う．\n気体の分子は空間を自由に飛び回っているが，吸着すると表面に捕らえられて動きが大きく制限される（乱雑さが減る）．乱雑さが減る変化が自然に起こるには，それを上回ってエネルギーが下がること，すなわち分子と表面の間の引力による発熱が必要である．\n\n\\textbf{(3)} 同じ圧力で $273\\,\\mathrm K$ では $30.0\\,\\mathrm{mL}$，$303\\,\\mathrm K$ では $12.0\\,\\mathrm{mL}$ 吸着しているので，温めると差の $\\boldsymbol{18\\,\\mathrm{mL}}$ が放出される．物質量は $\\dfrac{18.0\\times10^{-3}}{22.4}=\\boldsymbol{8.0\\times10^{-4}\\,\\mathrm{mol}}$．\n\n\\textbf{(4)} $\\theta=0.80$ のとき $Kp=\\dfrac{\\theta}{1-\\theta}=4.0$ なので $p=\\dfrac{4.0}{5.0\\times10^{-5}}=\\boldsymbol{8.0\\times10^{4}\\,\\mathrm{Pa}}$．\n\n\\textbf{(5)} 吸着させたときの $v=0.80\\times60.0=48.0\\,\\mathrm{mL}$，放出させたあとの $v$ は $303\\,\\mathrm K$・$2.00\\times10^{4}\\,\\mathrm{Pa}$ で $12.0\\,\\mathrm{mL}$．取り出せるのは $48.0-12.0=\\boldsymbol{36\\,\\mathrm{mL}}$ で，(3) の $\\boldsymbol{2.0}$ 倍．\n吸着させるときは低温・高圧，放出させるときは高温・低圧にすると，$\\theta$ の差が大きくなり，1 回の操作で多くの気体を出し入れできる（温度と圧力の切りかえによる気体の分離・回収の考え方）．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "有限個の吸着点への1層吸着（θ=Kp/(1+Kp)）は p/V を p に対してプロットすると直線になり，傾きから飽和吸着量，切片から吸着平衡定数が求まる．飽和吸着量と1分子の占有面積から表面積が決まり，吸着点に限りがあるため圧力を上げても吸着量は比例して増えない．細孔の内壁が表面積の大部分を占めることを円筒のモデルで見積もる．"
+  "tex": "吸着も平衡であり，吸着平衡定数 $K$ は温度によって変わる．2 つの温度での $K$ から吸着の反応エンタルピーが求まり，吸着は発熱なので高温で吸着量が減る．低温・高圧で吸着させ，高温・低圧で放出させると，多くの気体を出し入れできる．"
  },
  "concepts": [
-  "chemical-equilibrium"
+  "chemical-equilibrium",
+  "enthalpy",
+  "carbon-silicon"
  ],
- "laws": [],
+ "laws": [
+  "equilibrium-law",
+  "le-chatelier",
+  "molar-volume"
+ ],
  "misconceptions": [],
  "tags": [
   "吸着平衡",
   "ラングミュアの式",
-  "直線化",
-  "比表面積",
-  "細孔",
-  "飽和"
+  "吸着熱",
+  "温度変化",
+  "ファントホッフの式",
+  "二酸化炭素の回収"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

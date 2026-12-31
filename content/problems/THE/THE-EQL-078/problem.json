@@ -3,10 +3,10 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "酸と塩基の両方が触媒となる反応の速度定数の pH 依存性（V 字形）",
+ "topic": "水素イオンが触媒の加水分解（半減期から決める触媒定数と緩衝液中での分解の速さ）",
  "course": "化学",
  "level": 3,
- "minutes": 20,
+ "minutes": 18,
  "format": [
   "calc",
   "condition"
@@ -16,59 +16,53 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "ある医薬品 P の水溶液中での加水分解は，P について一次反応 $v=k[\\mathrm P]$ で進み，$\\ce{H+}$ と $\\ce{OH-}$ がどちらも触媒としてはたらく．pH を一定に保った 25 ℃ の水溶液中では，速度定数 $k$ は\n\\[k=k_{\\mathrm A}[\\ce{H+}]+k_{\\mathrm B}[\\ce{OH-}]\\]\nで表され，$k_{\\mathrm A}=1.0\\times10^{2}\\,\\mathrm{L/(mol\\cdot s)}$，$k_{\\mathrm B}=1.0\\times10^{6}\\,\\mathrm{L/(mol\\cdot s)}$ である．水のイオン積は $K_{\\mathrm w}=1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$，$\\log_{10}2=0.30$，$\\log_e2=0.69$ とする．"
+    "tex": "グリコシド結合をもつある化合物 G は，水溶液中で $\\ce{H+}$ を触媒として加水分解される．水は大過剰にあり，$\\ce{H+}$ は反応で消費されないので，$[\\ce{H+}]$ が一定の溶液中では，G の分解は G について一次反応 $v=k[\\mathrm G]$ となる．一定温度で，濃度の異なる塩酸に G を少量溶かし，G の濃度が半分になるまでの時間（半減期）$t_{1/2}$ を測定した．\n\\[\\begin{array}{c|ccc}\n\\text{塩酸の濃度}\\ [\\mathrm{mol/L}] & 0.100 & 0.050 & 0.020 \\\\ \\hline\nt_{1/2}\\ [\\mathrm s] & 693 & 1.39\\times10^{3} & 3.47\\times10^{3}\n\\end{array}\\]\n一次反応では $k\\,t_{1/2}=\\log_e2$ が成り立つ．塩酸は完全に電離し，G を溶かしても $[\\ce{H+}]$ は変わらないものとする．$\\log_e2=0.693$，$\\log_e10=2.30$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "pH が十分低い領域と十分高い領域で，$\\log_{10}k$ を pH の 1 次式でそれぞれ表せ．"
+      "tex": "表から，速度定数 $k$ が $[\\ce{H+}]$ に比例すること（$k=k_{\\mathrm H}[\\ce{H+}]$）を示し，$k_{\\mathrm H}$ を単位とともに有効数字2桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "$k$ が最小になる pH と，そのときの $k$ を求めよ．"
+      "tex": "$0.100\\,\\mathrm{mol/L}$ の塩酸中で，G の 90 \\% が分解するまでの時間を有効数字2桁で求めよ．"
      },
      {
       "id": "3",
-      "tex": "pH 3.0 と pH 8.0 の水溶液中での P の半減期をそれぞれ有効数字 2 桁で求め，どちらで P が速く分解するか答えよ．"
+      "tex": "酢酸 $0.10\\,\\mathrm{mol/L}$ と酢酸ナトリウム $0.10\\,\\mathrm{mol/L}$ を含む緩衝液に G を溶かした．この溶液中での G の半減期は何日か．有効数字2桁で求めよ．酢酸の電離定数は $K_{\\mathrm a}=2.7\\times10^{-5}\\,\\mathrm{mol/L}$，$1\\,\\text{日}=8.64\\times10^{4}\\,\\mathrm s$ とし，$\\ce{H+}$ 以外は触媒としてはたらかないものとする．"
      },
      {
       "id": "4",
-      "tex": "横軸に pH，縦軸に $\\log_{10}k$ をとったグラフで，(1) の 2 本の直線の交点と，実際の曲線の最低点を比べる．最低点の pH は交点の pH と一致するか．また，最低点の $\\log_{10}k$ は交点の値より何だけ大きいか．"
+      "tex": "(3) の緩衝液を，(i) 純水で 10 倍にうすめた場合，(ii) 酢酸ナトリウムの濃度だけを $1.0\\,\\mathrm{mol/L}$ にした場合，それぞれ G の半減期は (3) の何倍になるか．"
      }
     ]
    }
   ]
  },
- "figures": [
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "解答図：酸と塩基の両方が触媒となる反応の速度定数の pH 依存性（V 字形）",
-   "caption": "解答図"
-  }
- ],
+ "figures": [],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "低い領域：$\\log_{10}k=-\\mathrm{pH}+2.0$，高い領域：$\\log_{10}k=\\mathrm{pH}-8.0$"
+    "tex": "$[\\ce{H+}]\\times t_{1/2}$ が一定（$69.3\\,\\mathrm{mol\\cdot s/L}$）なので $k\\propto[\\ce{H+}]$．$k_{\\mathrm H}=1.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot s)}$",
+    "grading": "約{1.0e-2|2}"
    },
    {
     "id": "2",
-    "tex": "pH 5.0，$k=2.0\\times10^{-3}\\,\\mathrm{s^{-1}}$"
+    "tex": "$2.3\\times10^{3}\\,\\mathrm s$",
+    "grading": "約{2.3e3|2} [s]"
    },
    {
     "id": "3",
-    "tex": "pH 3.0：$6.9\\,\\mathrm s$，pH 8.0：$0.69\\,\\mathrm s$，pH 8.0 のほうが速い"
+    "tex": "$30$ 日",
+    "grading": "約{30|2}"
    },
    {
     "id": "4",
-    "tex": "一致する．$\\log_{10}2=0.30$ だけ大きい．"
+    "tex": "(i) 1 倍（変わらない），(ii) 10 倍",
+    "grading": "(i)：約{1|1} [倍] ; (ii)：約{10|2} [倍]"
    }
   ]
  },
@@ -78,42 +72,43 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1)}　低い pH では $[\\ce{OH-}]$ がきわめて小さく第 1 項だけが効き，$k\\fallingdotseq k_{\\mathrm A}[\\ce{H+}]$．\n\\[\\log_{10}k=\\log_{10}k_{\\mathrm A}+\\log_{10}[\\ce{H+}]=\\boldsymbol{-\\mathrm{pH}+2.0}\\]\n高い pH では $k\\fallingdotseq k_{\\mathrm B}[\\ce{OH-}]=k_{\\mathrm B}K_{\\mathrm w}/[\\ce{H+}]$．\n\\[\\log_{10}k=\\log_{10}(k_{\\mathrm B}K_{\\mathrm w})+\\mathrm{pH}=\\boldsymbol{\\mathrm{pH}-8.0}\\]\n傾き $-1$ と $+1$ の直線になる（解答図）．\n\n\\textbf{(2)}　$[\\ce{H+}]=x$ とおくと $k=k_{\\mathrm A}x+\\dfrac{k_{\\mathrm B}K_{\\mathrm w}}{x}$．相加平均と相乗平均の関係より\n\\[k\\geqq2\\sqrt{k_{\\mathrm A}k_{\\mathrm B}K_{\\mathrm w}}=2\\sqrt{1.0\\times10^{2}\\times1.0\\times10^{6}\\times1.0\\times10^{-14}}=2.0\\times10^{-3}\\,\\mathrm{s^{-1}}\\]\n等号は $k_{\\mathrm A}x=\\dfrac{k_{\\mathrm B}K_{\\mathrm w}}{x}$，すなわち $x^2=\\dfrac{k_{\\mathrm B}K_{\\mathrm w}}{k_{\\mathrm A}}=1.0\\times10^{-10}$，$x=1.0\\times10^{-5}$ のとき．よって $\\boldsymbol{\\text{pH 5.0}}$，$\\boldsymbol{k=2.0\\times10^{-3}\\,\\mathrm{s^{-1}}}$．中性（pH 7）ではないことに注意する．$k_{\\mathrm B}$ が $k_{\\mathrm A}$ より大きいので，最小は酸性側にずれる．\n\n\\textbf{(3)}　一次反応の半減期は $t_{1/2}=\\dfrac{\\log_e2}{k}$．\\\\\npH 3.0：$k=1.0\\times10^{2}\\times10^{-3}+1.0\\times10^{6}\\times10^{-11}\\fallingdotseq0.10\\,\\mathrm{s^{-1}}$，$t_{1/2}=\\dfrac{0.69}{0.10}=\\boldsymbol{6.9\\,\\mathrm s}$．\\\\\npH 8.0：$k=1.0\\times10^{2}\\times10^{-8}+1.0\\times10^{6}\\times10^{-6}\\fallingdotseq1.0\\,\\mathrm{s^{-1}}$，$t_{1/2}=\\boldsymbol{0.69\\,\\mathrm s}$．\\\\\n最小の pH 5.0 から pH が 2 離れても 3 離れても，効く項の大きさで速さが決まる．$\\boldsymbol{\\text{pH 8.0 のほうが速い}}$．\n\n\\textbf{(4)}　2 直線の交点は $-\\mathrm{pH}+2.0=\\mathrm{pH}-8.0$ より pH 5.0 で，$\\log_{10}k=-3.0$．(2) の最低点の pH 5.0 と $\\boldsymbol{\\text{一致する}}$．ここでは 2 つの項が等しいので，実際の $k$ は片方の項の 2 倍で\n\\[\\log_{10}(2.0\\times10^{-3})=-3.0+\\log_{10}2=-2.70\\]\nつまり $\\boldsymbol{0.30}$ だけ大きい．交点から pH が 1 離れると 2 つの項は 100 倍違い，曲線はほぼ直線に重なる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} $k=\\dfrac{\\log_e2}{t_{1/2}}$ から各濃度の $k$ を求めると\n\\[ \\frac{0.693}{693}=1.00\\times10^{-3},\\quad \\frac{0.693}{1.39\\times10^{3}}=4.99\\times10^{-4},\\quad \\frac{0.693}{3.47\\times10^{3}}=2.00\\times10^{-4}\\ (\\mathrm{s^{-1}}) \\]\n$[\\ce{H+}]$ が $0.100:0.050:0.020=5:2.5:1$ のとき $k$ も $5:2.5:1$ で，$[\\ce{H+}]$ に比例する．言いかえると $[\\ce{H+}]\\,t_{1/2}$ がどれも $69.3\\,\\mathrm{mol\\cdot s/L}$ で一定．\n\\[ k_{\\mathrm H}=\\frac{k}{[\\ce{H+}]}=\\frac{1.00\\times10^{-3}}{0.100}=\\boldsymbol{1.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot s)}} \\]\n\n\\textbf{(2)} 一次反応では一定時間ごとに同じ割合で減る．残りが $\\dfrac1{10}$ になる時間 $t$ は，$\\log_e\\dfrac{[\\mathrm G]_0}{[\\mathrm G]}=kt$ より\n\\[ t=\\frac{\\log_e10}{k}=\\frac{2.30}{1.00\\times10^{-3}}=\\boldsymbol{2.3\\times10^{3}\\,\\mathrm s} \\]\n（半減期 $693\\,\\mathrm s$ の約 3.3 倍．$\\dfrac12$ を 3 回くり返すと $\\dfrac18$，4 回で $\\dfrac1{16}$ なので，その間にあることとも合う．）\n\n\\textbf{(3)} 酢酸と酢酸ナトリウムが等濃度の緩衝液では $[\\ce{H+}]=K_{\\mathrm a}\\dfrac{[\\ce{CH3COOH}]}{[\\ce{CH3COO-}]}=2.7\\times10^{-5}\\,\\mathrm{mol/L}$．\n\\[ k=1.0\\times10^{-2}\\times2.7\\times10^{-5}=2.7\\times10^{-7}\\,\\mathrm{s^{-1}},\\qquad t_{1/2}=\\frac{0.693}{2.7\\times10^{-7}}=2.57\\times10^{6}\\,\\mathrm s \\]\n$\\dfrac{2.57\\times10^{6}}{8.64\\times10^{4}}=29.7$ より \\textbf{30 日}．$0.100\\,\\mathrm{mol/L}$ の塩酸中（約 12 分）に比べると，$[\\ce{H+}]$ が約 $\\dfrac1{3700}$ なので分解もそれだけ遅い．\n\n\\textbf{(4)} (i) 緩衝液を水でうすめても，酢酸と酢酸イオンの濃度の比は変わらないので $[\\ce{H+}]\\fallingdotseq K_{\\mathrm a}\\times1$ のままである．$k$ が変わらないので半減期も\\textbf{変わらない（1 倍）}．\\\\\n(ii) $[\\ce{H+}]=2.7\\times10^{-5}\\times\\dfrac{0.10}{1.0}=2.7\\times10^{-6}\\,\\mathrm{mol/L}$ と $\\dfrac1{10}$ になるので，$k$ も $\\dfrac1{10}$，半減期は \\textbf{10 倍}．触媒の $\\ce{H+}$ の濃度は緩衝液の濃度の\\textbf{比}で決まり，うすめても変わらない．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "H⁺ と OH⁻ がともに触媒となる反応の速度定数は k = k_A[H⁺] + k_B K_w/[H⁺] で，log k–pH のグラフは傾き −1 と +1 の直線の V 字形になる．最小となる pH は 2 項が等しい点（相加・相乗平均）で中性とは限らず，そこでの k は交点の値の 2 倍になる．"
+  "tex": "$\\ce{H+}$ が触媒の加水分解は，$[\\ce{H+}]$ 一定のもとで一次反応となり，速度定数は $k=k_{\\mathrm H}[\\ce{H+}]$ と表される．半減期の測定から $k_{\\mathrm H}$ を決めれば，緩衝液中の分解の速さは $[\\ce{H+}]$ を求めるだけで予測でき，緩衝液の希釈や組成の比の変化の影響もわかる．"
  },
  "concepts": [
-  "chemical-equilibrium",
+  "reaction-rate",
   "ph",
-  "acid-base"
+  "ionization-equilibrium"
  ],
- "laws": [],
+ "laws": [
+  "first-order",
+  "rate-law",
+  "buffer"
+ ],
  "misconceptions": [],
  "tags": [
   "反応速度",
   "触媒",
-  "pH",
-  "速度定数",
-  "半減期"
+  "半減期",
+  "一次反応",
+  "緩衝液",
+  "加水分解"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

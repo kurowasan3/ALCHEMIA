@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="none" stroke="currentColor">
+  <!-- 外とう -->
+  <rect x="90" y="70" width="330" height="100" rx="10" stroke-width="2"/>
+  <text x="255" y="192" text-anchor="middle" fill="currentColor" stroke="none">外とう（100 ℃ の水蒸気を流す）</text>
+  <!-- 水蒸気の出入口 -->
+  <path d="M130 70 V40 M144 70 V40" stroke-width="1.5"/>
+  <path d="M137 22 V36 M131 30 l6 8 l6 -8" stroke-width="1.5"/>
+  <text x="152" y="30" fill="currentColor" stroke="none">水蒸気（入口）</text>
+  <path d="M366 170 V200 M380 170 V200" stroke-width="1.5"/>
+  <path d="M373 204 V220 M367 214 l6 8 l6 -8" stroke-width="1.5"/>
+  <text x="390" y="220" fill="currentColor" stroke="none">出口</text>
+  <!-- ガスシリンジの筒 -->
+  <rect x="110" y="102" width="300" height="36" stroke-width="2"/>
+  <!-- 目盛り -->
+  <g stroke-width="1">
+    <path d="M140 102 v8 M170 102 v8 M200 102 v8 M230 102 v8 M260 102 v8 M290 102 v8 M320 102 v8 M350 102 v8 M380 102 v8"/>
+  </g>
+  <text x="210" y="62" fill="currentColor" stroke="none">ガスシリンジ（目盛りつき）</text>
+  <path d="M250 66 L250 100" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- 中の気体（空気＋蒸気） -->
+  <text x="190" y="126" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">空気＋試料の蒸気</text>
+  <!-- ピストン -->
+  <rect x="268" y="104" width="10" height="32" fill="currentColor" fill-opacity="0.4" stroke-width="1.2"/>
+  <line x1="278" y1="120" x2="500" y2="120" stroke-width="2"/>
+  <rect x="500" y="104" width="8" height="32" fill="currentColor" fill-opacity="0.4" stroke-width="1.2"/>
+  <text x="470" y="96" text-anchor="middle" fill="currentColor" stroke="none">ピストン</text>
+  <path d="M420 146 h40 M452 141 l8 5 l-8 5" stroke-width="1.5"/>
+  <text x="470" y="160" fill="currentColor" stroke="none" font-size="12">動く</text>
+  <!-- セプタム -->
+  <rect x="96" y="106" width="14" height="28" fill="currentColor" fill-opacity="0.6" stroke="none"/>
+  <text x="20" y="100" fill="currentColor" stroke="none" font-size="12">ゴム栓</text>
+  <text x="20" y="114" fill="currentColor" stroke="none" font-size="12">（セプタム）</text>
+  <!-- マイクロシリンジ -->
+  <rect x="12" y="148" width="56" height="12" stroke-width="1.5"/>
+  <line x1="68" y1="154" x2="104" y2="124" stroke-width="1.5"/>
+  <text x="10" y="180" fill="currentColor" stroke="none" font-size="12">マイクロシリンジ</text>
+</svg>

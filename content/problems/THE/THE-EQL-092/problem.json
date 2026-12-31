@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "N₂O₄ ⇄ 2NO₂ の平衡と光路中の NO₂ の量（全圧と光路の長さの比較）",
+ "topic": "N₂O₄ ⇄ 2NO₂ の平衡混合気体の密度測定（平均分子量からの解離度・圧平衡定数と，密度がボイルの法則からずれる理由）",
  "course": "化学",
  "level": 3,
  "minutes": 20,
@@ -16,30 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "赤褐色の $\\ce{NO2}$ と無色の $\\ce{N2O4}$ の間には $\\ce{N2O4 <=> 2NO2}$ の平衡が成り立ち，ある温度 $T$ での圧平衡定数は $K_p = \\dfrac{p_{\\ce{NO2}}^{\\,2}}{p_{\\ce{N2O4}}} = 0.15\\,\\mathrm{atm}$ である．断面積の等しい円筒形のガラス容器 C（長さ $15\\,\\mathrm{cm}$）と D（長さ $45\\,\\mathrm{cm}$）に，温度 $T$ で平衡にある $\\ce{NO2}$ と $\\ce{N2O4}$ の混合気体を，C は全圧 $0.0300\\,\\mathrm{atm}$，D は全圧 $0.0100\\,\\mathrm{atm}$ になるように封入した．それぞれの容器の一端から同じ強さの光を入れ，他端で透過光を測定する．透過光は，光が通る容器の中の $\\ce{NO2}$ の物質量が多いほど弱くなるものとする．気体は理想気体とする．"
+    "tex": "四酸化二窒素 $\\ce{N2O4}$ を，温度を $318\\,\\mathrm K$ に保った容器に入れると，$\\ce{N2O4 <=> 2NO2}$ の平衡が成り立つ．この平衡混合気体の密度を，全圧を変えて $318\\,\\mathrm K$ で測定したところ，次の結果を得た．\n\\[\\begin{array}{c|cc}\n\\text{全圧}\\ [\\mathrm{Pa}] & 1.20\\times10^{5} & 4.50\\times10^{4} \\\\ \\hline\n\\text{密度}\\ [\\mathrm{g/L}] & 3.133 & 1.045\n\\end{array}\\]\n気体はすべて理想気体とし，気体定数 $R=8.31\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，分子量は $\\ce{N2O4}=92.0$ とする．はじめに入れた $\\ce{N2O4}$ のうち解離したものの割合（解離度）を $\\alpha$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "C と D の中の気体分子の総数（$\\ce{NO2}$ と $\\ce{N2O4}$ の合計の物質量）の比を答えよ．"
+      "tex": "それぞれの全圧での平衡混合気体の平均分子量を求め，$\\alpha$ を有効数字2桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "C，D の中の $\\ce{NO2}$ の分圧をそれぞれ有効数字2桁で求めよ．"
+      "tex": "圧平衡定数 $K_p=\\dfrac{p_{\\ce{NO2}}^{\\,2}}{p_{\\ce{N2O4}}}$ を $\\alpha$ と全圧 $P$ で表し，2つの測定のそれぞれから $K_p$ を有効数字2桁で求めよ．"
      },
      {
       "id": "3",
-      "tex": "透過光が強いのは C，D のどちらか．また，D の中の $\\ce{NO2}$ の物質量は C の中の何倍か，有効数字2桁で答えよ．"
+      "tex": "全圧が低いほど $\\alpha$ が大きくなる理由を，ルシャトリエの原理を用いて説明せよ．"
      },
      {
       "id": "4",
-      "tex": "平衡が成り立たない（すべて同じ1種類の気体である）とした場合，透過光の強さは C と D でどうなるか．(3) と比べて，違いが生じる理由を説明せよ．"
-     },
-     {
-      "id": "5",
-      "tex": "D に，温度と体積を変えずにアルゴンを加えて全圧を $0.0300\\,\\mathrm{atm}$ にした．D の透過光の強さは変化するか．理由とともに答えよ．"
+      "tex": "同じ $318\\,\\mathrm K$ で全圧を $3.00\\times10^{5}\\,\\mathrm{Pa}$ にしたときの $\\alpha$ と密度を，$K_p=6.0\\times10^{4}\\,\\mathrm{Pa}$ として有効数字2桁で求めよ．また，全圧 $1.20\\times10^{5}\\,\\mathrm{Pa}$ のときと比べて密度は何倍になるか．ボイルの法則から予想される倍率と比べて，大きいか小さいかも答えよ．"
      }
     ]
    }
@@ -50,23 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$1:1$"
+    "tex": "$1.20\\times10^{5}\\,\\mathrm{Pa}$：平均分子量 $69.0$，$\\alpha=0.33$　$4.50\\times10^{4}\\,\\mathrm{Pa}$：平均分子量 $61.4$，$\\alpha=0.50$",
+    "grading": "1.20×10⁵ Pa：約{0.33|2} ; 4.50×10⁴ Pa：約{0.50|2}"
    },
    {
     "id": "2",
-    "tex": "C：$2.6\\times10^{-2}\\,\\mathrm{atm}$，D：$9.4\\times10^{-3}\\,\\mathrm{atm}$"
+    "tex": "$K_p=\\dfrac{4\\alpha^2}{1-\\alpha^2}P$．どちらも $6.0\\times10^{4}\\,\\mathrm{Pa}$",
+    "grading": "1.20×10⁵ Pa：約{6.0e4|2} [Pa] ; 4.50×10⁴ Pa：約{6.0e4|2} [Pa]"
    },
    {
     "id": "3",
-    "tex": "C，$1.1$ 倍"
+    "tex": "全圧を下げると，その変化をやわらげる向き，すなわち気体の分子の数が増えて圧力を上げる向き（$\\ce{N2O4 -> 2NO2}$）に平衡が移動するから．",
+    "grading": "記述"
    },
    {
     "id": "4",
-    "tex": "C と D で等しい．全圧の低い D では平衡が $\\ce{NO2}$ の側（分子数が増える向き）へ移動して $\\ce{NO2}$ の割合が大きくなるため，同じ分子の総数でも D のほうが $\\ce{NO2}$ が多くなる"
-   },
-   {
-    "id": "5",
-    "tex": "変化しない（体積一定でアルゴンを加えても $\\ce{NO2}$・$\\ce{N2O4}$ の分圧は変わらず，平衡は移動しない）"
+    "tex": "$\\alpha=0.22$，密度 $8.6\\,\\mathrm{g/L}$．$2.7$ 倍で，ボイルの法則から予想される $2.5$ 倍より大きい",
+    "grading": "α：約{0.22|2} ; 密度：約{8.6|2} [g/L] ; 倍率：約{2.7|2} [倍] ; 予想と比べて：選ぶ{大きい|等しい|小さい}=1"
    }
   ]
  },
@@ -77,38 +73,43 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 物質量は $n = \\dfrac{PV}{RT}$，体積は長さに比例するので，$n_{\\mathrm C}:n_{\\mathrm D} = 0.0300\\times15 : 0.0100\\times45 = \\boldsymbol{1:1}$．\n\n\\textbf{(2)} $\\ce{NO2}$ の分圧を $x$ とすると，$p_{\\ce{N2O4}} = P - x$ なので $\\dfrac{x^2}{P - x} = 0.15$．\n\\begin{itemize}\n\\item C（$P=0.0300$）：$x^2 + 0.15x - 0.0045 = 0$ より $x = \\dfrac{-0.15+\\sqrt{0.0405}}{2} = 0.0256 \\fallingdotseq \\boldsymbol{2.6\\times10^{-2}\\,\\mathrm{atm}}$\n\\item D（$P=0.0100$）：$x^2 + 0.15x - 0.0015 = 0$ より $x = \\dfrac{-0.15+\\sqrt{0.0285}}{2} = 0.00941 \\fallingdotseq \\boldsymbol{9.4\\times10^{-3}\\,\\mathrm{atm}}$\n\\end{itemize}\n\n\\textbf{(3)} 光路中の $\\ce{NO2}$ の物質量は（分圧）×（長さ）に比例する．\n\\[\\frac{n_{\\ce{NO2},\\mathrm D}}{n_{\\ce{NO2},\\mathrm C}} = \\frac{0.00941\\times45}{0.0256\\times15} = \\frac{0.423}{0.384} = 1.10 \\fallingdotseq \\boldsymbol{1.1}\\ \\text{倍}\\]\nD のほうが $\\ce{NO2}$ が多く光をよく吸収するので，透過光が強いのは $\\boldsymbol{\\text{C}}$．\n\n\\textbf{(4)} 平衡がなければ光路中の分子数が等しい（(1)）ので透過光も$\\boldsymbol{\\text{等しい}}$．実際には，全圧が低い D では，ルシャトリエの原理により分子数が増える向き（$\\ce{N2O4 -> 2NO2}$）に平衡が移動しており，$\\ce{NO2}$ のモル分率が C（$0.0256/0.0300 = 0.85$）より D（$0.00941/0.0100 = 0.94$）のほうが大きい．容器を長くして同じ分子数を薄く入れると，解離が進むぶん $\\ce{NO2}$ が増える．\n\n\\textbf{(5)} 体積一定でアルゴンを加えても，$\\ce{NO2}$ と $\\ce{N2O4}$ の物質量・体積・温度は同じなので分圧は変わらず，$K_p$ の式は満たされたまま．平衡は移動せず，透過光は$\\boldsymbol{\\text{変化しない}}$．（全圧一定で加えた場合は体積が増え，分圧が下がるので解離が進む．）\\hfill$\\square$"
+     "tex": "$RT=8.31\\times10^{3}\\times318=2.643\\times10^{6}\\,\\mathrm{Pa\\cdot L/mol}$．\n\n\\textbf{(1)} 状態方程式 $P=\\dfrac{\\rho}{M}RT$ より，平均分子量は $\\bar M=\\dfrac{\\rho RT}{P}$．\n\\[ 1.20\\times10^{5}\\,\\mathrm{Pa}:\\ \\bar M=\\frac{3.133\\times2.643\\times10^{6}}{1.20\\times10^{5}}=69.0,\\qquad 4.50\\times10^{4}\\,\\mathrm{Pa}:\\ \\bar M=\\frac{1.045\\times2.643\\times10^{6}}{4.50\\times10^{4}}=61.4 \\]\n$\\ce{N2O4}$ $1\\,\\mathrm{mol}$ が解離度 $\\alpha$ で解離すると総物質量は $1+\\alpha$ になり，質量は変わらないので $\\bar M=\\dfrac{92.0}{1+\\alpha}$．\n\\[ 1+\\alpha=\\frac{92.0}{69.0}=1.333\\ \\Rightarrow\\ \\boldsymbol{\\alpha=0.33},\\qquad 1+\\alpha=\\frac{92.0}{61.4}=1.499\\ \\Rightarrow\\ \\boldsymbol{\\alpha=0.50} \\]\n\n\\textbf{(2)} モル分率は $\\ce{N2O4}$ $\\dfrac{1-\\alpha}{1+\\alpha}$，$\\ce{NO2}$ $\\dfrac{2\\alpha}{1+\\alpha}$ なので\n\\[ K_p=\\frac{\\left(\\dfrac{2\\alpha}{1+\\alpha}P\\right)^2}{\\dfrac{1-\\alpha}{1+\\alpha}P}=\\frac{4\\alpha^2}{(1+\\alpha)(1-\\alpha)}P=\\frac{4\\alpha^2}{1-\\alpha^2}P \\]\n$\\alpha=0.3335$，$P=1.20\\times10^{5}$：$K_p=\\dfrac{4\\times0.1112}{0.8888}\\times1.20\\times10^{5}=\\boldsymbol{6.0\\times10^{4}\\,\\mathrm{Pa}}$\\\\\n$\\alpha=0.4992$，$P=4.50\\times10^{4}$：$K_p=\\dfrac{4\\times0.2492}{0.7508}\\times4.50\\times10^{4}=\\boldsymbol{6.0\\times10^{4}\\,\\mathrm{Pa}}$\\\\\n圧力が違っても温度が同じなので，$K_p$ は同じ値になる．\n\n\\textbf{(3)} 全圧を下げると，ルシャトリエの原理により，圧力を上げる向き，つまり気体分子の総数が増える向き（$\\ce{N2O4 -> 2NO2}$，1 分子から 2 分子）に平衡が移動する．そのため，全圧が低いほど解離度が大きい．式で見ても，$K_p$ が一定なので $\\dfrac{4\\alpha^2}{1-\\alpha^2}=\\dfrac{K_p}{P}$ は $P$ が小さいほど大きく，$\\alpha$ が大きくなる．\n\n\\textbf{(4)} $\\dfrac{4\\alpha^2}{1-\\alpha^2}=\\dfrac{6.0\\times10^{4}}{3.00\\times10^{5}}=0.20$ より $\\alpha^2=\\dfrac{0.20}{4.20}=0.0476$，$\\boldsymbol{\\alpha=0.22}$．\n\\[ \\bar M=\\frac{92.0}{1.218}=75.5,\\qquad \\rho=\\frac{P\\bar M}{RT}=\\frac{3.00\\times10^{5}\\times75.5}{2.643\\times10^{6}}=\\boldsymbol{8.6\\,\\mathrm{g/L}} \\]\n$1.20\\times10^{5}\\,\\mathrm{Pa}$ のときの $3.133\\,\\mathrm{g/L}$ に対して $\\dfrac{8.57}{3.133}=\\boldsymbol{2.7}$ 倍．ボイルの法則だけなら，密度は圧力に比例して $\\dfrac{3.00\\times10^{5}}{1.20\\times10^{5}}=2.5$ 倍になるはずだが，実際は圧力を上げると平衡が $\\ce{N2O4}$ の側に移って平均分子量が大きくなるので，それより\\textbf{大きく}なる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "光路中の NO2 の量は（NO2 の分圧）×（光路の長さ）に比例する．分子の総数が同じでも，全圧が低く薄い容器では N2O4 の解離が進んで NO2 が多くなる．体積一定で不活性気体を加えても分圧は変わらず平衡は移動しない．"
+  "tex": "解離平衡にある気体の密度を測ると，状態方程式から平均分子量が求まり，そこから解離度がわかる．$K_p=\\dfrac{4\\alpha^2}{1-\\alpha^2}P$ が全圧によらず一定であることを確かめ，圧力を変えたときの平衡移動が，密度の圧力依存性がボイルの法則からずれることとして現れることを読み取る．"
  },
  "concepts": [
   "chemical-equilibrium",
-  "nitrogen-phosphorus",
-  "ideal-gas"
+  "ideal-gas",
+  "nitrogen-phosphorus"
  ],
- "laws": [],
+ "laws": [
+  "equilibrium-law",
+  "le-chatelier",
+  "ideal-gas-law",
+  "boyle"
+ ],
  "misconceptions": [],
  "tags": [
   "化学平衡",
   "圧平衡定数",
-  "ルシャトリエの原理",
-  "二酸化窒素",
-  "光の吸収",
-  "不活性気体"
+  "解離度",
+  "平均分子量",
+  "気体の密度",
+  "ルシャトリエの原理"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

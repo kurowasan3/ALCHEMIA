@@ -3,10 +3,10 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "反応速度式と各物質の速さの関係",
+ "topic": "酸素の生成速度のデータから二酸化窒素の分解の反応次数を決める（係数と各物質の速さ・体積を変えたとき）",
  "course": "化学",
  "level": 1,
- "minutes": 10,
+ "minutes": 12,
  "format": [
   "calc",
   "condition"
@@ -16,22 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "ある高温の容器中で，ホスフィン $\\ce{PH3}$ は $\\ce{4PH3 -> P4 + 6H2}$ のように分解する（逆反応は無視できる）．$\\ce{PH3}$ の減少速度を $v$ とし，温度を一定にして $\\ce{PH3}$ の初濃度を変え，反応開始直後の $v$ を測定したところ，次の結果を得た．\n\\[\\begin{array}{c|c} [\\ce{PH3}]_0\\ (\\mathrm{mol/L}) & v\\ (\\mathrm{mol/(L\\cdot s)}) \\\\ \\hline 0.020 & 1.2\\times10^{-4} \\\\ 0.040 & 2.4\\times10^{-4} \\\\ 0.060 & 3.6\\times10^{-4} \\end{array}\\]"
+    "tex": "高温の容器中で，二酸化窒素は次のように分解する（逆反応は無視できる）．\n\\[ \\ce{2NO2 -> 2NO + O2} \\]\n温度を一定にして $\\ce{NO2}$ だけを入れた容器で，反応開始直後の $\\ce{O2}$ の生成速度を測定し，次の結果を得た．\n\\[ \\begin{array}{c|c|c} \\text{実験} & [\\ce{NO2}]\\ (\\mathrm{mol/L}) & \\ce{O2}\\ \\text{の生成速度}\\ (\\mathrm{mol/(L\\cdot s)}) \\\\ \\hline 1 & 0.0200 & 1.08\\times10^{-4} \\\\ 2 & 0.0500 & 6.75\\times10^{-4} \\end{array} \\]\nこの反応の速さ $v$ を $\\ce{NO2}$ の減少速度で表し，$v=k[\\ce{NO2}]^x$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "反応速度式を $v=k[\\ce{PH3}]^x$ と表すとき，$x$ の値と速度定数 $k$（単位も）を求めよ．"
+      "tex": "実験 1，2 の反応開始直後の $v$ をそれぞれ求めよ．"
      },
      {
       "id": "2",
-      "tex": "$[\\ce{PH3}]=0.050\\,\\mathrm{mol/L}$ の瞬間における $\\ce{H2}$ の生成速度と $\\ce{P4}$ の生成速度を，それぞれ有効数字2桁で求めよ．"
+      "tex": "$x$ の値を答えよ．また，速度定数 $k$ を単位とともに有効数字 2 桁で求めよ．"
      },
      {
       "id": "3",
-      "tex": "次の操作①〜④をそれぞれ単独で行ったとき，$v$ と $k$ はそれぞれ「増加する／減少する／変化しない」のどれになるか．\\\\ ① 温度一定で $\\ce{PH3}$ の濃度を2倍にする　② 温度を上げる　③ 触媒を加える　④ 温度・体積一定で $\\ce{H2}$ を加える"
+      "tex": "同じ温度で $[\\ce{NO2}]=0.0300\\,\\mathrm{mol/L}$ の瞬間の，$\\ce{NO}$ の生成速度と $\\ce{O2}$ の生成速度を有効数字 2 桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "同じ温度で，実験 1 と同じ物質量の $\\ce{NO2}$ を体積が半分の容器に入れた．反応開始直後の (a) $v$〔$\\mathrm{mol/(L\\cdot s)}$〕と，(b) 容器全体で 1 秒間に減る $\\ce{NO2}$ の物質量は，それぞれ実験 1 の何倍になるか．"
      }
     ]
    }
@@ -42,15 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$x=1$，$k=6.0\\times10^{-3}\\,/\\mathrm{s}$"
+    "tex": "実験 1：$2.16\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$，実験 2：$1.35\\times10^{-3}\\,\\mathrm{mol/(L\\cdot s)}$",
+    "grading": "実験1：約{2.16e-4|3} [mol/(L·s)] ; 実験2：約{1.35e-3|3} [mol/(L·s)]"
    },
    {
     "id": "2",
-    "tex": "$\\ce{H2}$：$4.5\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$，$\\ce{P4}$：$7.5\\times10^{-5}\\,\\mathrm{mol/(L\\cdot s)}$"
+    "tex": "$x=2$，$k=0.54\\,\\mathrm{L/(mol\\cdot s)}$",
+    "grading": "x：約{2|1} ; k：約{0.54|2}"
    },
    {
     "id": "3",
-    "tex": "① $v$ 増加，$k$ 変化しない　② $v$ 増加，$k$ 増加　③ $v$ 増加，$k$ 増加　④ $v$ 変化しない，$k$ 変化しない"
+    "tex": "$\\ce{NO}$：$4.9\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$，$\\ce{O2}$：$2.4\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$",
+    "grading": "NO：約{4.9e-4|2} [mol/(L·s)] ; O₂：約{2.4e-4|2} [mol/(L·s)]"
+   },
+   {
+    "id": "4",
+    "tex": "(a) 4 倍　(b) 2 倍",
+    "grading": "(a)：約{4|1} [倍] ; (b)：約{2|1} [倍]"
    }
   ]
  },
@@ -61,37 +73,39 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 初濃度を2倍・3倍にすると $v$ も2倍・3倍になるので $v\\propto[\\ce{PH3}]^1$，すなわち $\\boldsymbol{x=1}$（一次反応）．\n\\[ k=\\dfrac{v}{[\\ce{PH3}]}=\\dfrac{1.2\\times10^{-4}}{0.020}=\\boldsymbol{6.0\\times10^{-3}\\,/\\mathrm{s}} \\]\n\\textbf{(2)} $v=6.0\\times10^{-3}\\times0.050=3.0\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$．係数比 $\\ce{PH3}:\\ce{P4}:\\ce{H2}=4:1:6$ より，各物質の変化の速さもこの比になる．\n\\[ \\ce{H2}:\\ 3.0\\times10^{-4}\\times\\dfrac{6}{4}=\\boldsymbol{4.5\\times10^{-4}}\\,\\mathrm{mol/(L\\cdot s)},\\qquad \\ce{P4}:\\ 3.0\\times10^{-4}\\times\\dfrac{1}{4}=\\boldsymbol{7.5\\times10^{-5}}\\,\\mathrm{mol/(L\\cdot s)} \\]\n\\textbf{(3)} 速度定数 $k$ は温度と触媒（活性化エネルギー）で決まり，濃度にはよらない．\\\\\n① 濃度が増えれば $v=k[\\ce{PH3}]$ は2倍になるが，$k$ は変化しない．\\\\\n② 温度を上げると $k$ が大きくなり，$v$ も増加する．\\\\\n③ 触媒は活性化エネルギーを下げるので $k$ が大きくなり，$v$ も増加する．\\\\\n④ $\\ce{H2}$ は速度式に含まれず，逆反応も無視できるので，$v$ も $k$ も変化しない（生成物を加えても分解の速さには影響しない）．\\hfill$\\square$"
+     "tex": "\\textbf{考え方}　反応式の係数の比 $\\ce{NO2}:\\ce{NO}:\\ce{O2}=2:2:1$ が，それぞれの物質の減る速さ・増える速さの比になる．\n\n\\textbf{(1)}　$\\ce{NO2}$ は $\\ce{O2}$ の 2 倍の速さで減るので\n実験 1：$v=2\\times1.08\\times10^{-4}=\\boldsymbol{2.16\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}}$，実験 2：$v=2\\times6.75\\times10^{-4}=\\boldsymbol{1.35\\times10^{-3}\\,\\mathrm{mol/(L\\cdot s)}}$．\n\n\\textbf{(2)}　濃度は $\\dfrac{0.0500}{0.0200}=2.5$ 倍，速さは $\\dfrac{1.35\\times10^{-3}}{2.16\\times10^{-4}}=6.25$ 倍．$2.5^x=6.25=2.5^2$ より $\\boldsymbol{x=2}$．\n\\[ k=\\frac{v}{[\\ce{NO2}]^2}=\\frac{2.16\\times10^{-4}}{(0.0200)^2}=\\boldsymbol{0.54\\,\\mathrm{L/(mol\\cdot s)}} \\]\n（実験 2 でも $\\dfrac{1.35\\times10^{-3}}{(0.0500)^2}=0.54$ となる．）単位は $\\dfrac{\\mathrm{mol/(L\\cdot s)}}{(\\mathrm{mol/L})^2}=\\mathrm{L/(mol\\cdot s)}$．反応式の係数が 2 だから 2 次になるのではなく，次数は実験で決まる量である．\n\n\\textbf{(3)}　$v=0.54\\times(0.0300)^2=4.86\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$．$\\ce{NO}$ の係数は $\\ce{NO2}$ と同じなので $\\ce{NO}$ の生成速度は $\\boldsymbol{4.9\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}}$，$\\ce{O2}$ はその半分の $2.43\\times10^{-4}\\fallingdotseq\\boldsymbol{2.4\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}}$．\n\n\\textbf{(4)}　(a) 同じ物質量を半分の体積に入れると $[\\ce{NO2}]$ は 2 倍になるので，$v$ は $2^2=\\boldsymbol{4}$ 倍．\n(b) 1 秒間に減る物質量は $v\\times\\text{体積}$ なので，$4\\times\\dfrac12=\\boldsymbol{2}$ 倍．$v$ は「1 L あたり」の速さであることに注意する．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "初濃度と初速度の比例関係から反応次数と速度定数を決め，係数比から各物質の生成速度を求める．濃度の変化は v だけを，温度・触媒は k そのものを変えることを区別する．"
+  "tex": "反応の速さは，どの物質の変化で表すかによって係数の比だけ値が変わる．濃度を何倍かにしたときの速さの倍率から反応次数を決めるが，次数は反応式の係数ではなく実験で決まる．速度は単位体積あたりの量なので，容器全体で変わる物質量を考えるときは体積をかける．"
  },
  "concepts": [
-  "chemical-equilibrium",
+  "reaction-rate",
   "concentration",
-  "reaction-rate"
+  "nitrogen-phosphorus"
  ],
- "laws": [],
+ "laws": [
+  "rate-law"
+ ],
  "misconceptions": [],
  "tags": [
+  "反応速度",
   "反応速度式",
+  "反応次数",
   "速度定数",
-  "一次反応",
-  "係数比",
-  "触媒"
+  "二酸化窒素"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

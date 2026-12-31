@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-10",
- "topic": "原子化エンタルピーの表から単体の結合と黒鉛の昇華を順に決める",
+ "topic": "ハロゲン化水素とハロゲン間化合物 ClF・ClF₃ の生成エンタルピーから F−F・Cl−Cl・Cl−F を順に決める（結合エネルギーの移しかえの限界）",
  "course": "化学",
  "level": 3,
  "minutes": 15,
@@ -15,30 +15,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "気体分子 $1\\,\\mathrm{mol}$ のすべての結合を切ってばらばらの原子（気体）にするのに必要なエネルギー（原子化エンタルピー）$E$ と，いくつかの物質の生成エンタルピー $\\Delta_{\\mathrm f}H$ が次のように与えられている（単位は kJ/mol）．\n\\[ \\begin{array}{c|cccc} & \\ce{N2} & \\ce{NH3} & \\ce{H2O} & \\ce{CO2} \\\\ \\hline E & 946 & 1170 & 928 & 1608 \\end{array} \\qquad \\begin{array}{c|cccc} & \\ce{NH3(気)} & \\ce{H2O(気)} & \\ce{CO2(気)} & \\ce{CH4(気)} \\\\ \\hline \\Delta_{\\mathrm f}H & -46 & -242 & -394 & -75 \\end{array} \\]\n表にない値は，与えられた値から順に決めていくこと．"
+    "tex": "次の値を用いて，ハロゲンとハロゲン間化合物の結合エネルギーを順に決める．\n結合エネルギー（$\\mathrm{kJ/mol}$）：H−H $436$，H−F $570$，H−Cl $432$．\n生成エンタルピー（$\\mathrm{kJ/mol}$，すべて気体）：$\\ce{HF}$ $-273$，$\\ce{HCl}$ $-92$，$\\ce{ClF}$ $-50$，$\\ce{ClF3}$ $-163$．\n$\\ce{ClF3}$ は Cl 原子を中心に 3 個の F 原子が単結合でつながった分子である．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "H–H の結合エネルギーを求めよ．"
+      "tex": "F−F と Cl−Cl の結合エネルギーをそれぞれ求めよ．"
      },
      {
       "id": "2",
-      "tex": "O＝O の結合エネルギーを求めよ．"
+      "tex": "$\\ce{ClF}$ の Cl−F の結合エネルギーを求めよ．"
      },
      {
       "id": "3",
-      "tex": "黒鉛 $1\\,\\mathrm{mol}$ をばらばらの炭素原子（気体）にするのに必要なエネルギーを求めよ．"
+      "tex": "$\\ce{ClF3}$ の Cl−F の平均結合エネルギーを求めよ．また，$\\ce{ClF + F2 -> ClF3}$ の反応エンタルピー $\\Delta H$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "メタンの C–H 結合 1 本あたりの平均の結合エネルギーを整数で求めよ．"
-     },
-     {
-      "id": "5",
-      "tex": "一酸化炭素 $\\ce{CO}$ の原子化エンタルピーを $1074\\,\\mathrm{kJ/mol}$ とする．$\\ce{CO(気)}$ の生成エンタルピーを求めよ．"
+      "tex": "$\\ce{Cl2 + 3F2 -> 2ClF3}$ の $\\Delta H$ を，(2) の $\\ce{ClF}$ の Cl−F の値を $\\ce{ClF3}$ にもそのまま使って推定するといくらになるか．生成エンタルピーから求めた値と比べ，ずれが生じる理由を述べよ．"
      }
     ]
    }
@@ -49,23 +45,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$434\\,\\mathrm{kJ/mol}$"
+    "tex": "F−F $158\\,\\mathrm{kJ/mol}$，Cl−Cl $244\\,\\mathrm{kJ/mol}$",
+    "grading": "F−F：約{158|3} [kJ/mol] ; Cl−Cl：約{244|3} [kJ/mol]"
    },
    {
     "id": "2",
-    "tex": "$504\\,\\mathrm{kJ/mol}$"
+    "tex": "$251\\,\\mathrm{kJ/mol}$",
+    "grading": "約{251|3} [kJ/mol]"
    },
    {
     "id": "3",
-    "tex": "$710\\,\\mathrm{kJ}$"
+    "tex": "$174\\,\\mathrm{kJ/mol}$；$\\Delta H=-113\\,\\mathrm{kJ}$",
+    "grading": "平均：約{174|3} [kJ/mol] ; ΔH：約{-113|3} [kJ]"
    },
    {
     "id": "4",
-    "tex": "$413\\,\\mathrm{kJ/mol}$"
-   },
-   {
-    "id": "5",
-    "tex": "$-112\\,\\mathrm{kJ/mol}$"
+    "tex": "推定 $-788\\,\\mathrm{kJ}$，実際 $-326\\,\\mathrm{kJ}$．$\\ce{ClF3}$ の Cl−F は $\\ce{ClF}$ の Cl−F よりずっと弱く，結合エネルギーは分子ごとに違うので，別の分子の値を移すと大きくずれる．",
+    "grading": "推定：約{-788|3} [kJ] ; 実際：約{-326|3} [kJ] ; 理由：記述"
    }
   ]
  },
@@ -76,35 +72,42 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{考え方}　反応物をいったんばらばらの原子にし，それを組み立てて生成物にする経路を考えると\n\\[ \\Delta H=(\\text{反応物の原子化エンタルピーの和})-(\\text{生成物の原子化エンタルピーの和}) \\]\n生成エンタルピーの式では反応物が単体なので，単体の原子化エンタルピーが 1 つだけ未知なら決められる．まだ値のわからない単体が 1 つだけになる式を順に選ぶ．\n\n\\textbf{(1)} $\\ce{1/2N2 + 3/2H2 -> NH3}$　$\\Delta H=-46$ より\n\\[ \\tfrac12\\times946+\\tfrac32E_{\\mathrm{H-H}}-1170=-46 \\quad\\Rightarrow\\quad E_{\\mathrm{H-H}}=\\boldsymbol{434\\,\\mathrm{kJ/mol}} \\]\n\n\\textbf{(2)} $\\ce{H2 + 1/2O2 -> H2O}$（水は気体）$\\Delta H=-242$ より\n\\[ 434+\\tfrac12E_{\\mathrm{O=O}}-928=-242 \\quad\\Rightarrow\\quad E_{\\mathrm{O=O}}=\\boldsymbol{504\\,\\mathrm{kJ/mol}} \\]\n\n\\textbf{(3)} $\\ce{C(黒鉛) + O2 -> CO2}$　$\\Delta H=-394$．黒鉛の原子化エンタルピーを $E_{\\mathrm C}$ として\n\\[ E_{\\mathrm C}+504-1608=-394 \\quad\\Rightarrow\\quad E_{\\mathrm C}=\\boldsymbol{710\\,\\mathrm{kJ}} \\]\n\n\\textbf{(4)} $\\ce{C(黒鉛) + 2H2 -> CH4}$　$\\Delta H=-75$ より，メタンの原子化エンタルピーは\n\\[ E_{\\ce{CH4}}=710+2\\times434+75=1653\\,\\mathrm{kJ/mol} \\]\nC–H は 4 本なので $1653/4=413.25$，$\\boldsymbol{413\\,\\mathrm{kJ/mol}}$．\n\n\\textbf{(5)} $\\ce{C(黒鉛) + 1/2O2 -> CO}$ の $\\Delta H$ は\n\\[ 710+\\tfrac12\\times504-1074=\\boldsymbol{-112\\,\\mathrm{kJ/mol}} \\]\n\\hfill$\\square$"
+     "tex": "気体の生成エンタルピー $=$（単体を原子にするエンタルピー）$-$（化合物の結合をすべて切るエンタルピー）の関係を使う．\n\\textbf{(1)} $\\ce{1/2H2 + 1/2F2 -> HF}$ について $-273=\\tfrac12\\times436+\\tfrac12E_{\\mathrm{F-F}}-570$ より $\\tfrac12E_{\\mathrm{F-F}}=79$，$E_{\\mathrm{F-F}}=\\boldsymbol{158\\,\\mathrm{kJ/mol}}$．\n同様に $\\ce{HCl}$ について $-92=218+\\tfrac12E_{\\mathrm{Cl-Cl}}-432$ より $E_{\\mathrm{Cl-Cl}}=\\boldsymbol{244\\,\\mathrm{kJ/mol}}$．\n\\textbf{(2)} $\\ce{1/2Cl2 + 1/2F2 -> ClF}$：$-50=122+79-E_{\\mathrm{Cl-F}}$ より $E_{\\mathrm{Cl-F}}=\\boldsymbol{251\\,\\mathrm{kJ/mol}}$．\n\\textbf{(3)} $\\ce{1/2Cl2 + 3/2F2 -> ClF3}$：単体を原子にするのに $122+3\\times79=359\\,\\mathrm{kJ}$．$-163=359-3E$ より $3E=522$，平均 $E=\\boldsymbol{174\\,\\mathrm{kJ/mol}}$．また $\\Delta H=-163-(-50)=\\boldsymbol{-113\\,\\mathrm{kJ}}$（$\\ce{F2}$ は単体で生成エンタルピー 0）．\n\\textbf{(4)} Cl−F を $251$ として推定すると $\\Delta H=244+3\\times158-6\\times251=\\boldsymbol{-788\\,\\mathrm{kJ}}$．生成エンタルピーからは $2\\times(-163)=\\boldsymbol{-326\\,\\mathrm{kJ}}$ で，推定は発熱を 2 倍以上も大きく見積もっている．$\\ce{ClF3}$ では中心の Cl が 3 本の結合をつくるため 1 本あたりの結合が弱く（平均 $174$），$\\ce{ClF}$ の $251$ とは大きく違う．結合エネルギーは同じ原子の組でも分子によって変わるので，ほかの分子の値を移して使う推定は，結合の様子が似ている分子どうしでしか成り立たない．\n\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "反応エンタルピーは「反応物の原子化エンタルピーの和−生成物の原子化エンタルピーの和」で表せるので，生成エンタルピーの式のうち未知の単体が1つだけのものを順に選べば，H–H，O＝O，黒鉛の昇華（原子化）のエネルギーを連鎖的に決められ，それを使って別の分子の平均結合エネルギーや生成エンタルピーが求まる．"
+  "tex": "生成エンタルピーの式のうち未知の結合エネルギーが 1 つだけのものから順に使えば，H−H と H−X の値から F−F・Cl−Cl，さらにハロゲン間化合物の Cl−F が連鎖的に決まる．同じ Cl−F でも分子によって平均結合エネルギーは大きく違い，値を移しかえた推定には限界がある．"
  },
  "concepts": [
-  "enthalpy"
+  "enthalpy",
+  "halogen",
+  "chemical-bond"
  ],
- "laws": [],
+ "laws": [
+  "bond-energy",
+  "formation-enthalpy",
+  "hess"
+ ],
  "misconceptions": [],
  "tags": [
   "結合エネルギー",
-  "原子化エンタルピー",
-  "ヘスの法則",
   "生成エンタルピー",
-  "黒鉛の昇華"
+  "ヘスの法則",
+  "ハロゲン",
+  "ハロゲン間化合物",
+  "フッ素"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

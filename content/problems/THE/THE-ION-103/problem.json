@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "中和の途中の pH から弱酸の電離定数を求め，中和点の pH と指示薬を決める",
+ "topic": "安息香酸水溶液の濃度を pH から求めて中和点を予想し，指示薬を誤ったときの終点のずれを見積もる",
  "course": "化学",
  "level": 3,
  "minutes": 15,
@@ -16,26 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "濃度不明のギ酸 $\\ce{HCOOH}$ 水溶液 $10.0\\,\\mathrm{mL}$ を，$0.100\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液で $25\\,^\\circ\\mathrm{C}$ で滴定した．水酸化ナトリウム水溶液を $5.00\\,\\mathrm{mL}$ 加えたとき pH は $3.30$ であり，$20.0\\,\\mathrm{mL}$ 加えたところで中和点に達した．$\\log_{10}2=0.30$，水のイオン積 $K_\\mathrm{w}=1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$ とし，ギ酸の電離平衡では $\\ce{HCOOH}$ と $\\ce{HCOO-}$ の量は加えた NaOH の量だけから決まる（ギ酸自身の電離による変化は無視できる）ものとする．"
+    "tex": "安息香酸 $\\ce{C6H5COOH}$（以下 $\\ce{HA}$）は水に少し溶ける 1 価の弱酸である．濃度のわからない安息香酸水溶液 X について，$25\\,^\\circ\\mathrm{C}$ で次の 2 つの測定を行った．\n\\begin{itemize}\n\\item[A] X の pH を測ると $2.96$ であった．\n\\item[B] X とは別に，安息香酸 $1.00\\times10^{-2}\\,\\mathrm{mol}$ と安息香酸ナトリウム $1.00\\times10^{-2}\\,\\mathrm{mol}$ を水に溶かして $1.00\\,\\mathrm{L}$ とした溶液の pH は $4.20$ であった．\n\\end{itemize}\nこのあと，X $20.0\\,\\mathrm{mL}$ を $0.100\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液で滴定する．水のイオン積は $1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$ とし，必要なら $10^{-0.20}=0.63$，$10^{0.04}=1.10$，$\\sqrt{2.68}=1.64$，$\\log_{10}1.64=0.21$ を用いよ．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "ギ酸水溶液のモル濃度を有効数字 3 桁で求めよ．"
+      "tex": "測定 B から，安息香酸の電離定数 $K_{\\mathrm a}$ を有効数字 2 桁で求めよ．このとき用いた近似が成り立つことも確かめよ．"
      },
      {
       "id": "2",
-      "tex": "ギ酸の電離定数 $K_\\mathrm{a}$ を有効数字 2 桁で求めよ．"
+      "tex": "測定 A から，X の安息香酸の濃度 $C$ を有効数字 2 桁で求めよ．また，$C$ を $\\dfrac{[\\ce{H+}]^2}{K_{\\mathrm a}}$ だけで計算すると，何 % 小さく見積もることになるか．整数で答えよ．"
      },
      {
       "id": "3",
-      "tex": "中和点の pH を小数第 1 位まで求めよ．（(2) の $K_\\mathrm{a}$ は四捨五入する前の値を使え．）"
+      "tex": "X $20.0\\,\\mathrm{mL}$ の中和に必要な水酸化ナトリウム水溶液の体積を，$C$ の値（有効数字 3 桁の $0.0203\\,\\mathrm{mol/L}$ を用いよ）から予想せよ．有効数字 2 桁で答えよ．また，中和点の pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "4",
-      "tex": "この滴定の指示薬として適切なのは，メチルオレンジ（変色域 pH 3.1〜4.4）とフェノールフタレイン（変色域 pH 8.0〜9.8）のどちらか．"
+      "tex": "この滴定で，誤ってメチルオレンジ（変色域 pH 3.1〜4.4）を指示薬に使い，溶液が完全に黄色になった pH 4.4 を終点とした．終点までに加えた水酸化ナトリウム水溶液は何 mL か．有効数字 2 桁で答えよ．また，それは (3) の体積より何 % 少ないか．整数で答えよ．"
      }
     ]
    }
@@ -46,19 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$0.200\\,\\mathrm{mol/L}$"
+    "tex": "$K_{\\mathrm a}=6.3\\times10^{-5}\\,\\mathrm{mol/L}$（$[\\ce{H+}]=6.3\\times10^{-5}\\,\\mathrm{mol/L}$ は $1.00\\times10^{-2}\\,\\mathrm{mol/L}$ に比べて十分小さく，$[\\ce{HA}]=[\\ce{A-}]$ とみなせる）",
+    "grading": "約{6.3e-5|2} [mol/L] ; 確認：記述"
    },
    {
     "id": "2",
-    "tex": "$1.7\\times10^{-4}\\,\\mathrm{mol/L}$"
+    "tex": "$C=0.020\\,\\mathrm{mol/L}$．$[\\ce{H+}]$ を無視すると約 $5\\,\\%$ 小さくなる．",
+    "grading": "濃度：約{0.020|2} [mol/L] ; 何%：約{5|1} [%]"
    },
    {
     "id": "3",
-    "tex": "8.3"
+    "tex": "$4.1\\,\\mathrm{mL}$，中和点の pH $8.2$",
+    "grading": "体積：約{4.1|2} [mL] ; pH：約{8.2|2}"
    },
    {
     "id": "4",
-    "tex": "フェノールフタレイン"
+    "tex": "$2.5\\,\\mathrm{mL}$，約 $39\\,\\%$ 少ない",
+    "grading": "体積：約{2.5|2} [mL] ; 何%：約{39|2} [%]"
    }
   ]
  },
@@ -69,38 +73,45 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 中和点まで NaOH を $0.100\\times20.0=2.00\\,\\mathrm{mmol}$ 加えたので，ギ酸も $2.00\\,\\mathrm{mmol}$．$\\dfrac{2.00}{10.0}=\\boldsymbol{0.200\\,\\mathrm{mol/L}}$．\n\n\\textbf{(2)} $5.00\\,\\mathrm{mL}$ 加えた点では，$\\ce{HCOO-}$ が $0.500\\,\\mathrm{mmol}$，残った $\\ce{HCOOH}$ が $1.50\\,\\mathrm{mmol}$．同じ体積の中にあるので濃度比は物質量比に等しい．\n\\[ K_\\mathrm{a}=\\frac{[\\ce{H+}][\\ce{HCOO-}]}{[\\ce{HCOOH}]}=[\\ce{H+}]\\times\\frac{0.500}{1.50} \\]\n$[\\ce{H+}]=10^{-3.30}=10^{0.70}\\times10^{-4}=5.0\\times10^{-4}\\,\\mathrm{mol/L}$（$10^{0.70}=\\dfrac{10}{2}=5.0$）なので，$K_\\mathrm{a}=\\dfrac{5.0\\times10^{-4}}{3}=1.66\\cdots\\times10^{-4}\\approx\\boldsymbol{1.7\\times10^{-4}\\,\\mathrm{mol/L}}$．\n中和点の半分（$10.0\\,\\mathrm{mL}$）でなくても，酸と塩の比がわかる点なら $K_\\mathrm{a}$ が求められる．\n\n\\textbf{(3)} 中和点では $\\ce{HCOONa}$ が $2.00\\,\\mathrm{mmol}$，体積 $30.0\\,\\mathrm{mL}$ で $c=\\dfrac{1}{15}\\,\\mathrm{mol/L}$．$\\ce{HCOO- + H2O <=> HCOOH + OH-}$ の加水分解で\n\\[ [\\ce{OH-}]=\\sqrt{\\frac{K_\\mathrm{w}}{K_\\mathrm{a}}\\,c}=\\sqrt{\\frac{1.0\\times10^{-14}\\times3}{5.0\\times10^{-4}}\\times\\frac{1}{15}}=\\sqrt{4.0\\times10^{-12}}=2.0\\times10^{-6}\\,\\mathrm{mol/L} \\]\n$\\mathrm{pOH}=6-0.30=5.70$ より $\\mathrm{pH}=\\boldsymbol{8.3}$．\n\n\\textbf{(4)} 中和点の pH 8.3 付近で急に変化する範囲に変色域がある \\textbf{フェノールフタレイン}．メチルオレンジは中和点よりずっと前（緩衝域の途中）で変色してしまう．\\hfill$\\square$"
+     "tex": "\\textbf{(1) 測定 B}　安息香酸と安息香酸イオンが同じ物質量ずつある溶液では，電離や加水分解による変化が小さければ $[\\ce{HA}]=[\\ce{A-}]$ なので\n\\[ K_{\\mathrm a}=\\frac{[\\ce{H+}][\\ce{A-}]}{[\\ce{HA}]}=[\\ce{H+}]=10^{-4.20}=10^{-0.20}\\times10^{-4}=\\boldsymbol{6.3\\times10^{-5}\\,\\mathrm{mol/L}} \\]\n$[\\ce{H+}]=6.3\\times10^{-5}\\,\\mathrm{mol/L}$ は $[\\ce{HA}]$，$[\\ce{A-}]$ の $1.00\\times10^{-2}\\,\\mathrm{mol/L}$ の 1 % 未満なので，電離で $[\\ce{HA}]$ と $[\\ce{A-}]$ がほとんど変わらないという近似は成り立つ．\n\n\\textbf{(2) 測定 A}　$[\\ce{H+}]=10^{-2.96}=10^{0.04}\\times10^{-3}=1.10\\times10^{-3}\\,\\mathrm{mol/L}$．$[\\ce{A-}]=[\\ce{H+}]$，$[\\ce{HA}]=C-[\\ce{H+}]$ だから\n\\[ K_{\\mathrm a}=\\frac{[\\ce{H+}]^2}{C-[\\ce{H+}]}\\quad\\Rightarrow\\quad C=[\\ce{H+}]+\\frac{[\\ce{H+}]^2}{K_{\\mathrm a}}=1.10\\times10^{-3}+\\frac{(1.10\\times10^{-3})^2}{6.3\\times10^{-5}}=1.10\\times10^{-3}+1.92\\times10^{-2}=2.03\\times10^{-2} \\]\nよって $C=\\boldsymbol{0.020\\,\\mathrm{mol/L}}$．右辺第 1 項（電離した分）を落とすと $1.92\\times10^{-2}$ で，$\\dfrac{1.10\\times10^{-3}}{2.03\\times10^{-2}}\\times100\\fallingdotseq\\boldsymbol{5\\,\\%}$ 小さく見積もる．pH から濃度を逆算するときは，電離した分も忘れずに足す．\n\n\\textbf{(3) 中和点の予想}　安息香酸は $0.0203\\times20.0=0.406\\,\\mathrm{mmol}$．必要な $\\ce{NaOH}$ 水溶液は $\\dfrac{0.406}{0.100}=4.06\\fallingdotseq\\boldsymbol{4.1\\,\\mathrm{mL}}$．\n中和点では安息香酸ナトリウムが $\\dfrac{0.406}{24.06}=1.69\\times10^{-2}\\,\\mathrm{mol/L}$．$\\ce{A- + H2O <=>[\\text{}] HA + OH-}$ の $K_{\\mathrm b}=\\dfrac{K_{\\mathrm w}}{K_{\\mathrm a}}=\\dfrac{1.0\\times10^{-14}}{6.3\\times10^{-5}}=1.59\\times10^{-10}\\,\\mathrm{mol/L}$ より\n\\[ [\\ce{OH-}]=\\sqrt{K_{\\mathrm b}C'}=\\sqrt{1.59\\times10^{-10}\\times1.69\\times10^{-2}}=\\sqrt{2.68\\times10^{-12}}=1.64\\times10^{-6}\\,\\mathrm{mol/L} \\]\npOH $=6-0.21=5.79$，pH $=14-5.79\\fallingdotseq\\boldsymbol{8.2}$．中和点は弱い塩基性なので，フェノールフタレインのように塩基性側で変色する指示薬を使うべきである．\n\n\\textbf{(4) メチルオレンジを使った場合}　pH 4.4 では\n\\[ \\frac{[\\ce{A-}]}{[\\ce{HA}]}=\\frac{K_{\\mathrm a}}{[\\ce{H+}]}=\\frac{10^{-4.20}}{10^{-4.4}}=10^{0.20}=\\frac{1}{0.63}=1.59 \\]\n（このとき $[\\ce{H+}]=4\\times10^{-5}\\,\\mathrm{mol/L}$ は $[\\ce{A-}]$ に比べて無視できるので，$\\ce{A-}$ の量は加えた $\\ce{NaOH}$ の量に等しい）．中和された割合は $\\dfrac{1.59}{1+1.59}=0.61$ なので，加えた体積は $0.61\\times4.06\\fallingdotseq\\boldsymbol{2.5\\,\\mathrm{mL}}$．\n$\\dfrac{4.06-2.49}{4.06}\\times100\\fallingdotseq\\boldsymbol{39\\,\\%}$ 少ない．安息香酸がまだ 4 割近く残っている緩衝域の途中で「終点」としてしまうので，濃度を大きく小さく見積もることになる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "弱酸の滴定の途中の点では，加えた塩基の量から酸と共役塩基の物質量比が決まるので，その点の pH から Ka が求まる（半中和点でなくてよい）．求めた Ka から中和点の塩の加水分解による pH を計算し，指示薬を選ぶ．"
+  "tex": "弱酸と共役塩基の等量混合溶液の pH から $K_{\\mathrm a}$ を，酸だけの溶液の pH から（電離した分も含めて）濃度を求めると，滴定をしなくても中和に必要な塩基の量と中和点の pH が予想できる．変色域が酸性側の指示薬を使うと，弱酸の緩衝域の途中で変色し，滴定値が大きく小さくなる．"
  },
  "concepts": [
   "ionization-equilibrium",
-  "mole",
-  "ph"
+  "acid-base",
+  "ph",
+  "salt-hydrolysis"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "buffer",
+  "neutralization",
+  "water-ion-product"
+ ],
  "misconceptions": [],
  "tags": [
-  "ギ酸",
+  "弱酸",
   "電離定数",
-  "中和滴定",
   "緩衝液",
-  "塩の加水分解",
-  "指示薬"
+  "中和滴定",
+  "指示薬",
+  "安息香酸",
+  "滴定誤差"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

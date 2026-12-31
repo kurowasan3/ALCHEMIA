@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-09",
- "topic": "U字管の浸透圧と希釈による液面差",
+ "topic": "血液と等張な輸液の調製（浸透圧から求める全溶質粒子の濃度・食塩とグルコースの組み合わせ）",
  "course": "化学",
  "level": 3,
  "minutes": 15,
@@ -16,63 +16,62 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，断面積 $1.0\\,\\mathrm{cm^2}$ の U 字管の中央を半透膜（水分子だけを通す）で仕切り，左側に水 $50\\,\\mathrm{mL}$，右側にグルコース水溶液 $50\\,\\mathrm{mL}$ を入れた．右側に質量の無視できるなめらかなピストンを置き，その上に $11\\,\\mathrm g$ のおもりをのせると，左右の液面の高さがつり合った．温度は $27$ ℃ で一定とし，気体定数 $R=8.3\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，重力加速度 $9.8\\,\\mathrm{m/s^2}$，水と水溶液の密度はいずれも $1.0\\,\\mathrm{g/cm^3}$，グルコースの分子量を 180 とする．"
-   },
-   {
-    "type": "figure",
-    "ref": "q-fig"
+    "tex": "点滴に使う輸液は，赤血球などの細胞を傷めないように，血液と浸透圧が等しい（等張な）溶液にする．体温 $37$ ℃（$310\\,\\mathrm K$）での血液の浸透圧を $7.7\\times10^{5}\\,\\mathrm{Pa}$，気体定数を $R=8.3\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，式量・分子量を $\\ce{NaCl}=58.5$，グルコース $\\ce{C6H12O6}=180$ とする．溶液はファントホッフの法則に従い，$\\ce{NaCl}$ は完全に電離するものとする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "この水溶液の浸透圧は何 Pa か．有効数字2桁で答えよ．"
+      "tex": "血液と等張な溶液の溶質粒子の濃度（すべての粒子の合計，$\\mathrm{mol/L}$）を有効数字 2 桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "水溶液 $50\\,\\mathrm{mL}$ に含まれるグルコースは何 mg か．有効数字2桁で答えよ．"
+      "tex": "血液と等張な塩化ナトリウム水溶液 $1.0\\,\\mathrm L$ をつくるには，$\\ce{NaCl}$ が何 g 必要か．有効数字 2 桁で答えよ．"
      },
      {
       "id": "3",
-      "tex": "おもりとピストンを取り除いて放置すると，右側の液面が上がって止まった．このときの左右の液面差 $h$ は何 cm か．水の移動による水溶液の希釈を考えて答えよ．"
+      "tex": "溶液 $1.0\\,\\mathrm L$ あたりグルコースを $50\\,\\mathrm g$ 含む水溶液（5 % グルコース液）の $37$ ℃ での浸透圧を有効数字 2 桁で求めよ．また，この液は血液と比べて浸透圧が高いか，低いか．"
      },
      {
       "id": "4",
-      "tex": "(3) で希釈を無視して（濃度ははじめのままとして）計算すると，$h$ は何 cm と見積もられるか．また，実際の $h$ がそれより小さくなる理由を簡潔に述べよ．"
+      "tex": "溶液 $1.0\\,\\mathrm L$ あたりグルコースを $25\\,\\mathrm g$ 含み，さらに $\\ce{NaCl}$ を加えて血液と等張にした輸液をつくる．$\\ce{NaCl}$ は溶液 $1.0\\,\\mathrm L$ あたり何 g 加えればよいか．有効数字 2 桁で答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "溶液 $1.0\\,\\mathrm L$ あたり $\\ce{NaCl}$ を $4.5\\,\\mathrm g$ だけ含む水溶液に赤血球を入れると，赤血球はどうなるか．"
      }
     ]
    }
   ]
  },
- "figures": [
-  {
-   "id": "q-fig",
-   "role": "question",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "q-fig.svg",
-   "alt": "問題図：U字管の浸透圧と希釈による液面差",
-   "caption": ""
-  }
- ],
+ "figures": [],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$1.1\\times10^{3}\\,\\mathrm{Pa}$"
+    "tex": "$0.30\\,\\mathrm{mol/L}$",
+    "grading": "約{0.30|2} [mol/L]"
    },
    {
     "id": "2",
-    "tex": "$3.9\\,\\mathrm{mg}$"
+    "tex": "$8.8\\,\\mathrm g$",
+    "grading": "約{8.8|2} [g]"
    },
    {
     "id": "3",
-    "tex": "$10\\,\\mathrm{cm}$"
+    "tex": "$7.1\\times10^{5}\\,\\mathrm{Pa}$，血液よりわずかに低い",
+    "grading": "浸透圧：約{7.1e5|2} [Pa] ; 選ぶ{高い|低い}=2"
    },
    {
     "id": "4",
-    "tex": "$11\\,\\mathrm{cm}$．水が右へ移動すると水溶液が薄まり，浸透圧が小さくなるため．"
+    "tex": "$4.7\\,\\mathrm g$",
+    "grading": "約{4.7|2} [g]"
+   },
+   {
+    "id": "5",
+    "tex": "赤血球の中へ水が入り込んでふくらむ（破裂して溶血することもある）",
+    "grading": "選ぶ{水が出ていって縮む|水が入り込んでふくらむ|変化しない}=2"
    }
   ]
  },
@@ -83,34 +82,42 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} おもりが液面に及ぼす圧力が浸透圧とつり合う．\n\\[ \\Pi_0=\\frac{11\\times10^{-3}\\,\\mathrm{kg}\\times9.8\\,\\mathrm{m/s^2}}{1.0\\times10^{-4}\\,\\mathrm{m^2}}=1078\\,\\mathrm{Pa}\\fallingdotseq\\boldsymbol{1.1\\times10^{3}\\,\\mathrm{Pa}} \\]\n\\textbf{(2)} $\\Pi V=nRT$ より $n=\\dfrac{1078\\times0.050}{8.3\\times10^{3}\\times300}=2.16\\times10^{-5}\\,\\mathrm{mol}$．質量は $2.16\\times10^{-5}\\times180=3.9\\times10^{-3}\\,\\mathrm g=\\boldsymbol{3.9\\,\\mathrm{mg}}$．\n\\textbf{(3)} 右の液面が $x\\,\\mathrm{cm}$ 上がると左は $x\\,\\mathrm{cm}$ 下がるので $h=2x$．水溶液の体積は $50+1.0\\times x=50+\\tfrac{h}{2}\\,(\\mathrm{mL})$ に増える．\n液柱 $1\\,\\mathrm{cm}$ の圧力は $1.0\\times10^{3}\\times9.8\\times0.01=98\\,\\mathrm{Pa}$．薄まった水溶液の浸透圧と液面差の圧力がつり合うので\n\\[ 98h=1078\\times\\frac{50}{50+\\tfrac{h}{2}} \\quad\\Rightarrow\\quad h^2+100h-1100=0 \\quad\\Rightarrow\\quad h=\\boldsymbol{10\\,\\mathrm{cm}} \\]\n\\textbf{(4)} 濃度を変えないとすると $98h=1078$ より $h=\\boldsymbol{11\\,\\mathrm{cm}}$．実際は水が半透膜を通って右へ移ることで水溶液が薄まり，浸透圧がはじめより小さくなるので，つり合う液面差も小さくなる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　$\\Pi=cRT$ の $c$ は，電離して生じたイオンも含めたすべての溶質粒子の濃度である．\n\\[c=\\frac{\\Pi}{RT}=\\frac{7.7\\times10^{5}}{8.3\\times10^{3}\\times310}=0.299\\,\\mathrm{mol/L}\\approx\\boldsymbol{0.30\\,\\mathrm{mol/L}}\\]\n\n\\textbf{(2)}　$\\ce{NaCl -> Na+ + Cl-}$ で粒子は 2 倍になるので，$\\ce{NaCl}$ は $\\dfrac{0.299}{2}=0.150\\,\\mathrm{mol}$．$0.150\\times58.5=8.75\\,\\mathrm g\\approx\\boldsymbol{8.8\\,\\mathrm g}$．（実際の生理食塩水は $0.9\\,\\%$，$1\\,\\mathrm L$ あたり約 $9\\,\\mathrm g$ である．）\n\n\\textbf{(3)}　グルコースは電離しないので，$c=\\dfrac{50}{180}=0.278\\,\\mathrm{mol/L}$．\n\\[\\Pi=0.278\\times8.3\\times10^{3}\\times310=7.1\\times10^{5}\\,\\mathrm{Pa}\\]\n血液（$7.7\\times10^{5}\\,\\mathrm{Pa}$）よりわずかに\\textbf{低い}が，ほぼ等張とみなせる．同じ質量でも，分子量が大きく電離しないグルコースは，粒子の数が $\\ce{NaCl}$ よりずっと少ない．\n\n\\textbf{(4)}　グルコース $25\\,\\mathrm g$ は $0.139\\,\\mathrm{mol}$．等張にするには残り $0.299-0.139=0.160\\,\\mathrm{mol}$ の粒子を $\\ce{NaCl}$ で補えばよい．$\\ce{NaCl}$ は $0.0802\\,\\mathrm{mol}$，$0.0802\\times58.5=4.7\\,\\mathrm g$．浸透圧は粒子の種類によらず，粒子の合計の濃度で決まるので，異なる溶質を組み合わせて等張にできる．\n\n\\textbf{(5)}　$\\ce{NaCl}$ $4.5\\,\\mathrm g$ は $0.077\\,\\mathrm{mol}$，粒子は $0.154\\,\\mathrm{mol/L}$ で血液の約半分（低張）．赤血球の膜は水を通すので，浸透圧の高い赤血球の内側へ水が入り込み，赤血球は\\textbf{ふくらむ}（膜が耐えられないと破れて溶血する）．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "おもりで液面をそろえたときはおもりの圧力が浸透圧に等しい．おもりを外すと溶媒が移動して溶液が希釈されるため，液面差は「希釈後の浸透圧＝液柱の圧力」で決まり，希釈を無視した見積もりより小さくなる．"
+  "tex": "浸透圧は溶質の種類によらず，すべての溶質粒子の合計の濃度で決まる（$\\Pi=cRT$）．電解質は電離後の粒子の数で数える．血液の浸透圧から必要な粒子の濃度を求めれば，食塩とグルコースのように異なる溶質を組み合わせても等張な溶液をつくれる．低張な液では細胞に水が入り込む．"
  },
  "concepts": [
-  "solution-colligative"
+  "solution-colligative",
+  "concentration",
+  "mole"
  ],
- "laws": [],
+ "laws": [
+  "vant-hoff",
+  "molarity"
+ ],
  "misconceptions": [],
  "tags": [
   "浸透圧",
-  "ファントホッフの法則",
-  "液柱の圧力",
-  "希釈"
+  "等張液",
+  "輸液",
+  "生理食塩水",
+  "グルコース",
+  "赤血球",
+  "電解質"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

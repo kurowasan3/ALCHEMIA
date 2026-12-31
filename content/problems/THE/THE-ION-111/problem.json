@@ -3,39 +3,39 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "二酸化炭素の水和を含めた炭酸の見かけの電離定数と血液の pH",
+ "topic": "炭酸飲料の pH と二酸化炭素の水和（見かけの電離定数と，H₂CO₃ そのものの電離度）",
  "course": "化学",
  "level": 3,
  "minutes": 15,
  "format": [
   "calc",
-  "compare"
+  "condition"
  ],
  "examStyle": "national-2nd",
  "statement": {
   "blocks": [
    {
     "type": "text",
-    "tex": "水に溶けた二酸化炭素は，大部分が $\\ce{CO2}$ 分子のまま存在し，ごく一部だけが水と反応して炭酸 $\\ce{H2CO3}$ になる．炭酸は弱酸として電離する．$25^\\circ\\mathrm{C}$ で\n\\[ \\ce{CO2 + H2O <=> H2CO3}\\quad K_\\mathrm{h}=\\frac{[\\ce{H2CO3}]}{[\\ce{CO2}]}=10^{-2.8},\\qquad \\ce{H2CO3 <=> H+ + HCO3-}\\quad K_\\mathrm{a}=\\frac{[\\ce{H+}][\\ce{HCO3-}]}{[\\ce{H2CO3}]}=10^{-3.6}\\,\\mathrm{mol/L} \\]\nとする．ふつう実験で求められる炭酸の電離定数は，溶けている $\\ce{CO2}$ と $\\ce{H2CO3}$ を区別せずに合計した濃度 $C=[\\ce{CO2}]+[\\ce{H2CO3}]$ を使った「見かけの電離定数」$K'=\\dfrac{[\\ce{H+}][\\ce{HCO3-}]}{C}$ である．酢酸の電離定数は $10^{-4.8}\\,\\mathrm{mol/L}$，$\\log_{10}2=0.30$，$\\log_{10}3=0.48$ とする．"
+    "tex": "炭酸飲料は，二酸化炭素を高い圧力で水に溶かして密封したものである．水に溶けた二酸化炭素の大部分は $\\ce{CO2}$ 分子のまま存在し，ごく一部が水と反応して炭酸 $\\ce{H2CO3}$ になり，$\\ce{H2CO3}$ が電離する．$25\\,^\\circ\\mathrm{C}$ で\n\\[ \\ce{CO2(aq) + H2O <=> H2CO3}\\quad K_{\\mathrm h}=\\frac{[\\ce{H2CO3}]}{[\\ce{CO2(aq)}]}=2.0\\times10^{-3},\\qquad \\ce{H2CO3 <=> H+ + HCO3-}\\quad K_{\\mathrm a}=\\frac{[\\ce{H+}][\\ce{HCO3-}]}{[\\ce{H2CO3}]}=2.0\\times10^{-4}\\,\\mathrm{mol/L} \\]\nとする．溶けている二酸化炭素の総濃度 $C=[\\ce{CO2(aq)}]+[\\ce{H2CO3}]$ は，接している気体の二酸化炭素の分圧 $P$ に比例し，$C=k_{\\mathrm H}P$，$k_{\\mathrm H}=3.3\\times10^{-7}\\,\\mathrm{mol/(L\\cdot Pa)}$ である．$\\ce{HCO3-}$ の電離と水の電離は無視し，必要なら $\\sqrt{5.28}=2.30$，$\\sqrt{1.0564}=1.0278$，$\\log_{10}2.30=0.36$，$\\log_{10}5.04=0.70$ を用いよ．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$K'$ を $K_\\mathrm{h}$，$K_\\mathrm{a}$ で表し，その値を $10^{x}$ の形（$x$ は小数第1位まで）で求めよ．"
+      "tex": "総濃度 $C$ を使って表した電離定数 $K'=\\dfrac{[\\ce{H+}][\\ce{HCO3-}]}{C}$ を「見かけの電離定数」という．$K'$ を $K_{\\mathrm h}$ と $K_{\\mathrm a}$ で表し，有効数字 2 桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "炭酸 $\\ce{H2CO3}$ そのもの（$K_\\mathrm{a}$）と，見かけの炭酸（$K'$）は，それぞれ酢酸より強い酸か弱い酸か答えよ．"
+      "tex": "二酸化炭素の分圧 $4.0\\times10^{5}\\,\\mathrm{Pa}$ の気体と平衡にある炭酸飲料（溶けている物質は二酸化炭素だけとする）の pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "3",
-      "tex": "ヒトの血液（$37^\\circ\\mathrm{C}$）では $K'=10^{-6.1}\\,\\mathrm{mol/L}$ とし，血液に溶ける二酸化炭素の総濃度 $C$ は二酸化炭素の分圧 1 Pa あたり $2.3\\times10^{-7}\\,\\mathrm{mol/L}$ とする．二酸化炭素の分圧 $5.2\\times10^{3}\\,\\mathrm{Pa}$，pH $7.4$ のとき，$[\\ce{HCO3-}]$ $[\\mathrm{mol/L}]$ を有効数字2桁で求めよ．"
+      "tex": "(2) の溶液中の $[\\ce{H2CO3}]$ を有効数字 2 桁で求めよ．また，「$\\ce{H2CO3}$ 分子」だけに注目したときの電離度 $\\dfrac{[\\ce{HCO3-}]}{[\\ce{H2CO3}]+[\\ce{HCO3-}]}$ を有効数字 2 桁で求め，見かけの電離度 $\\dfrac{[\\ce{HCO3-}]}{C}$ と比べよ．"
      },
      {
       "id": "4",
-      "tex": "(3) の状態から，呼吸の異常で二酸化炭素の分圧が $7.8\\times10^{3}\\,\\mathrm{Pa}$ に上がった．$[\\ce{HCO3-}]$ が (3) と同じなら pH はいくらになるか，小数第1位まで求めよ．また，pH を $7.4$ に保つには $[\\ce{HCO3-}]$ を何 mol/L にする必要があるか，有効数字2桁で答えよ．"
+      "tex": "仮に，溶けた二酸化炭素がすべて $\\ce{H2CO3}$ になる（$K_{\\mathrm h}$ が非常に大きい）とすると，(2) と同じ総濃度の溶液の pH はいくらになるか．小数第 1 位まで求めよ．この結果から，炭酸水が弱い酸性しか示さない主な理由を述べよ．"
      }
     ]
    }
@@ -46,19 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$K'=\\dfrac{K_\\mathrm{a}K_\\mathrm{h}}{1+K_\\mathrm{h}}\\fallingdotseq K_\\mathrm{a}K_\\mathrm{h}=10^{-6.4}\\,\\mathrm{mol/L}$"
+    "tex": "$K'=\\dfrac{K_{\\mathrm h}K_{\\mathrm a}}{1+K_{\\mathrm h}}=4.0\\times10^{-7}\\,\\mathrm{mol/L}$",
+    "grading": "約{4.0e-7|2} [mol/L]"
    },
    {
     "id": "2",
-    "tex": "$\\ce{H2CO3}$ は酢酸より強い，見かけの炭酸は酢酸より弱い"
+    "tex": "$3.6$",
+    "grading": "約{3.6|2}"
    },
    {
     "id": "3",
-    "tex": "$2.4\\times10^{-2}\\,\\mathrm{mol/L}$"
+    "tex": "$[\\ce{H2CO3}]=2.6\\times10^{-4}\\,\\mathrm{mol/L}$．$\\ce{H2CO3}$ 分子の電離度は $0.47$ で，見かけの電離度 $1.7\\times10^{-3}$ の約 270 倍．",
+    "grading": "[H₂CO₃]：約{2.6e-4|2} [mol/L] ; 電離度：約{0.47|2} ; 比較：記述"
    },
    {
     "id": "4",
-    "tex": "pH $7.2$，$[\\ce{HCO3-}]=3.6\\times10^{-2}\\,\\mathrm{mol/L}$"
+    "tex": "$2.3$．$\\ce{H2CO3}$ そのものは酢酸より強い酸だが，溶けた二酸化炭素のうち $\\ce{H2CO3}$ になっているのは $\\dfrac{1}{500}$ 程度にすぎないから．",
+    "grading": "pH：約{2.3|2} ; 理由：記述"
    }
   ]
  },
@@ -69,38 +73,43 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{考え方}　$\\ce{H+}$ と $\\ce{HCO3-}$ を生むのは $\\ce{H2CO3}$ だけだが，その $\\ce{H2CO3}$ は溶けた $\\ce{CO2}$ のごく一部しかない．見かけの電離定数は，分母に電離しない $\\ce{CO2}$ を含めてしまう分だけ小さくなる．\n\n\\textbf{(1)}　$[\\ce{H2CO3}]=K_\\mathrm{h}[\\ce{CO2}]$ より $C=(1+K_\\mathrm{h})[\\ce{CO2}]$，$[\\ce{H+}][\\ce{HCO3-}]=K_\\mathrm{a}K_\\mathrm{h}[\\ce{CO2}]$．よって\n\\[ K'=\\frac{K_\\mathrm{a}K_\\mathrm{h}}{1+K_\\mathrm{h}} \\]\n$K_\\mathrm{h}=10^{-2.8}\\ll1$ なので $K'\\fallingdotseq K_\\mathrm{a}K_\\mathrm{h}=10^{-3.6-2.8}=\\boldsymbol{10^{-6.4}\\,\\mathrm{mol/L}}$．これは全体の反応 $\\ce{CO2 + H2O <=> H+ + HCO3-}$ の平衡定数とみてもよい．\n\n\\textbf{(2)}　$K_\\mathrm{a}=10^{-3.6}>10^{-4.8}$ なので $\\ce{H2CO3}$ そのものは\\textbf{酢酸より強い}．一方 $K'=10^{-6.4}<10^{-4.8}$ で，見かけの炭酸は\\textbf{酢酸より弱い}．「炭酸は弱い酸」といわれるのは，溶けた二酸化炭素の大部分が酸として働かない $\\ce{CO2}$ 分子のままだからである．\n\n\\textbf{(3)}　$C=2.3\\times10^{-7}\\times5.2\\times10^{3}=1.2\\times10^{-3}\\,\\mathrm{mol/L}$．\n\\[ \\frac{[\\ce{HCO3-}]}{C}=\\frac{K'}{[\\ce{H+}]}=10^{-6.1+7.4}=10^{1.3}=20 \\]\n（$10^{0.3}=2$）．$[\\ce{HCO3-}]=20\\times1.2\\times10^{-3}=\\boldsymbol{2.4\\times10^{-2}\\,\\mathrm{mol/L}}$．\n\n\\textbf{(4)}　$C$ は分圧に比例して $1.5$ 倍になる．$[\\ce{HCO3-}]$ が同じなら比は $20/1.5$ になり，\n\\[ \\mathrm{pH}=6.1+\\log_{10}\\frac{20}{1.5}=7.4-\\log_{10}1.5=7.4-(0.48-0.30)=7.22 \\]\nで，pH は \\textbf{7.2} に下がる．pH は比 $[\\ce{HCO3-}]/C$ だけで決まるので，$7.4$ に保つには $[\\ce{HCO3-}]$ も $1.5$ 倍の $\\boldsymbol{3.6\\times10^{-2}\\,\\mathrm{mol/L}}$ にすればよい（腎臓が $\\ce{HCO3-}$ を保持して補う）．\\hfill$\\square$"
+     "tex": "\\textbf{(1) 見かけの電離定数}　$[\\ce{H2CO3}]=K_{\\mathrm h}[\\ce{CO2(aq)}]$ なので $C=(1+K_{\\mathrm h})[\\ce{CO2(aq)}]$，$[\\ce{H2CO3}]=\\dfrac{K_{\\mathrm h}}{1+K_{\\mathrm h}}C$．\n\\[ K'=\\frac{[\\ce{H+}][\\ce{HCO3-}]}{C}=\\frac{[\\ce{H+}][\\ce{HCO3-}]}{[\\ce{H2CO3}]}\\cdot\\frac{[\\ce{H2CO3}]}{C}=\\frac{K_{\\mathrm h}K_{\\mathrm a}}{1+K_{\\mathrm h}}=\\frac{2.0\\times10^{-3}\\times2.0\\times10^{-4}}{1.002}\\fallingdotseq\\boldsymbol{4.0\\times10^{-7}\\,\\mathrm{mol/L}} \\]\nふつう「炭酸の（第 1 段階の）電離定数」として使われる $4.0\\times10^{-7}\\,\\mathrm{mol/L}$ 程度の値はこの $K'$ である．\n\n\\textbf{(2) 炭酸飲料の pH}　$C=3.3\\times10^{-7}\\times4.0\\times10^{5}=0.132\\,\\mathrm{mol/L}$．$K'$ を使えば 1 価の弱酸と同じに扱えて，$[\\ce{H+}]\\ll C$ なら\n\\[ [\\ce{H+}]=\\sqrt{K'C}=\\sqrt{4.0\\times10^{-7}\\times0.132}=\\sqrt{5.28\\times10^{-8}}=2.30\\times10^{-4}\\,\\mathrm{mol/L} \\]\npH $=4-0.36=3.64\\fallingdotseq\\boldsymbol{3.6}$．$[\\ce{H+}]$ は $C$ の 0.2 % 程度なので近似は成り立つ．\n\n\\textbf{(3) $\\ce{H2CO3}$ 分子の電離度}　$[\\ce{H2CO3}]=\\dfrac{K_{\\mathrm h}}{1+K_{\\mathrm h}}C=\\dfrac{2.0\\times10^{-3}}{1.002}\\times0.132\\fallingdotseq\\boldsymbol{2.6\\times10^{-4}\\,\\mathrm{mol/L}}$．\n$[\\ce{HCO3-}]=[\\ce{H+}]=2.30\\times10^{-4}\\,\\mathrm{mol/L}$ なので\n\\[ \\frac{[\\ce{HCO3-}]}{[\\ce{H2CO3}]+[\\ce{HCO3-}]}=\\frac{2.30}{2.63+2.30}\\fallingdotseq\\boldsymbol{0.47} \\]\n（$\\dfrac{K_{\\mathrm a}}{K_{\\mathrm a}+[\\ce{H+}]}=\\dfrac{2.0}{2.0+2.30}$ からも同じ値）．一方，見かけの電離度は $\\dfrac{2.30\\times10^{-4}}{0.132}=1.7\\times10^{-3}$ で，$\\ce{H2CO3}$ 分子の電離度はその約 270 倍である．$\\ce{H2CO3}$ になった分子はほぼ半分が電離しているが，溶けた二酸化炭素の大部分は $\\ce{CO2}$ 分子のままで電離に加わらない．\n\n\\textbf{(4) 水和が完全だったら}　$C=0.132\\,\\mathrm{mol/L}$ がすべて $\\ce{H2CO3}$（$K_{\\mathrm a}=2.0\\times10^{-4}$）なら，電離度が無視できないので二次方程式 $x^2+2.0\\times10^{-4}x-2.0\\times10^{-4}\\times0.132=0$ を解いて\n\\[ x=\\frac{-2.0\\times10^{-4}+\\sqrt{4.0\\times10^{-8}+1.056\\times10^{-4}}}{2}=\\frac{-2.0\\times10^{-4}+1.0278\\times10^{-2}}{2}\\fallingdotseq5.04\\times10^{-3}\\,\\mathrm{mol/L} \\]\npH $=3-0.70=2.30\\fallingdotseq\\boldsymbol{2.3}$ で，実際の 3.6 より 1.3 も低い．\n$\\ce{H2CO3}$ そのものの $K_{\\mathrm a}=2.0\\times10^{-4}$ は酢酸（約 $1.8\\times10^{-5}\\,\\mathrm{mol/L}$）より大きく，$\\ce{H2CO3}$ は酢酸より強い酸である．炭酸水が弱い酸性しか示さないのは，酸としての $\\ce{H2CO3}$ が弱いからではなく，溶けた二酸化炭素のうち $\\ce{H2CO3}$ になっている割合が $K_{\\mathrm h}=\\dfrac{1}{500}$ と非常に小さいからである．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "溶けた CO₂ のうち H₂CO₃ になるのはごく一部なので，CO₂ と H₂CO₃ を合わせた濃度に対する見かけの電離定数は K'=K_aK_h/(1+K_h)≈K_aK_h と小さくなり，H₂CO₃ 自体は酢酸より強いのに見かけの炭酸は弱い．血液の pH は [HCO₃⁻]/C の比で決まり，C は CO₂ 分圧に比例するので，分圧が上がっても HCO₃⁻ を同じ倍率で増やせば pH は保たれる．"
+  "tex": "溶けた二酸化炭素の大部分は $\\ce{CO2}$ 分子のままで，水和した $\\ce{H2CO3}$ はわずかである．$\\ce{CO2}$ と $\\ce{H2CO3}$ をまとめた総濃度で表す見かけの電離定数 $K'=\\dfrac{K_{\\mathrm h}K_{\\mathrm a}}{1+K_{\\mathrm h}}$ を使えば 1 価の弱酸として pH が求まるが，$\\ce{H2CO3}$ そのものは酢酸より強い酸であり，炭酸が弱い酸に見えるのは水和の割合が小さいためである．"
  },
  "concepts": [
   "ionization-equilibrium",
   "carbon-silicon",
-  "concentration"
+  "ph",
+  "chemical-equilibrium"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "henry",
+  "equilibrium-law"
+ ],
  "misconceptions": [],
  "tags": [
   "炭酸",
-  "二酸化炭素",
-  "電離定数",
-  "水和平衡",
-  "血液",
-  "緩衝液"
+  "見かけの電離定数",
+  "二酸化炭素の水和",
+  "ヘンリーの法則",
+  "炭酸飲料",
+  "弱酸"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

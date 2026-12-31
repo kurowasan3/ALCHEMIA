@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="none" stroke="currentColor">
+  <!-- 目盛り線（温度 0.5 ℃ ごと，時間 1 分ごと） -->
+  <g stroke-width="0.6" opacity="0.3">
+    <line x1="60" y1="35" x2="460" y2="35"/>
+    <line x1="60" y1="75" x2="460" y2="75"/>
+    <line x1="60" y1="115" x2="460" y2="115"/>
+    <line x1="60" y1="155" x2="460" y2="155"/>
+    <line x1="60" y1="195" x2="460" y2="195"/>
+    <line x1="60" y1="235" x2="460" y2="235"/>
+    <line x1="100" y1="35" x2="100" y2="275"/>
+    <line x1="140" y1="35" x2="140" y2="275"/>
+    <line x1="180" y1="35" x2="180" y2="275"/>
+    <line x1="220" y1="35" x2="220" y2="275"/>
+    <line x1="260" y1="35" x2="260" y2="275"/>
+    <line x1="300" y1="35" x2="300" y2="275"/>
+    <line x1="340" y1="35" x2="340" y2="275"/>
+    <line x1="380" y1="35" x2="380" y2="275"/>
+    <line x1="420" y1="35" x2="420" y2="275"/>
+    <line x1="460" y1="35" x2="460" y2="275"/>
+  </g>
+  <!-- 軸 -->
+  <line x1="60" y1="275" x2="470" y2="275" stroke-width="1.5"/>
+  <line x1="60" y1="275" x2="60" y2="22" stroke-width="1.5"/>
+  <path d="M465 270 L472 275 L465 280" stroke-width="1.5"/>
+  <path d="M55 29 L60 20 L65 29" stroke-width="1.5"/>
+  <g fill="currentColor" stroke="none" font-size="12">
+    <text x="52" y="39" text-anchor="end">4.0</text>
+    <text x="52" y="79" text-anchor="end">3.5</text>
+    <text x="52" y="119" text-anchor="end">3.0</text>
+    <text x="52" y="159" text-anchor="end">2.5</text>
+    <text x="52" y="199" text-anchor="end">2.0</text>
+    <text x="52" y="239" text-anchor="end">1.5</text>
+    <text x="52" y="279" text-anchor="end">1.0</text>
+    <text x="60" y="292" text-anchor="middle">0</text>
+    <text x="140" y="292" text-anchor="middle">2</text>
+    <text x="220" y="292" text-anchor="middle">4</text>
+    <text x="300" y="292" text-anchor="middle">6</text>
+    <text x="380" y="292" text-anchor="middle">8</text>
+    <text x="460" y="292" text-anchor="middle">10</text>
+  </g>
+  <g fill="currentColor" stroke="none">
+    <text x="400" y="312">時間〔分〕</text>
+    <text x="8" y="16">温度〔℃〕</text>
+  </g>
+  <!-- 冷却曲線 -->
+  <path d="M180 35 L224 211 Q229 232 234 214 L248 161.1 L456 194.4" stroke-width="2.2"/>
+  <!-- 直線部分の外挿 -->
+  <line x1="248" y1="161.1" x2="210" y2="155" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="210" cy="155" r="3.5"/>
+    <circle cx="248" cy="161.1" r="3.5"/>
+    <circle cx="229" cy="225" r="3.5"/>
+    <text x="190" y="150">ア</text>
+    <text x="254" y="154">イ</text>
+    <text x="236" y="244">ウ</text>
+  </g>
+</svg>

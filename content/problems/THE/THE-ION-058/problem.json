@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "色の見え方が非対称な指示薬の変色域と電離定数",
+ "topic": "BTB の色と炭酸の電離平衡（呼気の吹き込みと水草の光合成による色の変化）",
  "course": "化学",
  "level": 1,
  "minutes": 12,
@@ -16,26 +16,22 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "弱酸型の指示薬 HIn は，水溶液中で $\\ce{HIn <=> H+ + In-}$ の電離平衡にあり，酸型 HIn は黄色，塩基型 $\\ce{In-}$ は青色である．指示薬 X（電離定数 $K$，$\\mathrm{p}K=-\\log_{10}K=7.0$）では，青色は濃く目立つので，$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}$ が $\\dfrac{1}{9}$ に達すると青みが見えはじめる．一方，黄色は淡いので，$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}$ が $4$ をこえると黄色みが見えなくなり，それ以上は色が変わらない．$\\log_{10}2=0.30$，$\\log_{10}3=0.48$ とする．"
+    "tex": "BTB（ブロモチモールブルー）は弱酸型の指示薬で，$\\ce{HIn <=> H+ + In-}$（電離定数 $K_\\mathrm{In}=1.0\\times10^{-7}\\,\\mathrm{mol/L}$）の平衡にあり，$\\ce{HIn}$ は黄色，$\\ce{In-}$ は青色である．$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}\\leqq\\dfrac{1}{10}$ なら黄色，$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}\\geqq10$ なら青色に見え，その間は緑色（黄緑〜青緑）に見えるとする．\n炭酸水素ナトリウムを $1.0\\times10^{-3}\\,\\mathrm{mol/L}$ 溶かした水に少量の BTB を加え，水草を入れて実験した．この水では $[\\ce{HCO3-}]=1.0\\times10^{-3}\\,\\mathrm{mol/L}$ で一定とみなし，溶けた二酸化炭素はすべて $\\ce{H2CO3}$ とする．$\\ce{H2CO3 <=> H+ + HCO3-}$ の電離定数は $K_1=4.0\\times10^{-7}\\,\\mathrm{mol/L}$，$\\log_{10}2=0.30$ とする．加えた BTB は溶液の pH に影響しないものとする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "pH を $\\mathrm{p}K$ と $\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}$ を用いて表せ．"
+      "tex": "はじめの水では $[\\ce{H2CO3}]=1.0\\times10^{-4}\\,\\mathrm{mol/L}$ であった．この水の pH を小数第 2 位まで求めよ．また，$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}$ を求め，水は何色に見えるか答えよ．"
      },
      {
       "id": "2",
-      "tex": "指示薬 X の変色域（青みが見えはじめる pH から，色が変わらなくなる pH まで）を小数第 2 位まで求め，その幅を求めよ．"
+      "tex": "この水にストローで息を吹き込んだところ，$[\\ce{H2CO3}]$ が $4.0\\times10^{-3}\\,\\mathrm{mol/L}$ になった．pH を小数第 2 位まで求め，水の色を答えよ．"
      },
      {
       "id": "3",
-      "tex": "変色域の中央の pH は $\\mathrm{p}K$ と一致するか．一致しない場合，どちら側にずれているか．理由とともに答えよ．"
-     },
-     {
-      "id": "4",
-      "tex": "色の見え方の条件が X と同じで，変色域が pH 4.4〜6.0 と観察された指示薬 Z がある．Z の $\\mathrm{p}K$ を小数第 1 位まで求めよ．"
+      "tex": "(2) の水に水草を入れて光を当てておくと，水は青色になった．青色に見えるためには，$[\\ce{H2CO3}]$ がいくら以下になっている必要があるか．有効数字 2 桁で答えよ．また，そのように $[\\ce{H2CO3}]$ が減った理由を答えよ．"
      }
     ]
    }
@@ -46,19 +42,18 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\mathrm{pH}=\\mathrm{p}K+\\log_{10}\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}$"
+    "tex": "pH $7.40$，$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}=2.5$，緑色（青緑）",
+    "grading": "pH：約{7.40|3} ; 比：約{2.5|2} ; 色：選ぶ{黄色|緑色|青色}=2"
    },
    {
     "id": "2",
-    "tex": "pH 6.04〜7.60，幅 1.56"
+    "tex": "pH $5.80$，黄色",
+    "grading": "pH：約{5.80|3} ; 色：選ぶ{黄色|緑色|青色}=1"
    },
    {
     "id": "3",
-    "tex": "一致しない．中央（pH 6.82）は $\\mathrm{p}K$ より酸性側にずれる．濃い青色は少量でも見えるので変色が低い pH から始まり，淡い黄色は少し残るだけで見えなくなるので，$\\mathrm{p}K$ より下側の範囲が広くなるから．"
-   },
-   {
-    "id": "4",
-    "tex": "$\\mathrm{p}K=5.4$"
+    "tex": "$2.5\\times10^{-5}\\,\\mathrm{mol/L}$ 以下．水草が光合成で水中の二酸化炭素を吸収したから．",
+    "grading": "濃度：約{2.5e-5|2} [mol/L] ; 理由：記述"
    }
   ]
  },
@@ -69,36 +64,40 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} $K=\\dfrac{[\\ce{H+}][\\ce{In-}]}{[\\ce{HIn}]}$ より $[\\ce{H+}]=K\\dfrac{[\\ce{HIn}]}{[\\ce{In-}]}$．両辺の常用対数をとって $-1$ を掛けると\n\\[ \\boldsymbol{\\mathrm{pH}=\\mathrm{p}K+\\log_{10}\\frac{[\\ce{In-}]}{[\\ce{HIn}]}} \\]\n\n\\textbf{(2)} 青みが見えはじめる pH：$\\mathrm{pH}=7.0+\\log_{10}\\dfrac19=7.0-2\\times0.48=\\boldsymbol{6.04}$\n色が変わらなくなる pH：$\\mathrm{pH}=7.0+\\log_{10}4=7.0+2\\times0.30=\\boldsymbol{7.60}$\n変色域の幅は $7.60-6.04=\\boldsymbol{1.56}$．\n\n\\textbf{(3)} 中央は $\\dfrac{6.04+7.60}{2}=6.82$ で，$\\mathrm{p}K=7.0$ と$\\boldsymbol{\\text{一致しない}}$．変色域は $\\mathrm{p}K$ から下側へ $0.96$，上側へ $0.60$ 広がっており，中央は$\\boldsymbol{\\text{酸性側}}$にずれる．色の濃い塩基型は少しできただけで見え，色の淡い酸型は少し残っていても見えないため，変色が起こる範囲が低い pH 側に偏る．教科書でいう「変色域はおよそ $\\mathrm{p}K\\pm1$」は，2 つの色の見えやすさが同じと考えたときの目安である．\n\n\\textbf{(4)} 変色域の下端は $\\mathrm{p}K-0.96$，上端は $\\mathrm{p}K+0.60$ である．下端から $\\mathrm{p}K=4.4+0.96=5.36$，上端から $\\mathrm{p}K=6.0-0.60=5.4$．両者は一致し，$\\mathrm{p}K=\\boldsymbol{5.4}$．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} $K_1$ の式から\n\\[ [\\ce{H+}]=K_1\\frac{[\\ce{H2CO3}]}{[\\ce{HCO3-}]}=4.0\\times10^{-7}\\times\\frac{1.0\\times10^{-4}}{1.0\\times10^{-3}}=4.0\\times10^{-8}\\,\\mathrm{mol/L} \\]\n$\\mathrm{pH}=8-\\log_{10}4=8-0.60=\\boldsymbol{7.40}$．BTB の平衡から\n\\[ \\frac{[\\ce{In-}]}{[\\ce{HIn}]}=\\frac{K_\\mathrm{In}}{[\\ce{H+}]}=\\frac{1.0\\times10^{-7}}{4.0\\times10^{-8}}=\\boldsymbol{2.5} \\]\n$\\dfrac{1}{10}$ と 10 の間なので\\textbf{緑色}（青色の $\\ce{In-}$ のほうが多いので青みがかった緑）に見える．\n\n\\textbf{(2)}\n\\[ [\\ce{H+}]=4.0\\times10^{-7}\\times\\frac{4.0\\times10^{-3}}{1.0\\times10^{-3}}=1.6\\times10^{-6}\\,\\mathrm{mol/L} \\]\n$\\log_{10}1.6=\\log_{10}\\dfrac{16}{10}=4\\times0.30-1=0.20$ より $\\mathrm{pH}=6-0.20=\\boldsymbol{5.80}$．\n$\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}=\\dfrac{1.0\\times10^{-7}}{1.6\\times10^{-6}}=\\dfrac{1}{16}\\leqq\\dfrac{1}{10}$ なので\\textbf{黄色}．呼気中の二酸化炭素が溶けて $\\ce{H2CO3}$ が増え，pH が下がった．\n\n\\textbf{(3)} 青色に見えるには $\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}=\\dfrac{K_\\mathrm{In}}{[\\ce{H+}]}\\geqq10$，すなわち $[\\ce{H+}]\\leqq1.0\\times10^{-8}\\,\\mathrm{mol/L}$（pH 8.0 以上）．\n\\[ [\\ce{H2CO3}]=\\frac{[\\ce{H+}][\\ce{HCO3-}]}{K_1}\\leqq\\frac{1.0\\times10^{-8}\\times1.0\\times10^{-3}}{4.0\\times10^{-7}}=\\boldsymbol{2.5\\times10^{-5}\\,\\mathrm{mol/L}} \\]\n水草が光合成で水中の二酸化炭素（$\\ce{H2CO3}$）を吸収したため，$[\\ce{H2CO3}]$ が (2) の $\\dfrac{1}{160}$ 以下に減り，pH が上がって青色になった．$\\ce{HCO3-}$ が一定なので，pH は $[\\ce{H2CO3}]$ だけで決まり，BTB の色で二酸化炭素の増減がわかる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "指示薬の変色域は pH＝pK＋log([In⁻]/[HIn]) に，色が見えはじめる比と見えなくなる比を代入して求める．2つの色の見えやすさが異なると変色域は pK に対して非対称になり，中央は色の淡い型の側にずれる．観察した変色域から pK を逆算できる．"
+  "tex": "指示薬の色は $\\dfrac{[\\ce{In-}]}{[\\ce{HIn}]}=\\dfrac{K_\\mathrm{In}}{[\\ce{H+}]}$ で決まる．炭酸水素イオンの濃度が一定の水では $[\\ce{H+}]$ が溶けた二酸化炭素の量に比例するので，BTB の色の変化から呼気の吹き込みや光合成による二酸化炭素の増減を読み取れる．"
  },
  "concepts": [
   "ionization-equilibrium",
   "ph"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "ph-def"
+ ],
  "misconceptions": [],
  "tags": [
   "指示薬",
-  "変色域",
+  "BTB",
   "電離定数",
-  "pK",
-  "色の見え方"
+  "炭酸",
+  "光合成",
+  "色の変化"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

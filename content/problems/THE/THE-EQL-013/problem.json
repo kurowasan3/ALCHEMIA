@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "正逆の速度定数と平衡定数・触媒の効果",
+ "topic": "平衡濃度と一方の速度定数から他方の速度定数を求め，薄めた直後の正逆の速さを比べる",
  "course": "化学",
  "level": 1,
  "minutes": 15,
@@ -16,26 +16,30 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "水溶液中で物質 X，Y，Z の間に可逆反応 $\\mathrm{X+Y}\\rightleftarrows\\mathrm{Z}$ が成り立つ．正反応の速度は $v_1=k_1[\\mathrm{X}][\\mathrm{Y}]$，逆反応の速度は $v_2=k_2[\\mathrm{Z}]$ で表される．温度は一定とする．\n実験1：X と Y の初濃度をともに $0.20\\,\\mathrm{mol/L}$（Z は 0）にすると，反応開始直後の Z の生成速度は $1.2\\times10^{-3}\\,\\mathrm{mol/(L\\cdot min)}$ であった．\n実験2：Z だけを初濃度 $0.50\\,\\mathrm{mol/L}$ にすると，反応開始直後の X の生成速度は $2.0\\times10^{-3}\\,\\mathrm{mol/(L\\cdot min)}$ であった．"
+    "tex": "鉄(III)イオンとチオシアン酸イオンは，水溶液中で血赤色の錯イオンをつくる可逆反応を起こす．\n\\[ \\ce{Fe^3+ + SCN- <=> [Fe(SCN)]^2+} \\]\n正反応の速さは $v_1=k_1[\\ce{Fe^3+}][\\ce{SCN-}]$，逆反応の速さは $v_2=k_2[\\ce{[Fe(SCN)]^2+}]$ で表される．\n一定温度で，$[\\ce{Fe^3+}]=2.2\\times10^{-3}\\,\\mathrm{mol/L}$，$[\\ce{SCN-}]=1.2\\times10^{-3}\\,\\mathrm{mol/L}$ となるように水溶液を混合した．平衡に達したあと，色の濃さから $[\\ce{[Fe(SCN)]^2+}]=2.0\\times10^{-4}\\,\\mathrm{mol/L}$ であることがわかった．また，この温度での正反応の速度定数は $k_1=1.2\\times10^{2}\\,\\mathrm{L/(mol\\cdot s)}$ である．ほかの反応は起こらないものとする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$k_1$，$k_2$ を単位とともに求めよ．"
+      "tex": "この温度での平衡定数 $K=\\dfrac{[\\ce{[Fe(SCN)]^2+}]}{[\\ce{Fe^3+}][\\ce{SCN-}]}$ を単位とともに求めよ．"
      },
      {
       "id": "2",
-      "tex": "正反応と逆反応の速度が等しくなった状態が平衡状態であることを用いて，平衡定数 $K=\\dfrac{[\\mathrm{Z}]}{[\\mathrm{X}][\\mathrm{Y}]}$ を $k_1$，$k_2$ で表し，その値を求めよ．"
+      "tex": "平衡状態では $v_1=v_2$ であることを用いて $K$ を $k_1$，$k_2$ で表し，$k_2$ を単位とともに求めよ．"
      },
      {
       "id": "3",
-      "tex": "実験1の溶液が平衡に達したときの Z の濃度を有効数字2桁で求めよ．"
+      "tex": "混合した直後の $v_1$ と，平衡状態での $v_1$ をそれぞれ有効数字 2 桁で求めよ．"
      },
      {
       "id": "4",
-      "tex": "実験2と同じ条件で触媒を加えると，正反応の速度定数が 5 倍になった．このとき，反応開始直後の X の生成速度はいくらになるか．また，実験1に同じ触媒を加えた場合，平衡時の Z の濃度は (3) と比べてどうなるか．"
+      "tex": "平衡状態の溶液に同じ体積の水を加えて 2 倍に薄めた．薄めた直後の $v_1$ と $v_2$ をそれぞれ求め，その後 $\\ce{[Fe(SCN)]^2+}$ の物質量は増えるか減るかを答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "平衡状態の溶液の温度を上げると，血赤色が薄くなった．正反応は発熱反応と吸熱反応のどちらか．また，温度を上げたとき $k_1$ と $k_2$ はどちらも大きくなるが，大きくなる割合が大きいのはどちらか．"
      }
     ]
    }
@@ -46,19 +50,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$k_1=3.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot min)}$，$k_2=4.0\\times10^{-3}\\,/\\mathrm{min}$"
+    "tex": "$K=1.0\\times10^{2}\\,\\mathrm{L/mol}$",
+    "grading": "約{100|2} [L/mol]"
    },
    {
     "id": "2",
-    "tex": "$K=\\dfrac{k_1}{k_2}=7.5\\,\\mathrm{L/mol}$"
+    "tex": "$K=\\dfrac{k_1}{k_2}$，$k_2=1.2\\,/\\mathrm s$",
+    "grading": "記述 ; k₂：約{1.2|2} [/s]"
    },
    {
     "id": "3",
-    "tex": "$9.0\\times10^{-2}\\,\\mathrm{mol/L}$"
+    "tex": "混合直後 $3.2\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$，平衡状態 $2.4\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$",
+    "grading": "混合直後：約{3.2e-4|2} [mol/(L·s)] ; 平衡状態：約{2.4e-4|2} [mol/(L·s)]"
    },
    {
     "id": "4",
-    "tex": "$1.0\\times10^{-2}\\,\\mathrm{mol/(L\\cdot min)}$．平衡時の Z の濃度は変わらない（平衡に達するまでの時間が短くなるだけ）．"
+    "tex": "$v_1=6.0\\times10^{-5}\\,\\mathrm{mol/(L\\cdot s)}$，$v_2=1.2\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}$．$v_2>v_1$ なので $\\ce{[Fe(SCN)]^2+}$ は減る．",
+    "grading": "v₁：約{6.0e-5|2} [mol/(L·s)] ; v₂：約{1.2e-4|2} [mol/(L·s)] ; 選ぶ{増える|減る|変わらない}=2"
+   },
+   {
+    "id": "5",
+    "tex": "発熱反応．$k_2$",
+    "grading": "選ぶ{発熱反応|吸熱反応}=1 ; 選ぶ{k₁|k₂}=2"
    }
   ]
  },
@@ -69,34 +82,43 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 実験1：$1.2\\times10^{-3}=k_1\\times0.20\\times0.20$ より $k_1=\\boldsymbol{3.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot min)}}$．\n実験2：$\\mathrm{Z}$ 1 個から $\\mathrm{X}$ 1 個ができるので，$\\mathrm{X}$ の生成速度は $v_2$ に等しい．$2.0\\times10^{-3}=k_2\\times0.50$ より $k_2=\\boldsymbol{4.0\\times10^{-3}\\,/\\mathrm{min}}$．\n\\textbf{(2)} 平衡では $v_1=v_2$，すなわち $k_1[\\mathrm{X}][\\mathrm{Y}]=k_2[\\mathrm{Z}]$ なので\n\\[ K=\\frac{[\\mathrm{Z}]}{[\\mathrm{X}][\\mathrm{Y}]}=\\frac{k_1}{k_2}=\\frac{3.0\\times10^{-2}}{4.0\\times10^{-3}}=\\boldsymbol{7.5\\,\\mathrm{L/mol}} \\]\n\\textbf{(3)} 平衡時の $[\\mathrm{Z}]=x$ とすると $[\\mathrm{X}]=[\\mathrm{Y}]=0.20-x$．\n\\[ \\frac{x}{(0.20-x)^2}=7.5 \\quad\\Rightarrow\\quad 7.5x^2-4x+0.30=0 \\quad\\Rightarrow\\quad x=\\frac{4-\\sqrt{7}}{15}=0.0903 \\]\n（もう一方の解 $0.44$ は $0.20$ をこえるので不適）．$[\\mathrm{Z}]=\\boldsymbol{9.0\\times10^{-2}\\,\\mathrm{mol/L}}$．\n\\textbf{(4)} 触媒は活性化エネルギーを下げ，正反応と逆反応の速度を同じ割合で大きくするので，$K=k_1/k_2$ は変わらない．$k_1$ が 5 倍なら $k_2$ も 5 倍で，X の生成速度は $5\\times2.0\\times10^{-3}=\\boldsymbol{1.0\\times10^{-2}\\,\\mathrm{mol/(L\\cdot min)}}$．平衡定数が同じなので平衡時の Z の濃度は (3) と\\textbf{変わらない}．\\hfill$\\square$"
+     "tex": "\\textbf{考え方}　平衡では正反応と逆反応の速さが等しいので $K=\\dfrac{k_1}{k_2}$．平衡濃度から $K$ を，$K$ と $k_1$ から $k_2$ を求める．平衡を乱した直後は $v_1$ と $v_2$ が等しくなくなり，速い方の向きに反応が進む．\n\n\\textbf{(1)}　$\\ce{[Fe(SCN)]^2+}$ が $2.0\\times10^{-4}\\,\\mathrm{mol/L}$ 生じたので，$\\ce{Fe^3+}$ と $\\ce{SCN-}$ は同じだけ減る．\n\\[ [\\ce{Fe^3+}]=2.2\\times10^{-3}-2.0\\times10^{-4}=2.0\\times10^{-3},\\qquad [\\ce{SCN-}]=1.2\\times10^{-3}-2.0\\times10^{-4}=1.0\\times10^{-3} \\]\n\\[ K=\\frac{2.0\\times10^{-4}}{2.0\\times10^{-3}\\times1.0\\times10^{-3}}=\\boldsymbol{1.0\\times10^{2}\\,\\mathrm{L/mol}} \\]\n\n\\textbf{(2)}　$k_1[\\ce{Fe^3+}][\\ce{SCN-}]=k_2[\\ce{[Fe(SCN)]^2+}]$ より $\\boldsymbol{K=\\dfrac{k_1}{k_2}}$．$k_2=\\dfrac{k_1}{K}=\\dfrac{1.2\\times10^{2}}{1.0\\times10^{2}}=\\boldsymbol{1.2\\,/\\mathrm s}$．\n\n\\textbf{(3)}　混合直後：$v_1=1.2\\times10^{2}\\times2.2\\times10^{-3}\\times1.2\\times10^{-3}=3.17\\times10^{-4}\\fallingdotseq\\boldsymbol{3.2\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}}$（このとき $v_2=0$）．\n平衡状態：$v_1=1.2\\times10^{2}\\times2.0\\times10^{-3}\\times1.0\\times10^{-3}=\\boldsymbol{2.4\\times10^{-4}\\,\\mathrm{mol/(L\\cdot s)}}$．$v_2=1.2\\times2.0\\times10^{-4}=2.4\\times10^{-4}$ と確かに等しく，平衡状態でも正逆の反応は止まっていない．\n\n\\textbf{(4)}　薄めた直後の濃度は $[\\ce{Fe^3+}]=1.0\\times10^{-3}$，$[\\ce{SCN-}]=5.0\\times10^{-4}$，$[\\ce{[Fe(SCN)]^2+}]=1.0\\times10^{-4}\\,\\mathrm{mol/L}$．\n\\[ v_1=1.2\\times10^{2}\\times1.0\\times10^{-3}\\times5.0\\times10^{-4}=\\boldsymbol{6.0\\times10^{-5}},\\qquad v_2=1.2\\times1.0\\times10^{-4}=\\boldsymbol{1.2\\times10^{-4}}\\ \\mathrm{mol/(L\\cdot s)} \\]\n2 つの物質の濃度の積で決まる $v_1$ は $\\dfrac14$ に，1 つの物質の濃度で決まる $v_2$ は $\\dfrac12$ になるので $v_2>v_1$ となり，逆反応の向きに進んで $\\ce{[Fe(SCN)]^2+}$ は\\textbf{減る}．薄めると，色はうすめた割合以上に薄くなる（粒子の数が増える向きへの平衡移動）．\n\n\\textbf{(5)}　温度を上げると $\\ce{[Fe(SCN)]^2+}$ が減った（$K$ が小さくなった）ので，温度を上げると吸熱の向きの逆反応が進んだことになり，正反応は\\textbf{発熱反応}である．$K=\\dfrac{k_1}{k_2}$ が小さくなったのだから，$k_1$ と $k_2$ はどちらも大きくなるが，\\textbf{$k_2$} の方が大きくなる割合が大きい（逆反応の活性化エネルギーの方が大きい）．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "正反応と逆反応の速度式がそれぞれ1段階の反応で表されるとき，平衡では速度が等しくなるので平衡定数は速度定数の比 k₁/k₂ になる．触媒は k₁ と k₂ を同じ倍率で変えるので，平衡に達する速さは変わっても平衡組成は変わらない．"
+  "tex": "平衡状態は正反応と逆反応の速さが等しい状態なので $K=k_1/k_2$ が成り立ち，平衡濃度と一方の速度定数から他方の速度定数が求まる．平衡を乱した直後の $v_1$ と $v_2$ を比べれば平衡移動の向きがわかり，温度による $K$ の変化は $k_1$ と $k_2$ の増え方の違いとして説明できる．"
  },
  "concepts": [
-  "chemical-equilibrium"
+  "chemical-equilibrium",
+  "reaction-rate",
+  "complex-ion"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "equilibrium-law",
+  "le-chatelier"
+ ],
+ "misconceptions": [
+  "MC-EQ-STOP"
+ ],
  "tags": [
+  "化学平衡",
   "平衡定数",
   "速度定数",
-  "触媒",
-  "化学平衡"
+  "正反応と逆反応",
+  "チオシアン酸鉄",
+  "平衡移動"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

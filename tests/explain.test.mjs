@@ -8,6 +8,10 @@ import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { explainHTML, ORDER, TITLE } = await import('../js/problem/explain.js');
 const G = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/phase1-baseline.json'), 'utf8'));
+// 基準のあとに、依頼を受けて作り直した問題（類題点検で C＝似すぎ と判定、2026-12-31）。作り直した後の値で固定する
+const R = JSON.parse(fs.readFileSync(path.join(root, 'tests/golden/revised-2026-12-31.json'), 'utf8')).problems;
+const expectPJ = (id) => (R[id] ? R[id].problem_json : G.problem_json[id]);
+const expectBody = (id) => (R[id] ? R[id].body : G.body[id]);
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -22,9 +26,9 @@ for (const f of fs.readdirSync(path.join(root, 'content/problems'))) for (const 
 let same = 0, changed = [];
 for (const d of dirs) {
   const id = path.basename(d), h = sha(fs.readFileSync(path.join(d, 'problem.json')));
-  if (h === G.problem_json[id]) same++; else changed.push(id);
+  if (h === expectPJ(id)) same++; else changed.push(id);
 }
-ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前と同じ（違う：${changed.slice(0, 5)}）`);
+ok(dirs.length === 1861 && same === 1861 && changed.length === 0, `problem.json 1861 件が作業前（作り直した ${Object.keys(R).length} 問は作り直した後）と同じ（違う：${changed.slice(0, 5)}）`);
 
 // 2. 問題 ID の一覧が同じ
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
@@ -40,9 +44,9 @@ ok(JSON.stringify(withX) === JSON.stringify(explains) && explains.length >= 2, `
 let bodySame = 0, bodyDiff = [];
 for (const [id, b] of Object.entries(bodies)) {
   const { x, ...rest } = b;
-  if (sha(canon(rest)) === G.body[id]) bodySame++; else bodyDiff.push(id);
+  if (sha(canon(rest)) === expectBody(id)) bodySame++; else bodyDiff.push(id);
 }
-ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前と同じ（違う：${bodyDiff.slice(0, 5)}）`);
+ok(bodySame === 1861, `本体の x 以外（問題文・答え・解説・図・採点）が 1861 件とも作業前（作り直した問題は作り直した後）と同じ（違う：${bodyDiff.slice(0, 5)}）`);
 
 // 4. 補足のデータ：AI 作成で、人・専門家の確認は空
 for (const id of explains) {

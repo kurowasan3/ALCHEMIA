@@ -3,35 +3,39 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "リン酸の電離度と中和に必要な塩基の量",
+ "topic": "シュウ酸の電離（近似が使えない第 1 段階）と，半分中和した溶液の pH と pK のずれ",
  "course": "化学",
  "level": 3,
  "minutes": 15,
  "format": [
   "calc",
-  "compare"
+  "condition"
  ],
  "examStyle": "national-2nd",
  "statement": {
   "blocks": [
    {
     "type": "text",
-    "tex": "リン酸は3価の弱酸で，次のように3段階に電離する．\n\\[ \\ce{H3PO4 <=> H+ + H2PO4-}\\ (K_1=5.0\\times10^{-3}\\,\\mathrm{mol/L}),\\quad \\ce{H2PO4- <=> H+ + HPO4^2-}\\ (K_2=6.3\\times10^{-8}\\,\\mathrm{mol/L}),\\quad \\ce{HPO4^2- <=> H+ + PO4^3-}\\ (K_3=4.5\\times10^{-13}\\,\\mathrm{mol/L}) \\]\n濃度 $C\\,\\mathrm{(mol/L)}$ のリン酸水溶液の pH は 2.0 であった．$[\\ce{H+}]$ は第1段階の電離だけで決まるものとする．"
+    "tex": "シュウ酸 $\\ce{(COOH)2}$（以下 $\\ce{H2A}$ と表す）は 2 価の弱酸で，水溶液中で次のように 2 段階に電離する．\n\\[ \\ce{H2A <=>[\\text{}] H+ + HA-}\\quad K_1=5.0\\times10^{-2}\\,\\mathrm{mol/L},\\qquad \\ce{HA- <=>[\\text{}] H+ + A^2-}\\quad K_2=5.0\\times10^{-5}\\,\\mathrm{mol/L} \\]\n$K_1$ は酢酸の電離定数よりずっと大きいので，電離度を 1 に比べて無視することはできない．$\\log_{10}2=0.30$，$\\log_{10}3=0.48$ とし，水の電離は無視する．$\\ce{[H+]}$ を求めるときは，(3) を除き第 2 段階の電離は無視してよい．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "第1段階の電離度 $\\alpha$ を 1 に比べて無視する近似（$1-\\alpha\\fallingdotseq1$）を使うと，$C$ はいくらと計算されるか．また，そのとき $\\alpha$ はいくらになり，近似が成り立っているといえるか．"
+      "tex": "$0.10\\,\\mathrm{mol/L}$ のシュウ酸水溶液について，第 1 段階の電離度 $\\alpha$ と pH を求めよ（pH は小数第 2 位まで）．"
      },
      {
       "id": "2",
-      "tex": "近似を使わずに，$C$ と第1段階の電離度 $\\alpha$ を有効数字2桁で求めよ．"
+      "tex": "(1) の水溶液 $10.0\\,\\mathrm{mL}$ に $0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液 $5.0\\,\\mathrm{mL}$ を加えた．$\\ce{H2A}$ の半分が $\\ce{HA-}$ に変わる量を加えたことになるが，この溶液の pH は $\\mathrm{p}K_1=-\\log_{10}K_1$ と一致しない．溶液の pH を小数第 2 位まで求めよ．"
      },
      {
       "id": "3",
-      "tex": "このリン酸水溶液 $10.0\\,\\mathrm{mL}$ を完全に中和（$\\ce{Na3PO4}$ まで）するのに必要な $\\ce{NaOH}$ の物質量は，pH 2.0 の塩酸 $10.0\\,\\mathrm{mL}$ を中和するのに必要な $\\ce{NaOH}$ の物質量の何倍か．"
+      "tex": "(1) の水溶液 $10.0\\,\\mathrm{mL}$ に $0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液を加えて，pH を $\\mathrm{p}K_2=-\\log_{10}K_2$ にしたい．加える体積は何 mL か．有効数字 2 桁で答えよ．このとき $\\ce{H2A}$ と溶液中の $\\ce{H+}$ の量が無視できることも確かめよ．"
+     },
+     {
+      "id": "4",
+      "tex": "「酸の半分を中和した溶液の pH から $\\mathrm{p}K$ がわかる」という方法は，(3) の段階では使えるが，(2) の段階では使えない．その理由を簡潔に述べよ．"
      }
     ]
    }
@@ -42,15 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$C=2.0\\times10^{-2}\\,\\mathrm{mol/L}$，$\\alpha=0.50$ となり，1 に比べて無視できないので近似は成り立たない"
+    "tex": "$\\alpha=0.50$，pH $1.30$",
+    "grading": "電離度：約{0.50|2} ; pH：約{1.30|3}"
    },
    {
     "id": "2",
-    "tex": "$C=3.0\\times10^{-2}\\,\\mathrm{mol/L}$，$\\alpha=0.33$"
+    "tex": "pH $1.78$",
+    "grading": "約{1.78|3}"
    },
    {
     "id": "3",
-    "tex": "9.0 倍"
+    "tex": "$15\\,\\mathrm{mL}$",
+    "grading": "約{15|2} [mL]"
+   },
+   {
+    "id": "4",
+    "tex": "(2) では電離で生じる $\\ce{H+}$ の濃度が $\\ce{H2A}$，$\\ce{HA-}$ の濃度と同じ程度に大きく，$\\ce{H2A}$ がさらに電離して $[\\ce{H2A}]=[\\ce{HA-}]$ が成り立たないから．(3) では pH が高く，生じる $\\ce{H+}$ がごくわずかなので，加えた塩基の量どおりに $[\\ce{HA-}]=[\\ce{A^2-}]$ となる．",
+    "grading": "記述"
    }
   ]
  },
@@ -61,37 +73,42 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} $[\\ce{H+}]=[\\ce{H2PO4-}]=1.0\\times10^{-2}$，$[\\ce{H3PO4}]\\fallingdotseq C$ とすると\n\\[ C=\\dfrac{[\\ce{H+}]^2}{K_1}=\\dfrac{(1.0\\times10^{-2})^2}{5.0\\times10^{-3}}=2.0\\times10^{-2}\\,\\mathrm{mol/L} \\]\nこのとき $\\alpha=\\dfrac{1.0\\times10^{-2}}{2.0\\times10^{-2}}=0.50$ となり，「$\\alpha\\ll1$」という仮定と矛盾する．\\textbf{近似は成り立たない}．$K_1$ が大きい（比較的強い）酸では，この近似は使えない．\n\n\\textbf{(2)} $[\\ce{H3PO4}]=C-[\\ce{H+}]$ として\n\\[ K_1=\\dfrac{[\\ce{H+}]^2}{C-[\\ce{H+}]}\\quad\\Rightarrow\\quad C=[\\ce{H+}]+\\dfrac{[\\ce{H+}]^2}{K_1}=1.0\\times10^{-2}+2.0\\times10^{-2}=\\boldsymbol{3.0\\times10^{-2}\\,\\mathrm{mol/L}} \\]\n\\[ \\alpha=\\dfrac{1.0\\times10^{-2}}{3.0\\times10^{-2}}=\\boldsymbol{0.33} \\]\n\n\\textbf{(3)} 中和に必要な塩基の量は，電離しているかどうかに関係なく，酸のもつ $\\ce{H}$ の総量で決まる．\n\\[ \\text{リン酸：}3\\times3.0\\times10^{-2}\\times\\dfrac{10.0}{1000}=9.0\\times10^{-4}\\,\\mathrm{mol},\\qquad \\text{塩酸：}1.0\\times10^{-2}\\times\\dfrac{10.0}{1000}=1.0\\times10^{-4}\\,\\mathrm{mol} \\]\nよって $\\boldsymbol{9.0}$ \\textbf{倍}．pH が同じでも，弱酸の水溶液ははるかに多くの塩基を中和できる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 第 1 段階で電離した濃度を $x=C\\alpha$ とすると，$[\\ce{H+}]=[\\ce{HA-}]=x$，$[\\ce{H2A}]=C-x$．\n\\[ K_1=\\frac{x^2}{C-x}\\quad\\Rightarrow\\quad x^2+K_1x-K_1C=0,\\qquad x^2+0.050x-0.0050=0 \\]\n\\[ x=\\frac{-0.050+\\sqrt{0.0025+0.020}}{2}=\\frac{-0.050+0.150}{2}=0.050\\,\\mathrm{mol/L} \\]\nよって $\\alpha=\\dfrac{0.050}{0.10}=\\boldsymbol{0.50}$，$\\mathrm{pH}=-\\log_{10}(5.0\\times10^{-2})=2-0.70=\\boldsymbol{1.30}$．\n（もし $1-\\alpha\\fallingdotseq1$ として $[\\ce{H+}]=\\sqrt{K_1C}=\\sqrt{5.0\\times10^{-3}}\\fallingdotseq0.071$ とすると $\\alpha\\fallingdotseq0.71$ となり，「$\\alpha$ は 1 より十分小さい」という仮定と食い違う．）\n\n\\textbf{(2)} 混合後の体積は $15.0\\,\\mathrm{mL}$．$\\ce{H2A}$ $1.0\\,\\mathrm{mmol}$ のうち $0.50\\,\\mathrm{mmol}$ が中和されて $\\ce{HA-}$ になるので，電離を考える前の濃度は\n\\[ c(\\ce{H2A})=c(\\ce{HA-})=\\frac{0.50}{15.0}=\\frac{1}{30}\\,\\mathrm{mol/L} \\]\nここからさらに $\\ce{H2A}$ が $y\\,\\mathrm{mol/L}$ 電離するとすると，$[\\ce{H+}]=y$，$[\\ce{HA-}]=\\tfrac1{30}+y$，$[\\ce{H2A}]=\\tfrac1{30}-y$．\n\\[ \\frac{y\\left(\\tfrac{1}{30}+y\\right)}{\\tfrac{1}{30}-y}=0.050\\quad\\Rightarrow\\quad y^2+\\frac{1}{12}y-\\frac{1}{600}=0\\quad\\Rightarrow\\quad y=\\frac{-\\tfrac1{12}+\\sqrt{\\tfrac1{144}+\\tfrac1{150}}}{2}=\\frac{-\\tfrac{1}{12}+\\tfrac{7}{60}}{2}=\\frac{1}{60} \\]\n$[\\ce{H+}]=\\dfrac{1}{60}=\\dfrac{5}{3}\\times10^{-2}\\,\\mathrm{mol/L}$ より\n\\[ \\mathrm{pH}=2-\\log_{10}5+\\log_{10}3=2-0.70+0.48=\\boldsymbol{1.78} \\]\n$\\mathrm{p}K_1=1.30$ よりかなり大きい．$[\\ce{H2A}]=\\tfrac1{60}$，$[\\ce{HA-}]=\\tfrac{3}{60}$ となり，両者は等しくない．\n\n\\textbf{(3)} pH を $\\mathrm{p}K_2=4.30$（$[\\ce{H+}]=K_2$）にすると，$K_2$ の式から $[\\ce{HA-}]=[\\ce{A^2-}]$ である．このとき\n\\[ \\frac{[\\ce{H2A}]}{[\\ce{HA-}]}=\\frac{[\\ce{H+}]}{K_1}=\\frac{5.0\\times10^{-5}}{5.0\\times10^{-2}}=1.0\\times10^{-3} \\]\nなので $\\ce{H2A}$ はほとんど残っていない．シュウ酸 $1.0\\,\\mathrm{mmol}$ の半分ずつが $\\ce{HA-}$ と $\\ce{A^2-}$ なので，必要な $\\ce{NaOH}$ は\n\\[ 1.0\\times1+0.50\\times1=1.5\\,\\mathrm{mmol}\\quad(\\ce{H2A}\\to\\ce{HA-}\\ \\text{に}\\ 1.0\\,\\mathrm{mmol},\\ \\text{その半分を}\\ \\ce{A^2-}\\ \\text{に}\\ 0.50\\,\\mathrm{mmol}) \\]\n体積は $\\dfrac{1.5}{0.10}=\\boldsymbol{15\\,\\mathrm{mL}}$．溶液 $25\\,\\mathrm{mL}$ 中の $\\ce{H+}$ は $5.0\\times10^{-5}\\times25=1.3\\times10^{-3}\\,\\mathrm{mmol}$ で，$1.5\\,\\mathrm{mmol}$ に比べて無視できる．\n\n\\textbf{(4)} 半分中和した溶液で $\\mathrm{pH}=\\mathrm{p}K$ となるのは，「加えた塩基の量どおりに酸と共役塩基が 1:1 になる」とき，すなわち電離でさらに生じる $\\ce{H+}$ の量が酸・塩基の量に比べて無視できるときである．(3) では $[\\ce{H+}]\\fallingdotseq5\\times10^{-5}\\,\\mathrm{mol/L}$ と小さいのでこれが成り立つ．(2) では $K_1$ が大きいため $\\ce{H2A}$ がさらに $\\tfrac1{60}\\,\\mathrm{mol/L}$ も電離し，$\\ce{H2A}$ が減って $\\ce{HA-}$ が増える（$1:3$）ので，pH は $\\mathrm{p}K_1$ からずれる．実際，中和前の (1) の時点ですでに $[\\ce{H2A}]=[\\ce{HA-}]$（pH $=\\mathrm{p}K_1$）になっている．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "電離定数が大きめの弱酸では電離度を 1 に比べて無視できず，[HA]=C−[H+] として扱う必要がある．中和に必要な塩基の量は電離の程度ではなく酸の価数と全濃度で決まるので，同じ pH でも多価の弱酸は強酸よりずっと多くの塩基を消費する．"
+  "tex": "電離定数が大きい酸では電離度を 1 に比べて無視できず，二次方程式を解いて $[\\ce{H+}]$ を求める．同じ理由で，半分中和した溶液でも電離で生じる $\\ce{H+}$ が無視できず，pH は $\\mathrm{p}K_1$ と一致しない．$\\ce{H+}$ が少ない pH 領域（第 2 段階）では，塩基の量から酸と共役塩基の比が決まり $\\mathrm{pH}=\\mathrm{p}K_2$ が使える．"
  },
  "concepts": [
   "ionization-equilibrium",
-  "nitrogen-phosphorus",
-  "concentration"
+  "acid-base",
+  "ph"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "neutralization",
+  "equilibrium-law"
+ ],
  "misconceptions": [],
  "tags": [
   "電離平衡",
-  "リン酸",
-  "電離度",
+  "シュウ酸",
   "多価の酸",
-  "中和"
+  "電離度",
+  "二次方程式",
+  "半中和点"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

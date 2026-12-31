@@ -3,35 +3,39 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "両性イオン（炭酸水素イオン）の水溶液の pH",
+ "topic": "フタル酸水素カリウム水溶液の pH（電荷のつり合いからの導出）と標準物質としての利用",
  "course": "化学",
  "level": 3,
- "minutes": 15,
+ "minutes": 18,
  "format": [
   "calc",
-  "compare"
+  "written"
  ],
  "examStyle": "national-2nd",
  "statement": {
   "blocks": [
    {
     "type": "text",
-    "tex": "炭酸の電離平衡と電離定数は次のとおりである．\n\\[ \\ce{H2CO3 <=> H+ + HCO3-}\\quad K_1=4.0\\times10^{-7}\\,\\mathrm{mol/L},\\qquad \\ce{HCO3- <=> H+ + CO3^2-}\\quad K_2=5.0\\times10^{-11}\\,\\mathrm{mol/L} \\]\n炭酸水素ナトリウムの水溶液中では，$\\ce{HCO3-}$ が酸としても塩基としてもはたらき，主に次の平衡が成り立つ．\n\\[ \\ce{2HCO3- <=> H2CO3 + CO3^2-}\\qquad\\cdots\\text{(A)} \\]\n$\\log_{10}2=0.30$ とする．"
+    "tex": "フタル酸 $\\ce{C6H4(COOH)2}$ を $\\ce{H2A}$ と表す．フタル酸水素カリウム $\\ce{KHA}$（式量 204）は，水酸化ナトリウム水溶液の濃度を決める標準物質や，pH 計の調整に使う標準液の成分として用いられる．$\\ce{KHA}$ は水中で $\\ce{K+}$ と $\\ce{HA-}$ に完全に電離し，$\\ce{HA-}$ は酸としても塩基としてもはたらく．\n\\[ \\ce{H2A <=>[\\text{}] H+ + HA-}\\quad K_1=1.0\\times10^{-3}\\,\\mathrm{mol/L},\\qquad \\ce{HA- <=>[\\text{}] H+ + A^2-}\\quad K_2=4.0\\times10^{-6}\\,\\mathrm{mol/L} \\]\n$\\ce{KHA}$ 水溶液の濃度を $C\\,\\mathrm{mol/L}$ とする．水の電離による $\\ce{H+}$，$\\ce{OH-}$ は無視してよい．必要なら $\\sqrt{39.2}=6.26$，$\\sqrt{26.7}=5.17$，$\\log_{10}6.26=0.80$，$\\log_{10}5.17=0.71$ を用いよ．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "(A) の平衡定数 $K=\\dfrac{[\\ce{H2CO3}][\\ce{CO3^2-}]}{[\\ce{HCO3-}]^2}$ を $K_1$，$K_2$ で表し，その値を求めよ．"
+      "tex": "$\\ce{KHA}$ 水溶液について，物質量の関係 $C=[\\ce{H2A}]+[\\ce{HA-}]+[\\ce{A^2-}]$ と，陽イオンと陰イオンの電荷のつり合いの式を書き，これらから $[\\ce{H+}]+[\\ce{H2A}]=[\\ce{A^2-}]$ が成り立つことを示せ．"
      },
      {
       "id": "2",
-      "tex": "(A) の反応だけを考えると $[\\ce{H2CO3}]=[\\ce{CO3^2-}]$ となる．このことを用いて $[\\ce{H+}]$ を $K_1$，$K_2$ で表し，$0.10\\,\\mathrm{mol/L}$ 炭酸水素ナトリウム水溶液の pH を小数第2位まで求めよ．"
+      "tex": "(1) の関係を $K_1$，$K_2$ を用いて書きかえ，$[\\ce{HA-}]\\fallingdotseq C$ とみなして，$[\\ce{H+}]^2$ を $K_1$，$K_2$，$C$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "$0.010\\,\\mathrm{mol/L}$ 炭酸水素ナトリウム水溶液の pH は，(2) の値と比べて大きいか，小さいか，ほぼ同じか．理由とともに答えよ．"
+      "tex": "$C=5.0\\times10^{-2}\\,\\mathrm{mol/L}$ と $C=2.0\\times10^{-3}\\,\\mathrm{mol/L}$ の $\\ce{KHA}$ 水溶液の pH を，(2) の式を用いてそれぞれ小数第 1 位まで求めよ．また，濃度 $5.0\\times10^{-2}\\,\\mathrm{mol/L}$ 付近の $\\ce{KHA}$ 水溶液が pH の標準液に向いている理由を，(2) の式をもとに述べよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\ce{KHA}$ $0.408\\,\\mathrm{g}$ を水に溶かし，フェノールフタレインを指示薬として濃度未知の水酸化ナトリウム水溶液で滴定したところ，$20.0\\,\\mathrm{mL}$ で終点に達した．反応の化学反応式を書き，水酸化ナトリウム水溶液のモル濃度を有効数字 3 桁で求めよ．"
      }
     ]
    }
@@ -42,15 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$K=\\dfrac{K_2}{K_1}=1.25\\times10^{-4}$"
+    "tex": "電荷のつり合い：$[\\ce{K+}]+[\\ce{H+}]=[\\ce{HA-}]+2[\\ce{A^2-}]$．$[\\ce{K+}]=C$ に物質量の関係を代入して $[\\ce{H2A}]+[\\ce{HA-}]+[\\ce{A^2-}]+[\\ce{H+}]=[\\ce{HA-}]+2[\\ce{A^2-}]$，よって $[\\ce{H+}]+[\\ce{H2A}]=[\\ce{A^2-}]$．",
+    "grading": "記述"
    },
    {
     "id": "2",
-    "tex": "$[\\ce{H+}]=\\sqrt{K_1K_2}$，pH 8.35"
+    "tex": "$[\\ce{H+}]^2=\\dfrac{K_1K_2C}{K_1+C}$",
+    "grading": "記述"
    },
    {
     "id": "3",
-    "tex": "ほぼ同じ（$[\\ce{H+}]=\\sqrt{K_1K_2}$ は濃度を含まないから）"
+    "tex": "$C=5.0\\times10^{-2}$：pH $4.2$，$C=2.0\\times10^{-3}$：pH $4.3$．$C\\gg K_1$ では $[\\ce{H+}]^2\\fallingdotseq K_1K_2$ となって pH が濃度にほとんどよらず，少し濃度がずれたり薄まったりしても pH が変わりにくいから．",
+    "grading": "濃い方：約{4.2|2} ; 薄い方：約{4.3|2} ; 理由：記述"
+   },
+   {
+    "id": "4",
+    "tex": "$\\ce{KHA + NaOH ->[\\text{}] KNaA + H2O}$，$0.100\\,\\mathrm{mol/L}$",
+    "grading": "反応式：記述 ; 濃度：約{0.100|3} [mol/L]"
    }
   ]
  },
@@ -61,37 +73,43 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 分母・分子に $[\\ce{H+}]$ を掛けて整理すると\n\\[ K=\\dfrac{[\\ce{H2CO3}][\\ce{CO3^2-}]}{[\\ce{HCO3-}]^2}=\\dfrac{[\\ce{H+}][\\ce{CO3^2-}]}{[\\ce{HCO3-}]}\\times\\dfrac{[\\ce{H2CO3}]}{[\\ce{H+}][\\ce{HCO3-}]}=\\dfrac{K_2}{K_1}=\\dfrac{5.0\\times10^{-11}}{4.0\\times10^{-7}}=\\boldsymbol{1.25\\times10^{-4}} \\]\n$K$ が小さいので，(A) はわずかしか進まず，水溶液中の炭酸種のほとんどは $\\ce{HCO3-}$ のままである．\n\n\\textbf{(2)} $K_1K_2=\\dfrac{[\\ce{H+}]^2[\\ce{CO3^2-}]}{[\\ce{H2CO3}]}$ に $[\\ce{H2CO3}]=[\\ce{CO3^2-}]$ を代入して\n\\[ [\\ce{H+}]=\\boldsymbol{\\sqrt{K_1K_2}}=\\sqrt{2.0\\times10^{-17}} \\]\n\\[ \\mathrm{pH}=\\tfrac12(\\mathrm{p}K_1+\\mathrm{p}K_2)=\\tfrac12\\{(7-0.60)+(11-0.70)\\}=\\tfrac12(6.40+10.30)=\\boldsymbol{8.35} \\]\n（$\\log_{10}4=0.60$，$\\log_{10}5=0.70$．）弱い塩基性になる．\n\n\\textbf{(3)} $[\\ce{H+}]=\\sqrt{K_1K_2}$ には $\\ce{NaHCO3}$ の濃度が含まれないので，うすめても pH は \\textbf{ほぼ同じ}（8.35 付近）．$\\ce{HCO3-}$ が酸としてはたらく程度と塩基としてはたらく程度が釣り合うところで pH が決まるためである（極端にうすい場合は水の電離が無視できなくなり，この近似は成り立たない）．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 陽イオンは $\\ce{K+}$，$\\ce{H+}$，陰イオンは $\\ce{HA-}$，$\\ce{A^2-}$（$\\ce{OH-}$ は無視）なので，電荷のつり合いは\n\\[ [\\ce{K+}]+[\\ce{H+}]=[\\ce{HA-}]+2[\\ce{A^2-}] \\]\n$\\ce{KHA}$ は完全に電離するので $[\\ce{K+}]=C=[\\ce{H2A}]+[\\ce{HA-}]+[\\ce{A^2-}]$．これを代入して\n\\[ [\\ce{H2A}]+[\\ce{HA-}]+[\\ce{A^2-}]+[\\ce{H+}]=[\\ce{HA-}]+2[\\ce{A^2-}]\\quad\\Rightarrow\\quad [\\ce{H+}]+[\\ce{H2A}]=[\\ce{A^2-}] \\]\n「$\\ce{HA-}$ が放出した $\\ce{H+}$（$\\ce{A^2-}$ の量）は，溶液中に残る $\\ce{H+}$ と，別の $\\ce{HA-}$ に受け取られた $\\ce{H+}$（$\\ce{H2A}$ の量）の和に等しい」という意味である．\n\n\\textbf{(2)} $[\\ce{H2A}]=\\dfrac{[\\ce{H+}][\\ce{HA-}]}{K_1}$，$[\\ce{A^2-}]=\\dfrac{K_2[\\ce{HA-}]}{[\\ce{H+}]}$ を代入すると\n\\[ [\\ce{H+}]+\\frac{[\\ce{H+}][\\ce{HA-}]}{K_1}=\\frac{K_2[\\ce{HA-}]}{[\\ce{H+}]}\\quad\\Rightarrow\\quad [\\ce{H+}]^2\\left(1+\\frac{[\\ce{HA-}]}{K_1}\\right)=K_2[\\ce{HA-}] \\]\n$[\\ce{HA-}]\\fallingdotseq C$ として\n\\[ [\\ce{H+}]^2=\\frac{K_1K_2C}{K_1+C} \\]\n\n\\textbf{(3)} $K_1K_2=4.0\\times10^{-9}\\,(\\mathrm{mol/L})^2$．\n$C=5.0\\times10^{-2}$：$[\\ce{H+}]^2=\\dfrac{4.0\\times10^{-9}\\times5.0\\times10^{-2}}{5.1\\times10^{-2}}=3.92\\times10^{-9}$，$[\\ce{H+}]=\\sqrt{39.2}\\times10^{-5}=6.26\\times10^{-5}$，$\\mathrm{pH}=5-0.80=\\boldsymbol{4.2}$．\n$C=2.0\\times10^{-3}$：$[\\ce{H+}]^2=\\dfrac{4.0\\times10^{-9}\\times2.0\\times10^{-3}}{3.0\\times10^{-3}}=2.67\\times10^{-9}$，$[\\ce{H+}]=\\sqrt{26.7}\\times10^{-5}=5.17\\times10^{-5}$，$\\mathrm{pH}=5-0.71=\\boldsymbol{4.3}$．\n濃度が 25 分の 1 になっても pH は 0.1 程度しか変わらない．$C\\gg K_1$ のとき $\\dfrac{C}{K_1+C}\\fallingdotseq1$ となり $[\\ce{H+}]^2\\fallingdotseq K_1K_2$，つまり $\\mathrm{pH}\\fallingdotseq\\dfrac{\\mathrm{p}K_1+\\mathrm{p}K_2}{2}$ で濃度によらない．$5.0\\times10^{-2}\\,\\mathrm{mol/L}$ は $K_1$ の 50 倍なので，はかり取りの誤差や少しの希釈で pH がほとんど変わらず，標準液に向いている（$\\ce{HA-}$ 自身が酸と塩基の両方としてはたらき，緩衝作用もある）．\n\n\\textbf{(4)} $\\ce{HA-}$ はカルボキシ基を 1 つもつ 1 価の酸として $\\ce{NaOH}$ と 1:1 で反応する．\n\\[ \\ce{KHA + NaOH ->[\\text{}] KNaA + H2O} \\]\n$\\ce{KHA}$ は $\\dfrac{0.408}{204}=2.00\\times10^{-3}\\,\\mathrm{mol}$ なので\n\\[ c(\\ce{NaOH})=\\frac{2.00\\times10^{-3}}{20.0\\times10^{-3}}=\\boldsymbol{0.100\\,\\mathrm{mol/L}} \\]\n終点では弱酸の陰イオン $\\ce{A^2-}$ が生じて弱塩基性になるので，変色域が塩基性側にあるフェノールフタレインを用いる．$\\ce{KHA}$ は吸湿性がなく式量が大きいため，正確にはかり取れる標準物質である．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "酸としても塩基としてもはたらく HCO3- の水溶液では 2HCO3- ⇄ H2CO3 + CO3^2- により [H2CO3]=[CO3^2-] となり，[H+]=√(K1K2)，pH=(pK1+pK2)/2 と濃度によらない値になる．"
+  "tex": "両性の陰イオンの塩の水溶液の $[\\ce{H+}]$ は，物質量の関係と電荷のつり合いから導いた $[\\ce{H+}]+[\\ce{H2A}]=[\\ce{A^2-}]$ に電離定数を代入して求める．濃度が $K_1$ より十分大きいと pH は $(\\mathrm{p}K_1+\\mathrm{p}K_2)/2$ に近づいて濃度によらなくなり，この性質が pH 標準液に利用される．"
  },
  "concepts": [
   "ionization-equilibrium",
-  "amphoteric",
-  "alkali-metals"
+  "acid-base",
+  "ph",
+  "amphoteric"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "neutralization",
+  "equilibrium-law"
+ ],
  "misconceptions": [],
  "tags": [
   "電離平衡",
-  "炭酸水素ナトリウム",
+  "フタル酸水素カリウム",
   "両性",
-  "pH",
-  "平衡定数"
+  "電荷のつり合い",
+  "pH 標準液",
+  "標準物質"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "2価の弱酸（炭酸）の段階的な電離",
+ "topic": "ビタミン C（アスコルビン酸）の2段階の電離と pH による化学種の割合",
  "course": "化学",
  "level": 1,
  "minutes": 12,
@@ -16,22 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "二酸化炭素の水溶液中で，炭酸は次のように2段階に電離する．\n\\[ \\ce{H2CO3 <=> H+ + HCO3-}\\quad K_1=4.0\\times10^{-7}\\,\\mathrm{mol/L},\\qquad \\ce{HCO3- <=> H+ + CO3^2-}\\quad K_2=5.0\\times10^{-11}\\,\\mathrm{mol/L} \\]\n$K_2$ は $K_1$ に比べて非常に小さいので，$[\\ce{H+}]$ を求めるときは第1段階の電離だけを考えればよい．また電離度は 1 に比べて十分小さいとする．水に溶けた二酸化炭素はすべて $\\ce{H2CO3}$ になるものとする．"
+    "tex": "ビタミン C（アスコルビン酸，分子式 $\\ce{C6H8O6}$，モル質量 $176\\,\\mathrm{g/mol}$）は 2 価の弱酸で，これを $\\ce{H2A}$ と表すと，水溶液中で次のように 2 段階に電離する．\n\\[ \\ce{H2A <=>[\\text{}] H+ + HA-}\\quad K_1=8.0\\times10^{-5}\\,\\mathrm{mol/L},\\qquad \\ce{HA- <=>[\\text{}] H+ + A^2-}\\quad K_2=1.6\\times10^{-12}\\,\\mathrm{mol/L} \\]\n必要なら $\\log_{10}2=0.30$ を用いよ．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$0.025\\,\\mathrm{mol/L}$ の炭酸水について，pH と第1段階の電離度を求めよ．"
+      "tex": "ビタミン C $0.88\\,\\mathrm g$ を水に溶かして $100\\,\\mathrm{mL}$ にした．この水溶液のモル濃度を求めよ．"
      },
      {
       "id": "2",
-      "tex": "(1) の炭酸水中の $\\ce{CO3^2-}$ のモル濃度を求めよ．"
+      "tex": "(1) の水溶液の pH を小数第 1 位まで求めよ．また，溶かしたアスコルビン酸のうち $\\ce{HA-}$ になっているものの割合 [\\%] を求めよ．$\\ce{H+}$ は第 1 段階の電離だけから生じ，第 1 段階の電離度は 1 に比べて十分小さいとしてよい．"
      },
      {
       "id": "3",
-      "tex": "(1) の炭酸水を水で 100 倍にうすめた．pH，第1段階の電離度，$\\ce{CO3^2-}$ のモル濃度は，それぞれうすめる前と比べてどうなるか．数値とともに答えよ．"
+      "tex": "pH を $7.0$ に保った水溶液（緩衝液）中では，$\\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]}$ と $\\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}$ はそれぞれいくらか．また，$\\ce{H2A}$，$\\ce{HA-}$，$\\ce{A^2-}$ のうち最も多く存在するのはどれか．"
+     },
+     {
+      "id": "4",
+      "tex": "pH を $4.0$ に保った水溶液中で，$\\ce{H2A}$ と $\\ce{HA-}$ の合計のうち $\\ce{HA-}$ の割合 [\\%] を有効数字 2 桁で求めよ．"
      }
     ]
    }
@@ -42,15 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "pH 4.0，電離度 $4.0\\times10^{-3}$"
+    "tex": "$5.0\\times10^{-2}\\,\\mathrm{mol/L}$",
+    "grading": "約{0.050|2} [mol/L]"
    },
    {
     "id": "2",
-    "tex": "$5.0\\times10^{-11}\\,\\mathrm{mol/L}$"
+    "tex": "pH $2.7$，$4.0\\,\\%$",
+    "grading": "pH：約{2.7|2} ; 割合：約{4.0|2} [%]"
    },
    {
     "id": "3",
-    "tex": "pH は 5.0 に上がり，電離度は $4.0\\times10^{-2}$ に大きくなるが，$\\ce{CO3^2-}$ は $5.0\\times10^{-11}\\,\\mathrm{mol/L}$ のまま変わらない"
+    "tex": "$\\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]}=8.0\\times10^{2}$，$\\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}=1.6\\times10^{-5}$；最も多いのは $\\ce{HA-}$",
+    "grading": "[HA⁻]/[H₂A]：約{8.0e2|2} ; [A²⁻]/[HA⁻]：約{1.6e-5|2} ; 最も多い化学種：選ぶ{H₂A|HA⁻|A²⁻}=2"
+   },
+   {
+    "id": "4",
+    "tex": "$44\\,\\%$",
+    "grading": "約{44|2} [%]"
    }
   ]
  },
@@ -61,37 +73,41 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 第1段階だけを考え，$[\\ce{H+}]=[\\ce{HCO3-}]=C\\alpha$，$[\\ce{H2CO3}]\\fallingdotseq C$ とすると\n\\[ K_1=\\dfrac{(C\\alpha)^2}{C}=C\\alpha^2,\\qquad \\alpha=\\sqrt{\\dfrac{K_1}{C}}=\\sqrt{\\dfrac{4.0\\times10^{-7}}{0.025}}=\\boldsymbol{4.0\\times10^{-3}} \\]\n\\[ [\\ce{H+}]=C\\alpha=0.025\\times4.0\\times10^{-3}=1.0\\times10^{-4}\\,\\mathrm{mol/L},\\qquad \\mathrm{pH}=\\boldsymbol{4.0} \\]\n\n\\textbf{(2)} 第2段階の電離定数の式に，第1段階で決まった $[\\ce{H+}]=[\\ce{HCO3-}]$ を代入すると\n\\[ [\\ce{CO3^2-}]=K_2\\dfrac{[\\ce{HCO3-}]}{[\\ce{H+}]}=K_2=\\boldsymbol{5.0\\times10^{-11}\\,\\mathrm{mol/L}} \\]\n\n\\textbf{(3)} $C=2.5\\times10^{-4}\\,\\mathrm{mol/L}$ として同様に\n\\[ \\alpha=\\sqrt{\\dfrac{4.0\\times10^{-7}}{2.5\\times10^{-4}}}=4.0\\times10^{-2},\\qquad [\\ce{H+}]=1.0\\times10^{-5}\\,\\mathrm{mol/L},\\ \\mathrm{pH}=5.0 \\]\nうすめると電離度は大きくなり（$\\alpha\\propto 1/\\sqrt{C}$），pH は 1 上がる．一方，$[\\ce{H+}]=[\\ce{HCO3-}]$ の関係はうすめても成り立つので，$[\\ce{CO3^2-}]\\fallingdotseq K_2$ は濃度によらず \\textbf{変わらない}．\\hfill$\\square$"
+     "tex": "\\textbf{考え方}　電離定数の式を「比」の形 $\\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]}=\\dfrac{K_1}{[\\ce{H+}]}$，$\\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}=\\dfrac{K_2}{[\\ce{H+}]}$ に直すと，$[\\ce{H+}]$ がわかれば各化学種の割合が決まる．弱酸だけを溶かした水溶液では，$[\\ce{H+}]$ は濃度と $K_1$ から求める．\n\n(1) $\\dfrac{0.88}{176}=5.0\\times10^{-3}\\,\\mathrm{mol}$ を $0.100\\,\\mathrm L$ に溶かしたので $\\boldsymbol{5.0\\times10^{-2}\\,\\mathrm{mol/L}}$．\n\n(2) 濃度 $c$，第 1 段階の電離度 $\\alpha$ とすると，$K_1=\\dfrac{c\\alpha\\cdot c\\alpha}{c(1-\\alpha)}\\fallingdotseq c\\alpha^2$ より\n\\[ [\\ce{H+}]=c\\alpha=\\sqrt{cK_1}=\\sqrt{5.0\\times10^{-2}\\times8.0\\times10^{-5}}=\\sqrt{4.0\\times10^{-6}}=2.0\\times10^{-3}\\,\\mathrm{mol/L} \\]\n$\\mathrm{pH}=-\\log_{10}(2.0\\times10^{-3})=3-0.30=\\boldsymbol{2.7}$．\n$\\ce{HA-}$ の割合は電離度 $\\alpha=\\dfrac{2.0\\times10^{-3}}{5.0\\times10^{-2}}=0.040$ なので $\\boldsymbol{4.0\\,\\%}$（$\\alpha\\ll1$ の近似は妥当）．\n第 2 段階は，$\\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}=\\dfrac{K_2}{[\\ce{H+}]}=\\dfrac{1.6\\times10^{-12}}{2.0\\times10^{-3}}=8.0\\times10^{-10}$ ときわめて小さく，$\\ce{H+}$ への寄与は無視できる．\n\n(3) $[\\ce{H+}]=1.0\\times10^{-7}\\,\\mathrm{mol/L}$ なので\n\\[ \\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]}=\\dfrac{8.0\\times10^{-5}}{1.0\\times10^{-7}}=\\boldsymbol{8.0\\times10^{2}},\\qquad \\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}=\\dfrac{1.6\\times10^{-12}}{1.0\\times10^{-7}}=\\boldsymbol{1.6\\times10^{-5}} \\]\n$\\ce{HA-}$ は $\\ce{H2A}$ の 800 倍，$\\ce{A^2-}$ は $\\ce{HA-}$ のわずか $1.6\\times10^{-5}$ 倍なので，最も多いのは $\\boldsymbol{\\ce{HA-}}$（アスコルビン酸イオン）．中性付近の体内では，ビタミン C はおもに 1 価の陰イオンとして存在する．\n\n(4) $\\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]}=\\dfrac{8.0\\times10^{-5}}{1.0\\times10^{-4}}=0.80$ なので\n\\[ \\dfrac{[\\ce{HA-}]}{[\\ce{H2A}]+[\\ce{HA-}]}=\\dfrac{0.80}{1+0.80}=0.44 \\]\nよって $\\boldsymbol{44\\,\\%}$．$[\\ce{H+}]$ が $K_1$ に近い pH では，$\\ce{H2A}$ と $\\ce{HA-}$ が同じ程度ずつ存在する．（この pH で $\\dfrac{[\\ce{A^2-}]}{[\\ce{HA-}]}=1.6\\times10^{-8}$ なので，$\\ce{A^2-}$ は無視してよい．）\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "2価の弱酸の水溶液では第1段階の電離で [H+]≒[HA-] となるため，2価の陰イオンの濃度は K2 にほぼ等しく，酸の濃度によらない．うすめると電離度は大きくなり pH は上がるが，[A2-] は変わらない．"
+  "tex": "2 価の弱酸の電離定数を $[\\ce{HA-}]/[\\ce{H2A}]=K_1/[\\ce{H+}]$，$[\\ce{A^2-}]/[\\ce{HA-}]=K_2/[\\ce{H+}]$ の比の形で使うと，どの pH でどの化学種が多いかがわかる．弱酸だけを溶かした水溶液では $K_2$ が非常に小さいので第 1 段階だけで $[\\ce{H+}]$ を求め，pH を指定した水溶液では比の式から各化学種の割合を求める．"
  },
  "concepts": [
   "ionization-equilibrium",
-  "concentration",
-  "ph"
+  "ph",
+  "concentration"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "ph-def",
+  "molarity"
+ ],
  "misconceptions": [],
  "tags": [
   "電離平衡",
   "多段階電離",
-  "炭酸",
+  "ビタミンC",
   "電離度",
-  "希釈"
+  "化学種の割合"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

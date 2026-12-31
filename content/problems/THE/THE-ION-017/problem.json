@@ -3,12 +3,13 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "硫酸の第2段階の電離平衡",
+ "topic": "硫酸水素ナトリウム水溶液の電離平衡と，硫酸バリウムの沈殿による H⁺ の放出",
  "course": "化学",
  "level": 3,
  "minutes": 15,
  "format": [
   "calc",
+  "equation",
   "compare"
  ],
  "examStyle": "national-2nd",
@@ -16,22 +17,22 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "硫酸は水溶液中で次のように電離する．第1段階は完全に進むが，第2段階は電離平衡にある．\n\\[ \\ce{H2SO4 -> H+ + HSO4-},\\qquad \\ce{HSO4- <=> H+ + SO4^2-}\\quad K_2=\\dfrac{[\\ce{H+}][\\ce{SO4^2-}]}{[\\ce{HSO4-}]}=1.0\\times10^{-2}\\,\\mathrm{mol/L} \\]\n$\\log_{10}2=0.30$，$\\log_{10}3=0.48$ とし，水の電離は無視する．"
+    "tex": "硫酸水素ナトリウム $\\ce{NaHSO4}$ は水に溶けると $\\ce{Na+}$ と $\\ce{HSO4-}$ に完全に電離し，$\\ce{HSO4-}$ の一部がさらに次のように電離する．\n\\[ \\ce{HSO4- <=> H+ + SO4^2-}\\qquad K_\\mathrm{a}=\\frac{[\\ce{H+}][\\ce{SO4^2-}]}{[\\ce{HSO4-}]}=1.2\\times10^{-2}\\,\\mathrm{mol/L} \\]\n硫酸バリウムの溶解度積は $K_\\mathrm{sp}=[\\ce{Ba^2+}][\\ce{SO4^2-}]=1.0\\times10^{-10}\\,(\\mathrm{mol/L})^2$，水のイオン積は $K_\\mathrm{w}=1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$，酢酸の電離定数は $2.7\\times10^{-5}\\,\\mathrm{mol/L}$ とする．$\\log_{10}2=0.301$，$\\log_{10}3=0.477$ とし，(1)(2) では水の電離は無視する．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$3.0\\times10^{-3}\\,\\mathrm{mol/L}$ の硫酸について，第2段階の電離度 $\\alpha$ を求めよ．"
+      "tex": "$9.0\\times10^{-3}\\,\\mathrm{mol/L}$ の $\\ce{NaHSO4}$ 水溶液について，$\\ce{HSO4-}$ のうち電離したものの割合と，pH（小数第 2 位まで）を求めよ．"
      },
      {
       "id": "2",
-      "tex": "(1) の硫酸の pH を小数第2位まで求めよ．また，硫酸を「2価の強酸として完全に電離する」とみなした場合の pH と比べよ．"
+      "tex": "(1) の水溶液に，体積が変わらないように塩化バリウムの固体を加えたところ，白色沈殿が生じ，沈殿しきった後の溶液中の $[\\ce{Ba^2+}]$ は $1.0\\times10^{-2}\\,\\mathrm{mol/L}$ になった．(i) 起こった変化を 1 つの化学反応式で表せ．(ii) このときの溶液の $\\dfrac{[\\ce{HSO4-}]}{[\\ce{SO4^2-}]}$ を見積もり，$\\ce{HSO4-}$ がほとんど残っていないことを示せ．(iii) 溶液の pH を小数第 2 位まで求めよ．"
      },
      {
       "id": "3",
-      "tex": "$[\\ce{HSO4-}]=[\\ce{SO4^2-}]$ となる硫酸のモル濃度を有効数字2桁で求めよ．また，これより濃い硫酸では $\\ce{HSO4-}$ と $\\ce{SO4^2-}$ のどちらが多いか．"
+      "tex": "$\\ce{SO4^2-}$ が塩基としてはたらく反応 $\\ce{SO4^2- + H2O <=> HSO4- + OH-}$ の電離定数 $K_\\mathrm{b}$ を求めよ．また，同じ濃度の $\\ce{Na2SO4}$ 水溶液と $\\ce{CH3COONa}$ 水溶液とで，$\\ce{Na2SO4}$ 水溶液のほうが中性に近い理由を，$K_\\mathrm{b}$ を比べて説明せよ．"
      }
     ]
    }
@@ -42,15 +43,18 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\alpha=0.67$（$\\tfrac{2}{3}$）"
+    "tex": "割合 $\\dfrac23$（$0.67$），pH $2.22$",
+    "grading": "割合：約{0.67|2} ; pH：約{2.22|3}"
    },
    {
     "id": "2",
-    "tex": "2.30；完全電離とみなすと 2.22 となり，実際の pH の方が大きい"
+    "tex": "(i) $\\ce{NaHSO4 + BaCl2 -> BaSO4 + NaCl + HCl}$　(ii) $\\dfrac{[\\ce{HSO4-}]}{[\\ce{SO4^2-}]}=0.75$ で，$[\\ce{SO4^2-}]=1.0\\times10^{-8}\\,\\mathrm{mol/L}$ だから $[\\ce{HSO4-}]\\fallingdotseq7.5\\times10^{-9}\\,\\mathrm{mol/L}$ とごくわずか　(iii) pH $2.05$",
+    "grading": "反応式：記述 ; pH：約{2.05|3}"
    },
    {
     "id": "3",
-    "tex": "$6.7\\times10^{-3}\\,\\mathrm{mol/L}$；$\\ce{HSO4-}$ の方が多い"
+    "tex": "$K_\\mathrm{b}=8.3\\times10^{-13}\\,\\mathrm{mol/L}$．$\\ce{CH3COO-}$ の $K_\\mathrm{b}=3.7\\times10^{-10}\\,\\mathrm{mol/L}$ より約 $450$ 分の 1 と小さく，$\\ce{SO4^2-}$ はほとんど $\\ce{OH-}$ を生じないから．",
+    "grading": "Kb：約{8.3e-13|2} [mol/L] ; 理由：記述"
    }
   ]
  },
@@ -61,36 +65,44 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 硫酸の濃度を $C$ とすると，第1段階で $[\\ce{H+}]=[\\ce{HSO4-}]=C$．第2段階の電離度を $\\alpha$ とすると\n\\[ [\\ce{H+}]=C(1+\\alpha),\\quad [\\ce{SO4^2-}]=C\\alpha,\\quad [\\ce{HSO4-}]=C(1-\\alpha),\\qquad K_2=\\dfrac{C(1+\\alpha)\\alpha}{1-\\alpha} \\]\n$C=3.0\\times10^{-3}$ を代入して $3.0\\times10^{-3}(1+\\alpha)\\alpha=1.0\\times10^{-2}(1-\\alpha)$，すなわち $3\\alpha^2+13\\alpha-10=0$，$(3\\alpha-2)(\\alpha+5)=0$ より $\\alpha=\\boldsymbol{\\tfrac{2}{3}\\fallingdotseq0.67}$．\n\n\\textbf{(2)} $[\\ce{H+}]=3.0\\times10^{-3}\\times\\tfrac{5}{3}=5.0\\times10^{-3}\\,\\mathrm{mol/L}$，\n\\[ \\mathrm{pH}=3-\\log_{10}5=3-(1-0.30)=\\boldsymbol{2.30} \\]\n完全電離とみなすと $[\\ce{H+}]=6.0\\times10^{-3}$ で $\\mathrm{pH}=3-(0.30+0.48)=2.22$．実際には $\\ce{HSO4-}$ の一部が電離しないため，pH は \\textbf{0.08 大きい}．\n\n\\textbf{(3)} $[\\ce{HSO4-}]=[\\ce{SO4^2-}]$ は $\\alpha=\\tfrac12$ のとき．\n\\[ K_2=\\dfrac{C\\times\\tfrac32\\times\\tfrac12}{\\tfrac12}=\\tfrac32C=1.0\\times10^{-2}\\quad\\Rightarrow\\quad C=\\boldsymbol{6.7\\times10^{-3}\\,\\mathrm{mol/L}} \\]\nこれより濃いと $[\\ce{H+}]$ が大きくなり，第2段階の平衡が左に偏るので $\\alpha<\\tfrac12$ となって $\\ce{HSO4-}$ \\textbf{の方が多い}．逆にうすめるほど第2段階の電離が進む．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 電離した $\\ce{HSO4-}$ の濃度を $x$ とすると，$[\\ce{H+}]=[\\ce{SO4^2-}]=x$，$[\\ce{HSO4-}]=9.0\\times10^{-3}-x$．$K_\\mathrm{a}$ が大きいので電離度は 1 に比べて無視できず，二次方程式を解く．\n\\[ \\frac{x^2}{9.0\\times10^{-3}-x}=1.2\\times10^{-2}\\quad\\Rightarrow\\quad x^2+1.2\\times10^{-2}x-1.08\\times10^{-4}=0 \\]\n\\[ x=\\frac{-1.2\\times10^{-2}+\\sqrt{1.44\\times10^{-4}+4.32\\times10^{-4}}}{2}=\\frac{-0.012+0.024}{2}=6.0\\times10^{-3}\\,\\mathrm{mol/L} \\]\n電離した割合は $\\dfrac{6.0\\times10^{-3}}{9.0\\times10^{-3}}=\\boldsymbol{\\dfrac23}$，$\\mathrm{pH}=3-\\log_{10}6=3-(0.301+0.477)=\\boldsymbol{2.22}$．\n$\\ce{NaHSO4}$ は「酸性塩」であるだけでなく，$\\ce{HSO4-}$ の $K_\\mathrm{a}$ が大きいため，酢酸よりはるかに強い酸性を示す．\n\n\\textbf{(2)} (i) $\\ce{Ba^2+}$ が $\\ce{SO4^2-}$ を $\\ce{BaSO4}$ として取り除くので，平衡 $\\ce{HSO4- <=> H+ + SO4^2-}$ が右へ移り，$\\ce{HSO4-}$ の $\\ce{H+}$ がすべて溶液中に出る．全体として\n\\[ \\ce{NaHSO4 + BaCl2 -> BaSO4 + NaCl + HCl} \\]\n（イオン反応式では $\\ce{HSO4- + Ba^2+ -> BaSO4 + H+}$）．\n(ii) 沈殿しきった後は $[\\ce{SO4^2-}]=\\dfrac{K_\\mathrm{sp}}{[\\ce{Ba^2+}]}=\\dfrac{1.0\\times10^{-10}}{1.0\\times10^{-2}}=1.0\\times10^{-8}\\,\\mathrm{mol/L}$．$[\\ce{H+}]\\fallingdotseq9.0\\times10^{-3}\\,\\mathrm{mol/L}$ として\n\\[ \\frac{[\\ce{HSO4-}]}{[\\ce{SO4^2-}]}=\\frac{[\\ce{H+}]}{K_\\mathrm{a}}=\\frac{9.0\\times10^{-3}}{1.2\\times10^{-2}}=0.75,\\qquad [\\ce{HSO4-}]\\fallingdotseq7.5\\times10^{-9}\\,\\mathrm{mol/L} \\]\nはじめの $9.0\\times10^{-3}\\,\\mathrm{mol/L}$ に比べてごくわずかで，$\\ce{HSO4-}$ はほとんど残っていない．\n(iii) $\\ce{HSO4-}$ のもっていた $\\ce{H+}$ がすべて出たので $[\\ce{H+}]=9.0\\times10^{-3}\\,\\mathrm{mol/L}$．\n\\[ \\mathrm{pH}=3-\\log_{10}9=3-2\\times0.477=\\boldsymbol{2.05} \\]\n沈殿をつくることで，溶液はより強い酸性になる（pH が約 0.2 下がる）．\n\n\\textbf{(3)} $\\ce{SO4^2-}$ は $\\ce{HSO4-}$ の共役塩基なので\n\\[ K_\\mathrm{b}=\\frac{K_\\mathrm{w}}{K_\\mathrm{a}}=\\frac{1.0\\times10^{-14}}{1.2\\times10^{-2}}=\\boldsymbol{8.3\\times10^{-13}\\,\\mathrm{mol/L}} \\]\n$\\ce{CH3COO-}$ では $K_\\mathrm{b}=\\dfrac{1.0\\times10^{-14}}{2.7\\times10^{-5}}=3.7\\times10^{-10}\\,\\mathrm{mol/L}$．$\\ce{SO4^2-}$ の $K_\\mathrm{b}$ はこの約 $\\dfrac{1}{450}$ で，水と反応して $\\ce{OH-}$ を生じる程度がきわめて小さい．そのため $\\ce{Na2SO4}$ 水溶液はほぼ中性（水の電離による $\\ce{OH-}$ と同じ程度のわずかな塩基性）にとどまる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "硫酸は第1段階だけが完全電離で，第2段階は Ka が 10^-2 程度の電離平衡なので，[H+]=C(1+α) として α を2次方程式で求める．濃い硫酸ほど H+ による共通イオン効果で第2段階が抑えられ，HSO4- が主になる．"
+  "tex": "$\\ce{HSO4-}$ は電離定数の大きい弱酸で，$\\ce{NaHSO4}$ 水溶液の $[\\ce{H+}]$ は電離度を無視せず二次方程式で求める．$\\ce{Ba^2+}$ で $\\ce{SO4^2-}$ を沈殿として除くと平衡が右へ移り，$\\ce{H+}$ がすべて放出される．共役塩基 $\\ce{SO4^2-}$ の $K_\\mathrm{b}=K_\\mathrm{w}/K_\\mathrm{a}$ はきわめて小さい．"
  },
  "concepts": [
   "ionization-equilibrium",
-  "oxygen-sulfur"
+  "oxygen-sulfur",
+  "salt-hydrolysis",
+  "precipitation"
  ],
- "laws": [],
+ "laws": [
+  "weak-acid-h",
+  "ksp",
+  "le-chatelier",
+  "water-ion-product"
+ ],
  "misconceptions": [],
  "tags": [
   "電離平衡",
-  "硫酸",
-  "多段階電離",
-  "電離度",
-  "共通イオン効果"
+  "硫酸水素ナトリウム",
+  "酸性塩",
+  "硫酸バリウム",
+  "平衡の移動",
+  "共役塩基"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "POL",
  "unit": "POL-05",
- "topic": "アミノ酸の電離定数とイオンの存在比・等電点",
+ "topic": "ヒスチジンの電離する 3 つの基と平均電荷・等電点，グリシンとの電気泳動による分離",
  "course": "化学",
  "level": 3,
  "minutes": 12,
@@ -16,26 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "水溶液中のアラニンは，陽イオン $\\mathrm{A^+}$，双性イオン $\\mathrm{A^{\\pm}}$，陰イオン $\\mathrm{A^-}$ の間で次の電離平衡にある．\n\\[ \\mathrm{A^+} \\rightleftarrows \\mathrm{A^{\\pm}}+\\mathrm{H^+}\\ (K_1),\\qquad \\mathrm{A^{\\pm}} \\rightleftarrows \\mathrm{A^-}+\\mathrm{H^+}\\ (K_2) \\]\n$K_1=5.0\\times10^{-3}\\,\\mathrm{mol/L}$，$K_2=2.0\\times10^{-10}\\,\\mathrm{mol/L}$ とする．"
+    "tex": "ヒスチジン（His）は側鎖に塩基性のイミダゾール環をもつアミノ酸で，水溶液中では次の 3 つの基が電離平衡にある．各基の $\\mathrm{p}K_\\mathrm{a}$ は次のとおりである．\n\\[ \\begin{array}{l|c} \\text{電離する基（酸の形 → 塩基の形）} & \\mathrm{p}K_\\mathrm{a} \\\\ \\hline \\alpha\\text{-カルボキシ基}\\ (\\ce{-COOH} \\to \\ce{-COO-}) & 1.8 \\\\ \\text{側鎖のイミダゾール環}\\ (\\ce{ImH+} \\to \\ce{Im}) & 6.0 \\\\ \\alpha\\text{-アミノ基}\\ (\\ce{-NH3+} \\to \\ce{-NH2}) & 9.2 \\end{array} \\]\nある基について，pH における酸の形の割合（その基をもつ分子全体に対する割合）は $\\dfrac{1}{1+10^{\\,\\mathrm{pH}-\\mathrm{p}K_\\mathrm{a}}}$ で表される．各基は互いに独立に電離するとし，pH と $\\mathrm{p}K_\\mathrm{a}$ の差が 2 以上ある基は，完全に一方の形になっているとみなしてよい．分子 1 個あたりの電荷の平均を「平均電荷」とよぶ．必要なら $\\log_{10}2=0.30$ を用いよ．\n\nまた，グリシン（Gly）は $\\alpha$-カルボキシ基の $\\mathrm{p}K_\\mathrm{a}=2.3$，$\\alpha$-アミノ基の $\\mathrm{p}K_\\mathrm{a}=9.7$ で，側鎖は電離しない．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$K_1$，$K_2$ を，$[\\mathrm{A^+}]$，$[\\mathrm{A^{\\pm}}]$，$[\\mathrm{A^-}]$，$[\\mathrm{H^+}]$ を用いて表せ．"
+      "tex": "pH 1 より十分低い水溶液中のヒスチジンの主な形の電荷を答えよ．また，ヒスチジンの等電点を求め，その値になる理由を説明せよ．"
      },
      {
       "id": "2",
-      "tex": "pH = 4.0 の緩衝液中での濃度比 $[\\mathrm{A^+}]/[\\mathrm{A^-}]$ を有効数字 2 桁で求めよ．また，この緩衝液中でアラニンを電気泳動すると，アラニンは全体として陽極・陰極のどちらへ移動するか．"
+      "tex": "pH 5.0 と pH 7.0 におけるヒスチジンの平均電荷を，それぞれ小数第 2 位まで求めよ．"
      },
      {
       "id": "3",
-      "tex": "アラニンの等電点（pH）を小数第 1 位まで求めよ．"
+      "tex": "ヒスチジンの平均電荷が $+0.20$ になる pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "4",
-      "tex": "pH = 9.0 の緩衝液中での $[\\mathrm{A^+}]:[\\mathrm{A^{\\pm}}]:[\\mathrm{A^-}]$ を，$[\\mathrm{A^+}]=1$ として有効数字 2 桁で答えよ．"
+      "tex": "ヒスチジンとグリシンの混合水溶液を電気泳動するとき，ヒスチジンが陰極側へ，グリシンが陽極側へ移動するのは，pH がどの範囲にあるときか．グリシンの等電点を求めて答えよ．"
      }
     ]
    }
@@ -46,19 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$K_1=\\dfrac{[\\mathrm{A^{\\pm}}][\\mathrm{H^+}]}{[\\mathrm{A^+}]}$，$K_2=\\dfrac{[\\mathrm{A^-}][\\mathrm{H^+}]}{[\\mathrm{A^{\\pm}}]}$"
+    "tex": "電荷 $+2$．等電点 7.6．平均電荷が 0 になるのは，イミダゾール環の $\\ce{ImH+}$ の割合と $\\alpha$-アミノ基の $\\ce{-NH2}$ の割合が等しくなる pH で，2 つの $\\mathrm{p}K_\\mathrm{a}$ のちょうど中間 $\\dfrac{6.0+9.2}{2}=7.6$ だから（このとき $\\alpha$-カルボキシ基はすべて $\\ce{-COO-}$）．",
+    "grading": "電荷：約{2|1} ; 等電点：約{7.6|2}"
    },
    {
     "id": "2",
-    "tex": "$1.0\\times10^{4}$，陰極"
+    "tex": "pH 5.0：$+0.91$，pH 7.0：$+0.09$",
+    "grading": "pH 5.0：約{0.91|2} ; pH 7.0：約{0.09|1}"
    },
    {
     "id": "3",
-    "tex": "6.0"
+    "tex": "6.6",
+    "grading": "約{6.6|2}"
    },
    {
     "id": "4",
-    "tex": "$1:5.0\\times10^{6}:1.0\\times10^{6}$"
+    "tex": "グリシンの等電点は 6.0．$6.0<\\mathrm{pH}<7.6$ のとき．",
+    "grading": "記述"
    }
   ]
  },
@@ -69,39 +73,41 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "(1)　質量作用の法則より\n\\[ K_1=\\frac{[\\mathrm{A^{\\pm}}][\\mathrm{H^+}]}{[\\mathrm{A^+}]},\\qquad K_2=\\frac{[\\mathrm{A^-}][\\mathrm{H^+}]}{[\\mathrm{A^{\\pm}}]} \\]\n\n(2)　2 式をかけると $K_1K_2=\\dfrac{[\\mathrm{A^-}][\\mathrm{H^+}]^2}{[\\mathrm{A^+}]}$ なので\n\\[ \\frac{[\\mathrm{A^+}]}{[\\mathrm{A^-}]}=\\frac{[\\mathrm{H^+}]^2}{K_1K_2}=\\frac{(1.0\\times10^{-4})^2}{1.0\\times10^{-12}}=\\boldsymbol{1.0\\times10^{4}} \\]\npH 4.0 では双性イオンが大部分だが，陽イオンが陰イオンより $10^4$ 倍多く，全体として正に帯電しているので$\\boldsymbol{\\text{陰極}}$へ移動する．\n\n(3)　等電点では $[\\mathrm{A^+}]=[\\mathrm{A^-}]$ なので $[\\mathrm{H^+}]^2=K_1K_2=1.0\\times10^{-12}$，$[\\mathrm{H^+}]=1.0\\times10^{-6}\\,\\mathrm{mol/L}$，pH = $\\boldsymbol{6.0}$．\n\n(4)　$[\\mathrm{H^+}]=1.0\\times10^{-9}\\,\\mathrm{mol/L}$ のとき\n\\[ \\frac{[\\mathrm{A^{\\pm}}]}{[\\mathrm{A^+}]}=\\frac{K_1}{[\\mathrm{H^+}]}=5.0\\times10^{6},\\qquad \\frac{[\\mathrm{A^-}]}{[\\mathrm{A^{\\pm}}]}=\\frac{K_2}{[\\mathrm{H^+}]}=0.20 \\]\nよって $[\\mathrm{A^+}]:[\\mathrm{A^{\\pm}}]:[\\mathrm{A^-}]=\\boldsymbol{1:5.0\\times10^{6}:1.0\\times10^{6}}$．等電点より塩基性側では陰イオンが陽イオンより多くなり，陽極へ移動する．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　強酸性ではすべての基が酸の形で，$\\ce{-COOH}$（0），$\\ce{ImH+}$（$+1$），$\\ce{-NH3+}$（$+1$）なので電荷は $\\boldsymbol{+2}$．pH を上げると，$\\mathrm{p}K_\\mathrm{a}$ の小さい順に $\\ce{H+}$ を失い，$+2 \\to +1 \\to 0 \\to -1$ と変わる．電荷 0 の形（$\\ce{-COO-}$，$\\ce{Im}$，$\\ce{-NH3+}$）が中心になるのは $\\mathrm{p}K_\\mathrm{a}=6.0$ と $9.2$ の間である．この範囲では $\\ce{-COO-}$ が $-1$ で一定なので，平均電荷 $=$（$\\ce{ImH+}$ の割合）$+$（$\\ce{-NH3+}$ の割合）$-1$．これが 0 になるのは「$\\ce{ImH+}$ の割合 $=$ $\\ce{-NH2}$ の割合」のときで，\n\\[ \\frac{1}{1+10^{\\,\\mathrm{pH}-6.0}}=\\frac{10^{\\,\\mathrm{pH}-9.2}}{1+10^{\\,\\mathrm{pH}-9.2}} \\iff 10^{\\,\\mathrm{pH}-6.0}\\times10^{\\,\\mathrm{pH}-9.2}=1 \\iff \\mathrm{pH}=\\frac{6.0+9.2}{2}=\\boldsymbol{7.6} \\]\n（実際，pH 7.6 では $\\ce{ImH+}$ の割合 $\\dfrac{1}{1+10^{1.6}}=0.024$，$\\ce{-NH2}$ の割合 $\\dfrac{10^{-1.6}}{1+10^{-1.6}}=0.024$ で打ち消し合う．）\n\n\\textbf{(2)}　\\textbf{pH 5.0}：$\\alpha$-カルボキシ基（差 3.2）はすべて $\\ce{-COO-}$，$\\alpha$-アミノ基（差 4.2）はすべて $\\ce{-NH3+}$．イミダゾール環の $\\ce{ImH+}$ の割合は $\\dfrac{1}{1+10^{-1.0}}=\\dfrac{1}{1.1}=0.909$．\n\\[ \\text{平均電荷}=-1+1+0.909=\\boldsymbol{+0.91} \\]\n\\textbf{pH 7.0}：$\\alpha$-カルボキシ基（差 5.2）はすべて $\\ce{-COO-}$，$\\alpha$-アミノ基（差 2.2）はすべて $\\ce{-NH3+}$．$\\ce{ImH+}$ の割合は $\\dfrac{1}{1+10^{1.0}}=\\dfrac{1}{11}=0.091$．\n\\[ \\text{平均電荷}=-1+1+0.091=\\boldsymbol{+0.09} \\]\npH 6.0 付近では，わずかな pH の違いで平均電荷が大きく変わる．\n\n\\textbf{(3)}　pH 5〜7 程度では $\\ce{-COO-}$ と $\\ce{-NH3+}$ が打ち消し合うので，平均電荷は $\\ce{ImH+}$ の割合に等しい．\n\\[ \\frac{1}{1+10^{\\,\\mathrm{pH}-6.0}}=0.20 \\quad\\Longrightarrow\\quad 10^{\\,\\mathrm{pH}-6.0}=4 \\quad\\Longrightarrow\\quad \\mathrm{pH}=6.0+2\\log_{10}2=\\boldsymbol{6.6} \\]\npH 6.6 は $\\alpha$-アミノ基の $\\mathrm{p}K_\\mathrm{a}$ 9.2 と 2.6 離れているので，$\\ce{-NH3+}$ とみなした近似は成り立つ．\n\n\\textbf{(4)}　グリシンの等電点は $\\dfrac{2.3+9.7}{2}=\\boldsymbol{6.0}$．アミノ酸は pH が等電点より低いと平均電荷が正で陰極側へ，高いと負で陽極側へ移動する．ヒスチジンが陰極側へ移動するのは $\\mathrm{pH}<7.6$，グリシンが陽極側へ移動するのは $\\mathrm{pH}>6.0$ なので，両方が成り立つのは $\\boldsymbol{6.0<\\mathrm{pH}<7.6}$．ただしこの範囲ではグリシンの平均電荷の大きさはきわめて小さく（たとえば pH 7.0 で約 $-0.002$），ほとんど動かない．一方ヒスチジンは (2)(3) のように $+0.1\\sim+0.5$ 程度の電荷をもつので，陰極側へはっきり移動し，2 つを分けることができる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "アミノ酸の 2 段階の電離定数から，任意の pH での陽イオン・双性イオン・陰イオンの比が求まり，[A⁺]/[A⁻] の大小で電気泳動の向きが決まる．[A⁺]=[A⁻] となる等電点は [H⁺]²=K₁K₂ から求まる．"
+  "tex": "各電離基の酸の形の割合を pH と pKa から求め，その和として平均電荷を計算する．ヒスチジンでは側鎖のイミダゾール環の pKa が中性付近にあるので，pH 5〜7 で平均電荷が大きく変わる．等電点の位置から，グリシンと反対向きに移動する pH の範囲を決める．"
  },
  "concepts": [
   "protein-amino",
   "ph",
   "ionization-equilibrium"
  ],
- "laws": [],
+ "laws": [
+  "ph-def"
+ ],
  "misconceptions": [],
  "tags": [
-  "アミノ酸",
-  "電離平衡",
+  "ヒスチジン",
   "等電点",
+  "平均電荷",
   "電気泳動",
-  "双性イオン",
-  "電離定数"
+  "pKa",
+  "イミダゾール"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
-   "figures": false,
+   "units": true,
+   "figures": "auto",
    "chemistry": true,
    "human": false
   },

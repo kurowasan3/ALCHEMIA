@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-05",
- "topic": "混合・希釈した水溶液の pH",
+ "topic": "強酸・強塩基の混合溶液の pH と，うすい酸をさらに薄めたときの pH",
  "course": "化学",
  "level": 1,
  "minutes": 12,
@@ -16,22 +16,22 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "強酸・強塩基の電離度は 1，水溶液の温度は $25\\,{}^\\circ\\mathrm C$，水のイオン積は $1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$ とし，$\\log_{10}2=0.30$ とする．混合による体積変化は無視する．"
+    "tex": "強酸・強塩基は水溶液中で完全に電離し，水溶液の温度は $25\\,{}^\\circ\\mathrm C$，水のイオン積は $K_\\mathrm w=1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$ とする．$\\log_{10}2=0.30$ とし，混合による体積変化は無視する．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "pH 1.0 の塩酸と pH 3.0 の塩酸を同じ体積ずつ混合した水溶液の pH を小数第1位まで求めよ．"
+      "tex": "$0.050\\,\\mathrm{mol/L}$ の硫酸 $20.0\\,\\mathrm{mL}$ と $0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液 $30.0\\,\\mathrm{mL}$ を混合した水溶液の pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "2",
-      "tex": "$0.10\\,\\mathrm{mol/L}$ の塩酸 $20.0\\,\\mathrm{mL}$ に，$0.10\\,\\mathrm{mol/L}$ の水酸化ナトリウム水溶液を何 mL 加えると pH がちょうど 12.0 になるか．小数第1位まで求めよ．"
+      "tex": "pH 2.0 の塩酸 $30.0\\,\\mathrm{mL}$ と pH 12.0 の水酸化ナトリウム水溶液 $20.0\\,\\mathrm{mL}$ を混合した水溶液の pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "3",
-      "tex": "pH 3.0 の塩酸と，pH 3.0 の酢酸水溶液を，それぞれ純水で 10 倍に薄めた．薄めた後の pH は，それぞれ（ちょうど 4.0／3.0 より大きく 4.0 より小さい／4.0 より大きい）のどれか．理由とともに答えよ．"
+      "tex": "pH 5.0 の塩酸を純水で 1000 倍に薄めた．薄めた後の pH として最も適当なものを次から選び，理由を答えよ．\\\\（ア）8.0　（イ）7 よりわずかに小さい　（ウ）7 よりわずかに大きい"
      }
     ]
    }
@@ -42,15 +42,18 @@
   "parts": [
    {
     "id": "1",
-    "tex": "1.3"
+    "tex": "12.3",
+    "grading": "約{12.3|3}"
    },
    {
     "id": "2",
-    "tex": "$24.4\\,\\mathrm{mL}$"
+    "tex": "2.7",
+    "grading": "約{2.7|2}"
    },
    {
     "id": "3",
-    "tex": "塩酸：ちょうど 4.0，酢酸水溶液：3.0 より大きく 4.0 より小さい（薄めると酢酸の電離度が大きくなり，$[\\ce{H+}]$ が $\\dfrac{1}{10}$ までは下がらないから）"
+    "tex": "（イ）．塩酸に由来する $[\\ce{H+}]$ は $1.0\\times10^{-8}\\,\\mathrm{mol/L}$ まで下がり，水の電離で生じる $\\ce{H+}$（約 $10^{-7}\\,\\mathrm{mol/L}$）より小さくなるが，酸を加えた分だけ $[\\ce{H+}]$ は純水より大きいので，pH は 7 にごく近く，7 よりわずかに小さい．",
+    "grading": "選ぶ{8.0|7 よりわずかに小さい|7 よりわずかに大きい}=2"
    }
   ]
  },
@@ -61,37 +64,43 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} pH の平均（2.0）にはならない．$[\\ce{H+}]$ で考えると，体積 $V$ ずつ混ぜて\n\\[ [\\ce{H+}]=\\dfrac{1.0\\times10^{-1}V+1.0\\times10^{-3}V}{2V}=5.05\\times10^{-2}\\fallingdotseq5.0\\times10^{-2}\\,\\mathrm{mol/L} \\]\n$\\mathrm{pH}=-\\log_{10}(5.0\\times10^{-2})=2-\\log_{10}5=2-0.70=\\boldsymbol{1.3}$（$\\log_{10}5=1-\\log_{10}2$）．\\\\\n\\textbf{(2)} pH 12.0 では $[\\ce{OH-}]=1.0\\times10^{-2}\\,\\mathrm{mol/L}$．加えた量を $x$ mL とすると，過剰な $\\ce{OH-}$ は $0.10(x-20.0)$ mmol で\n\\[ \\dfrac{0.10(x-20.0)}{20.0+x}=1.0\\times10^{-2}\\quad\\Rightarrow\\quad 0.09x=2.2,\\ \\ x=\\boldsymbol{24.4\\,\\mathrm{mL}} \\]\n\\textbf{(3)} 塩酸は完全電離なので $[\\ce{H+}]$ はちょうど $\\dfrac{1}{10}$ になり，pH は\\textbf{ちょうど 4.0}．酢酸は弱酸で，薄めると電離平衡 $\\ce{CH3COOH <=> CH3COO- + H+}$ が右へ移動して電離度が大きくなるため，$[\\ce{H+}]$ は $\\dfrac{1}{10}$ までは減らない．よって pH は \\textbf{3.0 より大きく 4.0 より小さい}．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　硫酸は 2 価の酸なので，$\\ce{H+}$ は $2\\times0.050\\times20.0=2.0\\,\\mathrm{mmol}$．$\\ce{OH-}$ は $0.10\\times30.0=3.0\\,\\mathrm{mmol}$．中和後に $\\ce{OH-}$ が $1.0\\,\\mathrm{mmol}$ 残り，全体積は $50.0\\,\\mathrm{mL}$ なので\n\\[[\\ce{OH-}]=\\frac{1.0}{50.0}=2.0\\times10^{-2}\\,\\mathrm{mol/L},\\qquad \\mathrm{pOH}=2-\\log_{10}2=1.70\\]\n$\\mathrm{pH}=14-1.70=\\boldsymbol{12.3}$．硫酸の価数を忘れて $\\ce{H+}$ を $1.0\\,\\mathrm{mmol}$ とすると，誤って $\\ce{OH-}$ が $2.0\\,\\mathrm{mmol}$ 残ることになる．\n\n\\textbf{(2)}　pH 2.0 の塩酸は $[\\ce{H+}]=1.0\\times10^{-2}\\,\\mathrm{mol/L}$，pH 12.0 の水溶液は $[\\ce{OH-}]=1.0\\times10^{-2}\\,\\mathrm{mol/L}$．$\\ce{H+}$ $0.30\\,\\mathrm{mmol}$ と $\\ce{OH-}$ $0.20\\,\\mathrm{mmol}$ が中和して $\\ce{H+}$ が $0.10\\,\\mathrm{mmol}$ 残るので\n\\[[\\ce{H+}]=\\frac{0.10}{50.0}=2.0\\times10^{-3}\\,\\mathrm{mol/L},\\qquad \\mathrm{pH}=3-\\log_{10}2=\\boldsymbol{2.7}\\]\npH の値を体積で平均しても正しい答えにはならず，$\\ce{H+}$ と $\\ce{OH-}$ の物質量で考える．\n\n\\textbf{(3)}　計算上は塩酸に由来する $[\\ce{H+}]$ が $1.0\\times10^{-5}\\times\\dfrac{1}{1000}=1.0\\times10^{-8}\\,\\mathrm{mol/L}$ となり，そのまま pH を出すと 8.0（塩基性）になってしまう．しかし実際には水の電離 $\\ce{H2O <=> H+ + OH-}$ による $\\ce{H+}$ が加わる．$[\\ce{H+}]=x$ とおくと $[\\ce{OH-}]=x-1.0\\times10^{-8}$ で，$x(x-1.0\\times10^{-8})=1.0\\times10^{-14}$ より $x\\fallingdotseq1.05\\times10^{-7}\\,\\mathrm{mol/L}$，pH はおよそ 6.98 となる．酸をいくら薄めても塩基性にはならず，pH は 7 に近づくだけなので，\\textbf{（イ）}．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "pH は対数なので，混合後の pH は pH の平均ではなく水素イオンの物質量から求める．過剰の塩基の濃度から必要な滴下量を逆算し，強酸と弱酸では希釈による pH 変化が異なることを比較する．"
+  "tex": "強酸と強塩基を混ぜたときは，価数に注意して $\\ce{H+}$ と $\\ce{OH-}$ の物質量を比べ，余った方の濃度を混合後の全体積で求めてから pH にする．非常にうすい酸では水の電離による $\\ce{H+}$ が無視できなくなり，pH は 7 に近づくだけで 7 を超えない．"
  },
  "concepts": [
+  "ph",
   "acid-base",
-  "mole",
   "concentration"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "ph-def",
+  "water-ion-product",
+  "neutralization"
+ ],
+ "misconceptions": [
+  "MC-PH-DILUTE"
+ ],
  "tags": [
   "pH",
   "混合溶液",
-  "希釈",
-  "弱酸の電離度",
-  "逆算"
+  "中和",
+  "水の電離",
+  "希釈"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

@@ -134,9 +134,19 @@ function exprChoices(p, f, k) {
   return out.length >= 2 ? [right, ...out] : null;
 }
 
+// 入力用の答え（spec）が前と同じ問題は、今の choices.json の選択肢をそのまま使う。
+// ほかの問題（同じ単元の答え）が変わっても、すでに出している選択肢は変えない（2026-12-31、類題の作り直しで追加）
+const outFile = path.join(content, 'choices.json');
+const prev = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : {};
 const result = {};
-let nFields = 0, nMade = 0;
+let nFields = 0, nMade = 0, nKept = 0;
 for (const p of probs) {
+  if (prev[p.id] && prev[p.id].spec === p.spec) {
+    result[p.id] = prev[p.id]; nKept++;
+    p.fields.forEach((fl) => { if (['word', 'approx', 'expr'].includes(fl.kind)) nFields++; });
+    nMade += prev[p.id].f.filter(Boolean).length;
+    continue;
+  }
   const f = p.fields.map((fl, k) => {
     if (fl.kind === 'word') { nFields++; return wordChoices(p, fl, k); }
     if (fl.kind === 'approx') { nFields++; return approxChoices(p, fl, k); }
@@ -144,16 +154,17 @@ for (const p of probs) {
     return null;
   });
   nMade += f.filter(Boolean).length;
-  if (f.some(Boolean)) result[p.id] = { spec: p.spec, f };
+  // 選択肢を作れなかった問題も spec と null の欄を記録する（次からはほかの問題が変わっても作り直さない。build_data.py は null だけの項目を使わない）
+  result[p.id] = { spec: p.spec, f };
 }
 const sorted = Object.fromEntries(Object.keys(result).sort().map(k => [k, result[k]]));
 const text = JSON.stringify(sorted, null, 1) + '\n';
-const out = path.join(content, 'choices.json');
+const out = outFile;
 if (CHECK) {
   const cur = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
   if (cur !== text) { console.log('content/choices.json が古くなっています。node tools/make_choices.mjs を実行してください'); process.exit(1); }
   console.log(`choices.json は最新です（${Object.keys(sorted).length}問）`);
 } else {
   fs.writeFileSync(out, text);
-  console.log(`選択肢を作りました：${Object.keys(sorted).length}問（語句・化学式・数値の欄 ${nFields}のうち ${nMade}欄）→ ${path.relative(ROOT, out)}`);
+  console.log(`選択肢を作りました：${Object.keys(sorted).length}問（語句・化学式・数値の欄 ${nFields}のうち ${nMade}欄）→ ${path.relative(ROOT, out)}（spec が前と同じで選択肢を保った問題 ${nKept}問）`);
 }

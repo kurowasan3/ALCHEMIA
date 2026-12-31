@@ -3,10 +3,10 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "解離吸着と分子状吸着の判別（吸着量の圧力依存性の直線化）",
+ "topic": "ゼオライトへの二酸化炭素と窒素の競争吸着（吸着量・締め出し・回収した気体の純度と濃縮のくり返し）",
  "course": "化学",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "calc",
   "condition"
@@ -16,26 +16,30 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "金属表面には気体を吸着できる場所（サイト）が $N_{0}\\,\\mathrm{mol}$ あり，1 つのサイトには原子または分子が 1 個だけ吸着でき，吸着は互いに影響しないとする．占められたサイトの割合を被覆率 $\\theta$ とする．\\\\\n【分子状吸着】（$\\ce{H2}$ が分子のまま 1 サイトに吸着）：吸着速度 $k_{\\mathrm a}P(1-\\theta)$，脱着速度 $k_{\\mathrm d}\\theta$．平衡では $\\theta=\\dfrac{KP}{1+KP}$（$K=k_{\\mathrm a}/k_{\\mathrm d}$）．\\\\\n【解離吸着】（$\\ce{H2}$ が 2 個の H 原子に分かれて，隣り合う空いたサイト 2 つに吸着）：吸着速度 $k_{\\mathrm a}'P(1-\\theta)^{2}$，脱着（H 原子 2 個が出会って $\\ce{H2}$ として離れる）速度 $k_{\\mathrm d}'\\theta^{2}$．$K'=k_{\\mathrm a}'/k_{\\mathrm d}'$ とする．\\\\\nある金属粉末に，一定温度でさまざまな圧力 $P$ の $\\ce{H2}$ を吸着させ，吸着した $\\ce{H2}$ の物質量 $n$ を測定した．\n\\begin{center}\n\\begin{tabular}{c|cccc}\n$P$〔Pa〕 & $25$ & $100$ & $400$ & $1600$ \\\\ \\hline\n$n$〔$10^{-5}\\,\\mathrm{mol}$〕 & $0.909$ & $1.67$ & $2.86$ & $4.44$\n\\end{tabular}\n\\end{center}"
+    "tex": "火力発電所の排ガスから二酸化炭素を取り出すため，ゼオライトに $\\ce{CO2}$ と $\\ce{N2}$ の混合気体を接触させる．ゼオライト $1\\,\\mathrm{kg}$ あたり吸着点が $N_0=4.0\\,\\mathrm{mol}$ あり，1 つの吸着点には $\\ce{CO2}$ か $\\ce{N2}$ のどちらか 1 分子だけが吸着できる（両者が同じ吸着点を奪い合う）．吸着点のうち $\\ce{CO2}$，$\\ce{N2}$ が占める割合を $\\theta_\\mathrm{C}$，$\\theta_\\mathrm{N}$ とする．\n気体 X（$\\ce{CO2}$ または $\\ce{N2}$）の吸着の速さは $k_\\mathrm{aX}\\,p_\\mathrm{X}\\,(1-\\theta_\\mathrm{C}-\\theta_\\mathrm{N})$，脱着の速さは $k_\\mathrm{dX}\\,\\theta_\\mathrm{X}$ に比例し（$p_\\mathrm{X}$ は X の分圧），平衡では両者が等しい．$K_\\mathrm{X}=\\dfrac{k_\\mathrm{aX}}{k_\\mathrm{dX}}$ とすると，実験の温度で\n\\[ K_{\\ce{CO2}}=1.0\\times10^{-4}\\,\\mathrm{Pa^{-1}},\\qquad K_{\\ce{N2}}=2.5\\times10^{-6}\\,\\mathrm{Pa^{-1}} \\]\nである．ゼオライトの温度は一定に保ち，吸着によって気体の組成は変わらない（気体は十分多い）ものとする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "解離吸着の平衡での $\\theta$ を $K'$ と $P$ で表せ．"
+      "tex": "$\\theta_\\mathrm{C}$，$\\theta_\\mathrm{N}$ を，$K_{\\ce{CO2}}$，$K_{\\ce{N2}}$，$p_{\\ce{CO2}}$，$p_{\\ce{N2}}$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "分子状吸着なら $P/n$ が $P$ の 1 次関数に，解離吸着なら $\\sqrt{P}/n$ が $\\sqrt{P}$ の 1 次関数になることを示せ（$n$ と $\\theta$ の関係に注意）．"
+      "tex": "$\\ce{CO2}$ を体積で $20\\,\\%$ 含む $\\ce{CO2}$–$\\ce{N2}$ 混合気体（全圧 $1.0\\times10^{5}\\,\\mathrm{Pa}$）と平衡にしたとき，ゼオライト $1\\,\\mathrm{kg}$ が吸着する $\\ce{CO2}$ と $\\ce{N2}$ の物質量〔mol〕をそれぞれ有効数字 2 桁で求めよ．"
      },
      {
       "id": "3",
-      "tex": "表のデータはどちらのモデルに従うか．根拠となる計算を示して判定し，サイトの総数 $N_{0}$〔mol〕と $K'$〔$\\mathrm{/Pa}$〕を有効数字 2 桁で求めよ．"
+      "tex": "(2) と同じ分圧の $\\ce{CO2}$ だけ，$\\ce{N2}$ だけをそれぞれ単独で接触させた場合の吸着量〔mol/kg〕を有効数字 2 桁で求めよ．混合気体では，単独の場合と比べて $\\ce{CO2}$，$\\ce{N2}$ の吸着量はそれぞれ何 \\% 減るか（有効数字 3 桁）．どちらが大きく減るかとその理由もあわせて答えよ．"
      },
      {
       "id": "4",
-      "tex": "この金属で，サイトのちょうど半分が H 原子で占められる $\\ce{H2}$ の圧力を求めよ．また，十分に低い圧力の領域で $\\ce{H2}$ の圧力を $1/4$ にすると，吸着量はおよそ何倍になるか．分子状吸着する気体の場合と比べて答えよ．"
+      "tex": "(2) の状態のゼオライトを取り出して温めたり減圧したりし，吸着していた気体をすべて回収した．回収した気体中の $\\ce{CO2}$ の体積百分率を有効数字 2 桁で求めよ（ゼオライトのすき間にあった気体は除いてあるものとする）．また，混合気体の組成を変えずに全圧だけを $2.0\\times10^{5}\\,\\mathrm{Pa}$ にすると，回収した気体の $\\ce{CO2}$ の体積百分率はどうなるか．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) で回収した気体を，同じ温度で別のゼオライトに再び接触させて平衡にし，吸着した気体をすべて回収した．回収した気体中の $\\ce{CO2}$ の体積百分率を有効数字 3 桁で求めよ．"
      }
     ]
    }
@@ -46,19 +50,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\theta=\\dfrac{\\sqrt{K'P}}{1+\\sqrt{K'P}}$"
+    "tex": "$\\theta_\\mathrm{C}=\\dfrac{K_{\\ce{CO2}}p_{\\ce{CO2}}}{1+K_{\\ce{CO2}}p_{\\ce{CO2}}+K_{\\ce{N2}}p_{\\ce{N2}}}$，$\\theta_\\mathrm{N}=\\dfrac{K_{\\ce{N2}}p_{\\ce{N2}}}{1+K_{\\ce{CO2}}p_{\\ce{CO2}}+K_{\\ce{N2}}p_{\\ce{N2}}}$",
+    "grading": "記述"
    },
    {
     "id": "2",
-    "tex": "分子状：$n=N_{0}\\theta$ より $\\dfrac{P}{n}=\\dfrac{1}{N_{0}}P+\\dfrac{1}{N_{0}K}$．解離：$\\ce{H2}$ 1 分子で 2 サイトなので $n=\\dfrac{N_{0}\\theta}{2}$，$\\dfrac{\\sqrt{P}}{n}=\\dfrac{2}{N_{0}}\\sqrt{P}+\\dfrac{2}{N_{0}\\sqrt{K'}}$．"
+    "tex": "$\\ce{CO2}$ $2.5\\,\\mathrm{mol}$，$\\ce{N2}$ $0.25\\,\\mathrm{mol}$",
+    "grading": "CO2：約{2.5|2} [mol] ; N2：約{0.25|2} [mol]"
    },
    {
     "id": "3",
-    "tex": "$P/n$ は $2.75,\\,5.99,\\,14.0,\\,36.0$（$\\times10^{6}$）で $P$ に対する傾きが一定でないが，$\\sqrt{P}/n$ は $5.50,\\,5.99,\\,6.99,\\,9.01$（$\\times10^{5}$）で $\\sqrt{P}$ に対する傾きが一定（$1.0\\times10^{4}$）なので解離吸着．$N_{0}=2.0\\times10^{-4}\\,\\mathrm{mol}$，$K'=4.0\\times10^{-4}\\,\\mathrm{/Pa}$．"
+    "tex": "単独では $\\ce{CO2}$ $2.7\\,\\mathrm{mol/kg}$，$\\ce{N2}$ $0.67\\,\\mathrm{mol/kg}$．混合気体では $\\ce{CO2}$ が $6.25\\,\\%$，$\\ce{N2}$ が $62.5\\,\\%$ 減り，$\\ce{N2}$ のほうが大きく減る．$\\ce{CO2}$ のほうが吸着しやすく（$K$ が大きく），空いた吸着点の多くを $\\ce{CO2}$ が占めてしまうので，吸着しにくい $\\ce{N2}$ が締め出されるから．",
+    "grading": "CO2 単独：約{2.7|2} [mol/kg] ; N2 単独：約{0.67|2} [mol/kg] ; CO2 の減少：約{6.25|3} [%] ; N2 の減少：約{62.5|3} [%] ; 大きく減る：選ぶ{CO2|N2}=2"
    },
    {
     "id": "4",
-    "tex": "$2.5\\times10^{3}\\,\\mathrm{Pa}$．解離吸着では吸着量は $\\sqrt{P}$ に比例するので約 $1/2$ 倍，分子状吸着なら $P$ に比例して $1/4$ 倍．"
+    "tex": "$91\\,\\%$．変わらない（吸着量の比 $\\dfrac{K_{\\ce{CO2}}p_{\\ce{CO2}}}{K_{\\ce{N2}}p_{\\ce{N2}}}$ は分圧の比だけで決まるから）．",
+    "grading": "体積百分率：約{91|2} [%] ; 全圧 2 倍：選ぶ{大きくなる|小さくなる|変わらない}=3"
+   },
+   {
+    "id": "5",
+    "tex": "$99.8\\,\\%$",
+    "grading": "約{99.8|3} [%]"
    }
   ]
  },
@@ -69,35 +82,40 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 平衡では $k_{\\mathrm a}'P(1-\\theta)^{2}=k_{\\mathrm d}'\\theta^{2}$，すなわち $\\left(\\dfrac{\\theta}{1-\\theta}\\right)^{2}=K'P$．$0<\\theta<1$ なので $\\dfrac{\\theta}{1-\\theta}=\\sqrt{K'P}$，\n\\[ \\theta=\\boldsymbol{\\frac{\\sqrt{K'P}}{1+\\sqrt{K'P}}} \\]\n\\textbf{(2)} 分子状吸着では $\\ce{H2}$ 1 分子が 1 サイトを占めるので $n=N_{0}\\theta=\\dfrac{N_{0}KP}{1+KP}$．逆数をとって $P$ を掛けると $\\dfrac{P}{n}=\\dfrac{1+KP}{N_{0}K}=\\dfrac{1}{N_{0}}P+\\dfrac{1}{N_{0}K}$．\\\\\n解離吸着では $\\ce{H2}$ 1 分子が H 原子 2 個として 2 サイトを占めるので $n=\\dfrac{N_{0}\\theta}{2}$．同様に\n\\[ \\frac{\\sqrt{P}}{n}=\\frac{2(1+\\sqrt{K'P})}{N_{0}\\sqrt{K'}}=\\frac{2}{N_{0}}\\sqrt{P}+\\frac{2}{N_{0}\\sqrt{K'}} \\]\n\\textbf{(3)} 分子状モデルの検討：$P/n$〔$\\mathrm{Pa/mol}$〕は $2.75\\times10^{6}$，$5.99\\times10^{6}$，$1.40\\times10^{7}$，$3.60\\times10^{7}$．隣どうしの傾きは $4.3\\times10^{4}$，$2.7\\times10^{4}$，$1.8\\times10^{4}$ と小さくなり，直線にならない．\\\\\n解離モデルの検討：$\\sqrt{P}=5,\\,10,\\,20,\\,40$ に対し $\\sqrt{P}/n$ は $5.50\\times10^{5}$，$5.99\\times10^{5}$，$6.99\\times10^{5}$，$9.01\\times10^{5}$．傾きは $\\dfrac{0.49\\times10^{5}}{5}\\fallingdotseq\\dfrac{1.00\\times10^{5}}{10}\\fallingdotseq\\dfrac{2.02\\times10^{5}}{20}\\fallingdotseq1.0\\times10^{4}$ で一定，すなわち\\textbf{解離吸着}．\\\\\n傾き $\\dfrac{2}{N_{0}}=1.0\\times10^{4}$ より $N_{0}=\\boldsymbol{2.0\\times10^{-4}\\,\\mathrm{mol}}$．切片は $5.50\\times10^{5}-1.0\\times10^{4}\\times5=5.0\\times10^{5}$ で，$\\dfrac{2}{N_{0}\\sqrt{K'}}=\\dfrac{1.0\\times10^{4}}{\\sqrt{K'}}=5.0\\times10^{5}$ より $\\sqrt{K'}=2.0\\times10^{-2}$，$K'=\\boldsymbol{4.0\\times10^{-4}\\,\\mathrm{/Pa}}$．\n\n\\textbf{(4)} $\\theta=\\frac{1}{2}$ は $\\sqrt{K'P}=1$，$P=1/K'=\\boldsymbol{2.5\\times10^{3}\\,\\mathrm{Pa}}$．\\\\\n低圧で $\\sqrt{K'P}\\ll1$ なら $\\theta\\fallingdotseq\\sqrt{K'P}$ で，吸着量は $\\sqrt{P}$ に比例する．$P$ を $1/4$ にすると吸着量は $\\boldsymbol{1/2}$ 倍にしかならない．分子状吸着なら $\\theta\\fallingdotseq KP$ で $\\boldsymbol{1/4}$ 倍．解離吸着では，脱着に H 原子 2 個が出会う必要があり（速度が $\\theta^{2}$ に比例），被覆率が低いほど脱着しにくいため，低圧でも吸着量が保たれやすい．\nこのように，吸着量の圧力依存性をどの形に直線化できるかで，気体が表面で解離しているかどうかを判定できる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 空いている吸着点の割合を $\\theta_0=1-\\theta_\\mathrm{C}-\\theta_\\mathrm{N}$ とする．それぞれの気体について吸着と脱着の速さが等しいので\n\\[ k_\\mathrm{aC}p_{\\ce{CO2}}\\theta_0=k_\\mathrm{dC}\\theta_\\mathrm{C}\\ \\Rightarrow\\ \\theta_\\mathrm{C}=K_{\\ce{CO2}}p_{\\ce{CO2}}\\theta_0,\\qquad \\theta_\\mathrm{N}=K_{\\ce{N2}}p_{\\ce{N2}}\\theta_0 \\]\n$\\theta_0+\\theta_\\mathrm{C}+\\theta_\\mathrm{N}=1$ より $\\theta_0=\\dfrac{1}{1+K_{\\ce{CO2}}p_{\\ce{CO2}}+K_{\\ce{N2}}p_{\\ce{N2}}}$．よって\n\\[ \\theta_\\mathrm{C}=\\frac{K_{\\ce{CO2}}p_{\\ce{CO2}}}{1+K_{\\ce{CO2}}p_{\\ce{CO2}}+K_{\\ce{N2}}p_{\\ce{N2}}},\\qquad \\theta_\\mathrm{N}=\\frac{K_{\\ce{N2}}p_{\\ce{N2}}}{1+K_{\\ce{CO2}}p_{\\ce{CO2}}+K_{\\ce{N2}}p_{\\ce{N2}}} \\]\n分母に両方の気体の項が入ることが，奪い合い（競争吸着）を表している．\n\n\\textbf{(2)} $p_{\\ce{CO2}}=2.0\\times10^{4}$，$p_{\\ce{N2}}=8.0\\times10^{4}\\,\\mathrm{Pa}$ なので $K_{\\ce{CO2}}p_{\\ce{CO2}}=2.0$，$K_{\\ce{N2}}p_{\\ce{N2}}=0.20$，分母 $=3.2$．\n\\[ \\theta_\\mathrm{C}=\\frac{2.0}{3.2}=0.625,\\quad \\theta_\\mathrm{N}=\\frac{0.20}{3.2}=0.0625 \\]\n吸着量は $4.0\\times0.625=\\boldsymbol{2.5\\,\\mathrm{mol}}$（$\\ce{CO2}$），$4.0\\times0.0625=\\boldsymbol{0.25\\,\\mathrm{mol}}$（$\\ce{N2}$）．\n\n\\textbf{(3)} $\\ce{CO2}$ だけ：$\\theta=\\dfrac{2.0}{1+2.0}=0.667$，$4.0\\times0.667=\\boldsymbol{2.7\\,\\mathrm{mol/kg}}$．$\\ce{N2}$ だけ：$\\theta=\\dfrac{0.20}{1.20}=0.167$，$\\boldsymbol{0.67\\,\\mathrm{mol/kg}}$．\n減少の割合は $\\ce{CO2}$：$1-\\dfrac{0.625}{2/3}=0.0625$（$\\boldsymbol{6.25\\,\\%}$），$\\ce{N2}$：$1-\\dfrac{0.0625}{1/6}=0.625$（$\\boldsymbol{62.5\\,\\%}$）．\n$\\ce{CO2}$ は $K$ が 40 倍大きく，混合気体では吸着点の大部分を $\\ce{CO2}$ が占める．$\\ce{CO2}$ から見ると $\\ce{N2}$ の項（0.20）は分母の小さな追加にすぎないが，$\\ce{N2}$ から見ると $\\ce{CO2}$ の項（2.0）が分母を大きく増やすので，吸着しにくい $\\ce{N2}$ のほうが大きく締め出される．\n\n\\textbf{(4)} 回収した気体は $\\ce{CO2}$ 2.5，$\\ce{N2}$ $0.25\\,\\mathrm{mol}$ なので，$\\dfrac{2.5}{2.75}\\times100=\\boldsymbol{91\\,\\%}$（もとの $20\\,\\%$ から大きく濃縮）．\n吸着量の比は $\\dfrac{\\theta_\\mathrm{C}}{\\theta_\\mathrm{N}}=\\dfrac{K_{\\ce{CO2}}p_{\\ce{CO2}}}{K_{\\ce{N2}}p_{\\ce{N2}}}$ で分母が約分されるので，分圧の比（組成）だけで決まる．全圧を 2 倍にしても分圧の比は同じなので，吸着量そのものは増えるが，$\\ce{CO2}$ の割合は\\textbf{変わらない}．\n\n\\textbf{(5)} 2 回目の気体は $p_{\\ce{CO2}}:p_{\\ce{N2}}=2.5:0.25=10:1$．吸着量の比は\n\\[ \\frac{K_{\\ce{CO2}}}{K_{\\ce{N2}}}\\times\\frac{p_{\\ce{CO2}}}{p_{\\ce{N2}}}=40\\times10=400 \\]\nしたがって $\\dfrac{400}{401}\\times100=\\boldsymbol{99.8\\,\\%}$．1 回ごとに $\\ce{CO2}:\\ce{N2}$ の比が 40 倍になるので，くり返すと純度が上がる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "解離吸着では吸着・脱着の速度がそれぞれ空きサイト・被覆率の 2 乗に比例するので被覆率は √(K'P)/(1+√(K'P)) となり，吸着した分子の数はサイトの半分で数える．吸着量のデータを P/n–P と √P/n–√P の両方で直線化して，どちらが直線になるかから吸着の様式を判定し，傾きと切片からサイト数と平衡定数を求める．低圧での圧力依存性（P か √P か）の違いも比べる．"
+  "tex": "2 種類の気体が同じ吸着点を奪い合うときは，ラングミュアの式の分母に両方の気体の項が入る．吸着量の比は「平衡定数の比 × 分圧の比」で決まり全圧によらないので，吸着と回収を 1 回行うごとに組成が一定の倍率で濃縮される．吸着しにくい気体ほど，ほかの気体があると大きく締め出される．"
  },
  "concepts": [
-  "chemical-equilibrium"
+  "chemical-equilibrium",
+  "carbon-silicon"
  ],
- "laws": [],
+ "laws": [
+  "equilibrium-law",
+  "dalton-partial"
+ ],
  "misconceptions": [],
  "tags": [
   "吸着平衡",
-  "ラングミュア型",
-  "解離吸着",
-  "直線化",
-  "触媒"
+  "競争吸着",
+  "ラングミュアの式",
+  "気体の分離",
+  "二酸化炭素の回収",
+  "選択性"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

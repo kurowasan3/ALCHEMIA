@@ -3,39 +3,43 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "両性水酸化物 Zn(OH)₂ の沈殿が存在する pH の範囲と亜鉛の濃度",
+ "topic": "アンモニア水による Al³⁺ と Zn²⁺ の分離（テトラアンミン亜鉛(II)イオンの生成と，アンモニアの量・NH₄⁺ による [OH⁻] の抑制）",
  "course": "化学",
  "level": 3,
  "minutes": 15,
  "format": [
   "calc",
-  "compare"
+  "condition"
  ],
  "examStyle": "national-2nd",
  "statement": {
   "blocks": [
    {
     "type": "text",
-    "tex": "亜鉛イオン $\\ce{Zn^2+}$ を含む弱酸性の水溶液に，濃い水酸化ナトリウム水溶液を少しずつ加えていくと，ある pH で水酸化亜鉛 $\\ce{Zn(OH)2}$ の白色沈殿が生じ始め，さらに加えると沈殿は $\\ce{[Zn(OH)4]^2-}$ となって溶けていく．$25^\\circ\\mathrm{C}$ で\n\\[ K_\\mathrm{sp}=[\\ce{Zn^2+}][\\ce{OH-}]^2=2.0\\times10^{-17}\\,(\\mathrm{mol/L})^3,\\qquad \\beta=\\frac{[\\ce{[Zn(OH)4]^2-}]}{[\\ce{Zn^2+}][\\ce{OH-}]^4}=2.5\\times10^{17}\\,(\\mathrm{L/mol})^4 \\]\nとする．水溶液の体積変化は無視し，水のイオン積は $K_\\mathrm{w}=1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$，$\\log_{10}2=0.30$ とする．"
+    "tex": "陽イオンの系統分析では，$\\ce{Al^3+}$ と $\\ce{Zn^2+}$ を含む水溶液に塩化アンモニウムとアンモニア水を加えると，$\\ce{Al^3+}$ は水酸化アルミニウムとして沈殿し，$\\ce{Zn^2+}$ はテトラアンミン亜鉛(II)イオン $\\ce{[Zn(NH3)4]^2+}$ として溶液に残る．この分離を平衡の考え方で調べる．次の値を用いよ．\n\\[ \\ce{NH3 + H2O <=> NH4+ + OH-}\\quad K_{\\mathrm b}=1.8\\times10^{-5}\\,\\mathrm{mol/L} \\]\n\\[ \\ce{Al(OH)3}：K_{\\mathrm{sp}}=[\\ce{Al^3+}][\\ce{OH-}]^3=1.0\\times10^{-33}\\,(\\mathrm{mol/L})^4,\\qquad \\ce{Zn(OH)2}：K_{\\mathrm{sp}}'=[\\ce{Zn^2+}][\\ce{OH-}]^2=3.0\\times10^{-17}\\,(\\mathrm{mol/L})^3 \\]\n\\[ \\ce{Zn^2+ + 4NH3 <=> [Zn(NH3)4]^2+}\\quad \\beta=\\frac{[\\ce{[Zn(NH3)4]^2+}]}{[\\ce{Zn^2+}][\\ce{NH3}]^4}=2.0\\times10^{9}\\,(\\mathrm{mol/L})^{-4} \\]\nはじめの水溶液は $\\ce{Al^3+}$ と $\\ce{Zn^2+}$ をそれぞれ $1.0\\times10^{-2}\\,\\mathrm{mol/L}$ 含む．試薬を加えた後の溶液でも，亜鉛の総濃度（沈殿していないもの）は沈殿が生じない限り $1.0\\times10^{-2}\\,\\mathrm{mol/L}$ とし，錯イオンの生成で消費される $\\ce{NH3}$ や体積の変化は無視する．亜鉛を含む化学種は $\\ce{Zn^2+}$ と $\\ce{[Zn(NH3)4]^2+}$ だけを考え，水のイオン積は $1.0\\times10^{-14}\\,(\\mathrm{mol/L})^2$，$\\log_{10}1.8=0.26$，$\\sqrt{18}=4.24$，$\\sqrt{6}=2.45$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "沈殿 $\\ce{Zn(OH)2}$ が水酸化物イオンと反応して溶ける変化をイオン反応式で書き，その平衡定数 $K=\\dfrac{[\\ce{[Zn(OH)4]^2-}]}{[\\ce{OH-}]^2}$ の値を $K_\\mathrm{sp}$，$\\beta$ を用いて求めよ．"
+      "tex": "塩化アンモニウムとアンモニアを加えて $[\\ce{NH3}]=[\\ce{NH4+}]=1.0\\,\\mathrm{mol/L}$ とした．この溶液の pH を小数第 1 位まで求めよ．"
      },
      {
       "id": "2",
-      "tex": "亜鉛を全部で $0.010\\,\\mathrm{mol/L}$ 含む水溶液で，沈殿が生じ始める pH を小数第2位まで求めよ．"
+      "tex": "(1) の溶液で $\\ce{Al(OH)3}$ が沈殿することを確かめよ．また，水酸化ナトリウム水溶液を過剰に加えたのでは $\\ce{Al^3+}$ と $\\ce{Zn^2+}$ を分離できない理由を述べよ．"
      },
      {
       "id": "3",
-      "tex": "(2) の水溶液で，生じた沈殿がちょうどすべて溶ける pH を小数第2位まで求めよ．このとき亜鉛はほぼすべて $\\ce{[Zn(OH)4]^2-}$ として存在するものとする．"
+      "tex": "(1) の溶液中の $[\\ce{Zn^2+}]$ を有効数字 2 桁で求め，$\\ce{Zn(OH)2}$ が沈殿しないことを確かめよ．"
      },
      {
       "id": "4",
-      "tex": "亜鉛の全濃度を $0.10\\,\\mathrm{mol/L}$ にかえると，沈殿が存在する pH の範囲（(2) の pH から (3) の pH まで）はどう変わるか．下限と上限の pH をそれぞれ小数第2位まで求め，範囲の幅が広がるか狭まるかを答えよ．"
+      "tex": "塩化アンモニウムを加えずに，はじめの水溶液にアンモニア水だけを加えて $[\\ce{NH3}]=1.0\\,\\mathrm{mol/L}$ とした場合を考える．$\\ce{Al(OH)3}$ の沈殿が生じるときの反応をイオン反応式で書き，それによって生じる $[\\ce{NH4+}]$ を求めよ．さらに，このときの $[\\ce{OH-}]$ を有効数字 2 桁で求め，$\\ce{Zn(OH)2}$ の沈殿が生じるかどうかを判定せよ（$\\ce{NH4+}$ はこの反応で生じたものだけとし，アンモニアの電離による増加は無視する）．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) でアンモニア水が少なく，$[\\ce{NH3}]=0.10\\,\\mathrm{mol/L}$（$[\\ce{NH4+}]$ は (4) と同じ）であったとする．$[\\ce{Zn^2+}]$ と $[\\ce{OH-}]$ を有効数字 2 桁で求めて $\\ce{Zn(OH)2}$ の沈殿が生じるかどうかを判定せよ．また，$[\\ce{NH4+}]$ がこの値のとき，$\\ce{Zn(OH)2}$ を沈殿させないために必要な $[\\ce{NH3}]$ の最小値を有効数字 2 桁で求めよ．"
      }
     ]
    }
@@ -46,19 +50,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\ce{Zn(OH)2 + 2OH- -> [Zn(OH)4]^2-}$，$K=K_\\mathrm{sp}\\beta=5.0\\,\\mathrm{L/mol}$"
+    "tex": "$9.3$",
+    "grading": "約{9.3|2}"
    },
    {
     "id": "2",
-    "tex": "$6.65$"
+    "tex": "$[\\ce{Al^3+}][\\ce{OH-}]^3=1.0\\times10^{-2}\\times(1.8\\times10^{-5})^3=5.8\\times10^{-17}>K_{\\mathrm{sp}}$ なので沈殿する．$\\ce{Al(OH)3}$ も $\\ce{Zn(OH)2}$ も両性水酸化物で，過剰の $\\ce{NaOH}$ にはどちらも $\\ce{[Al(OH)4]-}$，$\\ce{[Zn(OH)4]^2-}$ となって溶けてしまうから．",
+    "grading": "記述"
    },
    {
     "id": "3",
-    "tex": "$12.65$"
+    "tex": "$[\\ce{Zn^2+}]=5.0\\times10^{-12}\\,\\mathrm{mol/L}$．$[\\ce{Zn^2+}][\\ce{OH-}]^2=1.6\\times10^{-21}<K_{\\mathrm{sp}}'$ なので沈殿しない．",
+    "grading": "[Zn²⁺]：約{5.0e-12|2} [mol/L] ; 判定：記述"
    },
    {
     "id": "4",
-    "tex": "下限 $6.15$，上限 $13.15$，幅は $6.00$ から $7.00$ に広がる"
+    "tex": "$\\ce{Al^3+ + 3NH3 + 3H2O -> Al(OH)3 + 3NH4+}$，$[\\ce{NH4+}]=3.0\\times10^{-2}\\,\\mathrm{mol/L}$．$[\\ce{OH-}]=6.0\\times10^{-4}\\,\\mathrm{mol/L}$，$[\\ce{Zn^2+}][\\ce{OH-}]^2=1.8\\times10^{-18}<K_{\\mathrm{sp}}'$ なので沈殿は生じない．",
+    "grading": "[NH₄⁺]：約{3.0e-2|2} [mol/L] ; [OH⁻]：約{6.0e-4|2} [mol/L] ; 沈殿：選ぶ{生じる|生じない}=2 ; 反応式：記述"
+   },
+   {
+    "id": "5",
+    "tex": "$[\\ce{Zn^2+}]=5.0\\times10^{-8}\\,\\mathrm{mol/L}$，$[\\ce{OH-}]=6.0\\times10^{-5}\\,\\mathrm{mol/L}$，$[\\ce{Zn^2+}][\\ce{OH-}]^2=1.8\\times10^{-16}>K_{\\mathrm{sp}}'$ なので沈殿が生じる．必要な $[\\ce{NH3}]$ は $0.24\\,\\mathrm{mol/L}$ 以上．",
+    "grading": "[Zn²⁺]：約{5.0e-8|2} [mol/L] ; [OH⁻]：約{6.0e-5|2} [mol/L] ; 沈殿：選ぶ{生じる|生じない}=1 ; [NH₃]：約{0.24|2} [mol/L]"
    }
   ]
  },
@@ -69,37 +82,49 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{考え方}　沈殿が生じ始める点は $\\ce{Zn^2+}$ がほぼ全量（溶解度積の式），沈殿が溶けきる点は $\\ce{[Zn(OH)4]^2-}$ がほぼ全量（錯イオン生成の式）で決まる．それぞれの式で全濃度 $c$ が $[\\ce{OH-}]$ にどう効くかに注目する．\n\n\\textbf{(1)}　$\\ce{Zn(OH)2 + 2OH- -> [Zn(OH)4]^2-}$．沈殿が存在するとき $[\\ce{Zn^2+}]=K_\\mathrm{sp}/[\\ce{OH-}]^2$ なので\n\\[ K=\\frac{[\\ce{[Zn(OH)4]^2-}]}{[\\ce{OH-}]^2}=\\beta[\\ce{Zn^2+}][\\ce{OH-}]^2=K_\\mathrm{sp}\\beta=\\boldsymbol{5.0\\,\\mathrm{L/mol}} \\]\n\n\\textbf{(2)}　生じ始めるとき $[\\ce{Zn^2+}]=0.010$ なので $[\\ce{OH-}]^2=\\dfrac{2.0\\times10^{-17}}{1.0\\times10^{-2}}=2.0\\times10^{-15}$．\n$\\mathrm{pOH}=\\dfrac{15-\\log_{10}2}{2}=7.35$，$\\mathrm{pH}=\\boldsymbol{6.65}$．（このとき $[\\ce{[Zn(OH)4]^2-}]=5.0\\times2.0\\times10^{-15}=1.0\\times10^{-14}$ で無視できる．）\n\n\\textbf{(3)}　溶けきるとき $[\\ce{[Zn(OH)4]^2-}]=0.010$ で，まだ沈殿と平衡にあるので $K$ の式が成り立つ：$[\\ce{OH-}]^2=\\dfrac{0.010}{5.0}=2.0\\times10^{-3}$．\n$\\mathrm{pOH}=\\dfrac{3-\\log_{10}2}{2}=1.35$，$\\mathrm{pH}=\\boldsymbol{12.65}$．（$[\\ce{Zn^2+}]=2.0\\times10^{-17}/2.0\\times10^{-3}=1.0\\times10^{-14}$ で無視できる．）\n\n\\textbf{(4)}　$c=0.10$ では\n下限：$[\\ce{OH-}]^2=2.0\\times10^{-16}$，$\\mathrm{pOH}=\\dfrac{16-0.30}{2}=7.85$，$\\mathrm{pH}=\\boldsymbol{6.15}$．\n上限：$[\\ce{OH-}]^2=\\dfrac{0.10}{5.0}=2.0\\times10^{-2}$，$\\mathrm{pOH}=\\dfrac{2-0.30}{2}=0.85$，$\\mathrm{pH}=\\boldsymbol{13.15}$．\n下限は $[\\ce{OH-}]\\propto c^{-1/2}$，上限は $[\\ce{OH-}]\\propto c^{1/2}$ なので，$c$ を 10 倍にすると下限は 0.5 下がり上限は 0.5 上がる．範囲の幅は $6.00\\to7.00$ と$\\boldsymbol{\\text{広がる}}$．濃い溶液ほど沈殿しやすく溶かしにくい．逆に $c$ が小さいほど範囲は狭くなる．\\hfill$\\square$"
+     "tex": "\\textbf{(1) 緩衝液の pH}　$K_{\\mathrm b}=\\dfrac{[\\ce{NH4+}][\\ce{OH-}]}{[\\ce{NH3}]}$ より $[\\ce{OH-}]=K_{\\mathrm b}\\dfrac{[\\ce{NH3}]}{[\\ce{NH4+}]}=1.8\\times10^{-5}\\,\\mathrm{mol/L}$．\npOH $=5-0.26=4.74$，pH $=14-4.74=9.26\\fallingdotseq\\boldsymbol{9.3}$．\n\n\\textbf{(2) アルミニウム}　イオン積は $1.0\\times10^{-2}\\times(1.8\\times10^{-5})^3=5.8\\times10^{-17}$ で，$K_{\\mathrm{sp}}=1.0\\times10^{-33}$ よりはるかに大きいので $\\ce{Al(OH)3}$ は\\textbf{沈殿する}．アルミニウムはアンモニアとは錯イオンをつくらないので，アンモニアをさらに加えても溶けない．\n一方，$\\ce{Al(OH)3}$ と $\\ce{Zn(OH)2}$ はどちらも\\textbf{両性水酸化物}で，過剰の $\\ce{NaOH}$ には\n\\[ \\ce{Al(OH)3 + OH- -> [Al(OH)4]-},\\qquad \\ce{Zn(OH)2 + 2OH- -> [Zn(OH)4]^2-} \\]\nのようにどちらも溶けてしまう．アンモニア水では $\\ce{OH-}$ が少ないので両性による溶解は起こらず，「アンモニアと錯イオンをつくるかどうか」の違いだけで分けられる．\n\n\\textbf{(3) 亜鉛}　亜鉛の総濃度を $C=1.0\\times10^{-2}\\,\\mathrm{mol/L}$ とすると，$[\\ce{[Zn(NH3)4]^2+}]=\\beta[\\ce{NH3}]^4[\\ce{Zn^2+}]=2.0\\times10^9[\\ce{Zn^2+}]$ なので\n\\[ [\\ce{Zn^2+}]=\\frac{C}{1+2.0\\times10^9}\\fallingdotseq\\boldsymbol{5.0\\times10^{-12}\\,\\mathrm{mol/L}} \\]\nイオン積は $5.0\\times10^{-12}\\times(1.8\\times10^{-5})^2=1.6\\times10^{-21}$ で $K_{\\mathrm{sp}}'=3.0\\times10^{-17}$ より小さく，\\textbf{沈殿しない}．亜鉛のほとんどが錯イオンになって $[\\ce{Zn^2+}]$ が非常に小さくなるからである．\n\n\\textbf{(4) アンモニア水だけを加えた場合}　$\\ce{Al(OH)3}$ が沈殿するとき，$\\ce{OH-}$ を供給するのはアンモニアなので\n\\[ \\ce{Al^3+ + 3NH3 + 3H2O -> Al(OH)3 + 3NH4+} \\]\n$\\ce{Al^3+}$ $1.0\\times10^{-2}\\,\\mathrm{mol/L}$ がほぼすべて沈殿するので，$[\\ce{NH4+}]=\\boldsymbol{3.0\\times10^{-2}\\,\\mathrm{mol/L}}$ が生じる．塩化アンモニウムを加えなくても，溶液はアンモニアと $\\ce{NH4+}$ の緩衝液になっている．\n\\[ [\\ce{OH-}]=K_{\\mathrm b}\\frac{[\\ce{NH3}]}{[\\ce{NH4+}]}=\\frac{1.8\\times10^{-5}\\times1.0}{3.0\\times10^{-2}}=\\boldsymbol{6.0\\times10^{-4}\\,\\mathrm{mol/L}} \\]\n$[\\ce{Zn^2+}]$ は $[\\ce{NH3}]$ だけで決まるので (3) と同じ $5.0\\times10^{-12}\\,\\mathrm{mol/L}$．イオン積は $5.0\\times10^{-12}\\times(6.0\\times10^{-4})^2=1.8\\times10^{-18}<K_{\\mathrm{sp}}'$ で，$\\ce{Zn(OH)2}$ の\\textbf{沈殿は生じない}．（純粋なアンモニア水 $1.0\\,\\mathrm{mol/L}$ なら $[\\ce{OH-}]=\\sqrt{K_{\\mathrm b}}=4.2\\times10^{-3}\\,\\mathrm{mol/L}$ だが，$\\ce{NH4+}$ の共通イオン効果で電離が抑えられ，$[\\ce{OH-}]$ はその約 $\\dfrac17$ になっている．）\n\n\\textbf{(5) アンモニアが少ない場合}　$[\\ce{NH3}]=0.10\\,\\mathrm{mol/L}$ では $\\beta[\\ce{NH3}]^4=2.0\\times10^9\\times1.0\\times10^{-4}=2.0\\times10^5$ なので\n\\[ [\\ce{Zn^2+}]=\\frac{1.0\\times10^{-2}}{1+2.0\\times10^{5}}\\fallingdotseq\\boldsymbol{5.0\\times10^{-8}\\,\\mathrm{mol/L}},\\qquad [\\ce{OH-}]=\\frac{1.8\\times10^{-5}\\times0.10}{3.0\\times10^{-2}}=\\boldsymbol{6.0\\times10^{-5}\\,\\mathrm{mol/L}} \\]\nイオン積は $5.0\\times10^{-8}\\times(6.0\\times10^{-5})^2=1.8\\times10^{-16}>K_{\\mathrm{sp}}'$ なので\\textbf{沈殿が生じる}．$[\\ce{NH3}]$ が小さくなると $[\\ce{OH-}]$ も下がるが，錯イオンの割合は $[\\ce{NH3}]^4$ で効くので，$[\\ce{Zn^2+}]$ のほうがずっと大きく増えるからである．\n沈殿しない条件を $[\\ce{NH3}]=a$ で表すと，$[\\ce{Zn^2+}]=\\dfrac{C}{\\beta a^4}$，$[\\ce{OH-}]=\\dfrac{K_{\\mathrm b}a}{[\\ce{NH4+}]}$ より\n\\[ \\frac{C}{\\beta a^4}\\cdot\\frac{K_{\\mathrm b}^2a^2}{[\\ce{NH4+}]^2}\\le K_{\\mathrm{sp}}'\\quad\\Rightarrow\\quad a^2\\ge\\frac{CK_{\\mathrm b}^2}{\\beta[\\ce{NH4+}]^2K_{\\mathrm{sp}}'}=\\frac{1.0\\times10^{-2}\\times3.24\\times10^{-10}}{2.0\\times10^{9}\\times9.0\\times10^{-4}\\times3.0\\times10^{-17}}=6.0\\times10^{-2} \\]\nよって $a\\ge\\sqrt{6.0\\times10^{-2}}=\\boldsymbol{0.24\\,\\mathrm{mol/L}}$（$\\sqrt6\\times10^{-1}=0.245$）．アンモニア水を少し加えたときに $\\ce{Zn(OH)2}$ の白色沈殿が生じ，過剰に加えると溶けるのはこのためである．$\\ce{Al(OH)3}$ はアンモニアと錯イオンをつくらないので，過剰のアンモニア水にも溶けずに残り，両者を分けることができる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "沈殿の生じ始めは溶解度積で [OH⁻]² = K_sp/c，溶けきる点は Zn(OH)₂ + 2OH⁻ ⇄ [Zn(OH)₄]²⁻ の平衡（K = K_sp·β）で [OH⁻]² = c/K と決まる．全濃度 c が逆向きに効くので，濃度を 10 倍にすると沈殿が存在する pH の範囲は両側に 0.5 ずつ広がる．"
+  "tex": "アンモニア水は $\\ce{OH-}$ を低く保つので両性水酸化物を溶かさず，水酸化物の沈殿と錯イオンの生成の違いで金属イオンを分けられる．$\\ce{Zn(OH)2}$ が溶けるかどうかは，錯イオンの生成で下がる $[\\ce{Zn^2+}]$（$[\\ce{NH3}]^4$ で効く）と，$\\ce{NH4+}$ の共通イオン効果で抑えられた $[\\ce{OH-}]$ の両方で決まり，アンモニアが少ないと沈殿し，過剰にすると溶ける．"
  },
  "concepts": [
-  "ionization-equilibrium",
+  "solubility-equilibrium",
   "complex-ion",
-  "precipitation"
+  "amphoteric",
+  "precipitation",
+  "ionization-equilibrium"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "ksp",
+  "buffer",
+  "equilibrium-law",
+  "le-chatelier"
+ ],
+ "misconceptions": [
+  "MC-ALOH3-NH3"
+ ],
  "tags": [
-  "水酸化亜鉛",
-  "両性水酸化物",
   "溶解度積",
   "錯イオン",
-  "pH"
+  "両性水酸化物",
+  "系統分析",
+  "緩衝液",
+  "共通イオン効果",
+  "亜鉛",
+  "アルミニウム"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

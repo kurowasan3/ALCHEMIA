@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "反応速度式（NO の酸化）と濃度・体積の変化",
+ "topic": "ヨウ素時計反応の色が変わるまでの時間から反応次数と速度定数を求める",
  "course": "化学",
  "level": 1,
  "minutes": 15,
@@ -16,26 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "一酸化窒素と酸素は $\\ce{2NO + O2 -> 2NO2}$ のように反応し，$\\ce{NO2}$ の生成速度 $v$ は $v=k[\\ce{NO}]^2[\\ce{O2}]$ で表される．一定温度に保った容積 $5.0\\,\\mathrm L$ の容器に $\\ce{NO}$ $2.0\\times10^{-3}\\,\\mathrm{mol}$ と $\\ce{O2}$ $1.0\\times10^{-3}\\,\\mathrm{mol}$ を入れたところ，はじめの $50\\,\\mathrm s$ 間に $\\ce{NO2}$ が $4.0\\times10^{-5}\\,\\mathrm{mol}$ 生じた．この間の $\\ce{NO}$，$\\ce{O2}$ の減少はわずかなので，濃度ははじめの値のままとみなしてよい．"
+    "tex": "ペルオキソ二硫酸イオンとヨウ化物イオンは，水溶液中で次のように反応する．\n\\[ \\ce{S2O8^2- + 2I- -> 2SO4^2- + I2} \\]\nこの反応の速さ $v$（$\\ce{S2O8^2-}$ の減少速度）を $v=k[\\ce{S2O8^2-}]^a[\\ce{I-}]^b$ として，次の実験を一定温度で行った．\n$0.100\\,\\mathrm{mol/L}$ の $\\ce{KI}$ 水溶液，$0.050\\,\\mathrm{mol/L}$ の $\\ce{(NH4)2S2O8}$ 水溶液，水を表の体積ずつとり，これに $0.0100\\,\\mathrm{mol/L}$ の $\\ce{Na2S2O3}$ 水溶液 $4.0\\,\\mathrm{mL}$ と少量のデンプン水溶液を加えて，全体を $50.0\\,\\mathrm{mL}$ とした（デンプン水溶液の体積は無視できる）．混合してから溶液が急に青紫色になるまでの時間 $t$ を測った．\n生じた $\\ce{I2}$ は，$\\ce{S2O3^2-}$ が残っている間はただちに $\\ce{I2 + 2S2O3^2- -> 2I- + S4O6^2-}$ と反応して $\\ce{I-}$ にもどる．色が変わるまでの間に反応物の濃度はほとんど変わらないものとし，この間の速さは一定とみなす．\n\\[ \\begin{array}{c|ccc|c} \\text{実験} & \\ce{KI}\\ (\\mathrm{mL}) & \\ce{(NH4)2S2O8}\\ (\\mathrm{mL}) & \\text{水}\\ (\\mathrm{mL}) & t\\ (\\mathrm s) \\\\ \\hline 1 & 10.0 & 10.0 & 26.0 & 100 \\\\ 2 & 20.0 & 10.0 & 16.0 & 50 \\\\ 3 & 10.0 & 20.0 & 16.0 & 50 \\end{array} \\]"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "反応初期の $\\ce{NO2}$ の生成速度〔$\\mathrm{mol/(L\\cdot s)}$〕と速度定数 $k$〔$\\mathrm{L^2/(mol^2\\cdot s)}$〕を，それぞれ有効数字2桁で求めよ．"
+      "tex": "溶液が「急に」青紫色になる理由を説明せよ．また，色が変わるまでに生じた $\\ce{I2}$ の物質量と，実験 1 の反応の速さ $v$〔$\\mathrm{mol/(L\\cdot s)}$〕を求めよ．"
      },
      {
       "id": "2",
-      "tex": "反応初期の $\\ce{O2}$ の減少速度は何 $\\mathrm{mol/(L\\cdot s)}$ か．有効数字2桁で答えよ．"
+      "tex": "$a$，$b$ の値を答え，速度定数 $k$ を単位とともに求めよ．"
      },
      {
       "id": "3",
-      "tex": "同じ温度で，同じ物質量の $\\ce{NO}$ と $\\ce{O2}$ を容積 $2.5\\,\\mathrm L$ の容器に入れると，$\\ce{NO2}$ の初期生成速度はもとの何倍になるか．"
+      "tex": "$\\ce{KI}$ 水溶液 $15.0\\,\\mathrm{mL}$，$\\ce{(NH4)2S2O8}$ 水溶液 $5.0\\,\\mathrm{mL}$，水 $26.0\\,\\mathrm{mL}$ で同じ実験をすると，色が変わるまでに何秒かかると予想されるか．有効数字 2 桁で答えよ．"
      },
      {
       "id": "4",
-      "tex": "同じ温度・容積 $5.0\\,\\mathrm L$ で，$\\ce{NO}$ と $\\ce{O2}$ の物質量の合計を $3.0\\times10^{-3}\\,\\mathrm{mol}$ に保ったまま，次の (a)〜(d) の組成で反応させる．$\\ce{NO2}$ の初期生成速度が最も大きいものを選び，最も小さいものの何倍かを答えよ．\n(a) $\\ce{NO}$ $1.0\\times10^{-3}$，$\\ce{O2}$ $2.0\\times10^{-3}\\,\\mathrm{mol}$　(b) 両方とも $1.5\\times10^{-3}\\,\\mathrm{mol}$　(c) $\\ce{NO}$ $2.0\\times10^{-3}$，$\\ce{O2}$ $1.0\\times10^{-3}\\,\\mathrm{mol}$　(d) $\\ce{NO}$ $2.5\\times10^{-3}$，$\\ce{O2}$ $0.5\\times10^{-3}\\,\\mathrm{mol}$"
+      "tex": "実験 1 の溶液を，水を加えて全体を $100\\,\\mathrm{mL}$ にしてから反応させた（加える $\\ce{Na2S2O3}$ 水溶液の量は $4.0\\,\\mathrm{mL}$ のまま）．色が変わるまでの時間は何秒になるか．"
      }
     ]
    }
@@ -46,19 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "生成速度 $1.6\\times10^{-7}\\,\\mathrm{mol/(L\\cdot s)}$，$k=5.0\\times10^{3}\\,\\mathrm{L^2/(mol^2\\cdot s)}$"
+    "tex": "$\\ce{S2O3^2-}$ が残っている間は生じた $\\ce{I2}$ がすぐに $\\ce{I-}$ にもどるのでデンプンが呈色しないが，$\\ce{S2O3^2-}$ を使い切った瞬間から $\\ce{I2}$ が残りはじめ，ヨウ素デンプン反応で一気に色がつくから．$\\ce{I2}$ $2.0\\times10^{-5}\\,\\mathrm{mol}$，$v=4.0\\times10^{-6}\\,\\mathrm{mol/(L\\cdot s)}$",
+    "grading": "理由：記述 ; I₂：約{2.0e-5|2} [mol] ; v：約{4.0e-6|2} [mol/(L·s)]"
    },
    {
     "id": "2",
-    "tex": "$8.0\\times10^{-8}\\,\\mathrm{mol/(L\\cdot s)}$"
+    "tex": "$a=1$，$b=1$，$k=2.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot s)}$",
+    "grading": "a：約{1|1} ; b：約{1|1} ; k：約{0.020|2}"
    },
    {
     "id": "3",
-    "tex": "$8$ 倍"
+    "tex": "$1.3\\times10^{2}\\,\\mathrm s$",
+    "grading": "約{130|2} [s]"
    },
    {
     "id": "4",
-    "tex": "(c) が最大で，最も小さい (a) の $2$ 倍"
+    "tex": "$200\\,\\mathrm s$",
+    "grading": "約{200|2} [s]"
    }
   ]
  },
@@ -69,36 +73,40 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} $v=\\dfrac{4.0\\times10^{-5}/5.0}{50}=\\boldsymbol{1.6\\times10^{-7}\\,\\mathrm{mol/(L\\cdot s)}}$．はじめの濃度は $[\\ce{NO}]=4.0\\times10^{-4}$，$[\\ce{O2}]=2.0\\times10^{-4}\\,\\mathrm{mol/L}$ なので\n\\[ k=\\frac{1.6\\times10^{-7}}{(4.0\\times10^{-4})^2\\times2.0\\times10^{-4}}=\\boldsymbol{5.0\\times10^{3}\\,\\mathrm{L^2/(mol^2\\cdot s)}} \\]\n\\textbf{(2)} 係数比 $\\ce{O2}:\\ce{NO2}=1:2$ より，$\\ce{O2}$ の減少速度は $\\ce{NO2}$ の生成速度の $\\dfrac12$ で $\\boldsymbol{8.0\\times10^{-8}\\,\\mathrm{mol/(L\\cdot s)}}$．どの物質で表すかによって速度の値が変わることに注意．\n\\textbf{(3)} 体積が半分になると両方の濃度が 2 倍になるので，$v$ は $2^2\\times2=\\boldsymbol{8}$ 倍．\n\\textbf{(4)} 容積が同じなので $v\\propto n_\\ce{NO}^2\\,n_\\ce{O2}$（単位 $10^{-3}\\,\\mathrm{mol}$）で比べる．\n(a) $1.0^2\\times2.0=2.0$，(b) $1.5^2\\times1.5=3.4$，(c) $2.0^2\\times1.0=4.0$，(d) $2.5^2\\times0.5=3.1$．\n最大は \\textbf{(c)}，最小は (a) で，$4.0/2.0=\\boldsymbol{2}$ 倍．$\\ce{NO}$ の濃度が 2 乗で効くので $\\ce{NO}$ を多めにした方が速いが，$\\ce{O2}$ を減らしすぎると (d) のように遅くなる．\\hfill$\\square$"
+     "tex": "\\textbf{考え方}　色が変わるのは，決まった量の $\\ce{I2}$（加えた $\\ce{S2O3^2-}$ の半分）が生じた瞬間である．どの実験でも色が変わるまでに進む反応の量は同じなので，速さは時間 $t$ に反比例する．\n\n\\textbf{(1)}　$\\ce{S2O3^2-}$ が残っている間は，生じた $\\ce{I2}$ はすぐに $\\ce{I-}$ にもどり，溶液中に $\\ce{I2}$ がたまらないのでデンプンは呈色しない．$\\ce{S2O3^2-}$ を使い切ると，その後に生じる $\\ce{I2}$ が残り，ヨウ素デンプン反応で一気に青紫色になる．\n$\\ce{S2O3^2-}$ は $0.0100\\times4.0\\times10^{-3}=4.0\\times10^{-5}\\,\\mathrm{mol}$，$\\ce{I2}$ はその半分の $\\boldsymbol{2.0\\times10^{-5}\\,\\mathrm{mol}}$．$\\ce{S2O8^2-}$ 1 mol から $\\ce{I2}$ 1 mol が生じるので，$\\ce{S2O8^2-}$ も $2.0\\times10^{-5}\\,\\mathrm{mol}$ 減っている．濃度にすると $\\dfrac{2.0\\times10^{-5}}{50.0\\times10^{-3}}=4.0\\times10^{-4}\\,\\mathrm{mol/L}$ で\n\\[ v=\\frac{4.0\\times10^{-4}}{100}=\\boldsymbol{4.0\\times10^{-6}\\,\\mathrm{mol/(L\\cdot s)}} \\]\n\n\\textbf{(2)}　実験 1 の濃度は $[\\ce{I-}]=0.100\\times\\dfrac{10.0}{50.0}=0.020\\,\\mathrm{mol/L}$，$[\\ce{S2O8^2-}]=0.050\\times\\dfrac{10.0}{50.0}=0.010\\,\\mathrm{mol/L}$．\n実験 2 は $[\\ce{I-}]$ だけが 2 倍で，時間が $\\dfrac12$（速さが 2 倍）なので $\\boldsymbol{b=1}$．実験 3 は $[\\ce{S2O8^2-}]$ だけが 2 倍で速さが 2 倍なので $\\boldsymbol{a=1}$．\n\\[ k=\\frac{v}{[\\ce{S2O8^2-}][\\ce{I-}]}=\\frac{4.0\\times10^{-6}}{0.010\\times0.020}=\\boldsymbol{2.0\\times10^{-2}\\,\\mathrm{L/(mol\\cdot s)}} \\]\n\n\\textbf{(3)}　$[\\ce{I-}]=0.100\\times\\dfrac{15.0}{50.0}=0.030$，$[\\ce{S2O8^2-}]=0.050\\times\\dfrac{5.0}{50.0}=0.0050\\,\\mathrm{mol/L}$．\n$v=2.0\\times10^{-2}\\times0.0050\\times0.030=3.0\\times10^{-6}\\,\\mathrm{mol/(L\\cdot s)}$ で，色が変わるまでに必要な濃度変化は (1) と同じ $4.0\\times10^{-4}\\,\\mathrm{mol/L}$ なので\n\\[ t=\\frac{4.0\\times10^{-4}}{3.0\\times10^{-6}}=133\\fallingdotseq\\boldsymbol{1.3\\times10^{2}\\,\\mathrm s} \\]\n\n\\textbf{(4)}　体積が 2 倍なので $[\\ce{S2O8^2-}]$，$[\\ce{I-}]$ はどちらも $\\dfrac12$ になり，速さは $\\dfrac12\\times\\dfrac12=\\dfrac14$ 倍の $1.0\\times10^{-6}\\,\\mathrm{mol/(L\\cdot s)}$．一方，$\\ce{Na2S2O3}$ の物質量は同じなので，色が変わるまでに必要な $\\ce{I2}$ の濃度は $\\dfrac{2.0\\times10^{-5}}{0.100}=2.0\\times10^{-4}\\,\\mathrm{mol/L}$ と $\\dfrac12$ になる．\n\\[ t=\\frac{2.0\\times10^{-4}}{1.0\\times10^{-6}}=\\boldsymbol{200\\,\\mathrm s} \\]\n速さが $\\dfrac14$，必要な濃度変化が $\\dfrac12$ なので，時間は 2 倍になる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "反応速度式の次数は実験で決まり，濃度を変えたときの速度の倍率は次数に従う（体積半分で 2²×1 乗＝8 倍）．速度はどの物質の変化量で表すかで係数比の分だけ値が異なる．"
+  "tex": "決まった量の生成物ができるまでの時間を測る「時計反応」では，速さは時間に反比例する．一方の濃度だけを変えた実験を比べて各反応物の次数を決め，速度定数を求めれば，ほかの条件での時間を予想できる．薄めたときは，速さの変化と色が変わるのに必要な濃度変化の両方を考える．"
  },
  "concepts": [
-  "chemical-equilibrium",
-  "nitrogen-phosphorus",
-  "concentration"
+  "reaction-rate",
+  "concentration",
+  "redox"
  ],
- "laws": [],
+ "laws": [
+  "rate-law"
+ ],
  "misconceptions": [],
  "tags": [
+  "反応速度",
   "反応速度式",
-  "速度定数",
+  "時計反応",
+  "ヨウ素デンプン反応",
   "反応次数",
-  "一酸化窒素"
+  "速度定数"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

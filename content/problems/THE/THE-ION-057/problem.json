@@ -3,10 +3,10 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-12",
- "topic": "目的の pH のリン酸緩衝液をつくるのに必要な塩基の量",
+ "topic": "リン酸塩の 2 液を混ぜてつくる緩衝液と，pK₁ 付近の溶液をつくるときに必要な塩酸の量",
  "course": "化学",
  "level": 3,
- "minutes": 15,
+ "minutes": 18,
  "format": [
   "calc",
   "condition"
@@ -16,30 +16,26 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "リン酸は 3 段階に電離し，25 ℃ での電離定数を $K$ として $\\mathrm{p}K=-\\log_{10}K$ で表すと，$\\mathrm{p}K_1=2.1$，$\\mathrm{p}K_2=7.20$，$\\mathrm{p}K_3=12.4$ である．\n\\[ \\ce{H3PO4 <=> H+ + H2PO4-}\\qquad \\ce{H2PO4- <=> H+ + HPO4^2-}\\qquad \\ce{HPO4^2- <=> H+ + PO4^3-} \\]\n原子量は H = 1.0，O = 16，Na = 23 とし，$\\log_{10}2=0.30$ を用いよ．水溶液の体積変化は無視する．"
+    "tex": "リン酸は次のように 3 段階に電離し，25 ℃ での電離定数 $K$ を $\\mathrm{p}K=-\\log_{10}K$ で表すと，$\\mathrm{p}K_1=2.12$，$\\mathrm{p}K_2=7.21$，$\\mathrm{p}K_3=12.32$ である．\n\\[ \\ce{H3PO4 <=> H+ + H2PO4-}\\qquad \\ce{H2PO4- <=> H+ + HPO4^2-}\\qquad \\ce{HPO4^2- <=> H+ + PO4^3-} \\]\n実験室には，$0.10\\,\\mathrm{mol/L}$ のリン酸二水素ナトリウム $\\ce{NaH2PO4}$ 水溶液（液 A），$0.10\\,\\mathrm{mol/L}$ のリン酸水素二ナトリウム $\\ce{Na2HPO4}$ 水溶液（液 B），$5.0\\,\\mathrm{mol/L}$ の塩酸がある．必要なら $10^{0.20}=1.58$，$\\log_{10}1.04=0.017$，$10^{-2.12}=7.6\\times10^{-3}$ を用いよ．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$\\mathrm{pH}$ が $\\mathrm{p}K_2$ に近い水溶液で，$\\mathrm{pH}=\\mathrm{p}K_2+\\log_{10}\\dfrac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}$ が成り立つことを示せ．"
+      "tex": "液 A と液 B を混ぜて，pH 7.41 の緩衝液を合計 $100\\,\\mathrm{mL}$ つくりたい．液 A と液 B をそれぞれ何 mL 混ぜればよいか．整数で答えよ．"
      },
      {
       "id": "2",
-      "tex": "$0.10\\,\\mathrm{mol/L}$ のリン酸二水素ナトリウム $\\ce{NaH2PO4}$ 水溶液 $1.0\\,\\mathrm{L}$ に水酸化ナトリウムを加えて，$\\mathrm{pH}=7.50$ の緩衝液をつくりたい．加える $\\ce{NaOH}$ は何 g か．有効数字 2 桁で答えよ．"
+      "tex": "(1) の緩衝液 $100\\,\\mathrm{mL}$ に $1.0\\,\\mathrm{mol/L}$ の塩酸 $1.0\\,\\mathrm{mL}$ を加えたときの pH を小数第 2 位まで求めよ．ただし液 A $39\\,\\mathrm{mL}$，液 B $61\\,\\mathrm{mL}$ を混ぜたものとする．"
      },
      {
       "id": "3",
-      "tex": "(2) の緩衝液に最も多く含まれるリン酸の化学種は何か．また，$[\\ce{H3PO4}]$ と $[\\ce{PO4^3-}]$ が無視できることを，それぞれ隣の化学種との濃度比を見積もって確かめよ．"
+      "tex": "液 B $100\\,\\mathrm{mL}$ に $5.0\\,\\mathrm{mol/L}$ の塩酸を加えて，$\\mathrm{pH}=\\mathrm{p}K_1=2.12$ の溶液をつくる．(i) 溶液中の $\\ce{H3PO4}$ と $\\ce{H2PO4-}$ の物質量をそれぞれ求めよ．(ii) 加える塩酸の体積を有効数字 2 桁で求めよ．ただし，塩酸を加えたことによる溶液の体積の変化は無視してよい．"
      },
      {
       "id": "4",
-      "tex": "$0.10\\,\\mathrm{mol/L}$ のリン酸 $\\ce{H3PO4}$ 水溶液 $1.0\\,\\mathrm{L}$ から出発して，同じく $\\mathrm{pH}=7.50$ の緩衝液をつくるには，$\\ce{NaOH}$ は何 g 必要か．有効数字 2 桁で答えよ．"
-     },
-     {
-      "id": "5",
-      "tex": "$\\mathrm{pH}$ 12 付近の緩衝液をリン酸の塩でつくるには，どの 2 つの化学種を含む溶液にすればよいか．理由とともに答えよ．"
+      "tex": "(3) で，リン酸の化学種の変化だけから計算した塩酸の体積（$3.0\\,\\mathrm{mL}$）より多くの塩酸が必要になる理由を述べよ．また，(1) の緩衝液ではこのことを考えなくてよい理由も述べよ．"
      }
     ]
    }
@@ -50,23 +46,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$K_2=\\dfrac{[\\ce{H+}][\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}$ の両辺の常用対数をとって整理すると得られる．"
+    "tex": "液 A $39\\,\\mathrm{mL}$，液 B $61\\,\\mathrm{mL}$",
+    "grading": "液A：約{39|2} [mL] ; 液B：約{61|2} [mL]"
    },
    {
     "id": "2",
-    "tex": "$2.7\\,\\mathrm{g}$"
+    "tex": "pH $7.23$",
+    "grading": "約{7.23|3}"
    },
    {
     "id": "3",
-    "tex": "$\\ce{HPO4^2-}$．$[\\ce{H3PO4}]/[\\ce{H2PO4-}]\\approx4\\times10^{-6}$，$[\\ce{PO4^3-}]/[\\ce{HPO4^2-}]\\approx1\\times10^{-5}$ でともに無視できる．"
+    "tex": "(i) どちらも $5.0\\times10^{-3}\\,\\mathrm{mol}$　(ii) $3.2\\,\\mathrm{mL}$",
+    "grading": "H3PO4：約{5.0e-3|2} [mol] ; H2PO4-：約{5.0e-3|2} [mol] ; 体積：約{3.2|2} [mL]"
    },
    {
     "id": "4",
-    "tex": "$6.7\\,\\mathrm{g}$"
-   },
-   {
-    "id": "5",
-    "tex": "$\\ce{HPO4^2-}$ と $\\ce{PO4^3-}$（$\\mathrm{p}K_3=12.4$ に近い pH で両者の濃度が同程度になり，緩衝作用が大きいから）"
+    "tex": "pH 2.12 では溶液中に残る $\\ce{H+}$ が $7.6\\times10^{-3}\\,\\mathrm{mol/L}$ もあり，リン酸の化学種に受け取られずに残る $\\ce{H+}$（$7.6\\times10^{-4}\\,\\mathrm{mol}$）の分だけ余分に塩酸が必要だから．pH 7.4 付近では $[\\ce{H+}]$ が $10^{-7}\\,\\mathrm{mol/L}$ 程度で，リン酸の化学種の量に比べて無視できるから．",
+    "grading": "記述"
    }
   ]
  },
@@ -77,37 +73,41 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} $K_2=\\dfrac{[\\ce{H+}][\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}$ より $[\\ce{H+}]=K_2\\dfrac{[\\ce{H2PO4-}]}{[\\ce{HPO4^2-}]}$．両辺の常用対数をとり $-1$ を掛けると\n\\[ \\mathrm{pH}=\\mathrm{p}K_2+\\log_{10}\\frac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]} \\]\n（pH が $\\mathrm{p}K_2$ に近いときは，他の 2 つの電離平衡の化学種は少なく，この 2 種だけを考えればよい．）\n\n\\textbf{(2)} $\\mathrm{pH}=7.50$ では $\\log_{10}\\dfrac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}=7.50-7.20=0.30$ なので，比は $2.0$．\n加える $\\ce{NaOH}$ を $x\\,\\mathrm{mol}$ とすると，$\\ce{H2PO4- + OH- -> HPO4^2- + H2O}$ により\n\\[ \\frac{x}{0.10-x}=2.0\\qquad x=\\frac{0.20}{3}=0.0667\\,\\mathrm{mol} \\]\n$\\ce{NaOH}$ のモル質量は $40\\,\\mathrm{g/mol}$ なので $0.0667\\times40=2.67\\fallingdotseq\\boldsymbol{2.7\\,\\mathrm{g}}$．\n\n\\textbf{(3)} $[\\ce{HPO4^2-}]:[\\ce{H2PO4-}]=2:1$ なので最も多いのは $\\boldsymbol{\\ce{HPO4^2-}}$．\n$[\\ce{H+}]=10^{-7.50}$ を用いて\n\\[ \\frac{[\\ce{H3PO4}]}{[\\ce{H2PO4-}]}=\\frac{[\\ce{H+}]}{K_1}=10^{-7.50+2.1}=10^{-5.4}\\approx4\\times10^{-6},\\qquad \\frac{[\\ce{PO4^3-}]}{[\\ce{HPO4^2-}]}=\\frac{K_3}{[\\ce{H+}]}=10^{-12.4+7.50}=10^{-4.9}\\approx1\\times10^{-5} \\]\nどちらも非常に小さく，$\\ce{H2PO4-}$ と $\\ce{HPO4^2-}$ だけを考えた (2) の扱いは妥当である．\n\n\\textbf{(4)} リン酸から出発すると，まず $\\ce{H3PO4 + OH- -> H2PO4- + H2O}$ で $0.10\\,\\mathrm{mol}$ の $\\ce{NaOH}$ が使われてすべて $\\ce{H2PO4-}$ になり，そのあと (2) と同じく $0.0667\\,\\mathrm{mol}$ が必要になる．\n\\[ (0.10+0.0667)\\times40=6.67\\fallingdotseq\\boldsymbol{6.7\\,\\mathrm{g}} \\]\n同じ pH・同じリン酸の総量でも，出発する化学種によって必要な塩基の量が 1 段階分ずつ違う．\n\n\\textbf{(5)} 緩衝作用は，共役な酸と塩基の対が同程度の濃度で存在する $\\mathrm{pH}\\approx\\mathrm{p}K$ の付近で大きい．$\\mathrm{pH}$ 12 は $\\mathrm{p}K_3=12.4$ に近いので，$\\boldsymbol{\\ce{HPO4^2-}\\text{ と }\\ce{PO4^3-}}$（例えば $\\ce{Na2HPO4}$ と $\\ce{Na3PO4}$）の混合溶液にすればよい．\\hfill$\\square$"
+     "tex": "\\textbf{(1)} 液 A と液 B を混ぜると，$\\ce{H2PO4-}$ と $\\ce{HPO4^2-}$ はほとんど反応せずにそのまま共存する．$K_2$ の式の対数をとると\n\\[ \\mathrm{pH}=\\mathrm{p}K_2+\\log_{10}\\frac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]} \\]\npH 7.41 にするには $\\log_{10}\\dfrac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}=0.20$，すなわち物質量の比を $\\dfrac{n(\\ce{HPO4^2-})}{n(\\ce{H2PO4-})}=10^{0.20}=1.58$ にする．A，B は同じ濃度なので体積比が $V_\\mathrm{B}:V_\\mathrm{A}=1.58:1$．\n\\[ V_\\mathrm{B}=100\\times\\frac{1.58}{2.58}=61.2\\,\\mathrm{mL},\\qquad V_\\mathrm{A}=38.8\\,\\mathrm{mL} \\]\nよって液 A $\\boldsymbol{39\\,\\mathrm{mL}}$，液 B $\\boldsymbol{61\\,\\mathrm{mL}}$．\n\n\\textbf{(2)} はじめ $n(\\ce{H2PO4-})=3.9\\times10^{-3}\\,\\mathrm{mol}$，$n(\\ce{HPO4^2-})=6.1\\times10^{-3}\\,\\mathrm{mol}$．加えた $\\ce{H+}$ $1.0\\times10^{-3}\\,\\mathrm{mol}$ は $\\ce{HPO4^2- + H+ -> H2PO4-}$ で受け取られる．\n\\[ n(\\ce{HPO4^2-})=5.1\\times10^{-3},\\qquad n(\\ce{H2PO4-})=4.9\\times10^{-3}\\,\\mathrm{mol} \\]\n\\[ \\mathrm{pH}=7.21+\\log_{10}\\frac{5.1}{4.9}\\fallingdotseq7.21+\\log_{10}1.04=7.21+0.017=\\boldsymbol{7.23} \\]\n同じ塩酸を純水 $100\\,\\mathrm{mL}$ に加えると pH は約 2.0 になるのに比べ，変化は 0.2 程度にとどまる．\n\n\\textbf{(3)} (i) $\\mathrm{pH}=\\mathrm{p}K_1$ では $K_1$ の式から $[\\ce{H3PO4}]=[\\ce{H2PO4-}]$．このとき $\\dfrac{[\\ce{HPO4^2-}]}{[\\ce{H2PO4-}]}=10^{2.12-7.21}\\fallingdotseq10^{-5}$ で $\\ce{HPO4^2-}$ は無視できる．リン酸の全量 $0.10\\times0.100=1.0\\times10^{-2}\\,\\mathrm{mol}$ が半分ずつになるので，$\\ce{H3PO4}$，$\\ce{H2PO4-}$ とも $\\boldsymbol{5.0\\times10^{-3}\\,\\mathrm{mol}}$．\n(ii) 加えた $\\ce{H+}$ は，(a) $\\ce{HPO4^2-}$ をすべて $\\ce{H2PO4-}$ にする分 $1.0\\times10^{-2}\\,\\mathrm{mol}$，(b) その半分を $\\ce{H3PO4}$ にする分 $5.0\\times10^{-3}\\,\\mathrm{mol}$，(c) 溶液中に $\\ce{H+}$ として残る分 $7.6\\times10^{-3}\\times0.100=7.6\\times10^{-4}\\,\\mathrm{mol}$ の合計になる．\n\\[ n(\\ce{HCl})=1.0\\times10^{-2}+5.0\\times10^{-3}+7.6\\times10^{-4}=1.58\\times10^{-2}\\,\\mathrm{mol},\\qquad V=\\frac{1.58\\times10^{-2}}{5.0}=3.2\\times10^{-3}\\,\\mathrm{L}=\\boldsymbol{3.2\\,\\mathrm{mL}} \\]\n\n\\textbf{(4)} (a)(b) だけなら $1.5\\times10^{-2}\\,\\mathrm{mol}$，すなわち $3.0\\,\\mathrm{mL}$ でよいが，pH 2.12 という強い酸性では溶液中に残っている $\\ce{H+}$ そのものが $7.6\\times10^{-4}\\,\\mathrm{mol}$ とリン酸の量の 1 割近くあり，無視できない．(1)(2) の pH 7.4 付近では $[\\ce{H+}]\\fallingdotseq4\\times10^{-8}\\,\\mathrm{mol/L}$ で，リン酸の化学種（$10^{-2}\\,\\mathrm{mol/L}$ 程度）に比べてはるかに少ないので，加えた酸・塩基の量だけで比が決まると考えてよい．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "多価の弱酸の緩衝液は，目的の pH に最も近い pK の段の共役対で，pH＝pK＋log（塩基型/酸型）から必要な比を決め，出発する化学種から何段階分の塩基が必要かを数えて加える量を求める．目的の pH で他の段の化学種が無視できることも濃度比で確かめる．"
+  "tex": "リン酸の緩衝液は，目的の pH に近い $\\mathrm{p}K$ をもつ共役な 2 つの化学種を，$\\mathrm{pH}=\\mathrm{p}K+\\log_{10}(\\text{塩基形}/\\text{酸形})$ の比で混ぜてつくる．$\\mathrm{p}K_1$ 付近のような強い酸性では，溶液中に残る $\\ce{H+}$ の量も酸の必要量に加わるので，化学種の変化だけで計算すると不足する．"
  },
  "concepts": [
   "ionization-equilibrium",
   "nitrogen-phosphorus",
-  "concentration"
+  "ph"
  ],
- "laws": [],
+ "laws": [
+  "buffer",
+  "weak-acid-h",
+  "neutralization"
+ ],
  "misconceptions": [],
  "tags": [
   "リン酸",
   "緩衝液",
   "多段階電離",
   "pK",
-  "中和"
+  "塩酸"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

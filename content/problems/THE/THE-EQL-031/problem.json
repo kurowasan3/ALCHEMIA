@@ -3,7 +3,7 @@
  "schema": "alchemia.problem/1",
  "field": "THE",
  "unit": "THE-11",
- "topic": "固体の熱分解平衡と分解を防ぐ条件",
+ "topic": "硫化水素アンモニウムの分解平衡（固体が残るかの判定・共通の気体を含む容器・圧縮後の分圧）",
  "course": "化学",
  "level": 3,
  "minutes": 15,
@@ -16,26 +16,22 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "炭酸水素ナトリウムは加熱すると次のように分解し，密閉容器中では平衡に達する．\n\\[ \\ce{2NaHCO3(s) <=> Na2CO3(s) + CO2(g) + H2O(g)} \\]\nある温度 $T$ における圧平衡定数は $K_p=1.6\\times10^9\\,\\mathrm{Pa^2}$ である．以下，温度は $T$ に保つ．"
+    "tex": "硫化水素アンモニウム $\\ce{NH4HS}$ は昇華しやすい固体で，密閉容器中では次の平衡が成り立つ．\n\\[ \\ce{NH4HS(s) <=> NH3(g) + H2S(g)} \\]\n$25\\,^\\circ\\mathrm{C}$（$298\\,\\mathrm{K}$）におけるこの平衡の圧平衡定数は $K_p=p_{\\ce{NH3}}\\,p_{\\ce{H2S}}=1.2\\times10^{9}\\,\\mathrm{Pa^2}$ である．以下，温度はつねに $298\\,\\mathrm{K}$ に保つ．気体はすべて理想気体とし，固体の体積は無視する．気体定数 $R=8.31\\times10^{3}\\,\\mathrm{Pa\\cdot L/(K\\cdot mol)}$，式量 $\\ce{NH4HS}=51$，$\\sqrt{3}=1.73$，$\\sqrt{7}=2.65$ とする．"
    },
    {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$K_p$ を $\\ce{CO2}$，$\\ce{H2O}$ の分圧 $p_{\\ce{CO2}}$，$p_{\\ce{H2O}}$ を用いて表せ．"
+      "tex": "容積 $10.0\\,\\mathrm{L}$ の真空容器 X に $\\ce{NH4HS}$ を $2.55\\,\\mathrm{g}$ 入れて十分に時間をおいた．容器 X に固体の $\\ce{NH4HS}$ は残っているか．判断の根拠を示し，最終的な容器内の全圧を有効数字2桁で求めよ．"
      },
      {
       "id": "2",
-      "tex": "真空にした密閉容器に十分な量の炭酸水素ナトリウムだけを入れて温度 $T$ に保った．平衡時の全圧を有効数字2桁で求めよ．"
+      "tex": "容積 $10.0\\,\\mathrm{L}$ の容器 Y にアンモニアだけを $4.0\\times10^{4}\\,\\mathrm{Pa}$ 入れておき，そこへ $\\ce{NH4HS}$ を $10.2\\,\\mathrm{g}$ 加えて十分に時間をおいたところ，固体が残った．平衡状態での $\\ce{H2S}$ の分圧と，分解した $\\ce{NH4HS}$ の質量をそれぞれ有効数字2桁で求めよ．"
      },
      {
       "id": "3",
-      "tex": "炭酸水素ナトリウムの上に，二酸化炭素と水蒸気だけからなる全圧 $1.0\\times10^5\\,\\mathrm{Pa}$ の混合気体を流し続ける．炭酸水素ナトリウムが分解しないための水蒸気の分圧の範囲を，有効数字2桁で求めよ．"
-     },
-     {
-      "id": "4",
-      "tex": "(3) の代わりに，$1.0\\times10^5\\,\\mathrm{Pa}$ の純粋な二酸化炭素を流し続けると，炭酸水素ナトリウムは分解するか．理由とともに答えよ．"
+      "tex": "(2) の平衡状態から，温度を保ったまま容器 Y の容積を $5.00\\,\\mathrm{L}$ に縮めて新しい平衡に達させた．新しい平衡での $\\ce{NH3}$ と $\\ce{H2S}$ の分圧をそれぞれ有効数字2桁で求めよ．また，$\\ce{H2S}$ の分圧は圧縮前と比べて大きいか，小さいか．"
      }
     ]
    }
@@ -46,19 +42,18 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$K_p=p_{\\ce{CO2}}\\,p_{\\ce{H2O}}$"
+    "tex": "残らない（すべて分解しても $p_{\\ce{NH3}}p_{\\ce{H2S}}$ が $K_p$ に届かない）．全圧 $2.5\\times10^{4}\\,\\mathrm{Pa}$",
+    "grading": "固体：選ぶ{残る|残らない}=2 ; 全圧：約{2.5e4|2} [Pa]"
    },
    {
     "id": "2",
-    "tex": "$8.0\\times10^4\\,\\mathrm{Pa}$"
+    "tex": "$p_{\\ce{H2S}}=2.0\\times10^{4}\\,\\mathrm{Pa}$，分解した $\\ce{NH4HS}$ $4.1\\,\\mathrm{g}$",
+    "grading": "H₂S の分圧：約{2.0e4|2} [Pa] ; 分解した質量：約{4.1|2} [g]"
    },
    {
     "id": "3",
-    "tex": "$2.0\\times10^4\\,\\mathrm{Pa}$ 以上 $8.0\\times10^4\\,\\mathrm{Pa}$ 以下"
-   },
-   {
-    "id": "4",
-    "tex": "分解する（水蒸気の分圧が 0 で，$p_{\\ce{CO2}}\\,p_{\\ce{H2O}}$ が $K_p$ より小さいから）"
+    "tex": "$p_{\\ce{NH3}}=9.3\\times10^{4}\\,\\mathrm{Pa}$，$p_{\\ce{H2S}}=1.3\\times10^{4}\\,\\mathrm{Pa}$．$\\ce{H2S}$ の分圧は圧縮前（$2.0\\times10^{4}\\,\\mathrm{Pa}$）より小さい",
+    "grading": "NH₃：約{9.3e4|2} [Pa] ; H₂S：約{1.3e4|2} [Pa] ; 圧縮前と比べて：選ぶ{大きい|変わらない|小さい}=3"
    }
   ]
  },
@@ -69,37 +64,42 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)} 固体（$\\ce{NaHCO3}$，$\\ce{Na2CO3}$）は平衡定数に含めない：$\\boldsymbol{K_p=p_{\\ce{CO2}}\\,p_{\\ce{H2O}}}$．\\\\\n\\textbf{(2)} 分解で $\\ce{CO2}$ と $\\ce{H2O}$ は等量ずつ生じるので $p_{\\ce{CO2}}=p_{\\ce{H2O}}=p$，$p^2=1.6\\times10^9$ より $p=4.0\\times10^4\\,\\mathrm{Pa}$．全圧 $\\boldsymbol{8.0\\times10^4\\,\\mathrm{Pa}}$．\\\\\n\\textbf{(3)} 気体側で $p_{\\ce{CO2}}p_{\\ce{H2O}}\\geqq K_p$ なら，分解の向き（右）には進まない．$p_{\\ce{H2O}}=x$，$p_{\\ce{CO2}}=1.0\\times10^5-x$ として\n\\[ x(1.0\\times10^5-x)\\geqq1.6\\times10^9\\ \\Leftrightarrow\\ x^2-1.0\\times10^5x+1.6\\times10^9\\leqq0\\ \\Leftrightarrow\\ 2.0\\times10^4\\leqq x\\leqq8.0\\times10^4 \\]\n水蒸気の分圧は $\\boldsymbol{2.0\\times10^4\\,\\mathrm{Pa}}$ 以上 $\\boldsymbol{8.0\\times10^4\\,\\mathrm{Pa}}$ 以下．\\\\\n\\textbf{(4)} $p_{\\ce{H2O}}=0$ なので $p_{\\ce{CO2}}p_{\\ce{H2O}}=0<K_p$ となり，平衡は右へ進む（生じた水蒸気も流されて除かれ続ける）．二酸化炭素をいくら濃くしても，水蒸気がなければ\\textbf{分解する}．\\hfill$\\square$"
+     "tex": "固体 $\\ce{NH4HS}$ は平衡定数の式に入らないので，固体が残っている限り $p_{\\ce{NH3}}\\,p_{\\ce{H2S}}=K_p$ が成り立つ．固体がなくなると，この等式は成り立たなくてよい（$p_{\\ce{NH3}}p_{\\ce{H2S}}<K_p$ のままで止まる）．$RT=8.31\\times10^{3}\\times298=2.476\\times10^{6}\\,\\mathrm{Pa\\cdot L/mol}$．\n\n\\textbf{(1)} 入れた $\\ce{NH4HS}$ は $2.55/51=0.0500\\,\\mathrm{mol}$．固体が残って平衡になるなら，$\\ce{NH3}$ と $\\ce{H2S}$ は等量ずつ生じるので $p_{\\ce{NH3}}=p_{\\ce{H2S}}=\\sqrt{K_p}=\\sqrt{1.2\\times10^{9}}=2\\sqrt3\\times10^{4}=3.46\\times10^{4}\\,\\mathrm{Pa}$．このとき気体の $\\ce{NH3}$ は\n\\[ n=\\frac{pV}{RT}=\\frac{3.46\\times10^{4}\\times10.0}{2.476\\times10^{6}}=0.140\\,\\mathrm{mol} \\]\n必要だが，これは入れた $0.0500\\,\\mathrm{mol}$ より多い．したがって固体は\\textbf{すべて分解して残らない}．$\\ce{NH3}$，$\\ce{H2S}$ は $0.0500\\,\\mathrm{mol}$ ずつで，全圧は\n\\[ P=\\frac{0.100\\times2.476\\times10^{6}}{10.0}=\\boldsymbol{2.5\\times10^{4}\\,\\mathrm{Pa}} \\]\n（各分圧 $1.24\\times10^{4}\\,\\mathrm{Pa}$，積 $1.5\\times10^{8}\\,\\mathrm{Pa^2}<K_p$ で，確かに平衡には届いていない）．\n\n\\textbf{(2)} 固体が残るので $K_p$ の式が成り立つ．分解で生じた $\\ce{H2S}$ の分圧を $x$ とすると，$\\ce{NH3}$ の分圧は $4.0\\times10^{4}+x$ で，\n\\[ (4.0\\times10^{4}+x)\\,x=1.2\\times10^{9}\\quad\\Rightarrow\\quad x^2+4.0\\times10^{4}x-1.2\\times10^{9}=0 \\]\n$x>0$ より $x=\\boldsymbol{2.0\\times10^{4}\\,\\mathrm{Pa}}$（$\\ce{NH3}$ は $6.0\\times10^{4}\\,\\mathrm{Pa}$）．分解した $\\ce{NH4HS}$ の物質量は生じた $\\ce{H2S}$ の物質量に等しく\n\\[ \\frac{2.0\\times10^{4}\\times10.0}{2.476\\times10^{6}}=0.0808\\,\\mathrm{mol}\\ \\to\\ 0.0808\\times51=\\boldsymbol{4.1\\,\\mathrm g} \\]\n（入れた $10.2\\,\\mathrm g$ より少ないので固体は残る）．はじめからアンモニアがあるので，(1) の平衡分圧 $3.46\\times10^{4}\\,\\mathrm{Pa}$ より $\\ce{H2S}$ の分圧は小さく抑えられている．\n\n\\textbf{(3)} 容積を半分にした直後は，各分圧が2倍の $p_{\\ce{NH3}}=1.20\\times10^{5}$，$p_{\\ce{H2S}}=4.0\\times10^{4}\\,\\mathrm{Pa}$ になり，積 $4.8\\times10^{9}>K_p$ なので，平衡は左（固体ができる向き）へ移動する．$\\ce{NH3}$ と $\\ce{H2S}$ は同じ量ずつ減るので，減少分の分圧を $y$ とすると\n\\[ (1.20\\times10^{5}-y)(4.0\\times10^{4}-y)=1.2\\times10^{9}\\ \\Rightarrow\\ y^2-1.6\\times10^{5}y+3.6\\times10^{9}=0 \\]\n\\[ y=8.0\\times10^{4}-\\sqrt{2.8\\times10^{9}}=8.0\\times10^{4}-2\\sqrt7\\times10^{4}=2.7\\times10^{4}\\,\\mathrm{Pa} \\]\n（もう一方の解は $\\ce{H2S}$ の分圧が負になるので不適）．よって $p_{\\ce{NH3}}=\\boldsymbol{9.3\\times10^{4}\\,\\mathrm{Pa}}$，$p_{\\ce{H2S}}=\\boldsymbol{1.3\\times10^{4}\\,\\mathrm{Pa}}$．\n\n圧縮前の $\\ce{H2S}$ は $2.0\\times10^{4}\\,\\mathrm{Pa}$ だったので，圧縮後のほうが\\textbf{小さい}．積 $p_{\\ce{NH3}}p_{\\ce{H2S}}$ は圧縮の前後でどちらも $K_p$ だが，2つの気体が同じ量ずつ固体に戻るため，もともと少ない $\\ce{H2S}$ の側が割合として大きく減り，多い $\\ce{NH3}$ の分圧は上がる．このように，積が一定でも各分圧がどう変わるかは組成によって決まる．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "生成物の両方が気体で反応物・生成物が固体の分解平衡では，K_p が2つの分圧の積になる．気相の分圧の積が K_p 以上なら分解は進まないので，一方の気体だけを多くしても他方がなければ分解を防げない．"
+  "tex": "生成物の気体が2種類ある固体の分解平衡では，固体が残っている間だけ「2つの分圧の積 $=K_p$」が成り立つ．固体が残るかどうかを先に判定し，一方の気体があらかじめある場合や圧縮した場合は，同じ量ずつ増減する分を未知数にして積の式を解く．"
  },
  "concepts": [
   "chemical-equilibrium",
-  "alkali-metals",
-  "ideal-gas"
+  "ideal-gas",
+  "nitrogen-phosphorus"
  ],
- "laws": [],
+ "laws": [
+  "equilibrium-law",
+  "le-chatelier",
+  "dalton-partial"
+ ],
  "misconceptions": [],
  "tags": [
   "固体を含む平衡",
   "圧平衡定数",
-  "解離圧",
-  "炭酸水素ナトリウム",
+  "硫化水素アンモニウム",
+  "共通の気体",
+  "圧縮",
   "平衡が成立する条件"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（問題管理表から取り込み）→ 2026-12-31 AI改題（類題点検で C 判定のため作り直し）"
  },
  "quality": {
   "status": "published",
   "checks": {
    "schema": true,
-   "units": false,
+   "units": true,
    "figures": false,
    "chemistry": true,
    "human": false

@@ -1,5 +1,5 @@
 // 解説の表示の組み立て（DOM を使わない純粋な関数。ALCHEMIA v0.8.4：Lemma v0.70.22 の js/solution.js を移植）
-export const FILE_VERSION = '0.8.4';
+export const FILE_VERSION = '0.8.5';
 
 // 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
 export function bigOps(html) {

@@ -7,7 +7,7 @@
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.8.4';
+export const FILE_VERSION = '0.8.5';
 export const KEY = 'alchemia.v1';                  // 学習記録の本体
 export const SNAP_KEY = 'alchemia.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'alchemia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -34,6 +34,29 @@ export function freshState() {
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object', misc: 'object', calc: 'object' };
+
+// ---------------------------------------------------------------- 計算トレーニングの解答の記録 drill.log（v0.8.5。Lemma v0.60 と同じ形）
+// 1問ごとに { d: テンプレートID, s: 乱数の種, t: 時刻(ms), ok: 1|0, ms: かかった時間(ms), h?: 開いたヒントの段数 1〜4（4 は答えを見た＝ok は 0） }。
+//   d と s から問題を作り直せる（js/drill.js の makeFromTemplate）。state.log（問題バンク）には入れない。
+//   新しい DRILL_LOG_MAX 件だけを残す。合わせ方：(d, t) の和集合。消した印 resetAt より前は持ち込まない。
+export const DRILL_LOG_MAX = 1000;
+const drillKey = (e) => `${e.d}|${e.t}`;
+const drillUsable = (e) => isObj(e) && typeof e.d === 'string' && e.d !== '' && fin(e.t);
+export function mergeDrillLog(a, b, resetAt = 0) {
+  const m = new Map();
+  for (const e of Array.isArray(b) ? b : []) if (drillUsable(e) && e.t >= resetAt) m.set(drillKey(e), e);
+  for (const e of Array.isArray(a) ? a : []) {
+    if (!drillUsable(e) || e.t < resetAt) continue;
+    const o = m.get(drillKey(e));
+    m.set(drillKey(e), o && Object.keys(o).length > Object.keys(e).length ? o : e);
+  }
+  const out = [...m.values()].sort((x, y) => x.t - y.t || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  return out.length > DRILL_LOG_MAX ? out.slice(-DRILL_LOG_MAX) : out;
+}
+export function addDrillLog(drill, entry) {
+  drill.log = mergeDrillLog(drill.log, [entry]);
+  return drill.log;
+}
 
 // ---------------------------------------------------------------- 構造の確認（安い。保存のたびに使う）
 // 戻り値：致命的な問題の一覧（空なら、アプリが読み書きしてよい形）
@@ -169,6 +192,19 @@ export function audit(st, ctx = {}) {
       || (v.st != null && !(isObj(v.st) && fin(v.st.S) && v.st.S > 0 && fin(v.st.last)))) badCalc.push(k);
   }
   add(errors, 'calc_invalid', '計算ワークベンチの練習の記録の値が正しくありません', badCalc);
+  // 計算トレーニング（v0.8.5）：{ size?, band?, best: { キー: { ok, n, ms, at } }, log: [...] }
+  if (st.drill !== undefined && !isObj(st.drill)) add(errors, 'drill_invalid', '計算トレーニングの記録 drill の形が正しくありません', ['drill']);
+  else if (st.drill && 'log' in st.drill && !Array.isArray(st.drill.log)) add(errors, 'drill_log_invalid', '計算トレーニングの解答の記録 drill.log が配列ではありません', ['drill.log']);
+  else if (st.drill) {
+    const badD = [], badBest = [];
+    (st.drill.log || []).forEach((e, i) => {
+      if (!drillUsable(e) || e.t < T_MIN || !(e.ok === 0 || e.ok === 1) || ('ms' in e && !(fin(e.ms) && e.ms >= 0)) || ('h' in e && ![1, 2, 3, 4].includes(e.h))) badD.push(`#${i}`);
+    });
+    for (const [k, v] of Object.entries(st.drill.best || {})) if (!isObj(v) || !Number.isInteger(v.n) || v.n < 1 || !Number.isInteger(v.ok) || v.ok < 0 || v.ok > v.n || !fin(v.ms)) badBest.push(k);
+    add(warnings, 'drill_log_bad_value', '計算トレーニングの解答の記録の値が正しくありません', badD);
+    add(warnings, 'drill_best_invalid', '計算トレーニングの自己ベストの値が正しくありません', badBest);
+    if ((st.drill.log || []).length > DRILL_LOG_MAX) add(warnings, 'drill_log_over', `計算トレーニングの解答の記録が上限（${DRILL_LOG_MAX}件）を超えています`, [`${st.drill.log.length}件`], 'auto');
+  }
 
   const badE = [];
   for (const [k, v] of Object.entries(st.explains || {})) if (!Array.isArray(v) || !v.every(e => isObj(e) && fin(e.t) && typeof e.text === 'string')) badE.push(k);
@@ -540,6 +576,7 @@ function dropBefore(S, at) {
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
     misc: Object.fromEntries(Object.entries(S.misc || {}).filter(([, v]) => v && (v.last || 0) >= at)),
     calc: keep(S.calc),
+    drill: S.drill ? { ...S.drill, best: Object.fromEntries(Object.entries(S.drill.best || {}).filter(([, v]) => v && (v.at || 0) >= at)), ...(Array.isArray(S.drill.log) ? { log: mergeDrillLog(S.drill.log, [], at) } : {}) } : undefined,
   };
 }
 
@@ -642,6 +679,19 @@ export function mergeState(L, R) {
       const n = Math.max(a.n || 0, b.n || 0);
       out.calc[k] = { ...nw, n, ok: Math.min(n, Math.max(a.ok || 0, b.ok || 0)), u: Math.max(a.u || 0, b.u || 0) };
     }
+  }
+  // 計算トレーニング：自己ベストはキーごとに良い方、解答の記録は和集合
+  if (!L.drill && !R.drill) delete out.drill;
+  else {
+    const dl = L.drill || {}, dr = R.drill || {};
+    const best = { ...(dr.best || {}) };
+    for (const [k, v] of Object.entries(dl.best || {})) {
+      const o = best[k];
+      if (!o || v.ok / v.n > o.ok / o.n || (v.ok / v.n === o.ok / o.n && v.ms <= o.ms)) best[k] = v;
+    }
+    out.drill = { ...dr, ...dl, best };
+    if (Array.isArray(dl.log) || Array.isArray(dr.log)) out.drill.log = mergeDrillLog(dl.log, dr.log, resetAt);
+    else delete out.drill.log;
   }
   // 連続日数：最後に解いた日が新しい方（同じ日なら長い方）
   const sl = L.streak || {}, sr = R.streak || {};

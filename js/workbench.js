@@ -11,7 +11,7 @@ import { problemRecord, fitsInput } from './calc/extract.js';
 const THERMO_TOOLS = new Set(['rxnheat', 'hess', 'bond']);
 import { TOOLS, toolById, relatedProblems, recordUse, recordPractice, markReview, dueTools, themeStats, weakestTheme } from './calc/registry.js';
 
-export const FILE_VERSION = '0.8.4';
+export const FILE_VERSION = '0.8.5';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -49,6 +49,7 @@ function renderHome(view, data, ctx) {
       <div class="kicker">計算ワークベンチ · 理論化学</div>
       <h1>何を求めたい？</h1>
       <p class="sub">求めたい量から選ぶと、使う法則・計算の手順・単位の確認まで、1 つの画面で確かめながら計算できます。条件を変えると、結果とグラフがすぐに変わります。「練習する」では途中式を 1 段ずつ入力し、どこでまちがえたかがわかります。</p>
+      <a class="calc-teaser drill-teaser" href="#drill"><b>計算トレーニング</b><span>その場で作る短い計算問題を、数値を入力して自動採点。有効数字まで合えば正解</span><i>›</i></a>
       ${due.length || weak ? `<div class="panel wb-review">
         ${due.length ? `<p style="margin:0"><b>練習の復習</b>　${due.map(id => { const t = themeOfTool(id); return t ? `<a class="chip plain" href="#calc=${t.id}/${id}/practice">${esc(toolById.get(id).name)}</a>` : ''; }).join('')}</p>` : ''}
         ${weak ? `<p style="margin:${due.length ? '8px' : '0'} 0 0">苦手な計算テーマ：<a href="#calc=${weak.t.id}"><b>${esc(weak.t.name)}</b></a>（最近の練習で 1 回で正解 ${Math.round(weak.score * 100)} %）</p>` : ''}

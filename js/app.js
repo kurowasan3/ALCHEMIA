@@ -25,7 +25,7 @@ import {
   VALUES, subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadKnowledge, loadZukan,
 } from './catalog.js';
 
-const VERSION = '0.8.4';
+const VERSION = '0.8.5';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -300,7 +300,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  const tabOf = { practice: 'today', search: 'today', concept: 'cards', concepts: 'cards', law: 'cards', deck: 'cards', study: 'cards' };
+  const tabOf = { drill: 'calc', practice: 'today', search: 'today', concept: 'cards', concepts: 'cards', law: 'cards', deck: 'cards', study: 'cards' };
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tabOf[tab] || tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
@@ -309,6 +309,7 @@ function route() {
   $('#mascot')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'zukan') return renderZukanTab(arg);
   if (tab === 'calc') return renderCalcTab(arg);
+  if (tab === 'drill') return renderDrillTab();
   if (tab === 'cards' || tab === 'deck' || tab === 'study') return renderCardsTab(tab, arg);
   if (tab === 'concepts' || tab === 'concept') { if (tab === 'concept') history.replaceState(null, '', '#concepts'); return renderConcepts(); }
   if (tab === 'law') return renderLaw(arg);
@@ -1472,13 +1473,27 @@ async function renderCalcTab(arg) {
   } catch (e) { view.innerHTML = `<p class="muted">計算ワークベンチを読めませんでした（${esc(e.message)}）。</p>`; }
 }
 // 今日の画面：計算の練習の復習・苦手な計算テーマ
+// 計算トレーニング（v0.8.5。js/drill.js）：その場で作る計算問題を、数値を入力して自動採点
+async function renderDrillTab() {
+  view.innerHTML = '<p class="muted" style="padding:40px 4px">計算トレーニングを読み込んでいます…</p>';
+  try {
+    const D = await import('./drill.js');
+    if (D.FILE_VERSION !== VERSION) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>js/drill.js が更新されていません。`);
+    D.renderDrillHome(view, {
+      esc, math, tex, toast, play, state, save, ICON, mascotSay,
+      setImmersive: (on) => document.body.classList.toggle('immersive', !!on),
+    });
+  } catch (e) { view.innerHTML = `<p class="muted">計算トレーニングを読めませんでした（${esc(e.message)}）。</p>`; }
+}
+
 async function calcTeaser(host) {
   if (!host) return;
   try {
     const C = await loadCalc();
     const due = C.R.dueTools(state), weak = C.R.weakestTheme(state, C.data.themes);
     const used = Object.keys(state.calc || {}).length;
-    host.innerHTML = `<a class="calc-teaser" href="#calc"><b>計算ワークベンチ</b><span>${due.length ? `練習の復習 ${due.length}件` : weak ? `苦手：${esc(weak.t.name)}` : used ? '求めたい量から、計算の手順を確かめる' : '物質量・反応量・濃度を、手順つきで計算'}</span><i>›</i></a>`;
+    const dn = Array.isArray(state.drill && state.drill.log) ? state.drill.log.length : 0;
+    host.innerHTML = `<a class="calc-teaser" href="#drill"><b>計算トレーニング</b><span>${dn ? `これまで ${dn}問。短い計算問題を自動採点で` : '物質量・濃度・pH・気体などの計算を、自動採点で'}</span><i>›</i></a><a class="calc-teaser" href="#calc"><b>計算ワークベンチ</b><span>${due.length ? `練習の復習 ${due.length}件` : weak ? `苦手：${esc(weak.t.name)}` : used ? '求めたい量から、計算の手順を確かめる' : '物質量・反応量・濃度を、手順つきで計算'}</span><i>›</i></a>`;
   } catch { host.remove(); }
 }
 // 解いたあと：この問題に関係する計算テーマへ

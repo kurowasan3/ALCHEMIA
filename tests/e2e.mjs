@@ -324,7 +324,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.4'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.5'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -510,7 +510,7 @@ try {
     await W.click('.wb-fold[data-fold="links"] > summary'); await W.click('#wbmark'); await W.waitForTimeout(400);
     ok((await LS(W)).calc.conc.mark === true, '復習に追加できる');
     await W.goto(U + '#today'); await W.waitForTimeout(1500);
-    ok((await W.locator('.calc-teaser').innerText()).includes('練習の復習'), '今日の画面に計算練習の復習');
+    ok((await W.locator('.calc-teaser[href="#calc"]').innerText()).includes('練習の復習'), '今日の画面に計算練習の復習');
     await W.goto(U + '#law=mole-def'); await W.waitForTimeout(1500);
     ok(await W.locator('#lawCalc a[href="#calc=mole"]').count() === 1, '法則のページから、その法則を使う計算へ');
     await W.goto(U + '#settings'); await W.waitForTimeout(600); await W.click('#amode [data-m="self"]'); await W.waitForTimeout(300);
@@ -773,6 +773,72 @@ try {
     ok(await S.locator('#solbox .katex-error').count() === 0 && !(await S.locator('#solbox').innerText()).includes('□'), '解説の数式が描け、終わりの印は出さない');
     ok((await S.locator('#self button').allInnerTexts()).map(x => x.trim()).join() === '不正解,一部正解,完答', '振り返りのボタンの並びが Lemma と同じ');
     ok(S.errors.length === 0, `ページのエラーなし ${S.errors}`);
+  }
+  // v0.8.5：計算トレーニング（その場で作る問題・自動採点・ヒント3段・記録・自己ベスト）
+  {
+    const D = await newPage();
+    await D.goto(U + '#today'); await D.waitForTimeout(1500);
+    ok(await D.locator('#calcT a[href="#drill"]').count() === 1, 'ホームに計算トレーニングの入口');
+    await D.goto(U + '#calc'); await D.waitForTimeout(1500);
+    ok(await D.locator('.wb .drill-teaser[href="#drill"]').count() === 1, '計算ワークベンチに計算トレーニングの入口');
+    await D.goto(U + '#drill'); await D.waitForTimeout(1200);
+    ok(await D.locator('.drill-card').count() === 10, `分野のカードが10枚（${await D.locator('.drill-card').count()}）`);
+    ok(await D.locator('.tabbar a.on').getAttribute('data-tab') === 'calc', '計算トレーニングは「計算」タブの中');
+    await D.locator('#dsize').selectOption('5');
+    await D.locator('.dband button[data-b="0"]').click(); await D.waitForTimeout(200);
+    ok(await D.locator('.dband button.on').innerText() === '基礎', '難しさを選べる');
+    await D.locator('.drill-card[data-t="mol"]').click(); await D.waitForTimeout(500);
+    ok(await D.evaluate(() => document.body.classList.contains('immersive')), '解いている間は下のタブを隠す');
+    const answer = async (f = 1) => D.evaluate(async (f) => {
+      const el = document.querySelector('.drill'); const M = await import('/js/drill.js');
+      const p = M.makeFromTemplate(el.dataset.tid, +el.dataset.seed);
+      return p.exact ? String(p.v + (f === 1 ? 0 : 1)) : (p.v * f).toPrecision(p.sig);
+    }, f);
+    const lv = await D.locator('.dmeta .chip').innerText();
+    ok(lv === '基礎', `選んだ難しさの問題（${lv}）`);
+    // 1問目：正解 → 自動で次へ
+    await D.fill('#dans', await answer()); await D.press('#dans', 'Enter'); await D.waitForTimeout(300);
+    ok(await D.locator('#dfb .result.ok').count() === 1, '正しい値を入れると正解');
+    await D.waitForTimeout(700);
+    ok((await D.locator('.count').innerText()).startsWith('2'), '正解のあとは自動で次の問題');
+    // 2問目：不正解 → 答えと立式が出る
+    await D.fill('#dans', await answer(1.3)); await D.click('#dgo'); await D.waitForTimeout(300);
+    ok(await D.locator('#dfb .result.ng').count() === 1 && await D.locator('#dfb .ans-callout').count() === 1, '違う値は不正解で、答えが出る');
+    await D.click('#dnext'); await D.waitForTimeout(300);
+    // 3問目：ヒントを3段開いて、答えを見る
+    for (let k = 0; k < 3; k++) { await D.click('#dhint'); await D.waitForTimeout(120); }
+    ok(await D.locator('.dhint').count() === 3 && (await D.locator('#dhint').innerText()).includes('答えを見る'), 'ヒントは3段（着眼点・使う関係・立式）');
+    ok(await D.locator('.dhint .katex-error').count() === 0, 'ヒントの数式が描ける');
+    await D.click('#dhint'); await D.waitForTimeout(300);
+    ok((await D.locator('#dfb').innerText()).includes('答えを見ました'), '4回目で答えを見る（不正解として記録）');
+    await D.click('#dnext'); await D.waitForTimeout(300);
+    // 4問目：読めない入力は記録せず、書き方を知らせる → 正解
+    await D.fill('#dans', 'abc'); await D.click('#dgo'); await D.waitForTimeout(200);
+    ok(await D.locator('#dfb .inline-err').count() === 1 && await D.locator('#dgo').count() === 1, '読めない入力は不正解にしない');
+    await D.fill('#dans', await answer()); await D.click('#dgo'); await D.waitForTimeout(1000);
+    // 5問目：正解
+    await D.fill('#dans', await answer()); await D.click('#dgo'); await D.waitForTimeout(1100);
+    ok((await D.locator('h1').innerText()).includes('3 / 5'), `結果：3 / 5 正解（${await D.locator('h1').innerText()}）`);
+    ok(await D.locator('.drows li').count() === 5 && await D.locator('.drows li.ng').count() === 2, '結果の一覧（5問・不正解2問）');
+    ok(await D.locator('.view .katex-error').count() === 0, '結果の数式が描ける');
+    const st = await D.evaluate(() => JSON.parse(localStorage.getItem('alchemia.v1')).drill);
+    ok(st && st.log.length === 5 && st.log.filter(e => e.ok).length === 3 && st.log.some(e => e.h === 4) && st.best['mol@0'] && st.best['mol@0'].ok === 3, `計算の記録と自己ベストを保存（${JSON.stringify(st && st.best)}）`);
+    ok(!(await D.evaluate(() => document.body.classList.contains('immersive'))), '結果の画面では下のタブを戻す');
+    await D.click('#dhome'); await D.waitForTimeout(300);
+    ok((await D.locator('.drill-card[data-t="mol"] small').innerText()).includes('ベスト 3/5'), 'カードに自己ベスト');
+    ok(D.errors.length === 0, `ページのエラーなし ${D.errors}`);
+    for (const [w, h] of [[1280, 800], [820, 1180], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
+      const P = await ctx.newPage();
+      await P.goto(U + '#drill'); await P.waitForTimeout(1200);
+      const o1 = await P.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      await P.locator('.drill-card[data-t="mix"]').click(); await P.waitForTimeout(500);
+      let o2 = 0;
+      for (let k = 0; k < 3; k++) { await P.click('#dhint'); await P.waitForTimeout(100); }
+      o2 = await P.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      ok(o1 === 0 && o2 === 0, `${w}px：計算トレーニングが横にはみ出さない（${o1}, ${o2}）`);
+      await ctx.close();
+    }
   }
 } finally {
   await browser.close();

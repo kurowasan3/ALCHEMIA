@@ -76,7 +76,7 @@ try {
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     const tabs = await page.locator('.tabbar a span').allInnerTexts();
     ok(tabs.join() === '今日,図鑑,計算,暗記,定着度,設定', `タブが化学版の構成 ${tabs}`);
-    ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ');
+    ok(await page.locator('#lvq .tog[data-l]').count() === 6 && await page.locator('#lvopen').count() === 1, '難易度ボタンが6つと出題の設定（Lemma と同じ）');
     ok(await page.locator('.fmt-card').count() === 6 && await page.locator('.fmt-card:disabled').count() === 0, '「形式ごとに演習」に6つの形式があり、すべて問題がある');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__alchemia.open(['INO-PPT-001', 'INO-PPT-007', 'THE-PER-001', 'INO-GPR-015', 'THE-MOL-001', 'ORG-ARO-001'])"); await page.waitForTimeout(1200);
@@ -215,7 +215,7 @@ try {
     for (const [i, v] of ['AgCl', 'CuS', 'Fe(OH)3', '赤褐色', 'ZnS', 'BaCO3', '炎色反応'].entries()) await inp.nth(i).fill(v);
     await page.click('#judge'); await page.waitForTimeout(600);
     ok(await page.locator('#self button').count() === 3 && await page.locator('#solbox').count() === 1, '記述の小問があると、解説を見てから自己採点');
-    await page.locator('#self button').first().click(); await page.waitForTimeout(400);
+    await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
     ok((await page.locator('.verdict').innerText()).includes('完答'), '自動採点と自己採点を合わせて完答');
     await page.goto(U + '#concepts'); await page.waitForTimeout(800);
     ok(await page.locator('a.law').count() === 41, '「法則」タブに理論化学の定義・法則（41件）');
@@ -324,7 +324,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.3'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.4'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -378,13 +378,14 @@ try {
     mock.users.clear(); mock.rows.clear();
     const P = await newPage();
     await P.goto(U + '#today'); await P.waitForTimeout(1500);
-    ok(await P.locator('.first-run #firstgo').count() === 1 && (await P.locator('h1').innerText()) === '今日の学習', '初めて：「今日の学習」と「まず8問」');
+    ok(await P.locator('.first-run #firstgo').count() === 1 && (await P.locator('h1').innerText()) === '今日', '初めて：「今日」と「まず8問」');
     await P.click('#firstgo'); await P.waitForTimeout(1500);
     ok((await P.locator('.why').innerText()).includes('はじめての演習'), '出題の理由を表示する');
     // 1問解いて中断 → 前回の続き
     await P.evaluate("__alchemia.open(['INO-GPR-007', 'INO-HAL-001', 'THE-MOL-001'])"); await P.waitForTimeout(1200);
-    await P.click('[data-bm="INO-GPR-007"]'); await P.waitForTimeout(200);
-    ok(await P.locator('[data-bm="INO-GPR-007"].on').count() === 1, 'ブックマーク：問題画面で付けられる');
+    await P.click('#pmenu-btn'); await P.click('[data-bm="INO-GPR-007"]'); await P.waitForTimeout(200);
+    ok(await P.locator('[data-bm="INO-GPR-007"].on').count() === 1 && await P.locator('.bm-star:not([hidden])').count() === 1, 'ブックマーク：問題画面の「⋯」から付けられ、上の段に ★ が出る');
+    await P.click('#pmenu-btn');
     await P.locator('#conf button').first().click();
     await P.fill('#inputs input', 'NH3'); await P.click('#judge'); await P.waitForTimeout(800);
     ok((await P.locator('.conf-note').innerText()).includes('自信がないまま正解'), '自信なしで正解：早めに復習に出すと知らせる');
@@ -750,6 +751,28 @@ try {
     const csv = await R.evaluate(() => JSON.parse(localStorage.getItem('alchemia.v1')).log.length);
     ok(csv === 2, `改題前の記録は消えない（${csv}件）`);
     ok(R.errors.length === 0, `ページのエラーなし ${R.errors}`);
+  }
+  // v0.8.4：Lemma と同じ配置（PC は左の縦メニュー、iPad・スマホは下のタブ）と、解説の小問ごとの枠・答の枠
+  {
+    for (const [w, h, side] of [[1280, 800, true], [820, 1180, false], [390, 844, false]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
+      const L = await ctx.newPage();
+      await L.goto(U + '#today'); await L.waitForTimeout(1200);
+      const tb = await L.locator('.tabbar').boundingBox();
+      const vw = await L.locator('.view').boundingBox();
+      const over = await L.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      ok(side ? (tb.width === 200 && tb.x === 0 && vw.x >= 200 && vw.width <= 720) : (tb.y + tb.height >= h - 1 && vw.width <= 720), `${w}px：${side ? '左の縦メニューと 720px の本文' : '下のタブと本文'}（はみ出し ${over}px）`);
+      ok(over === 0, `${w}px：横にはみ出さない`);
+      await ctx.close();
+    }
+    const S = await newPage();
+    await S.goto(U + '#ids=THE-MOL-015'); await S.waitForTimeout(1500);
+    await S.locator('#conf button').first().click(); await S.click('#reveal'); await S.waitForTimeout(800);
+    ok(await S.locator('.ans-callout .ans-tag').count() === 1 && await S.locator('.key-callout').count() === 1, '答え合わせのあと：答 → 核となる考え方（Lemma と同じ並び）');
+    ok(await S.locator('#solbox .solsec').count() >= 4 && await S.locator('#solbox .ansrow').count() >= 2, '解説が小問ごとの枠に分かれ、答の枠がある');
+    ok(await S.locator('#solbox .katex-error').count() === 0 && !(await S.locator('#solbox').innerText()).includes('□'), '解説の数式が描け、終わりの印は出さない');
+    ok((await S.locator('#self button').allInnerTexts()).map(x => x.trim()).join() === '不正解,一部正解,完答', '振り返りのボタンの並びが Lemma と同じ');
+    ok(S.errors.length === 0, `ページのエラーなし ${S.errors}`);
   }
 } finally {
   await browser.close();

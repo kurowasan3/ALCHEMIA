@@ -8,6 +8,7 @@ import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { createMockSupabase } from './mock-supabase.mjs';
+import { freshState as E2E_FRESH } from '../js/store.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -323,7 +324,7 @@ try {
     await page.goto(U + '#calc'); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.2'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('alchemia-data-' + v) && keys.includes('alchemia-v0.8.3'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('celestia-v0.5.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -734,6 +735,21 @@ try {
     }
     await W.emulateMedia({ colorScheme: 'light' });
     ok(W.errors.length === 0, `ページのエラーなし ${W.errors}`);
+  }
+  // 問題の内容の版（v0.8.3。Lemma v0.70.14 から移植）：作り直す前の問題を解いた記録は残すが、「済」・復習には使わない
+  {
+    const t0 = Date.UTC(2026, 10, 1);
+    const st = { ...E2E_FRESH(), log: [{ p: 'INO-ALK-023', t: t0, g: 4 }, { p: 'THE-THC-001', t: t0 + 1000, g: 4 }],
+      problems: { 'INO-ALK-023': { last: t0, n: 1 }, 'THE-THC-001': { last: t0 + 1000, n: 1 } }, pstat: {} };
+    const R = await newPage({ state: st });
+    await R.goto(U + '#ids=INO-ALK-023'); await R.waitForTimeout(1500);
+    const note = await R.locator('.archived-note').innerText().catch(() => '');
+    ok(note.includes('作り直しました') && note.includes('1回'), `改題した問題に、改題前の記録の注記が出る（${note.slice(0, 40)}）`);
+    await R.goto(U + '#ids=THE-THC-001'); await R.waitForTimeout(1200);
+    ok(await R.locator('.archived-note').count() === 0, '改題していない問題には注記が出ない');
+    const csv = await R.evaluate(() => JSON.parse(localStorage.getItem('alchemia.v1')).log.length);
+    ok(csv === 2, `改題前の記録は消えない（${csv}件）`);
+    ok(R.errors.length === 0, `ページのエラーなし ${R.errors}`);
   }
 } finally {
   await browser.close();

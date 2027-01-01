@@ -18,6 +18,7 @@
 quality.status が "published" 以外の問題は出さない。
 """
 import hashlib
+from datetime import datetime
 import json
 import re
 import shutil
@@ -90,7 +91,7 @@ def plain(tex):
 
 def data_version(content, problem_dirs):
     h = hashlib.sha256()
-    files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json', 'tags.json', 'choices.json', 'calc/themes.json', 'calc/links.json')]
+    files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json', 'tags.json', 'choices.json', 'calc/themes.json', 'calc/links.json', 'revisions.json')]
     files += sorted((content / 'chem').rglob('*.*'))
     files += sorted((content / 'cards').glob('*.json')) if (content / 'cards').exists() else []
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
@@ -128,12 +129,19 @@ def build(content=CONTENT, out=ROOT / 'data'):
 
     index, bodies, search, hidden = [], {}, [], 0
     choices = read(content / 'choices.json') if (content / 'choices.json').exists() else {}
+    # 内容の版の台帳（v0.8.3。tools/check_revisions.py。Lemma v0.70.14 の仕組み）：本質的に改題した問題に版 ep と時刻 rs（ミリ秒）を付ける。
+    #   アプリは ep の版より前の学習記録を「旧版の記録」として残し、復習・統計・推薦には使わない（js/revisions.js）
+    revs = read(content / 'revisions.json').get('problems', {}) if (content / 'revisions.json').exists() else {}
     for d, p in probs:
         if p['quality']['status'] != 'published':
             hidden += 1
             continue
         ctx = {'id': p['id'], 'unknown': unknown}
         e = {'id': p['id'], 'f': p['unit'], 'lv': p['level'], 'fm': p['format']}
+        rv = revs.get(p['id'])
+        if rv and rv.get('epoch', 1) > 1:
+            e['ep'] = rv['epoch']
+            e['rs'] = int(datetime.fromisoformat(rv['since'].replace('Z', '+00:00')).timestamp() * 1000)
         if p.get('minutes'):
             e['t'] = p['minutes']
         if p.get('topic'):

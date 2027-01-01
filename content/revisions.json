@@ -1,0 +1,6757 @@
+{
+ "schema": "alchemia.revisions/1",
+ "note": "問題の内容の版の台帳。tools/check_revisions.py が書く。hashes は問題ごとの内容の値（問題文・答え（入力用の答えを含む）・図とその SVG）。problems は内容を変えた問題の履歴：minor（学習上の意味が変わらない修正。記録はそのまま使う）・major（本質的な改題。epoch を上げ、since より前の記録は旧版として復習・統計・推薦に使わない）。台帳は v0.8.2（d60c7cc）の内容から始めた。",
+ "hashes": {
+  "INO-ALK-001": "2a1d910ee0e966fd",
+  "INO-ALK-002": "a80d3dbd6c8d4b3a",
+  "INO-ALK-003": "3a4a906a76c6dc51",
+  "INO-ALK-004": "882b5239e835ff9f",
+  "INO-ALK-005": "2f0a356061ed0725",
+  "INO-ALK-006": "8ed056409ebed95b",
+  "INO-ALK-007": "5591a88a5802b91c",
+  "INO-ALK-008": "d744eec0dcb9bd16",
+  "INO-ALK-009": "43e2c35cfbcfc428",
+  "INO-ALK-010": "8bb73d7171855c06",
+  "INO-ALK-011": "38739d0ebc56fef6",
+  "INO-ALK-012": "62dcfea92307649e",
+  "INO-ALK-013": "79f039334cc648cc",
+  "INO-ALK-014": "26f4580632853fcc",
+  "INO-ALK-015": "88d784274534d965",
+  "INO-ALK-016": "b78c8705200c8af5",
+  "INO-ALK-017": "6d23f3b3cc086286",
+  "INO-ALK-018": "63f8cf557bc557da",
+  "INO-ALK-019": "23e9fd94ba05c36f",
+  "INO-ALK-020": "c6e1c9398a08805a",
+  "INO-ALK-021": "d05e4200969d1929",
+  "INO-ALK-022": "092ca9eb0e4d3182",
+  "INO-ALK-023": "74f99f7ea666bdf6",
+  "INO-ALK-024": "363086ec4f06c58b",
+  "INO-ALK-025": "b8d288c91a0317b6",
+  "INO-ALK-026": "2a3da7d84178b640",
+  "INO-AMP-001": "f4f5fb99ea13225b",
+  "INO-AMP-002": "4b2e6b39640a9bfc",
+  "INO-AMP-003": "fe1b6fbada8e3849",
+  "INO-AMP-004": "93a84f72cc1b9dbe",
+  "INO-AMP-005": "90e53301ff530718",
+  "INO-AMP-006": "508fb2247a2ff0c7",
+  "INO-AMP-007": "9e6baab651e5efd6",
+  "INO-AMP-008": "f83acff059e25528",
+  "INO-AMP-009": "850074ee7aef6e46",
+  "INO-AMP-010": "1955da17630a6a1b",
+  "INO-AMP-011": "0090c63a49d828da",
+  "INO-AMP-012": "6006c4fe18ef38cc",
+  "INO-AMP-013": "df25aacfa3340f2a",
+  "INO-AMP-014": "3c34f2fc24e03be3",
+  "INO-AMP-015": "c573e6e26b897081",
+  "INO-AMP-016": "152892a7c1b92c81",
+  "INO-AMP-017": "a6c73511cb026f64",
+  "INO-AMP-018": "74eb874bab0a3c9f",
+  "INO-AMP-019": "d013dd93a6a30db7",
+  "INO-AMP-020": "7fa06c84ed6c4f54",
+  "INO-AMP-021": "695a088b9bfee838",
+  "INO-CSI-001": "7751a3fd19a25159",
+  "INO-CSI-002": "9df288845dfe5e36",
+  "INO-CSI-003": "5d60e4290863383c",
+  "INO-CSI-004": "a08b25ef36e58a5d",
+  "INO-CSI-005": "7105439bc5575dbd",
+  "INO-CSI-006": "67bcdbf8aa1ae16d",
+  "INO-CSI-007": "b4d1a8f8da22bc51",
+  "INO-CSI-008": "96d3cce7906a88e3",
+  "INO-CSI-009": "e9a4712636c494f1",
+  "INO-CSI-010": "b742e348efd0be16",
+  "INO-CSI-011": "e166ff627a0f9b9c",
+  "INO-CSI-012": "0f585635757d75fc",
+  "INO-CSI-013": "e4d29ba8c4378934",
+  "INO-CSI-014": "f7f09a6c1f766da3",
+  "INO-CSI-015": "55c00a0f0e0688fa",
+  "INO-CSI-016": "0f9f84e54c4c03db",
+  "INO-CSI-017": "6ba1932d6f616af4",
+  "INO-CSI-018": "5754912271bac9ae",
+  "INO-GPR-001": "2dae56097f8a338e",
+  "INO-GPR-002": "b8e95e1dae20cdfe",
+  "INO-GPR-003": "fee17cfed0170d73",
+  "INO-GPR-004": "783e79eb60488b00",
+  "INO-GPR-005": "23f7786d7b2ca9d4",
+  "INO-GPR-006": "9e9a7e503f078f09",
+  "INO-GPR-007": "80d886c09220293e",
+  "INO-GPR-008": "b6953e123853a47b",
+  "INO-GPR-009": "c095a99c90138150",
+  "INO-GPR-010": "9b2341ceb801d457",
+  "INO-GPR-011": "f7552b3aedaf048b",
+  "INO-GPR-012": "454d0cb35f33ee73",
+  "INO-GPR-013": "e36512cfb66a988e",
+  "INO-GPR-014": "92c332895a14f737",
+  "INO-GPR-015": "2afd1a21109b14de",
+  "INO-GPR-016": "f741a5179565ab89",
+  "INO-GPR-017": "19585649a0acd088",
+  "INO-GPR-018": "609702966a10a086",
+  "INO-GPR-019": "e88b67feb35dae80",
+  "INO-GPR-020": "fccc02067709e782",
+  "INO-GPR-021": "ebc0f0435cd79ca6",
+  "INO-GPR-022": "c74af85e66795f6c",
+  "INO-GPR-023": "1b268bb845dcfb2b",
+  "INO-GPR-024": "00ab40c5f2768a7b",
+  "INO-GPR-025": "5bb18def0db68e82",
+  "INO-GPR-026": "ef15d8b3c8fc2ccb",
+  "INO-GPR-027": "f774625a7dedcb16",
+  "INO-GPR-028": "6527edd4c8ecc19b",
+  "INO-GPR-029": "5e69158a4ac058cb",
+  "INO-GPR-030": "7134a8f27ed851d0",
+  "INO-GPR-031": "bb3434a94908fbca",
+  "INO-GPR-032": "67c7883d48e9f7d8",
+  "INO-GPR-033": "4bc3bc01f3183cc6",
+  "INO-HAL-001": "26772116abcba428",
+  "INO-HAL-002": "ff25d6165816e9c2",
+  "INO-HAL-003": "3ff383fa61388e3a",
+  "INO-HAL-004": "f28a10c326ed9e73",
+  "INO-HAL-005": "1780376942d4aa41",
+  "INO-HAL-006": "3254ac330683a613",
+  "INO-HAL-007": "1fce1fcaaabb8180",
+  "INO-HAL-008": "918f8a7339ce0782",
+  "INO-HAL-009": "c07ea28847b3a80b",
+  "INO-HAL-010": "2cbb5df0328f34db",
+  "INO-HAL-011": "a6ab4b1c0ef2919a",
+  "INO-HAL-012": "b9cfa89b43ae1ad2",
+  "INO-HAL-013": "1c3cfeb299823dea",
+  "INO-HAL-014": "c198f15af42b76fe",
+  "INO-HAL-015": "47eaf187d8bba2c3",
+  "INO-HAL-016": "cb5db274a6d99b8c",
+  "INO-HAL-017": "b87f8d42c3421cbc",
+  "INO-HAL-018": "5ad4cb6cc65c67a2",
+  "INO-HAL-019": "a765a0789fad9c37",
+  "INO-HAL-020": "00aa77b79ced2194",
+  "INO-HAL-021": "43f3e9302ccb8dfc",
+  "INO-HAL-022": "abf525c75b738c81",
+  "INO-NIT-001": "15c948026f1075bc",
+  "INO-NIT-002": "4f121a799dd18c1d",
+  "INO-NIT-003": "8f13a997fe13564d",
+  "INO-NIT-004": "a5e8b6ac051b057a",
+  "INO-NIT-005": "2f49e69e6a8bbbaf",
+  "INO-NIT-006": "e2586c924860c4fc",
+  "INO-NIT-007": "0ee44955bb387288",
+  "INO-NIT-008": "8732015ea5ae4ddb",
+  "INO-NIT-009": "dce87d4fd3fa331c",
+  "INO-NIT-010": "99c652c6eb4e16e6",
+  "INO-NIT-011": "00169d5ff8fa20f6",
+  "INO-NIT-012": "6e2d8440d99d8fb4",
+  "INO-NIT-013": "9e81f820bdece825",
+  "INO-NIT-014": "81478b26d190adca",
+  "INO-NIT-015": "b549fb0e9711a115",
+  "INO-NIT-016": "cc5c4cef788340f2",
+  "INO-NIT-017": "b94e7338cb4ac4c3",
+  "INO-NIT-018": "25ede867a4f4ebba",
+  "INO-NIT-019": "6f4811d6664b8984",
+  "INO-NIT-020": "22313524b4793029",
+  "INO-NIT-021": "cbf24bd965f1000f",
+  "INO-NIT-022": "6d6c48f47ac3a902",
+  "INO-NIT-023": "1f48797d972e0dd3",
+  "INO-NIT-024": "01b38a9e7ac23ed7",
+  "INO-NIT-025": "32b096e5317d5e4e",
+  "INO-NIT-026": "bb0f18278450bccc",
+  "INO-NIT-027": "304592e53baf8c80",
+  "INO-NIT-028": "92aa2c1f4dfc0755",
+  "INO-NIT-029": "765ef31225b21415",
+  "INO-NIT-030": "75bb2d6dffa7dd6c",
+  "INO-NIT-031": "8e09d58337095d78",
+  "INO-OXS-001": "fe768ee6a2f65905",
+  "INO-OXS-002": "e618863da4ab16c9",
+  "INO-OXS-003": "a1d44c1dae4616f5",
+  "INO-OXS-004": "bd4b17c5064af252",
+  "INO-OXS-005": "25c52fd357313da4",
+  "INO-OXS-006": "1f2b4db01779fa0a",
+  "INO-OXS-007": "864033f42b5eeb59",
+  "INO-OXS-008": "55927ff47b7a67d8",
+  "INO-OXS-009": "c10f7e1ce64555fb",
+  "INO-OXS-010": "839d46d701321df6",
+  "INO-OXS-011": "ee7f7f376fdc0720",
+  "INO-OXS-012": "767deb3fbc84c2ae",
+  "INO-OXS-013": "aae18530df21ad7d",
+  "INO-OXS-014": "51e468bc18ff0c2d",
+  "INO-OXS-015": "81ea7f740855aa2d",
+  "INO-OXS-016": "f9b263ef00d20032",
+  "INO-OXS-017": "1703ce401abe1531",
+  "INO-OXS-018": "12c8a54f8f42af54",
+  "INO-OXS-019": "fdd088b1e87fde42",
+  "INO-OXS-020": "a217f08bcebced3c",
+  "INO-PPT-001": "bf27b4a5e0117d46",
+  "INO-PPT-002": "b52506f91a8843e5",
+  "INO-PPT-003": "de716b15b0c3c604",
+  "INO-PPT-004": "5d7da070481e209d",
+  "INO-PPT-005": "734adf30eed62479",
+  "INO-PPT-006": "dcc633f263290303",
+  "INO-PPT-007": "daa97b3de253a504",
+  "INO-PPT-008": "5eaace0dd49f6d92",
+  "INO-PPT-009": "b83d89fb8d4d3f2b",
+  "INO-PPT-010": "f633aa118ae24241",
+  "INO-PPT-011": "e3243801fe6ee9ac",
+  "INO-PPT-012": "391c33d209c9cd1f",
+  "INO-PPT-013": "d645e5a104d07a8e",
+  "INO-PPT-014": "9941fb5dceb928a5",
+  "INO-PPT-015": "7e64840a41142424",
+  "INO-PPT-016": "5bb65a73e3216bab",
+  "INO-PPT-017": "06d0dc641a3d4799",
+  "INO-PPT-018": "71362111d5e083fc",
+  "INO-PPT-019": "ac7499f220050ff7",
+  "INO-PPT-020": "8e3705a446503859",
+  "INO-PPT-021": "87d8a8cf5b2a31a3",
+  "INO-PPT-022": "192bdd085d933645",
+  "INO-PPT-023": "d95c08779655dadc",
+  "INO-PPT-024": "bb8c12d787209144",
+  "INO-PPT-025": "72f59a43fcd99ac6",
+  "INO-PPT-026": "4a466bc558b2404d",
+  "INO-PPT-027": "aad167c4cdce1df1",
+  "INO-PPT-028": "e3d6def9540fbcfd",
+  "INO-PPT-029": "2afa6ef64a0b80cd",
+  "INO-PPT-030": "13534aa4347719a7",
+  "INO-PPT-031": "bec58ea967084d88",
+  "INO-PPT-032": "6fcc56856749672c",
+  "INO-PPT-033": "b0ad375433b03445",
+  "INO-PPT-034": "1b1cf83ab0631d79",
+  "INO-PPT-035": "59161f37573f0bcc",
+  "INO-PPT-036": "d1bb184b3f5776d2",
+  "INO-PPT-037": "923752e5f7aff02d",
+  "INO-PPT-038": "0bd5ca444f7bd75c",
+  "INO-PPT-039": "4f2fa05f45ac075d",
+  "INO-PPT-040": "844b930cab2291c5",
+  "INO-PPT-041": "4a53035ef9e329e6",
+  "INO-PPT-042": "39cd82f33eb172bb",
+  "INO-PPT-043": "e924fc3b4aa299e9",
+  "INO-PPT-044": "cf1afda745d25714",
+  "INO-PPT-045": "4a45a57ba7005c22",
+  "INO-PPT-046": "8f35ef44e39d2681",
+  "INO-PPT-047": "5fd40967b3bd4fc3",
+  "INO-PPT-048": "cc59e9bdc624389e",
+  "INO-PPT-049": "d93a42c1fa448ce5",
+  "INO-PPT-050": "c27660ce5391a18f",
+  "INO-PPT-051": "230a843bcdf8d423",
+  "INO-PPT-052": "4140d7349d6b0acf",
+  "INO-PPT-053": "c8fdd823ca79463e",
+  "INO-PPT-054": "5658cc641d16e4f1",
+  "INO-PPT-055": "9a89be9fc0663f76",
+  "INO-PPT-056": "3bf8ce5274bb3cfd",
+  "INO-PPT-057": "bd80f16123ecbfdb",
+  "INO-PPT-058": "8d116e31e66578dc",
+  "INO-TRN-001": "135ff4d662ecbbab",
+  "INO-TRN-002": "6c1d5f43aeffe447",
+  "INO-TRN-003": "eb373e461985034d",
+  "INO-TRN-004": "40578217f7feeeaf",
+  "INO-TRN-005": "cf9fc121a8692989",
+  "INO-TRN-006": "10aa9a88417f9f36",
+  "INO-TRN-007": "f923bcd21df6551a",
+  "INO-TRN-008": "c33b0d3e61e4016a",
+  "INO-TRN-009": "b1beb42e42f5f28d",
+  "INO-TRN-010": "1ff4c9b0e525b0b8",
+  "INO-TRN-011": "06670dcee6700aee",
+  "INO-TRN-012": "ef1ac37284459aa7",
+  "INO-TRN-013": "167e122079e64fa9",
+  "INO-TRN-014": "b89bae2af30f2e65",
+  "INO-TRN-015": "e7db542cbfc35cfb",
+  "INO-TRN-016": "f6e00e80db59df15",
+  "INO-TRN-017": "b36a2ff1b99b546b",
+  "INO-TRN-018": "1252d7e48161c545",
+  "INO-TRN-019": "9cef11fb73d30bbb",
+  "INO-TRN-020": "f4c905baa218056f",
+  "INO-TRN-021": "301c9eb9c82ae20b",
+  "INO-TRN-022": "ee8eb45d9434bab1",
+  "INO-TRN-023": "ea50cba59341d1ba",
+  "INO-TRN-024": "51a11980f5dc3144",
+  "INO-TRN-025": "99d8867ec797ad92",
+  "INO-TRN-026": "1a2185d9e41b4133",
+  "INO-TRN-027": "558dfa9cf56e6e66",
+  "INO-TRN-028": "2c8f269d4408ec5f",
+  "INO-TRN-029": "5706738a8ba4c2ba",
+  "INO-TRN-030": "e618a60ac43ba83b",
+  "INO-TRN-031": "0e52263a5bf16657",
+  "INO-TRN-032": "f5a340ef506403e7",
+  "INO-TRN-033": "5e12a221a49848e1",
+  "INO-TRN-034": "c9973c44c1ef504e",
+  "INO-TRN-035": "a46e9ffec298b74d",
+  "INO-TRN-036": "3695a07a0ce3c94b",
+  "INO-TRN-037": "2b37184ed164a8fe",
+  "INO-TRN-038": "a86ee80d68af54c2",
+  "INO-TRN-039": "0c07030273403565",
+  "INO-TRN-040": "98d25f9174da6603",
+  "INO-TRN-041": "c261873457a5a7e3",
+  "INO-TRN-042": "b643d14ead5da964",
+  "INO-TRN-043": "e6b59d4b83dbe785",
+  "INO-TRN-044": "62eab4bec4ae6090",
+  "INO-TRN-045": "33767080d0adfe23",
+  "INO-TRN-046": "7b4d192e25eefc57",
+  "INO-TRN-047": "1b34ab55d5d62b06",
+  "ORG-ALC-001": "5d0e6ce0433050e6",
+  "ORG-ALC-002": "6e054546be3ade74",
+  "ORG-ALC-003": "e7cf1a046eb2f4cf",
+  "ORG-ALC-004": "38d6f4757e43921f",
+  "ORG-ALC-005": "aa0ddc7eec540217",
+  "ORG-ALC-006": "9ee9d859f8026d3b",
+  "ORG-ALC-007": "bd6dd2f521959e59",
+  "ORG-ALC-008": "d6e6b836b1a70aae",
+  "ORG-ALC-009": "95632138de53d82d",
+  "ORG-ALC-010": "f861b3680beb5430",
+  "ORG-ALC-011": "6ffc0376348d8a9b",
+  "ORG-ALC-012": "99edd01801bfd350",
+  "ORG-ALC-013": "d10cdeefcab19598",
+  "ORG-ALC-014": "9713fff1e351865b",
+  "ORG-ALC-015": "d3ed1538c5d3c011",
+  "ORG-ALC-016": "0a3e3d58d78c420c",
+  "ORG-ALC-017": "50fba4fcee39055c",
+  "ORG-ALC-018": "4c04a49058c0f156",
+  "ORG-ALC-019": "a9cb5409316460dd",
+  "ORG-ALC-020": "e4f41f2a14fedab0",
+  "ORG-ALC-021": "eaf0c64198f347fd",
+  "ORG-ALC-022": "1ed098b45471c6b4",
+  "ORG-ALC-023": "537c4d7bdcd49cea",
+  "ORG-ALC-024": "1c820cba9e974f43",
+  "ORG-ALC-025": "b841d5525d53cf76",
+  "ORG-ALC-026": "2b4bff32c61b6918",
+  "ORG-ALC-027": "983370ef20bf691c",
+  "ORG-ALC-028": "11ee48fc53914108",
+  "ORG-ALC-029": "b5da2dba6cbde94f",
+  "ORG-ALC-030": "215e672f1135a020",
+  "ORG-ALC-031": "1ea5ec8c35228c24",
+  "ORG-ALC-032": "8284433c69f35519",
+  "ORG-ALC-033": "07bf48cb3c592b85",
+  "ORG-ALC-034": "9b761e336e95246b",
+  "ORG-ALC-035": "1118e8cca23fc7f1",
+  "ORG-ALC-036": "fbf7477365527c2e",
+  "ORG-ALC-037": "8f31ee1640e25203",
+  "ORG-ALC-038": "c8c9cc08ccd8b198",
+  "ORG-ALC-039": "2161aaf635ee25ef",
+  "ORG-ALC-040": "b443029e646d6d8e",
+  "ORG-ALC-041": "329e545626a44db5",
+  "ORG-ALC-042": "f203f81b983e1e2f",
+  "ORG-ALC-043": "551c24dbbc276e4d",
+  "ORG-ALC-044": "f20bf5eef12a547e",
+  "ORG-ALC-045": "d1457a47dafd0265",
+  "ORG-ALC-046": "fb796e5d650a4844",
+  "ORG-ALC-047": "94f32835a78ca858",
+  "ORG-ALC-048": "702f2e7bc9be24a3",
+  "ORG-ALC-049": "b5d269c7190e3a7d",
+  "ORG-ARO-001": "ea1a974168911e05",
+  "ORG-ARO-002": "14061eea58b52de8",
+  "ORG-ARO-003": "8c7d00b5e28c50bf",
+  "ORG-ARO-004": "6ebc752296b2d440",
+  "ORG-ARO-005": "d489e7dd95442a92",
+  "ORG-ARO-006": "4fb9ed3379c43355",
+  "ORG-ARO-007": "3891be5d8adc8494",
+  "ORG-ARO-008": "4290f151b9b0eb95",
+  "ORG-ARO-009": "7c526f87d864bcfa",
+  "ORG-ARO-010": "dc1b6f2515e5dfed",
+  "ORG-ARO-011": "d6a2703b2a52016a",
+  "ORG-ARO-012": "99c6fefa6880001c",
+  "ORG-ARO-013": "0fd2943ad6f9c612",
+  "ORG-ARO-014": "0ee0ee63df62681b",
+  "ORG-ARO-015": "0cc8bbbb26b74ccf",
+  "ORG-ARO-016": "f26e5e48a0930ea9",
+  "ORG-ARO-017": "b06c1d54f40b44ef",
+  "ORG-ARO-018": "1652a2dac300fa05",
+  "ORG-ARO-019": "c7f73eab13f22a05",
+  "ORG-ARO-020": "bfa0666ea73fe3b5",
+  "ORG-ARO-021": "87cb0b35a2af6705",
+  "ORG-ARO-022": "d8ab1e55e81f5370",
+  "ORG-ARO-023": "2ef3783fa194f8d1",
+  "ORG-ARO-024": "53a63d940be8fc8f",
+  "ORG-ARO-025": "bd284760036d1e76",
+  "ORG-ARO-026": "5dbaee35fde2fc20",
+  "ORG-ARO-027": "1912d8eea6efebba",
+  "ORG-ARO-028": "891f6e85834f74a5",
+  "ORG-ARO-029": "e076d7d786ceb030",
+  "ORG-ARO-030": "7625f657c9591745",
+  "ORG-ARO-031": "8f28e1ae0ff7491b",
+  "ORG-ARO-032": "e07fa6c791f855fb",
+  "ORG-ARO-033": "68ee1d265b43d88b",
+  "ORG-ARO-034": "43d416c6c82d11b8",
+  "ORG-ARO-035": "ab906d484890cd69",
+  "ORG-ARO-036": "67cd4887a215963a",
+  "ORG-ARO-037": "2c591eae3d8e3aa2",
+  "ORG-ARO-038": "2cb38e5875ebbfbd",
+  "ORG-ARO-039": "9db864fb345357eb",
+  "ORG-ARO-040": "45cc4c44b4dd1504",
+  "ORG-ARO-041": "7d73b99ead211a32",
+  "ORG-ARO-042": "7f40ae76a9ef463d",
+  "ORG-ARO-043": "dd2fa16710d9e728",
+  "ORG-ARO-044": "bd2be7747b3299b3",
+  "ORG-ARO-045": "ec410c66719cc91e",
+  "ORG-ARO-046": "b89450e1e885d213",
+  "ORG-ARO-047": "585045a30ec0d1b4",
+  "ORG-ARO-048": "60f75a2f0f093674",
+  "ORG-ARO-049": "5ff4ea1f9c55f528",
+  "ORG-ARO-050": "22df84004f933de1",
+  "ORG-ARO-051": "fbfb00ebf2a80715",
+  "ORG-ARO-052": "b317b817a74825fb",
+  "ORG-ARO-053": "11659457b72f26b0",
+  "ORG-ARO-054": "ea9d8e9dc0c93ed1",
+  "ORG-ARO-055": "03fdc999c85d1ebb",
+  "ORG-ARO-056": "4534b20ad1a98b4d",
+  "ORG-ARO-057": "a2a1980594ff2419",
+  "ORG-ARO-058": "f1e81ff8a4620c1f",
+  "ORG-ARO-059": "cbd42ba16747c4a8",
+  "ORG-ARO-060": "ba114d829c6e8cd8",
+  "ORG-ARO-061": "7eb5552bbb3b1d1b",
+  "ORG-ARO-062": "2d9de775c221044b",
+  "ORG-ARO-063": "bef7752db90a71be",
+  "ORG-ARO-064": "a1f546b79b77b709",
+  "ORG-ARO-065": "8daa251a8bc664d5",
+  "ORG-ARO-066": "ec9de2f5f2bf802b",
+  "ORG-ARO-067": "cbc3574b93bffc61",
+  "ORG-ARO-068": "2e5ea8231c5e3e07",
+  "ORG-ARO-069": "31293b87a25d0e0f",
+  "ORG-ARO-070": "1a5e478bff5bc3e1",
+  "ORG-ARO-071": "efdd2624edb557c4",
+  "ORG-ARO-072": "224c53fb928886f9",
+  "ORG-ARO-073": "9493012ecc795159",
+  "ORG-ARO-074": "01a4ee805f70e2f3",
+  "ORG-ARO-075": "0ba96b8404c18d28",
+  "ORG-ARO-076": "f9d310d457c18a64",
+  "ORG-ARO-077": "42a8ef048d3dd15f",
+  "ORG-ARO-078": "a82aa13fc4fed22f",
+  "ORG-ARO-079": "a3037ed022109814",
+  "ORG-ARO-080": "529116abb2e426ce",
+  "ORG-ARO-081": "415bf7012359d9f1",
+  "ORG-ARO-082": "b3f7fcbe238fc892",
+  "ORG-ARO-083": "c8e4c4814a3baca5",
+  "ORG-ARO-084": "4d4472e4179572e8",
+  "ORG-ARO-085": "a2d9636a8b612bf3",
+  "ORG-ARO-086": "c5ac5684abf6386a",
+  "ORG-ARO-087": "a14900b6db44c07e",
+  "ORG-ARO-088": "ef387345fe0be6e6",
+  "ORG-ARO-089": "ce67e5ba725982c7",
+  "ORG-ARO-090": "7a81e3b8684d660e",
+  "ORG-ARO-091": "db4d2821927182c8",
+  "ORG-ARO-092": "91be4e50199d8a8e",
+  "ORG-ARO-093": "f2088c0de7e4a74a",
+  "ORG-ARO-094": "d3bfc3fedabf72a7",
+  "ORG-ARO-095": "565296c2fe2b90f2",
+  "ORG-ARO-096": "b2145c38b44b7739",
+  "ORG-ARO-097": "e0d972552f48a7b0",
+  "ORG-ARO-098": "de770838f69e8e82",
+  "ORG-ARO-099": "13dd790a67f8ddc3",
+  "ORG-CBX-001": "18747a262203b157",
+  "ORG-CBX-002": "54a72c27bd1826a3",
+  "ORG-CBX-003": "f4d003ef498b115a",
+  "ORG-CBX-004": "f824a796cac9f45f",
+  "ORG-CBX-005": "d5dc690aa0613297",
+  "ORG-CBX-006": "a63a3e1bfa564174",
+  "ORG-CBX-007": "90a7d31b5edc62b5",
+  "ORG-CBX-008": "71c38f1f416de79e",
+  "ORG-CBX-009": "38971415776d2b88",
+  "ORG-CBX-010": "6a94166f4e4a5ba9",
+  "ORG-CBX-011": "7ddfe23e0aefdea5",
+  "ORG-CBX-012": "acbffa0c621aa29b",
+  "ORG-CBX-013": "be17437c641de838",
+  "ORG-CBX-014": "9684220490719051",
+  "ORG-CBX-015": "6d850034d1312f81",
+  "ORG-CBX-016": "6a806460bb6748fa",
+  "ORG-CBX-017": "2748f4fac476ed68",
+  "ORG-CBX-018": "2130ccc6641c7adc",
+  "ORG-CBX-019": "b97eb1fa4a30b0c3",
+  "ORG-CBX-020": "da749b08a03d50a1",
+  "ORG-CBX-021": "ad92035a5418ad4d",
+  "ORG-CBX-022": "cc789386d5263e13",
+  "ORG-CBX-023": "748d284d626780d4",
+  "ORG-CBX-024": "8314900e3b1007f0",
+  "ORG-CBX-025": "d4aefdfa641a6d5d",
+  "ORG-CBX-026": "ac1b6b6a5af395e1",
+  "ORG-CBX-027": "74a9a8cd39000a25",
+  "ORG-CBX-028": "3dd652eb2334380f",
+  "ORG-CBX-029": "228ff09053b46922",
+  "ORG-CBX-030": "d9b4697a801aeae6",
+  "ORG-CBX-031": "6c6facf6e629642b",
+  "ORG-CBX-032": "4504496ce9a75aa4",
+  "ORG-CBX-033": "7bab082fae4f8b58",
+  "ORG-CBX-034": "bc14aff5f455b389",
+  "ORG-CBX-035": "8e0104f91c50a4e3",
+  "ORG-CBX-036": "22cf223ec899fa44",
+  "ORG-CBX-037": "dbc2f4c6da4a69b4",
+  "ORG-CBX-038": "6d35218939f3e23a",
+  "ORG-CBX-039": "bcb311882d4e64e9",
+  "ORG-CBX-040": "9e6d56a9db8f154c",
+  "ORG-CBX-041": "a58b06ec6a6a8b49",
+  "ORG-CBX-042": "ac2671647718031e",
+  "ORG-CBX-043": "fdfcc2aa1438be75",
+  "ORG-CBX-044": "965daa37e9732694",
+  "ORG-CBX-045": "109aa7395a10db15",
+  "ORG-CBX-046": "587df8ccbb7e0273",
+  "ORG-CBX-047": "3190074d4bf9522a",
+  "ORG-CBX-048": "445ef7385b0b52ad",
+  "ORG-CBX-049": "d7ce907cb3af806b",
+  "ORG-CBX-050": "476e6308aaf3d69b",
+  "ORG-CBX-051": "9c34de2903f53848",
+  "ORG-CBX-052": "d0aea1a8fece64f4",
+  "ORG-CBX-053": "cde1bc15cc8ea6df",
+  "ORG-CBX-054": "3cfc6d9eed012663",
+  "ORG-CBX-055": "99925cec6fa6303c",
+  "ORG-CBX-056": "b2c614036259c6fc",
+  "ORG-CBX-057": "e66b1737913eb7ad",
+  "ORG-CBX-058": "9e89540ffe4bed1c",
+  "ORG-CBX-059": "bdbb5fc40c8d3895",
+  "ORG-CBX-060": "f1907bd966378a58",
+  "ORG-CBX-061": "08cba0f3d08ecd83",
+  "ORG-CBX-062": "73bbb6f1ccbf418d",
+  "ORG-CBX-063": "cb36a0651734cfd2",
+  "ORG-CBX-064": "d0eee7c1f04f1e25",
+  "ORG-CBX-065": "bc39833a96d1b451",
+  "ORG-CBX-066": "3bb94cc90edd662f",
+  "ORG-CBX-067": "10eb46a5c8dabf81",
+  "ORG-CBX-068": "b70083be4f85f725",
+  "ORG-CBX-069": "a591505fbebec080",
+  "ORG-CBX-070": "d10fe79ec2ab944e",
+  "ORG-CBX-071": "7aeb005fac2d3abf",
+  "ORG-CBX-072": "0ae38c45cd5ecd10",
+  "ORG-CBX-073": "31a67b269a10b7ea",
+  "ORG-CBX-074": "f30a5fff4831ba61",
+  "ORG-CBX-075": "02827c43d87f002d",
+  "ORG-CBX-076": "54b8f087663f8a68",
+  "ORG-CBX-077": "cf17cff0e6627846",
+  "ORG-DET-001": "ed2141813bb79b60",
+  "ORG-DET-002": "0d85559abb71a826",
+  "ORG-DET-003": "afb3ed22244338a8",
+  "ORG-DET-004": "0e6176e52aad229b",
+  "ORG-DET-005": "c6e9d218af6dd920",
+  "ORG-DET-006": "8048625f46f76af9",
+  "ORG-DET-007": "b81fba4b61a9f55e",
+  "ORG-DET-008": "02dd8cebbe8217d3",
+  "ORG-DET-009": "b7a56d3361380704",
+  "ORG-DET-010": "71b9f4f1e6b18b15",
+  "ORG-DET-011": "5ac9a430828d8318",
+  "ORG-DET-012": "55aabd6845f225c4",
+  "ORG-DET-013": "75a6a777f5e0e416",
+  "ORG-DET-014": "b430fa932e5d6874",
+  "ORG-DET-015": "c14844da4e59d320",
+  "ORG-DET-016": "eeab96b80e09629e",
+  "ORG-DET-017": "dfa050510e910591",
+  "ORG-DET-018": "8d69622c9bc94b59",
+  "ORG-DET-019": "303468eb44a2c8c4",
+  "ORG-DET-020": "c05b66232eafd730",
+  "ORG-DET-021": "5900d912f8c115f1",
+  "ORG-DET-022": "6975b79a97cd456b",
+  "ORG-DET-023": "3f3220a506bdd70b",
+  "ORG-DET-024": "de549cc74373e800",
+  "ORG-DET-025": "81e9080ebc1d87ec",
+  "ORG-DET-026": "0fc8da097cc875fc",
+  "ORG-DET-027": "e39680e5052c92b8",
+  "ORG-DET-028": "b6329d5382fb569b",
+  "ORG-DET-029": "af2f5f62b2680459",
+  "ORG-DET-030": "78888097577da803",
+  "ORG-DET-031": "a93d17350098769b",
+  "ORG-DET-032": "1d26417e8d35123d",
+  "ORG-DET-033": "6155764e28ddd2da",
+  "ORG-DET-034": "75da739d793524dd",
+  "ORG-DET-035": "47017e13524a45d6",
+  "ORG-HYD-001": "0fb67cadf099e660",
+  "ORG-HYD-002": "7cf84e3e50cff294",
+  "ORG-HYD-003": "0c6607cf3bf50b18",
+  "ORG-HYD-004": "d3887d8caa1139fa",
+  "ORG-HYD-005": "2899822acfb26694",
+  "ORG-HYD-006": "106a4663449f5d9b",
+  "ORG-HYD-007": "674ba482861183f2",
+  "ORG-HYD-008": "d7b22c834cad88c0",
+  "ORG-HYD-009": "85836da9a825f03f",
+  "ORG-HYD-010": "bc1a9345a4e3c620",
+  "ORG-HYD-011": "e5aa01c1c9193442",
+  "ORG-HYD-012": "7387b04336eb22b6",
+  "ORG-HYD-013": "1e251ed75bd728f8",
+  "ORG-HYD-014": "6f2f8911a65ab15c",
+  "ORG-HYD-015": "b2277cf0f9a58508",
+  "ORG-HYD-016": "ca8cf22a0342e53d",
+  "ORG-HYD-017": "cc0a51661f1217f0",
+  "ORG-HYD-018": "0ee75aa6bd1b3188",
+  "ORG-HYD-019": "31a44e5068a1a168",
+  "ORG-HYD-020": "3091211787cb662c",
+  "ORG-HYD-021": "baa8a0809006702c",
+  "ORG-HYD-022": "af4d5b3aed0cd3ef",
+  "ORG-HYD-023": "764eda374e05c6c6",
+  "ORG-HYD-024": "2d41c779c86fbdda",
+  "ORG-HYD-025": "e33765553f59ee79",
+  "ORG-HYD-026": "5ce342fad61c1bbc",
+  "ORG-HYD-027": "3b3a3d6b4a8285b8",
+  "ORG-HYD-028": "3256ffa9712dd544",
+  "ORG-HYD-029": "79da46aec988c696",
+  "ORG-HYD-030": "f319946a08374ab2",
+  "ORG-HYD-031": "a23fcdb82eb92bd9",
+  "ORG-HYD-032": "109f037eebf1f42b",
+  "ORG-HYD-033": "2d2c2433babb45a2",
+  "ORG-HYD-034": "fea8a6e5d04dcbf1",
+  "ORG-HYD-035": "a666e5d3244fd0ae",
+  "ORG-HYD-036": "3f8797daddba4c3a",
+  "ORG-HYD-037": "85575dedca1f82a4",
+  "ORG-HYD-038": "8c6812edddd642fb",
+  "ORG-HYD-039": "990a56b2c05759fa",
+  "ORG-HYD-040": "6ab56b7c5e99f02b",
+  "ORG-HYD-041": "6f596ff6e6f1817d",
+  "ORG-HYD-042": "badff54d981700b6",
+  "ORG-HYD-043": "b6e2304d6222df85",
+  "ORG-HYD-044": "44ed9a15f07379ca",
+  "ORG-HYD-045": "2eb5c4bc742cf0fe",
+  "ORG-HYD-046": "1f819f9ae98cf518",
+  "ORG-HYD-047": "b03bc8facc30f2ff",
+  "ORG-HYD-048": "d6382a50695f2440",
+  "ORG-HYD-049": "801bbd5af3653533",
+  "ORG-HYD-050": "d83b7a2e06193167",
+  "ORG-HYD-051": "121db884279c46f6",
+  "ORG-HYD-052": "0e3a2596639e81b7",
+  "ORG-HYD-053": "9dc94f9368189a07",
+  "ORG-HYD-054": "190f9372315cf6d3",
+  "ORG-HYD-055": "c1a8f2f98d5f2775",
+  "ORG-HYD-056": "f7b90e3de705bcbd",
+  "ORG-HYD-057": "8eb6f0ac9718215a",
+  "ORG-HYD-058": "c1e13eb634a4e0f8",
+  "ORG-HYD-059": "6911e86f179aa8dc",
+  "ORG-HYD-060": "b889c585729d49b5",
+  "ORG-HYD-061": "157d2ce80ea03490",
+  "ORG-HYD-062": "1414efa3bf99390f",
+  "ORG-HYD-063": "159c9d92f759a115",
+  "ORG-STR-001": "d02863e10a76091e",
+  "ORG-STR-002": "f29713848badf632",
+  "ORG-STR-003": "843060c8064074e2",
+  "ORG-STR-004": "9e4fe846bf3eebb3",
+  "ORG-STR-005": "f354fc57741a8ea8",
+  "ORG-STR-006": "c3cd46fe9382beb8",
+  "ORG-STR-007": "caf971b6cb0b8995",
+  "ORG-STR-008": "a3973b850e48cf59",
+  "ORG-STR-009": "495611c3d07df6f5",
+  "ORG-STR-010": "0dd833595ee61118",
+  "ORG-STR-011": "12089c7e37d7f514",
+  "ORG-STR-012": "eadcbe00df767ceb",
+  "ORG-STR-013": "713454f0204f9d01",
+  "ORG-STR-014": "09fe621238f0deb2",
+  "ORG-STR-015": "670d6ee4f0b62d54",
+  "ORG-STR-016": "ae67ce0b2907b730",
+  "ORG-STR-017": "35a0e22cd92805e5",
+  "ORG-STR-018": "26ff758fa46d211f",
+  "ORG-STR-019": "48571ead7403eac9",
+  "ORG-STR-020": "ad88328d626c59d3",
+  "ORG-STR-021": "f9173f79b82fd1bc",
+  "ORG-STR-022": "827ce6ff76dd7630",
+  "ORG-STR-023": "177c14a3b3229acb",
+  "ORG-STR-024": "c939cc4bd1f8407f",
+  "ORG-STR-025": "56df2c1b51742192",
+  "ORG-STR-026": "71c894a932417d06",
+  "ORG-STR-027": "c098558a1cef8935",
+  "ORG-STR-028": "f32bb6c4bfa6aa58",
+  "ORG-STR-029": "686a0c63f1e95d7f",
+  "ORG-STR-030": "de0422de062e8a42",
+  "ORG-STR-031": "67a38b25d5df2b03",
+  "ORG-STR-032": "b7a9c8d3f785b1aa",
+  "ORG-STR-033": "df02a7220d51ca8b",
+  "ORG-STR-034": "7c2ad68981a2f844",
+  "ORG-STR-035": "8c5049b4e598fa62",
+  "ORG-STR-036": "6ebb32a30dd3aece",
+  "ORG-STR-037": "5f37bf36a9327081",
+  "ORG-STR-038": "45464167d2f7cea5",
+  "ORG-STR-039": "6e2818b1ea2ad05e",
+  "ORG-STR-040": "96a115a9618ba37c",
+  "ORG-STR-041": "fd80e45f9d8a197c",
+  "ORG-STR-042": "a92f832abc03e5c9",
+  "ORG-STR-043": "2cc27bfc1e2532f3",
+  "ORG-STR-044": "a7cd78b63829b95e",
+  "ORG-STR-045": "9ec0fff2cbc60bf8",
+  "ORG-STR-046": "7f38ca04c34c2fc5",
+  "ORG-STR-047": "ba997e8bb5bd0d30",
+  "ORG-STR-048": "541b9d416002224a",
+  "ORG-STR-049": "255d166220591ab0",
+  "ORG-STR-050": "938fb0824e67802c",
+  "ORG-STR-051": "d16fb990d668a6c7",
+  "ORG-STR-052": "e07c6b911f52bc1f",
+  "ORG-STR-053": "5acbb00bc4bca3a7",
+  "ORG-STR-054": "5ad38e4cb55dad23",
+  "ORG-STR-055": "9a2a709ac4b70fd6",
+  "ORG-STR-056": "76b122194daac50c",
+  "ORG-STR-057": "209746077864a2de",
+  "ORG-STR-058": "caf7ee5ee83a1555",
+  "ORG-STR-059": "153d6394046d593b",
+  "ORG-STR-060": "248af971640c1bb2",
+  "ORG-STR-061": "60a3434b9eb992f8",
+  "ORG-STR-062": "f1bb9015e0df857d",
+  "ORG-STR-063": "6a5827f68afd7103",
+  "ORG-STR-064": "d11c41f98a4b9598",
+  "ORG-STR-065": "683ba465315f17ea",
+  "ORG-STR-066": "419615df7a181838",
+  "ORG-STR-067": "70333b83c858940c",
+  "ORG-STR-068": "5da18caa3bc00245",
+  "ORG-STR-069": "39146b4d1911ca83",
+  "ORG-STR-070": "71d493be536d7c7d",
+  "ORG-STR-071": "1394edf499a7ae48",
+  "ORG-STR-072": "8a939a6da6ce924f",
+  "ORG-STR-073": "cc477d8bd60a11de",
+  "ORG-STR-074": "0b2c1af05a1a8201",
+  "ORG-STR-075": "53d8ef1a9cacd3d2",
+  "ORG-STR-076": "ef3fde60a55aea33",
+  "ORG-STR-077": "31f7bec9b7f190ca",
+  "ORG-STR-078": "fd8a48fd831bed62",
+  "ORG-STR-079": "50617ff66829fa62",
+  "ORG-STR-080": "ba45bc754d8a524b",
+  "POL-FIB-001": "6d860bd692fde543",
+  "POL-FIB-002": "00e33ce6a343b00b",
+  "POL-FIB-003": "07270c4538ddde8c",
+  "POL-FIB-004": "05aaf3bdd9dbf528",
+  "POL-FIB-005": "830ab55efb22d856",
+  "POL-FIB-006": "7f72fa26e4594d63",
+  "POL-FIB-007": "80f79986785fe067",
+  "POL-FIB-008": "c11151fc54ec3559",
+  "POL-FIB-009": "e4df9b8a9fe7623b",
+  "POL-FIB-010": "463f82c040fd72a5",
+  "POL-FIB-011": "824aa4b713706328",
+  "POL-FIB-012": "7d1fb1a03d2f9a95",
+  "POL-FIB-013": "2cf88f479205679e",
+  "POL-FIB-014": "f897fa52a074a476",
+  "POL-FIB-015": "f9c113aa4cbda99e",
+  "POL-FIB-016": "34f9863423f84b26",
+  "POL-FIB-017": "2382671ae4043509",
+  "POL-FIB-018": "ba63c4ffa0106c7e",
+  "POL-FIB-019": "571b4f1aa742a3ed",
+  "POL-FIB-020": "645d1d6d35f78921",
+  "POL-FIB-021": "f19fcfae233915bc",
+  "POL-PRT-001": "a4b696b32a2ee530",
+  "POL-PRT-002": "57bf09a8338fac92",
+  "POL-PRT-003": "f30c084c784dae7a",
+  "POL-PRT-004": "459a9cf74f0c63a4",
+  "POL-PRT-005": "58879b181cb2eeb7",
+  "POL-PRT-006": "9bf8285325a7bf79",
+  "POL-PRT-007": "61de1244b945dbd5",
+  "POL-PRT-008": "31a565d0560487c5",
+  "POL-PRT-009": "dcd9bef6e074ed24",
+  "POL-PRT-010": "9974a39c968cdd0c",
+  "POL-PRT-011": "4ae9f59d1d543877",
+  "POL-PRT-012": "66ee9336956c6d84",
+  "POL-PRT-013": "e73ef80d6984c2dc",
+  "POL-PRT-014": "540c70c7587bff1e",
+  "POL-PRT-015": "600e918e4011238d",
+  "POL-PRT-016": "f4b904924374f86f",
+  "POL-PRT-017": "ce8ed130c37cb2f7",
+  "POL-PRT-018": "904f44ba390b733d",
+  "POL-PRT-019": "aac2f410819a1ba7",
+  "POL-PRT-020": "427796b5f4a67077",
+  "POL-PRT-021": "434106b6515457d1",
+  "POL-PRT-022": "56f9f409645e9ddd",
+  "POL-PRT-023": "bb636271e5889224",
+  "POL-PRT-024": "824d6fe3efa79a45",
+  "POL-PRT-025": "f1ed2a2b9ad7c306",
+  "POL-PRT-026": "d4914906fbb53ac4",
+  "POL-PRT-027": "f73da6b24fef98b7",
+  "POL-PRT-028": "02d93c7083a1003a",
+  "POL-PRT-029": "87d7520b47880651",
+  "POL-PRT-030": "c39b84014a910869",
+  "POL-PRT-031": "eeae0c1e8885173f",
+  "POL-PRT-032": "89a0a8543b899557",
+  "POL-PRT-033": "2e6acad1202d7c17",
+  "POL-PRT-034": "c83618e120f29c0b",
+  "POL-PRT-035": "99c70846a95d4a69",
+  "POL-PRT-036": "e6fb3fec7126d16a",
+  "POL-PRT-037": "53207d29d1332774",
+  "POL-PRT-038": "8a0895e0ea872ec1",
+  "POL-PRT-039": "a119f82577a43d29",
+  "POL-PRT-040": "1442da996b795356",
+  "POL-PRT-041": "1e3858423b629b93",
+  "POL-PRT-042": "5a978d9365c346e4",
+  "POL-PRT-043": "261a12111d11e223",
+  "POL-PRT-044": "5ed9c6b25431b64c",
+  "POL-PRT-045": "b533cc44b9e11ebb",
+  "POL-PRT-046": "c69160ae9565b7cb",
+  "POL-PRT-047": "8f4f6f233f5047bf",
+  "POL-PRT-048": "0f1050af81c1a360",
+  "POL-PRT-049": "e1bb11da783897d1",
+  "POL-PRT-050": "b4af57c450b72399",
+  "POL-PRT-051": "64c1ca8cc07a44de",
+  "POL-PRT-052": "85b1bd0a50b26208",
+  "POL-PRT-053": "e2bc7d4b9e189c2a",
+  "POL-PRT-054": "f9e55d209ea12445",
+  "POL-PRT-055": "63a21064105615b8",
+  "POL-PRT-056": "4534c2d9e1087739",
+  "POL-PRT-057": "6d6777cbb9d3b8db",
+  "POL-PRT-058": "a497d9e69330f466",
+  "POL-PRT-059": "e408091eec74fa52",
+  "POL-PRT-060": "b47f205356b19d5e",
+  "POL-PRT-061": "986f07d547feaa48",
+  "POL-PRT-062": "2b26c858ab800c9b",
+  "POL-PRT-063": "9f59472e291efa6b",
+  "POL-PRT-064": "61536b4abc14bc91",
+  "POL-PRT-065": "99f7dd41f6693be0",
+  "POL-PRT-066": "e2c7ef22cd084962",
+  "POL-PRT-067": "7f9c499a40549583",
+  "POL-PRT-068": "982a15f289858abe",
+  "POL-PRT-069": "d5d908eff0442b96",
+  "POL-PRT-070": "aafc27e6e8522ed4",
+  "POL-PRT-071": "951c88df858ea00b",
+  "POL-PRT-072": "2f1db43176c1a6a2",
+  "POL-PRT-073": "0706ea9f64bf1b46",
+  "POL-PRT-074": "e3104da2340d88cb",
+  "POL-PRT-075": "c86852f4b82a5468",
+  "POL-PRT-076": "55a060659453464a",
+  "POL-RES-001": "c2c4a80820d22706",
+  "POL-RES-002": "b646ff1ef6917e8c",
+  "POL-RES-003": "df1f9230ebb37a42",
+  "POL-RES-004": "8242d9526bcde4f0",
+  "POL-RES-005": "ec30690713e61c4e",
+  "POL-RES-006": "299fce7b6bfe4dcf",
+  "POL-RES-007": "8483f870ca4f114a",
+  "POL-RES-008": "3469a80dc8b14532",
+  "POL-RES-009": "c2ce26a0c41fffa3",
+  "POL-RES-010": "466962a8a1fb98e7",
+  "POL-RES-011": "22b5e657cfae5ab8",
+  "POL-RES-012": "d38d05dd46ab5080",
+  "POL-RES-013": "bb7e5392605d5cff",
+  "POL-RES-014": "43bb4f7e009116a8",
+  "POL-RES-015": "305bc78ef9f4d3bb",
+  "POL-RES-016": "3d48ffb78950c859",
+  "POL-RES-017": "84f962596fbdd436",
+  "POL-RES-018": "530e26f6c33eb713",
+  "POL-RES-019": "a78350ccc2f663af",
+  "POL-RES-020": "ea44ff894ed2eb39",
+  "POL-RES-021": "37539e00f9bf5a94",
+  "POL-RES-022": "5f067a232d2fbc40",
+  "POL-RES-023": "703814ef741b94df",
+  "POL-RES-024": "96cf4a8db585666c",
+  "POL-RES-025": "eabcfdff051477e1",
+  "POL-RES-026": "bee2fa5ef3166c5e",
+  "POL-RES-027": "d7d152d60f10a8b6",
+  "POL-RES-028": "1eaceec991f918d3",
+  "POL-RES-029": "842f3a5ecd78376c",
+  "POL-RES-030": "b6187557279f67ca",
+  "POL-RES-031": "2748da68ab5aca0c",
+  "POL-RES-032": "70c555a2bf076061",
+  "POL-RES-033": "54f35f770a950fc6",
+  "POL-RES-034": "4b3366dd00c07281",
+  "POL-RES-035": "0741fd92367ed320",
+  "POL-RUB-001": "ef10cb8558468076",
+  "POL-RUB-002": "1d07cb280c01413d",
+  "POL-RUB-003": "042585cfc65e4105",
+  "POL-RUB-004": "a3c0760c3176ab70",
+  "POL-RUB-005": "949b4f34333f0346",
+  "POL-RUB-006": "38065a3d65a802f8",
+  "POL-RUB-007": "56f51391bd1d9679",
+  "POL-RUB-008": "e58971759ea5a98a",
+  "POL-RUB-009": "e8a942647de2d00b",
+  "POL-RUB-010": "1ec1821973072e4b",
+  "POL-RUB-011": "176386598c4e0e0a",
+  "POL-RUB-012": "b949fbe2737d7ba8",
+  "POL-RUB-013": "a04b2b2817d753cb",
+  "POL-RUB-014": "c23eaa46ce8a9bc4",
+  "POL-RUB-015": "baec60b275129572",
+  "POL-RUB-016": "06bf05d22306ab75",
+  "POL-RUB-017": "079ab90dbeb9791e",
+  "POL-RUB-018": "a471659a03aed4f6",
+  "POL-RUB-019": "b9530d447e9b85f6",
+  "POL-RUB-020": "dd144943c315ac75",
+  "POL-RUB-021": "2a976c0ed46cfdaa",
+  "POL-RUB-022": "10ed45c4267dc3dc",
+  "POL-RUB-023": "2981133f2e1dff1a",
+  "POL-RUB-024": "87126e9c004944b5",
+  "POL-RUB-025": "0b15df42788063cc",
+  "POL-RUB-026": "b08dec9f39a47126",
+  "POL-RUB-027": "5a4b5c55a9d65c36",
+  "POL-RUB-028": "27bc3ddd2fb9081a",
+  "POL-RUB-029": "26ec1b751e3cc89f",
+  "POL-RUB-030": "b256d2d70869d431",
+  "POL-RUB-031": "04eec3d048873602",
+  "POL-RUB-032": "a0f9fea8a9e11770",
+  "POL-SUG-001": "dc0d043d821e2c55",
+  "POL-SUG-002": "794d023c099838d3",
+  "POL-SUG-003": "ccf1c454b508cbff",
+  "POL-SUG-004": "c71514a87e162b67",
+  "POL-SUG-005": "207a72b799aad7f4",
+  "POL-SUG-006": "0b47f42d08fd4d67",
+  "POL-SUG-007": "04d7e6012c89a6e4",
+  "POL-SUG-008": "2fbeda694e84cad8",
+  "POL-SUG-009": "09f0366321cd742d",
+  "POL-SUG-010": "463ea9da91042f47",
+  "POL-SUG-011": "5ef49f974e7da7dc",
+  "POL-SUG-012": "f7a8e4094e7ea230",
+  "POL-SUG-013": "5f4a5264abd9617a",
+  "POL-SUG-014": "562a94dddfc5070e",
+  "POL-SUG-015": "7b4d23c5166dd2ce",
+  "POL-SUG-016": "4a31d270ec24dbbb",
+  "POL-SUG-017": "cad87e476824c5a9",
+  "POL-SUG-018": "e257592213943f6e",
+  "POL-SUG-019": "be22ffba3fb93be8",
+  "POL-SUG-020": "bca68013b060e6c1",
+  "POL-SUG-021": "60ca6b35a0ab8847",
+  "POL-SUG-022": "58820cf99bce0304",
+  "POL-SUG-023": "f2b94648a2bbc8b9",
+  "POL-SUG-024": "f758d091c4e2a01e",
+  "POL-SUG-025": "35ca290f97ebe277",
+  "POL-SUG-026": "b848921a0026c912",
+  "POL-SUG-027": "e8c80a501579118b",
+  "POL-SUG-028": "49a507fc77d24c87",
+  "POL-SUG-029": "c28e0725ee15cc6a",
+  "POL-SUG-030": "f2537d2a5ea25657",
+  "POL-SUG-031": "39397c89e57469f4",
+  "POL-SUG-032": "85367597f6ffa189",
+  "POL-SUG-033": "9c5de547e98b587e",
+  "POL-SUG-034": "42be7f4a747f87f8",
+  "POL-SUG-035": "9b971b34b125bce2",
+  "POL-SUG-036": "8df36755bb159a96",
+  "POL-SUG-037": "0abb3d73b64b5f23",
+  "POL-SUG-038": "6bd9b477fa3125cc",
+  "POL-SUG-039": "11b4c7c2b4f3931b",
+  "POL-SUG-040": "9321aafed620f5b7",
+  "POL-SUG-041": "963e77728e669d1f",
+  "POL-SUG-042": "03688a3cab01fc41",
+  "POL-SUG-043": "6d9af3e67efe67e0",
+  "POL-SUG-044": "a9af2d19ee9cc31f",
+  "POL-SUG-045": "337b1ae55c2f1334",
+  "POL-SUG-046": "56dde8811f431f6c",
+  "POL-SUG-047": "b9e238360fd2bc23",
+  "POL-SUG-048": "c57aa371ab7bdd27",
+  "POL-SUG-049": "dfac9930e40c2ba5",
+  "POL-SUG-050": "b26ffb76015d3382",
+  "POL-SUG-051": "9a774555e4897ffd",
+  "POL-SUG-052": "fcd19cd7fd35804f",
+  "POL-SUG-053": "4ae66735d294acbf",
+  "POL-SUG-054": "83cdd466efb497bb",
+  "POL-SUG-055": "69605dd50a13ae8c",
+  "POL-SUG-056": "67b9c3c52c153883",
+  "THE-ACB-001": "81be8fc8a2a4cc3e",
+  "THE-ACB-002": "15519358d9b4d2da",
+  "THE-ACB-003": "1c9ad158d205f74a",
+  "THE-ACB-004": "ed8f516fe037ca96",
+  "THE-ACB-005": "4b6a3cb095b4cfef",
+  "THE-ACB-006": "fa7c364a6ced67e3",
+  "THE-ACB-007": "30407f045cabb5a4",
+  "THE-ACB-008": "44b485b3b2c784fd",
+  "THE-ACB-009": "edc347285072b466",
+  "THE-ACB-010": "84abc80163c932e9",
+  "THE-ACB-011": "c7a448c5280c5965",
+  "THE-ACB-012": "7ca58c895617f1be",
+  "THE-ACB-013": "2011c02604465940",
+  "THE-ACB-014": "8c78a040a055fe24",
+  "THE-ACB-015": "07268723260167e8",
+  "THE-ACB-016": "320936e8e933e782",
+  "THE-ACB-017": "d5b2af02f8cf838e",
+  "THE-ACB-018": "e9a494a70c020b10",
+  "THE-ACB-019": "702898e4a65dad6a",
+  "THE-ACB-020": "425ac1fcb8b54bc1",
+  "THE-ACB-021": "bac8f3052cba3947",
+  "THE-ACB-022": "7bd7eac81c358699",
+  "THE-ACB-023": "74598a3bf6fd4f74",
+  "THE-ACB-024": "bfab34fd5856dc20",
+  "THE-ACB-025": "b5d66c4199c0dee4",
+  "THE-ACB-026": "cd9263a5e988c269",
+  "THE-ACB-027": "5e807aed9a2e5752",
+  "THE-ACB-028": "550cbe0043748510",
+  "THE-ACB-029": "da1075bedd6daf2d",
+  "THE-ACB-030": "5708391ed2908ee3",
+  "THE-ACB-031": "e514b097569eb71c",
+  "THE-ACB-032": "81176b20b3324b63",
+  "THE-ACB-033": "0b5a073d452559bf",
+  "THE-ACB-034": "09f7462cc4f95293",
+  "THE-ACB-035": "46aedc08a6c69423",
+  "THE-ACB-036": "3844b580c7ee61b4",
+  "THE-ACB-037": "a539dae5b5df82fa",
+  "THE-ACB-038": "e3764c29a7968d06",
+  "THE-ACB-039": "f057e7bb8cb572d3",
+  "THE-ACB-040": "727ed60abf9b6d8a",
+  "THE-ACB-041": "5377d8882f68e516",
+  "THE-ACB-042": "6fcda5531cc9fa67",
+  "THE-ACB-043": "7083d64a738088a5",
+  "THE-ACB-044": "8dba7fcaec9b29fe",
+  "THE-ATM-001": "d23e6ab548cc6c4a",
+  "THE-ATM-002": "34ab3cab81c716e7",
+  "THE-ATM-003": "80a7a1c3f17d0099",
+  "THE-ATM-004": "badea62f10f71b72",
+  "THE-ATM-005": "224338da16f7bea6",
+  "THE-ATM-006": "0bc31426aa28c2bc",
+  "THE-ATM-007": "9056cf5581698307",
+  "THE-ATM-008": "032a0998c96f2b0f",
+  "THE-ATM-009": "515ad65b87cb12d7",
+  "THE-ATM-010": "15f99a9d0176709b",
+  "THE-ATM-011": "f8f633997241418d",
+  "THE-ATM-012": "21d86b26e7dcf2d2",
+  "THE-ATM-013": "2223f13a3889c626",
+  "THE-ATM-014": "b09a870f04c28e62",
+  "THE-ATM-015": "818463785e95ac59",
+  "THE-ATM-016": "94fc4ff1035c606b",
+  "THE-ATM-017": "161ea49d224c04a3",
+  "THE-ATM-018": "980683b8b1bd6793",
+  "THE-ATM-019": "2aa24579cdb2348e",
+  "THE-ATM-020": "0aa9dfe471cccbb9",
+  "THE-ATM-021": "51175110c7df568d",
+  "THE-ATM-022": "b714ce84b256766e",
+  "THE-ATM-023": "6263ee90d8f33fe6",
+  "THE-ATM-024": "b7e45abdb6118a09",
+  "THE-ATM-025": "d7ae4988fdc45982",
+  "THE-ATM-026": "d826dd6f21b6a75d",
+  "THE-ATM-027": "c943a709eac1a2ec",
+  "THE-ATM-028": "86abb4921f153a38",
+  "THE-ATM-029": "a7b3c6aa289e304e",
+  "THE-ATM-030": "42f74c82a2a41888",
+  "THE-ATM-031": "45416c420902d41f",
+  "THE-ATM-032": "58b27ebd98ed9d8c",
+  "THE-ATM-033": "1b51256bb9991a6b",
+  "THE-BND-001": "b2e36ffcf1095fea",
+  "THE-BND-002": "7615f8923486e1f5",
+  "THE-BND-003": "17e63e73e3a8bcaf",
+  "THE-BND-004": "58867b06c67cca7b",
+  "THE-BND-005": "2174e24816e7aad0",
+  "THE-BND-006": "946f3f74395106d3",
+  "THE-BND-007": "5753325cc033732e",
+  "THE-BND-008": "a0bdf6fceeffb38b",
+  "THE-BND-009": "9f6903544e5f33c5",
+  "THE-BND-010": "a643287579bcbaee",
+  "THE-BND-011": "1c95d6f0880df840",
+  "THE-BND-012": "c540b5a98560ee69",
+  "THE-BND-013": "8390d020b832879b",
+  "THE-BND-014": "b1cb317575f1848d",
+  "THE-BND-015": "ed1c9ab3b711be79",
+  "THE-BND-016": "35abb9905d1ddf0d",
+  "THE-BND-017": "0eb2c5ecca78c01d",
+  "THE-BND-018": "e5c0e686b0c36228",
+  "THE-BND-019": "ef13886e10554cae",
+  "THE-BND-020": "623155277e4a8fea",
+  "THE-BND-021": "cc2eda42addcc9f3",
+  "THE-BND-022": "82b0b4c5b6ea58b9",
+  "THE-BND-023": "22124f2986e1951b",
+  "THE-BND-024": "ca153f4b74234bee",
+  "THE-BND-025": "4e07fbe4fc5c3199",
+  "THE-BND-026": "935fb8b4d155def1",
+  "THE-BND-027": "e097e2b356cbf28e",
+  "THE-BND-028": "4e182a7e61c744e0",
+  "THE-BND-029": "22cad71f0f561432",
+  "THE-BND-030": "6d43c23a575f04ef",
+  "THE-BND-031": "7370a48aa30ed633",
+  "THE-BND-032": "bb869cad5fe86390",
+  "THE-BND-033": "2a674be5ffd7c18f",
+  "THE-BND-034": "0a484ee0c7f96e03",
+  "THE-BND-035": "f4648bc2483594e0",
+  "THE-BND-036": "ef5329526f0cc0ea",
+  "THE-BND-037": "c7441d3e8cdc4d98",
+  "THE-BND-038": "bd093fbf3b8a4c06",
+  "THE-BND-039": "dff3b25091032957",
+  "THE-BND-040": "a2d81fd939705734",
+  "THE-BND-041": "28fd71bce1156916",
+  "THE-BND-042": "c8c0447744da4099",
+  "THE-BND-043": "087b37682b75ba86",
+  "THE-BND-044": "6030da8695750c16",
+  "THE-BND-045": "0eb174910cea3c78",
+  "THE-BND-046": "040c0aac7f13ae6d",
+  "THE-BND-047": "a1ac9637170bb0a0",
+  "THE-BND-048": "c04145333374c7bf",
+  "THE-BND-049": "a9f4308916dbea09",
+  "THE-BND-050": "907e6a605986a11d",
+  "THE-BND-051": "3355156e9a8c595f",
+  "THE-BND-052": "b9ea21757fbc2048",
+  "THE-BND-053": "9c928b49ba0558f5",
+  "THE-BND-054": "ab19f876f855d7bf",
+  "THE-BND-055": "789572d906d0fb00",
+  "THE-BND-056": "7a3be872a77e93c3",
+  "THE-BND-057": "2ec58c0b98ed4cd7",
+  "THE-BND-058": "7595be3004f13740",
+  "THE-BND-059": "54249a03f7239860",
+  "THE-BND-060": "3f3d7a61e9787aa0",
+  "THE-BND-061": "3087e4fcfb7c166d",
+  "THE-BND-062": "f0cdc3aafbe8406c",
+  "THE-BND-063": "0d2e65f84edce46b",
+  "THE-BND-064": "754be5a1e4178d25",
+  "THE-BND-065": "9415b76731005259",
+  "THE-BND-066": "15b228d2ccd87d39",
+  "THE-BND-067": "69712ed409e615e4",
+  "THE-BND-068": "b94645fe36c08481",
+  "THE-BND-069": "7e92195902eed2d6",
+  "THE-BND-070": "5c22907e9c0af493",
+  "THE-BND-071": "66d90cc0d2b849b3",
+  "THE-BND-072": "6912978da547d047",
+  "THE-BND-073": "a7177e69304f8e67",
+  "THE-BND-074": "5d63aa599c0a24fb",
+  "THE-BND-075": "5fb28c1288b11338",
+  "THE-BND-076": "8bb96719145a4e58",
+  "THE-BND-077": "c676bad87b70298f",
+  "THE-BND-078": "d1aa13fdcf7b9bc2",
+  "THE-BND-079": "e7497ba33c85d515",
+  "THE-BND-080": "8a1410e1d7db3526",
+  "THE-BND-081": "7522f55baeadc1fe",
+  "THE-BND-082": "9ec81390047b99ac",
+  "THE-BND-083": "1bfd25180b0dc205",
+  "THE-BND-084": "f0cb89b5b7036e35",
+  "THE-BND-085": "8d74a5230cea499b",
+  "THE-BND-086": "db91a36e65b15cbf",
+  "THE-BND-087": "cb351cd8c6ecca5e",
+  "THE-BND-088": "5fcc10cb4a6082de",
+  "THE-BND-089": "98b1cd5e48107f3e",
+  "THE-BND-090": "c2ac15d47a17cb45",
+  "THE-BND-091": "c03263f2c768ae92",
+  "THE-BND-092": "dfd5cddc52d38a74",
+  "THE-BND-093": "12f2005e4cc3af11",
+  "THE-BND-094": "19adbcc4e05b7154",
+  "THE-BND-095": "f53f9109d0290bab",
+  "THE-BND-096": "e1237423ea3a9e57",
+  "THE-BND-097": "42151486e68c151c",
+  "THE-BND-098": "b1db3c8dcee0a17d",
+  "THE-BND-099": "eec8c4e347d93d4e",
+  "THE-BND-100": "5ac79ce76fdc42c3",
+  "THE-BND-101": "009a68ac4661aa01",
+  "THE-BND-102": "81c277adb863684a",
+  "THE-BND-103": "c856f6dfb17fbbe9",
+  "THE-BND-104": "691b3e17371ac9a9",
+  "THE-BND-105": "8017d6eaf592be68",
+  "THE-BND-106": "7dbacd0765854b5b",
+  "THE-BND-107": "b4af546da3e34a00",
+  "THE-BND-108": "f2c242dfc50f6134",
+  "THE-BND-109": "ab2c6be9a29d38fd",
+  "THE-BND-110": "33ce5cc3b35b6bae",
+  "THE-BND-111": "965700381d053f20",
+  "THE-BND-112": "7d1a5138b6ae7763",
+  "THE-BND-113": "e3f1d4f788966ee8",
+  "THE-BND-114": "4df2e9084d1dc00b",
+  "THE-ELC-001": "9d2a9e6c3273568a",
+  "THE-ELC-002": "3738ffbd9106e64a",
+  "THE-ELC-003": "ac4f4ff5ef4f28b2",
+  "THE-ELC-004": "9b23f40e76def104",
+  "THE-ELC-005": "b0f985d25854e97e",
+  "THE-ELC-006": "76ec3d0adec91a65",
+  "THE-ELC-007": "3de2b07946fcbab5",
+  "THE-ELC-008": "390fcdc9c45942d2",
+  "THE-ELC-009": "35cfd7ad3f85618b",
+  "THE-ELC-010": "7aed12926daf2b03",
+  "THE-ELC-011": "ba93e0a111d70b5d",
+  "THE-ELC-012": "1b09c017f706974c",
+  "THE-ELC-013": "e082c5e342a62ac3",
+  "THE-ELC-014": "7b5da9f78e97d8f0",
+  "THE-ELC-015": "d185941c57dcae70",
+  "THE-ELC-016": "03ae2ac1dec177d2",
+  "THE-ELC-017": "97b84cf0f645e9ef",
+  "THE-ELC-018": "bc69e18959c9a002",
+  "THE-ELC-019": "5c33fabcb66aa43c",
+  "THE-ELC-020": "892a9f7fce89a11e",
+  "THE-ELC-021": "573eac60cd61c363",
+  "THE-ELC-022": "c814194f1644e016",
+  "THE-ELC-023": "deb023dd7c18f78f",
+  "THE-ELC-024": "465e0bee1daab3f7",
+  "THE-ELC-025": "8ecba6d22467e82c",
+  "THE-ELC-026": "b73ccda9b39dc722",
+  "THE-ELC-027": "108c849345b58320",
+  "THE-ELC-028": "9cfcc7ca4bf481b1",
+  "THE-ELC-029": "b9e8a9bdd842e01f",
+  "THE-ELC-030": "3258c0b53eeb319a",
+  "THE-ELC-031": "5f3b5d4dd92c0956",
+  "THE-ELC-032": "91d74fea7634889c",
+  "THE-ELC-033": "e6ec8111546358ae",
+  "THE-ELC-034": "acd7043cef247ff0",
+  "THE-ELC-035": "6dfd4276a3a1183e",
+  "THE-ELC-036": "90d6507bfa674a51",
+  "THE-ELC-037": "50099cea22002232",
+  "THE-ELC-038": "fe97bcffd6117f0a",
+  "THE-ELC-039": "c4a2f0a9dc6c7652",
+  "THE-ELC-040": "bdfd809ee9c5899d",
+  "THE-ELC-041": "531276005ef335f8",
+  "THE-ELC-042": "b64a3a23e684a56d",
+  "THE-ELC-043": "b1a5b011c088db0e",
+  "THE-ELC-044": "b7365a3bbc589b4e",
+  "THE-ELC-045": "685d0b8161a33b53",
+  "THE-ELC-046": "a7d65ee0e4e3b767",
+  "THE-ELC-047": "9d21830607e6a114",
+  "THE-ELC-048": "29071c74228fc3c7",
+  "THE-ELC-049": "08751daf7d20d8fe",
+  "THE-ELC-050": "7f2f3f98b8f07bfe",
+  "THE-ELC-051": "a29ba26e14ba9b41",
+  "THE-ELC-052": "bcb737f6e9987579",
+  "THE-ELC-053": "b0f4d7278d7d6e94",
+  "THE-ELC-054": "6f79e732745512bd",
+  "THE-ELC-055": "21f87cb850f4ba96",
+  "THE-ELC-056": "05898856aa85cd1b",
+  "THE-ELC-057": "c8eadd051c50ce90",
+  "THE-ELC-058": "29180af2e4d84efc",
+  "THE-ELC-059": "ec82db62b8270c28",
+  "THE-ELC-060": "0d2488ee58dfc7ed",
+  "THE-ELC-061": "dbe4708e692d2efb",
+  "THE-ELC-062": "9b2062c92f5e1a64",
+  "THE-ELC-063": "976ace390dc615a5",
+  "THE-ELC-064": "25edf5fc0e38a721",
+  "THE-ELC-065": "313124cce9f29323",
+  "THE-ELC-066": "6093c79c1ad0506e",
+  "THE-ELC-067": "9c03b6996966d134",
+  "THE-ELC-068": "aa1125632ec58b62",
+  "THE-ELC-069": "a38904b8e6db510a",
+  "THE-ELC-070": "39ff625316f5efd7",
+  "THE-ELC-071": "1166e0c578c6fef9",
+  "THE-ELC-072": "5a2fb822cdd6eab0",
+  "THE-ELC-073": "a25952d2c711527d",
+  "THE-ELC-074": "518b43bab88c9628",
+  "THE-ELC-075": "8ca26bb908341062",
+  "THE-ELC-076": "ae10fe6fadca75ea",
+  "THE-ELC-077": "457ba4a9868d84dd",
+  "THE-ELC-078": "229a158acea3d25c",
+  "THE-ELC-079": "34246abadcc5d04c",
+  "THE-ELC-080": "b3a9c1400bdeadae",
+  "THE-ELC-081": "31f56cb89841e0f5",
+  "THE-ELC-082": "3c3a3e049c3ad28f",
+  "THE-ELC-083": "be1dedd22fbdc3b1",
+  "THE-ELC-084": "93cff93c749501af",
+  "THE-ELC-085": "933fadd93e4a9b59",
+  "THE-ELC-086": "9e84ac6bcaa4ead7",
+  "THE-ELC-087": "f1fe23c3b8cc8532",
+  "THE-ELC-088": "32f5c142b7849763",
+  "THE-ELC-089": "f8887c0e42869249",
+  "THE-ELC-090": "3afb5c55df01bef3",
+  "THE-ELC-091": "9d4f19660df12dbf",
+  "THE-ELC-092": "729dcaa81ab118a5",
+  "THE-ELC-093": "33cb59e50b84dcfa",
+  "THE-ELC-094": "d78ca3a793693663",
+  "THE-ELC-095": "29af8c5d5cdd37bc",
+  "THE-EQL-001": "e3abdc44cea3001d",
+  "THE-EQL-002": "b853150f78a7dfc8",
+  "THE-EQL-003": "8479fa5b43fc3510",
+  "THE-EQL-004": "52d23cdb73a800f2",
+  "THE-EQL-005": "790479efaa916552",
+  "THE-EQL-006": "0ed38edc243ab7c3",
+  "THE-EQL-007": "79d841b40d94b738",
+  "THE-EQL-008": "eb45ba3e1575dd13",
+  "THE-EQL-009": "3ef7b2c06b4c342d",
+  "THE-EQL-010": "6cf0c679bd476df1",
+  "THE-EQL-011": "207e3856887c7ae2",
+  "THE-EQL-012": "43827d2fd3daf363",
+  "THE-EQL-013": "4ac2d3f9e28f03ee",
+  "THE-EQL-014": "2ed3215ff52e394c",
+  "THE-EQL-015": "aa34550063fe23ca",
+  "THE-EQL-016": "c94f74a81818a9d6",
+  "THE-EQL-017": "6853d22685d6ecdf",
+  "THE-EQL-018": "8e1dd1a29292f5ee",
+  "THE-EQL-019": "6d29721be8437778",
+  "THE-EQL-020": "5f694057ca5b7508",
+  "THE-EQL-021": "ad52502013a499f3",
+  "THE-EQL-022": "71838d81c6eeb00c",
+  "THE-EQL-023": "4afc5d480f0281fd",
+  "THE-EQL-024": "6024981a04d72959",
+  "THE-EQL-025": "2fa11838b977a363",
+  "THE-EQL-026": "f08105bd9b3dd9e4",
+  "THE-EQL-027": "aa8a448dddc953a9",
+  "THE-EQL-028": "e5a245a39c638832",
+  "THE-EQL-029": "22ace31360eea492",
+  "THE-EQL-030": "cf86811b078e66d9",
+  "THE-EQL-031": "786c175e558345fd",
+  "THE-EQL-032": "8e3e8475e57dadac",
+  "THE-EQL-033": "3c2637cab297b01c",
+  "THE-EQL-034": "8ac0a8cfaa4d14db",
+  "THE-EQL-035": "36ddec61186c969e",
+  "THE-EQL-036": "fce94dd4353a14e5",
+  "THE-EQL-037": "402a7ae5d2915ff3",
+  "THE-EQL-038": "ab4992e7f124884a",
+  "THE-EQL-039": "5e78774de0b7c860",
+  "THE-EQL-040": "0f0e112756ae8b80",
+  "THE-EQL-041": "14e2ab3db2a4cd66",
+  "THE-EQL-042": "a4c46093cd917744",
+  "THE-EQL-043": "23835bbbb448ff1b",
+  "THE-EQL-044": "f5f9d7156d15ac3e",
+  "THE-EQL-045": "498fc98537c79513",
+  "THE-EQL-046": "4c248cd03ec35e69",
+  "THE-EQL-047": "779c2eda33436347",
+  "THE-EQL-048": "49deba01ce5243e1",
+  "THE-EQL-049": "9dee4cf3af6558e3",
+  "THE-EQL-050": "cbddecb3db87b079",
+  "THE-EQL-051": "4a19b82641e58038",
+  "THE-EQL-052": "d3f14741514a1c2c",
+  "THE-EQL-053": "d9a822a22b92afc9",
+  "THE-EQL-054": "412fafc502f7e202",
+  "THE-EQL-055": "956b4dbce4c785a7",
+  "THE-EQL-056": "83f805af31caf7a6",
+  "THE-EQL-057": "3778cc242cda6cb4",
+  "THE-EQL-058": "a5696e9d7fa9db86",
+  "THE-EQL-059": "358aadc2eac6c722",
+  "THE-EQL-060": "fe272616b7e1e363",
+  "THE-EQL-061": "027653a7e9847133",
+  "THE-EQL-062": "50de683058fe82bc",
+  "THE-EQL-063": "6ca9549083a14e46",
+  "THE-EQL-064": "3be9072f47c67db2",
+  "THE-EQL-065": "98205283e3241983",
+  "THE-EQL-066": "3e9d705da704d70f",
+  "THE-EQL-067": "43ea32bf2324d5d8",
+  "THE-EQL-068": "a0b08f33b01d251d",
+  "THE-EQL-069": "ea8c44fae5aa08e2",
+  "THE-EQL-070": "3f7bf20a94b12aea",
+  "THE-EQL-071": "eb53a577b2b91731",
+  "THE-EQL-072": "1893c8ab3e583f4d",
+  "THE-EQL-073": "fb394768a00199ee",
+  "THE-EQL-074": "62f2ffc34b973406",
+  "THE-EQL-075": "0274d8140cfaeadb",
+  "THE-EQL-076": "3508c45d10027c59",
+  "THE-EQL-077": "f5bf10c364809c9e",
+  "THE-EQL-078": "c6783b40fa47d514",
+  "THE-EQL-079": "b56019f1a0464fdd",
+  "THE-EQL-080": "3048207446148097",
+  "THE-EQL-081": "c15693230a656843",
+  "THE-EQL-082": "8cce9513e1772ed7",
+  "THE-EQL-083": "76877a50002288b1",
+  "THE-EQL-084": "abe964bb9ee0291f",
+  "THE-EQL-085": "4abbd85dc1e4ca61",
+  "THE-EQL-086": "f370b6615be1704f",
+  "THE-EQL-087": "d023c47b5d2dd2e7",
+  "THE-EQL-088": "abfff213beb86725",
+  "THE-EQL-089": "5db1f22d20aef463",
+  "THE-EQL-090": "742afe00f679086e",
+  "THE-EQL-091": "483f4b3ecc03bc59",
+  "THE-EQL-092": "8280bf81dd72fd09",
+  "THE-EQL-093": "adc55806de5f97c7",
+  "THE-EQL-094": "49c61df6b33500c6",
+  "THE-EQL-095": "5ff219ede38b2913",
+  "THE-EQL-096": "8ea2d25c880f895c",
+  "THE-EQL-097": "ab1671064fa5c50b",
+  "THE-EQL-098": "358a786764978097",
+  "THE-EQL-099": "85c9d75abdb963fe",
+  "THE-EQL-100": "a241a079be930e18",
+  "THE-EQL-101": "c3b1b8f87e55e992",
+  "THE-EQL-102": "6b19f8dc32ec41de",
+  "THE-EQL-103": "b7b56c2fb1803761",
+  "THE-EQL-104": "38a3905752c8a455",
+  "THE-EQL-105": "1c30f01012f05440",
+  "THE-EQL-106": "137fa201f1c436f9",
+  "THE-EQL-107": "1b79eb7d3e616fb5",
+  "THE-EQL-108": "820c4d0cda142921",
+  "THE-EQL-109": "72e372193eb7f2ee",
+  "THE-EQL-110": "0bf30eab097dd7f8",
+  "THE-EQL-111": "173358a08efdb7e4",
+  "THE-EQL-112": "2a293bd5e029e3f7",
+  "THE-EQL-113": "1f80a8e51054a3c7",
+  "THE-EQL-114": "010c2d95956d194c",
+  "THE-EQL-115": "59b24c805fdee172",
+  "THE-EQL-116": "d5a95fa3cf5a5779",
+  "THE-EQL-117": "d9647c3f7c267686",
+  "THE-EQL-118": "82eed4428bed9ce9",
+  "THE-EQL-119": "b399b8e2619077b5",
+  "THE-EQL-120": "8a5aee474d4e902b",
+  "THE-EQL-121": "0b93753ff81b9766",
+  "THE-EQL-122": "3045f666cec80ef2",
+  "THE-EQL-123": "5848f8b6738dd254",
+  "THE-EQL-124": "c6e587c971dce322",
+  "THE-EQL-125": "f551aaf79b030fd9",
+  "THE-EQL-126": "cf8d5538d81584da",
+  "THE-EQL-127": "5e9c89cc1e7eba73",
+  "THE-EQL-128": "110669a4a3375088",
+  "THE-EQL-129": "40d8bb0c03581027",
+  "THE-EQL-130": "95d0c0747beef766",
+  "THE-EQL-131": "2c9d3b194c74bae9",
+  "THE-EQL-132": "e428c72b7bc43e12",
+  "THE-EQL-133": "9f648fe1e5ce60e9",
+  "THE-EQL-134": "791fa1c7ff20a46d",
+  "THE-EQL-135": "7aec89222dd77616",
+  "THE-EQL-136": "62b8fe108f1e6df7",
+  "THE-EQL-137": "2dc20fa9d43e7ae1",
+  "THE-EQL-138": "575e4e617b474794",
+  "THE-EQL-139": "00af92545593af62",
+  "THE-EQL-140": "09ec2079b65270a3",
+  "THE-EQL-141": "f6279eea58878989",
+  "THE-EQL-142": "f666918f2b7af52c",
+  "THE-EQL-143": "97c7d2e9a24b914e",
+  "THE-EQL-144": "00ec7b790a0975a4",
+  "THE-EQL-145": "9cfdbbb86a43b819",
+  "THE-EQL-146": "ef4adf71b87897c3",
+  "THE-EQL-147": "c2a492236a8f6fb3",
+  "THE-EQL-148": "5d966f3b7b81b1d9",
+  "THE-EQL-149": "dd71cd213c5a5ecd",
+  "THE-EQL-150": "d3d03316f1119d89",
+  "THE-EQL-151": "289008dc6532eeb9",
+  "THE-EQL-152": "2a69dc20f09ff1d0",
+  "THE-EQL-153": "04eb12de239c0dd5",
+  "THE-EQL-154": "53ffd9d7797068b2",
+  "THE-EQL-155": "d5986c14f670a97d",
+  "THE-EQL-156": "5f2020eb6300207b",
+  "THE-EQL-157": "fc0e10711d6d1e7a",
+  "THE-EQL-158": "bc2e81c08004ec5a",
+  "THE-EQL-159": "0ff4f37bf33bd6ce",
+  "THE-EQL-160": "3f36a2f2233b9c73",
+  "THE-EQL-161": "f5b9f5e7dbfb4d3a",
+  "THE-EQL-162": "c1761a3abb143c3b",
+  "THE-EQL-163": "d5a01b639031edf0",
+  "THE-EQL-164": "76fc8bd806901ce8",
+  "THE-EQL-165": "2ec8d74226e217fa",
+  "THE-GAS-001": "3c9f4221ce4ce7b1",
+  "THE-GAS-002": "8d442a0b4c7b75e1",
+  "THE-GAS-003": "731417b594fd62f1",
+  "THE-GAS-004": "7e365b0e0c3f7c66",
+  "THE-GAS-005": "e4ed75e3a55d9d3a",
+  "THE-GAS-006": "1b27915dafdc3c22",
+  "THE-GAS-007": "655975cdaf19f87f",
+  "THE-GAS-008": "f1dc774a0546b1a6",
+  "THE-GAS-009": "a34877b1cf019969",
+  "THE-GAS-010": "6d94a61e620f65af",
+  "THE-GAS-011": "9177c9a486bb61fe",
+  "THE-GAS-012": "5bc6eaabfc331d36",
+  "THE-GAS-013": "da0eee726878b5a9",
+  "THE-GAS-014": "c0c1f2b088b5cfdd",
+  "THE-GAS-015": "7669bd7b4a1122a9",
+  "THE-GAS-016": "76550adeb2a83f03",
+  "THE-GAS-017": "0a52579a6b743aea",
+  "THE-GAS-018": "575420e10a770c0f",
+  "THE-GAS-019": "a8e0bea80fa3cd9a",
+  "THE-GAS-020": "8770c89afc4d2e56",
+  "THE-GAS-021": "21167d9060d950dc",
+  "THE-GAS-022": "6eebe62413ac9236",
+  "THE-GAS-023": "ae5900db49192c42",
+  "THE-GAS-024": "6a3b483c315ad0b2",
+  "THE-GAS-025": "536b2cb380bcc04f",
+  "THE-GAS-026": "019036e7ee9c244a",
+  "THE-GAS-027": "471a28afc11e7efd",
+  "THE-GAS-028": "e60605b8fc247621",
+  "THE-GAS-029": "9c94e1a3bd61343e",
+  "THE-GAS-030": "98862009f07db967",
+  "THE-GAS-031": "e9a03434179a8d06",
+  "THE-GAS-032": "0c41a0a3da64e549",
+  "THE-GAS-033": "7dce7ce9aaf3acad",
+  "THE-GAS-034": "d854e4d4da5896bf",
+  "THE-GAS-035": "15eb53a5e204f4dc",
+  "THE-GAS-036": "256eb25a0cad6023",
+  "THE-GAS-037": "4557ef979034f877",
+  "THE-GAS-038": "0842aeb0a17ddf77",
+  "THE-GAS-039": "7192dc5498082cf5",
+  "THE-GAS-040": "715b7ad4a1199e75",
+  "THE-GAS-041": "9c20b01dd2095d06",
+  "THE-GAS-042": "8ea009035fadd166",
+  "THE-GAS-043": "1b5f0398ebb1dfb0",
+  "THE-GAS-044": "e72d2184e4a459d4",
+  "THE-GAS-045": "7c1a8d4fd47c8eb5",
+  "THE-GAS-046": "cbcb3f897e5c9804",
+  "THE-GAS-047": "6dee090d3c5b16e6",
+  "THE-GAS-048": "ca4c106f3e8504b6",
+  "THE-GAS-049": "504b1944adc07808",
+  "THE-GAS-050": "d6e5d8e1f634b7e0",
+  "THE-GAS-051": "59f46bc004ffebd6",
+  "THE-GAS-052": "e489ffc073318967",
+  "THE-GAS-053": "e0d049e3cf3bc908",
+  "THE-GAS-054": "c026c81676274901",
+  "THE-GAS-055": "2f5f34266c7920c9",
+  "THE-GAS-056": "60952a1737a05a62",
+  "THE-GAS-057": "426399ed5fc0e810",
+  "THE-GAS-058": "21a298ce8f18b718",
+  "THE-GAS-059": "52f8fd380dad3c65",
+  "THE-GAS-060": "0ca572eec8ee9b7e",
+  "THE-GAS-061": "ee06384cd94945e4",
+  "THE-GAS-062": "d14173444583fa7c",
+  "THE-GAS-063": "b5e9cc4cb4bff24a",
+  "THE-GAS-064": "be42e63bb1a20504",
+  "THE-GAS-065": "11e268aef06d092b",
+  "THE-GAS-066": "63db0f44029cff2e",
+  "THE-GAS-067": "4d164f3d830f673d",
+  "THE-GAS-068": "3ef5a5b47ac21176",
+  "THE-GAS-069": "3b75fb033dcc5c80",
+  "THE-GAS-070": "8d9ead214d819ee8",
+  "THE-GAS-071": "0c0b42037c23f2eb",
+  "THE-GAS-072": "900a4f633e2ae4a8",
+  "THE-GAS-073": "46c0b0fc0fefb2d4",
+  "THE-GAS-074": "70483aba8c9ef00c",
+  "THE-ION-001": "b775926d107b815e",
+  "THE-ION-002": "5fca98dc5457234d",
+  "THE-ION-003": "f60ddd5765eedd34",
+  "THE-ION-004": "09eeafe56aad03fe",
+  "THE-ION-005": "d84100c4a4763c62",
+  "THE-ION-006": "9a290a8d64a50671",
+  "THE-ION-007": "d12eb1330bd3be88",
+  "THE-ION-008": "1c773391215668a6",
+  "THE-ION-009": "b8432ffd44d479a7",
+  "THE-ION-010": "0415c9dbb2cda4a4",
+  "THE-ION-011": "8ce7131ee6d923fa",
+  "THE-ION-012": "d644804318aeaead",
+  "THE-ION-013": "87cecc388459906f",
+  "THE-ION-014": "e704b65b7aed38f0",
+  "THE-ION-015": "265ddf6fb361e89c",
+  "THE-ION-016": "54e67d01645435ea",
+  "THE-ION-017": "cfd03141306aed45",
+  "THE-ION-018": "26ca9083bb78c71e",
+  "THE-ION-019": "6fdeacaa6fe3f851",
+  "THE-ION-020": "61e805115f20a566",
+  "THE-ION-021": "24ce2c464b79a430",
+  "THE-ION-022": "e4108d24f5f21741",
+  "THE-ION-023": "60ac66c77a5aa36f",
+  "THE-ION-024": "d66d89eccd5fbd51",
+  "THE-ION-025": "000316d3ac22ac08",
+  "THE-ION-026": "abc58394c0a0c493",
+  "THE-ION-027": "a3a767ce3855e5ee",
+  "THE-ION-028": "631f84617833c5d5",
+  "THE-ION-029": "61bccab4432ee6e4",
+  "THE-ION-030": "c300e2d70960112d",
+  "THE-ION-031": "c9884c4dd91707a4",
+  "THE-ION-032": "f7f3dfc2e9d7e990",
+  "THE-ION-033": "47b4e27b3ff13750",
+  "THE-ION-034": "5f2195701c2daed6",
+  "THE-ION-035": "47067523a9858c85",
+  "THE-ION-036": "cc341ccc91aa6852",
+  "THE-ION-037": "f9a3cc2a3e88560b",
+  "THE-ION-038": "4c924db8cd9b37c0",
+  "THE-ION-039": "e2c6a5df94381094",
+  "THE-ION-040": "ea1986f9f724beb5",
+  "THE-ION-041": "63dc6944715f8961",
+  "THE-ION-042": "906d14f3a05b0c54",
+  "THE-ION-043": "fe9cdd21515b32b2",
+  "THE-ION-044": "d333342134232411",
+  "THE-ION-045": "078004b847ecf83c",
+  "THE-ION-046": "0fd5fbb4a8d9a1b3",
+  "THE-ION-047": "82819d5959d9ee38",
+  "THE-ION-048": "597d7f43ac8e2689",
+  "THE-ION-049": "100fdf284ba605c1",
+  "THE-ION-050": "0be1883605ba2ff0",
+  "THE-ION-051": "e03fc37970beb81f",
+  "THE-ION-052": "0e35811faa55d0d5",
+  "THE-ION-053": "d8aa4cfbb2ce615f",
+  "THE-ION-054": "b9da24854f1c9da7",
+  "THE-ION-055": "df4631149857f6de",
+  "THE-ION-056": "2aa116f529fd9a74",
+  "THE-ION-057": "d2d8d8df703bbd7e",
+  "THE-ION-058": "bec165b4c92b9f76",
+  "THE-ION-059": "919fe8e7e3de393c",
+  "THE-ION-060": "69fe8383163605f9",
+  "THE-ION-061": "fa0f43758e752056",
+  "THE-ION-062": "4741e2b744ac79a0",
+  "THE-ION-063": "45d0d4db70a9a315",
+  "THE-ION-064": "63a3a962bf6b6926",
+  "THE-ION-065": "0e6090747b662adb",
+  "THE-ION-066": "0b2765cba3ec85eb",
+  "THE-ION-067": "69a9170cf24de27b",
+  "THE-ION-068": "cd96f05489450973",
+  "THE-ION-069": "cbdefb346684cbea",
+  "THE-ION-070": "86e74d27d82c4f73",
+  "THE-ION-071": "c205cbd1d529d4f4",
+  "THE-ION-072": "4ef52b2b1b903653",
+  "THE-ION-073": "b72e864731bfe68e",
+  "THE-ION-074": "64a7742caa52b3b2",
+  "THE-ION-075": "d944c1844bf6bc80",
+  "THE-ION-076": "c85165ce0705d66d",
+  "THE-ION-077": "d06c6c51f7c148c2",
+  "THE-ION-078": "205a3f51567b93a4",
+  "THE-ION-079": "d401db5c5b75e024",
+  "THE-ION-080": "1ae1203260a0b5b0",
+  "THE-ION-081": "0b16ea645fe53e8e",
+  "THE-ION-082": "b93a9c1e2c434509",
+  "THE-ION-083": "ae0c0a5f1fe69325",
+  "THE-ION-084": "664a6c11149a8d90",
+  "THE-ION-085": "1b48376dfe39f56f",
+  "THE-ION-086": "f572806c07730500",
+  "THE-ION-087": "285fb3127b1d8e31",
+  "THE-ION-088": "2dd9f697088f938c",
+  "THE-ION-089": "bb09afec44ca8e88",
+  "THE-ION-090": "51fd308bd0c0f12b",
+  "THE-ION-091": "4d8e8ae0c1e37185",
+  "THE-ION-092": "45bb1e2bf58aad62",
+  "THE-ION-093": "b70227bc18eab351",
+  "THE-ION-094": "a237b59e6914f268",
+  "THE-ION-095": "c3d248ea590a7b51",
+  "THE-ION-096": "929e3c0cda4b3a16",
+  "THE-ION-097": "dc685b0494f0f7ef",
+  "THE-ION-098": "d3f87b1f57410e15",
+  "THE-ION-099": "db36f8705d200b1e",
+  "THE-ION-100": "479a9627d88cb428",
+  "THE-ION-101": "186cdea95bfa84d5",
+  "THE-ION-102": "c6f600ad8e3359c8",
+  "THE-ION-103": "e5685dd0f634b1dd",
+  "THE-ION-104": "8ae8ddebca1a3abb",
+  "THE-ION-105": "8c90352c82dfb419",
+  "THE-ION-106": "68d072d55e2a3379",
+  "THE-ION-107": "42269c25f5ebe56a",
+  "THE-ION-108": "3026315ac792d78a",
+  "THE-ION-109": "316578def12bbf43",
+  "THE-ION-110": "1ac8f9cd6c31d639",
+  "THE-ION-111": "486aef696cd96a3b",
+  "THE-ION-112": "ae222bfca31aa3d8",
+  "THE-ION-113": "74fc8e0b2dac4ef0",
+  "THE-ION-114": "78eb65f754e6e98a",
+  "THE-ION-115": "fce1c00c41d6e078",
+  "THE-ION-116": "2a505074e3624e88",
+  "THE-ION-117": "e538e518acf7df13",
+  "THE-ION-118": "00ffe668edef0f21",
+  "THE-ION-119": "cbffe65746b3355a",
+  "THE-ION-120": "f0f9d4cc13d17a87",
+  "THE-ION-121": "c522c2ca73565f5a",
+  "THE-ION-122": "3ea7adb30721345f",
+  "THE-MOL-001": "3380f8eeaf26b8d0",
+  "THE-MOL-002": "b63ba6af59e63096",
+  "THE-MOL-003": "14bf137db5cbfccc",
+  "THE-MOL-004": "6c969081df8f0d98",
+  "THE-MOL-005": "5462e48f4c408cd0",
+  "THE-MOL-006": "77510100ad803e3f",
+  "THE-MOL-007": "c70d5bd97e79da01",
+  "THE-MOL-008": "660b13a8a2ffdb68",
+  "THE-MOL-009": "311942abdff8e85b",
+  "THE-MOL-010": "4ee46cde62b2e2b3",
+  "THE-MOL-011": "4df8b77c2c069858",
+  "THE-MOL-012": "459e5a6633c60542",
+  "THE-MOL-013": "1e18fbdfa6d30c4b",
+  "THE-MOL-014": "1478363c2c2bd998",
+  "THE-MOL-015": "24a9f883863c9644",
+  "THE-MOL-016": "800008e676fa0513",
+  "THE-MOL-017": "a26d5cad0171e36b",
+  "THE-MOL-018": "9eecb7cd71ca05cd",
+  "THE-MOL-019": "b7b881e8ff3f2b22",
+  "THE-MOL-020": "798ca22daa6a0278",
+  "THE-MOL-021": "44b2b9af7ea72c41",
+  "THE-MOL-022": "b4fd83b8657f63bf",
+  "THE-MOL-023": "fe8b6ec0bd32c2db",
+  "THE-MOL-024": "75dcead3a6bb1168",
+  "THE-MOL-025": "e4c4918ef1284fc0",
+  "THE-MOL-026": "9c779fd9905edca8",
+  "THE-MOL-027": "9533b0678f22221b",
+  "THE-MOL-028": "94473fd4025c5a72",
+  "THE-MOL-029": "08b20a1113cae537",
+  "THE-MOL-030": "2489c10ecbc1dd69",
+  "THE-MOL-031": "7414669655cb879f",
+  "THE-MOL-032": "d065a351af6e30eb",
+  "THE-MOL-033": "482458d46cd6829e",
+  "THE-MOL-034": "f2d79371a587f1ef",
+  "THE-MOL-035": "02cd4153fc654e5a",
+  "THE-MOL-036": "775a334e265f84ad",
+  "THE-MOL-037": "4bbb289ff13e2453",
+  "THE-MOL-038": "3c5eeb035fd13f71",
+  "THE-MOL-039": "5588c8deae53fb74",
+  "THE-MOL-040": "ad7228aa84b4eed4",
+  "THE-MOL-041": "f99b7cf33add90b2",
+  "THE-MOL-042": "0289a5462c83e968",
+  "THE-MOL-043": "bbc1d8f3acd7d462",
+  "THE-MOL-044": "f1e1e5f49f7f0902",
+  "THE-MOL-045": "da8a8bfae42203fb",
+  "THE-MOL-046": "8e5a34db6988d697",
+  "THE-MOL-047": "f3599dc5920f5f1e",
+  "THE-MOL-048": "575624948bfbdf4c",
+  "THE-MOL-049": "58a2c0fd99a81c23",
+  "THE-MOL-050": "fb4d7c14647676bc",
+  "THE-MOL-051": "c4e9d41bbd205c6d",
+  "THE-MOL-052": "6138ba098b6291c9",
+  "THE-MOL-053": "3b1738ed9ea1c6e5",
+  "THE-PER-001": "203133e0cfc5c6fb",
+  "THE-PER-002": "dcc4b0966efb5cf1",
+  "THE-PER-003": "1e9f2641ea7caad5",
+  "THE-PER-004": "10ee4eb245da8349",
+  "THE-PER-005": "dcbadb38ca9dbb79",
+  "THE-PER-006": "4bf1a5a269503443",
+  "THE-PER-007": "9c9e6d7b300fb253",
+  "THE-PER-008": "c785748a0ab8046a",
+  "THE-PER-009": "1333a7d75080dcdb",
+  "THE-PER-010": "5e8b528cda4ff974",
+  "THE-PER-011": "11032b718518088d",
+  "THE-PER-012": "e9d53cf1e358091d",
+  "THE-PER-013": "e500220e6ee8658b",
+  "THE-PER-014": "32ca7dd21e53f48a",
+  "THE-PER-015": "8e5e55a3cc799937",
+  "THE-PER-016": "844d7ccfe81154e8",
+  "THE-PER-017": "8bf21d42a9f1d84b",
+  "THE-PER-018": "9474e2e890f75dbd",
+  "THE-PER-019": "4451748932b33ad0",
+  "THE-RDX-001": "fca4122a629be710",
+  "THE-RDX-002": "fefbdd8cd7ffdeaf",
+  "THE-RDX-003": "7d4351e5e9e0993c",
+  "THE-RDX-004": "ebde9287765d02d9",
+  "THE-RDX-005": "64db6bcec65b4a9d",
+  "THE-RDX-006": "e2a813481a6d36e3",
+  "THE-RDX-007": "3371882c78b5a1ef",
+  "THE-RDX-008": "c45f92bcb19b3a19",
+  "THE-RDX-009": "5d1acd4efcc61ef0",
+  "THE-RDX-010": "53cd504dffcb6e11",
+  "THE-RDX-011": "630f27679585c08c",
+  "THE-RDX-012": "61f5031e68283c4a",
+  "THE-RDX-013": "855c9d45dfdc5b4d",
+  "THE-RDX-014": "3521fb60e94b792c",
+  "THE-RDX-015": "e44f57cd69cc43b8",
+  "THE-RDX-016": "5a9359b47ebcf3d0",
+  "THE-RDX-017": "200099c1cce9f403",
+  "THE-RDX-018": "5cc7a98d5ac9c2e9",
+  "THE-RDX-019": "bcbf8b4cbbe6af5f",
+  "THE-RDX-020": "49cf925e97b34004",
+  "THE-RDX-021": "4c4dbd925790e168",
+  "THE-RDX-022": "e993e2fae5b96637",
+  "THE-RDX-023": "8b9120bc7310c994",
+  "THE-RDX-024": "576c55afd61ab03d",
+  "THE-RDX-025": "722be23be3c99aee",
+  "THE-RDX-026": "22547de9f6a29999",
+  "THE-RDX-027": "f582becc979500a7",
+  "THE-RDX-028": "c62f1c5f98a27905",
+  "THE-RDX-029": "87f580dfc98bbc9c",
+  "THE-RDX-030": "03e6d1052921de23",
+  "THE-RDX-031": "586a785ec8a44085",
+  "THE-RDX-032": "07466c7b7e3a4dc8",
+  "THE-RDX-033": "3564b43957cb95d0",
+  "THE-RDX-034": "42250d5bdf27f1cb",
+  "THE-RDX-035": "c5eb5c54da4d3124",
+  "THE-RDX-036": "b7ea9a0be26ad8d2",
+  "THE-RDX-037": "f74ce604ff7ed607",
+  "THE-RDX-038": "9676d08595dc03b1",
+  "THE-RDX-039": "1014dd84f09b5254",
+  "THE-RDX-040": "c368f39464e3556a",
+  "THE-RDX-041": "b2f5726cc9d1de9a",
+  "THE-RDX-042": "93bf0fc8aa62f83e",
+  "THE-RDX-043": "60a0c661975b39af",
+  "THE-RDX-044": "39a6e437d4e54ce3",
+  "THE-RDX-045": "42c2ae5ba59907b4",
+  "THE-RDX-046": "ae5bae8f465dea40",
+  "THE-RDX-047": "f15dcde628dccde2",
+  "THE-RDX-048": "3e10c37b050cb516",
+  "THE-RDX-049": "9972e26efc22a49f",
+  "THE-RDX-050": "ad74ed848da456bc",
+  "THE-RDX-051": "e068f19384f9d489",
+  "THE-RDX-052": "293d18483e0d4ea9",
+  "THE-RDX-053": "3684182d786c5836",
+  "THE-RDX-054": "f110e8ef782b95b2",
+  "THE-RDX-055": "bd7dfde540037164",
+  "THE-RDX-056": "fe16a2e89f99c931",
+  "THE-SOL-001": "876957b5c4fb5969",
+  "THE-SOL-002": "84f47b62b5d12d3e",
+  "THE-SOL-003": "9ba095f383f7b5c2",
+  "THE-SOL-004": "2c411e103c9658ea",
+  "THE-SOL-005": "89659a2420ae3142",
+  "THE-SOL-006": "fbb2c24f747f0e24",
+  "THE-SOL-007": "cdd1e374e31221c2",
+  "THE-SOL-008": "472bfdfd1c3245ee",
+  "THE-SOL-009": "f6de506d60ff84e5",
+  "THE-SOL-010": "f3415f13bc68090c",
+  "THE-SOL-011": "4ecd985ec09fc048",
+  "THE-SOL-012": "84085d453ae33907",
+  "THE-SOL-013": "5c99e266e1d382e7",
+  "THE-SOL-014": "d8c8501e83b22cb1",
+  "THE-SOL-015": "3963d81d0ad3678d",
+  "THE-SOL-016": "864130e7a0d2c9b4",
+  "THE-SOL-017": "3247502b3a00e4f0",
+  "THE-SOL-018": "fd7c13ba0ce136aa",
+  "THE-SOL-019": "c33b0618a45b9473",
+  "THE-SOL-020": "815482110843e37b",
+  "THE-SOL-021": "165eae1ab5a355cf",
+  "THE-SOL-022": "c7ffac2722a74098",
+  "THE-SOL-023": "005deeb2e06d85cd",
+  "THE-SOL-024": "1a8fb5a7c4fae8a9",
+  "THE-SOL-025": "4e2b499c10ebdaa5",
+  "THE-SOL-026": "f014c9dd086565b3",
+  "THE-SOL-027": "baf79ddc410a4738",
+  "THE-SOL-028": "de1cf0cea3a8e8cb",
+  "THE-SOL-029": "4dbbeaed33c3eac7",
+  "THE-SOL-030": "0d43ac49b0f08a6d",
+  "THE-SOL-031": "7cd80b6f6e6de409",
+  "THE-SOL-032": "c8f0bac11abc6d27",
+  "THE-SOL-033": "fab0dbbaeb89195e",
+  "THE-SOL-034": "58c7b1be4f8ab018",
+  "THE-SOL-035": "0f6385309bfb3e41",
+  "THE-SOL-036": "15b791a1c4311793",
+  "THE-SOL-037": "2383c914109765c3",
+  "THE-SOL-038": "9f089f77c4b548ff",
+  "THE-SOL-039": "c699a98fa18fba7a",
+  "THE-SOL-040": "c98d4143edd856cb",
+  "THE-SOL-041": "4679d62a453c61f0",
+  "THE-SOL-042": "1422b10ce0d89aec",
+  "THE-SOL-043": "0435ad18441a31b2",
+  "THE-SOL-044": "7faee49c1f16cd22",
+  "THE-SOL-045": "6e5492dccdfe8e3b",
+  "THE-SOL-046": "239ca000eba9d590",
+  "THE-SOL-047": "f973e7658d2b131e",
+  "THE-SOL-048": "c98ebcf298cfdd55",
+  "THE-SOL-049": "ef25981fb1a90d7f",
+  "THE-SOL-050": "c4d312ea3d2ffcd5",
+  "THE-SOL-051": "cde216a531eb9c04",
+  "THE-SOL-052": "a178b47fe99cdf43",
+  "THE-SOL-053": "6c65796c7897d56e",
+  "THE-SOL-054": "04a7595aea7f5295",
+  "THE-SOL-055": "6f667d42a7a08eea",
+  "THE-SOL-056": "037dba03d71c0651",
+  "THE-SOL-057": "c250fea35bdffe95",
+  "THE-SOL-058": "326f616b9e410a45",
+  "THE-SOL-059": "cec214d06991f866",
+  "THE-SOL-060": "c09b303257320098",
+  "THE-SOL-061": "b09a1de536f46e07",
+  "THE-SOL-062": "f3ad086a1120ec1d",
+  "THE-SOL-063": "3ea3178779e9e0b7",
+  "THE-SOL-064": "4d2a8fc31c6a4c3c",
+  "THE-SOL-065": "157ba9d9da9d12d5",
+  "THE-SOL-066": "0baa7dcf5c8f2c5d",
+  "THE-SOL-067": "1ef51ea46ec21bf9",
+  "THE-SOL-068": "d5910479033de505",
+  "THE-SOL-069": "7db2a30682eaa253",
+  "THE-SOL-070": "872fdde3498f3dd5",
+  "THE-SOL-071": "4572e6c55aa234ee",
+  "THE-SOL-072": "ccb94efc1eb31c28",
+  "THE-SOL-073": "650c6f11a4e24245",
+  "THE-SOL-074": "de8d1eefd68e18d4",
+  "THE-SOL-075": "6f5d7b27c21282b6",
+  "THE-SOL-076": "d163382acf6bdd5d",
+  "THE-SOL-077": "9a5dd317311dcca5",
+  "THE-SOL-078": "ec4a020242537df4",
+  "THE-SOL-079": "34ad65564c7af12e",
+  "THE-SOL-080": "6bbe062314890e80",
+  "THE-SOL-081": "3a9c1e7dc720dd7c",
+  "THE-SOL-082": "12425ac2a468f608",
+  "THE-SOL-083": "86461f067dbb1889",
+  "THE-SOL-084": "6d114d693b7e3029",
+  "THE-SOL-085": "41d2bf0c7274815e",
+  "THE-SOL-086": "4ce13e6b066f4b61",
+  "THE-SOL-087": "e0f61058fab2b00f",
+  "THE-SOL-088": "8eb8c3ab8e5efce3",
+  "THE-SOL-089": "3be4fc1d44571329",
+  "THE-SOL-090": "095b5358a3e362d1",
+  "THE-SOL-091": "6730983a9c353941",
+  "THE-SOL-092": "1a3182b38f7d9c87",
+  "THE-SOL-093": "640dcad72233026a",
+  "THE-SOL-094": "d1bb11f9283770e8",
+  "THE-SOL-095": "c629d73fe825001a",
+  "THE-SOL-096": "16e8a828c32a8947",
+  "THE-SOL-097": "233263f5671ef058",
+  "THE-SOL-098": "3f6ec094471aa8d0",
+  "THE-SOL-099": "c0002b30e29519ed",
+  "THE-SOL-100": "977c7f4fee7b49b7",
+  "THE-SOL-101": "d2cd59465b19058d",
+  "THE-SOL-102": "8168baf202b4ac71",
+  "THE-SOL-103": "e4061ec36c4babe5",
+  "THE-SOL-104": "9cd14ee96669888f",
+  "THE-SOL-105": "1bc0c31b49a64e8f",
+  "THE-SOL-106": "ffbe9c7ce9ba335f",
+  "THE-SOL-107": "1bfae0c032fd61bd",
+  "THE-SOL-108": "3f7a8933d09b2f94",
+  "THE-SOL-109": "f3a3bc79a5c6a983",
+  "THE-SOL-110": "9f59c6bdd530e264",
+  "THE-SOL-111": "ed6a7dd800dfa2ae",
+  "THE-SOL-112": "3f2fa99925a952ba",
+  "THE-SOL-113": "41c48aa10e247bf3",
+  "THE-THC-001": "a64e31a45b6ca405",
+  "THE-THC-002": "90ad389497397073",
+  "THE-THC-003": "23de76991a64d048",
+  "THE-THC-004": "ba4438e461afafc8",
+  "THE-THC-005": "d802f4c328c4ce2f",
+  "THE-THC-006": "192903a87d47fffd",
+  "THE-THC-007": "9d2cfd007bd0e280",
+  "THE-THC-008": "d79bb0a9de871435",
+  "THE-THC-009": "bad40b63cde5cd1a",
+  "THE-THC-010": "963e7e15918a380e",
+  "THE-THC-011": "1d2b9d7f8420188e",
+  "THE-THC-012": "c583531d41d3cc9c",
+  "THE-THC-013": "632127b982883468",
+  "THE-THC-014": "437cde8aa25a1f88",
+  "THE-THC-015": "e788dcf49f78bdd3",
+  "THE-THC-016": "cddd0718b5dbd43a",
+  "THE-THC-017": "546c8531d9ccb7d1",
+  "THE-THC-018": "5bc96865bbd8ec13",
+  "THE-THC-019": "8cebf57df75988d7",
+  "THE-THC-020": "1dfabed780b8b1b6",
+  "THE-THC-021": "8e3df5702db27da9",
+  "THE-THC-022": "f1b4479ca7c73352",
+  "THE-THC-023": "d92dad739320c22d",
+  "THE-THC-024": "4492e52a1b0b3d78",
+  "THE-THC-025": "72a1780718f88960",
+  "THE-THC-026": "c8217d8bd159d68b",
+  "THE-THC-027": "ef7420e9d331c72f",
+  "THE-THC-028": "14f1a7558819144e",
+  "THE-THC-029": "d28fe3691c52a14e",
+  "THE-THC-030": "3f727a0446a60db4",
+  "THE-THC-031": "031112d8db913c27",
+  "THE-THC-032": "dede0c03d6187d9d",
+  "THE-THC-033": "9b57bd379bdbccc3",
+  "THE-THC-034": "169a4e017f57cc42",
+  "THE-THC-035": "ddcadd5d726ef001",
+  "THE-THC-036": "40ee2dc17167af67",
+  "THE-THC-037": "35302ef64c2a50fa",
+  "THE-THC-038": "4a27553f3b5669c3",
+  "THE-THC-039": "d78ecaa279635adc",
+  "THE-THC-040": "f63a43d688e27ca2",
+  "THE-THC-041": "33b4aecbe5c26c31",
+  "THE-THC-042": "3acc1d1071b8916f",
+  "THE-THC-043": "da9e3c45c48227e2",
+  "THE-THC-044": "30826e89f2e42395",
+  "THE-THC-045": "9c2a3c0e6023c49e",
+  "THE-THC-046": "a946241891ed06e9",
+  "THE-THC-047": "47071523b8bea209",
+  "THE-THC-048": "e9975fc4cfeb2079",
+  "THE-THC-049": "3e847f7eec599b02",
+  "THE-THC-050": "f1dcac0acbb3b679",
+  "THE-THC-051": "72a27b42e4bde708",
+  "THE-THC-052": "105704fcefad8b89",
+  "THE-THC-053": "17f130ea0256c89b",
+  "THE-THC-054": "6f95ba6c0d4c2252",
+  "THE-THC-055": "e903b07d941aaad1",
+  "THE-THC-056": "1c3e4403248f50c9",
+  "THE-THC-057": "6e61b5422be74081",
+  "THE-THC-058": "3eacca05519eedda",
+  "THE-THC-059": "c5bdc8f4ceb17509",
+  "THE-THC-060": "0627cf4143e71b7b",
+  "THE-THC-061": "144e505a5845ad0b",
+  "THE-THC-062": "1b72749cbb15d7a8",
+  "THE-THC-063": "6c459a0e0c9cae18",
+  "THE-THC-064": "dbdce4a33e103c4c",
+  "THE-THC-065": "c54170e9e6abf01d",
+  "THE-THC-066": "343cc23cd95392b7",
+  "THE-THC-067": "146371931cd9690a",
+  "THE-THC-068": "c21c0105899a8e90",
+  "THE-THC-069": "402a3c05ed4a6081",
+  "THE-THC-070": "cc0b235fbb6e62ea",
+  "THE-THC-071": "8ee4654f36bd9b2a",
+  "THE-THC-072": "8bad48c6ee573d10",
+  "THE-THC-073": "d313e55109007492",
+  "THE-THC-074": "e38dec07e22859dd"
+ },
+ "problems": {
+  "INO-ALK-023": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a65599fdd7ff383a",
+     "to": "74f99f7ea666bdf6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-ALK-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9fd7103cc66697ba",
+     "to": "363086ec4f06c58b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-AMP-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d14c6608b60a431a",
+     "to": "0090c63a49d828da",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-CSI-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6f6b23fd1773f665",
+     "to": "f7f09a6c1f766da3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-HAL-019": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "37ddc85a493693cd",
+     "to": "a765a0789fad9c37",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-HAL-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8a16cf40b88b4276",
+     "to": "43f3e9302ccb8dfc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-HAL-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9033cae3863ca0ef",
+     "to": "abf525c75b738c81",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-NIT-025": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "84747b848bfea91a",
+     "to": "32b096e5317d5e4e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-OXS-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "217162ae52ccd669",
+     "to": "ee7f7f376fdc0720",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-OXS-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "82587be79246a6a4",
+     "to": "1703ce401abe1531",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-OXS-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "83c74f5e9d5d2aaa",
+     "to": "12c8a54f8f42af54",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-OXS-020": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7c1dff707251a14e",
+     "to": "a217f08bcebced3c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-PPT-036": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f0bbe023990ac142",
+     "to": "d1bb184b3f5776d2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-PPT-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ef83fe04d6d2bed3",
+     "to": "923752e5f7aff02d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-PPT-046": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "867037e561657b82",
+     "to": "8f35ef44e39d2681",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-PPT-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e4c7233c4510ba6d",
+     "to": "d93a42c1fa448ce5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-029": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5e169b61c704f8ad",
+     "to": "5706738a8ba4c2ba",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-033": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3ab98bc4ad1bf56a",
+     "to": "5e12a221a49848e1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-035": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f1f4b5d12dd2cc46",
+     "to": "a46e9ffec298b74d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-036": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d0ef10a974500f83",
+     "to": "3695a07a0ce3c94b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-039": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "dd8f032d315575cd",
+     "to": "0c07030273403565",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ed9980962ce7cfd3",
+     "to": "98d25f9174da6603",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-044": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "116ab373801c9a98",
+     "to": "62eab4bec4ae6090",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "INO-TRN-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ba3964a2432c3895",
+     "to": "1b34ab55d5d62b06",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2f47f450347af038",
+     "to": "99edd01801bfd350",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "55791f28981f8408",
+     "to": "215e672f1135a020",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-032": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "07c15c2a2ad5e062",
+     "to": "8284433c69f35519",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-033": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "438bc3a4e869c9d5",
+     "to": "07bf48cb3c592b85",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-035": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a4b29086f5897492",
+     "to": "1118e8cca23fc7f1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "719d286c33e05545",
+     "to": "8f31ee1640e25203",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ALC-039": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fd19e3a6b59093d6",
+     "to": "2161aaf635ee25ef",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3f207979ffa01fdc",
+     "to": "99c6fefa6880001c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "88e4ddfeb4f80835",
+     "to": "1652a2dac300fa05",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-019": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "af318460c178e4bf",
+     "to": "c7f73eab13f22a05",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cc32842da2d3a2cb",
+     "to": "87cb0b35a2af6705",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "946ff7a3ea2e7d17",
+     "to": "d8ab1e55e81f5370",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "74178bd84e09a0f0",
+     "to": "53a63d940be8fc8f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-025": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e8aa88aa20a3c702",
+     "to": "bd284760036d1e76",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-026": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6ed56f0012b4e5d3",
+     "to": "5dbaee35fde2fc20",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-027": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "dc5c95d4da9f6d79",
+     "to": "1912d8eea6efebba",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-028": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fe6a593d6ea0b781",
+     "to": "891f6e85834f74a5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5f47cc219c6c50a9",
+     "to": "7625f657c9591745",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-031": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "38ade501a72977ef",
+     "to": "8f28e1ae0ff7491b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-033": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "369bb3598838bb74",
+     "to": "68ee1d265b43d88b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b641d660c868ddb8",
+     "to": "45cc4c44b4dd1504",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-056": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "052726578062162f",
+     "to": "4534b20ad1a98b4d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e7ecaff187f4db18",
+     "to": "cbd42ba16747c4a8",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-065": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ed56fb3d8de72c63",
+     "to": "8daa251a8bc664d5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "eedc62ea33e23624",
+     "to": "2e5ea8231c5e3e07",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-069": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "aff40561b8b9fec4",
+     "to": "31293b87a25d0e0f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-070": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "06573250985c2d22",
+     "to": "1a5e478bff5bc3e1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-072": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1e8784e18df57a64",
+     "to": "224c53fb928886f9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-073": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "da24ae7592b718ca",
+     "to": "9493012ecc795159",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-075": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "913a070d5e50e824",
+     "to": "0ba96b8404c18d28",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-076": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "467271e7ad7aef95",
+     "to": "f9d310d457c18a64",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-078": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "443d3ee07146e195",
+     "to": "a82aa13fc4fed22f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-079": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ec8866f5bfc0e213",
+     "to": "a3037ed022109814",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-083": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "97d4a6d23df3290d",
+     "to": "c8e4c4814a3baca5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-084": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a4c4ebf0d5c8e30e",
+     "to": "4d4472e4179572e8",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-087": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "def3324793497ca6",
+     "to": "a14900b6db44c07e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-088": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "36ef32cbdb3963fa",
+     "to": "ef387345fe0be6e6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-090": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a1eee17d0ef551f9",
+     "to": "7a81e3b8684d660e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-ARO-097": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7d0c2115415cfdc3",
+     "to": "e0d972552f48a7b0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-009": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e1476547ddf91c9e",
+     "to": "38971415776d2b88",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c3331ecc6339e711",
+     "to": "7ddfe23e0aefdea5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9f9c9273a5b1dfc8",
+     "to": "9684220490719051",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b4da0493ac3bceee",
+     "to": "6d850034d1312f81",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "66518fcae087a069",
+     "to": "2748f4fac476ed68",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4b15d89856bf3f0e",
+     "to": "9e6d56a9db8f154c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e464bd61f60aaa6e",
+     "to": "3190074d4bf9522a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-048": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "bfb1719412238c89",
+     "to": "445ef7385b0b52ad",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3f0a49352ae0acc6",
+     "to": "d7ce907cb3af806b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c3d76d9471426ef8",
+     "to": "476e6308aaf3d69b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-051": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4ee7ff18c2224e84",
+     "to": "9c34de2903f53848",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-052": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4d0efec25b071cbb",
+     "to": "d0aea1a8fece64f4",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "83035bb3b7a3ffa1",
+     "to": "cde1bc15cc8ea6df",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-054": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e36324efeadbdaa6",
+     "to": "3cfc6d9eed012663",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-058": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b11a07e505da3a1a",
+     "to": "9e89540ffe4bed1c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "02648a384b925bd7",
+     "to": "bdbb5fc40c8d3895",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-061": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "de5472056b14d2c1",
+     "to": "08cba0f3d08ecd83",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-062": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6b8723efac935d9a",
+     "to": "73bbb6f1ccbf418d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-063": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "adb398c4f4bb3ffa",
+     "to": "cb36a0651734cfd2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-064": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8c65f5e5122c3a51",
+     "to": "d0eee7c1f04f1e25",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-067": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2afdc1d2210ba5ee",
+     "to": "10eb46a5c8dabf81",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e35481f753b49dc3",
+     "to": "b70083be4f85f725",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-069": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "71863fede9db1d13",
+     "to": "a591505fbebec080",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-073": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "db6d8e9ba74ee901",
+     "to": "31a67b269a10b7ea",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-076": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "08182375a0295c99",
+     "to": "54b8f087663f8a68",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-CBX-077": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7a4e4d3a999cf81b",
+     "to": "cf17cff0e6627846",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-DET-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "15a2b598d037768a",
+     "to": "8d69622c9bc94b59",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-DET-035": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "85ed287ff31ee7a5",
+     "to": "47017e13524a45d6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b2b95a033a60708b",
+     "to": "e5aa01c1c9193442",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5d815a163b2cb67d",
+     "to": "cc0a51661f1217f0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c411d5122ae5fae8",
+     "to": "6ab56b7c5e99f02b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-045": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "02cbff66566a4c0e",
+     "to": "2eb5c4bc742cf0fe",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "46ec2e8f149697cd",
+     "to": "b03bc8facc30f2ff",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d3c21337024c28ac",
+     "to": "801bbd5af3653533",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-054": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "37e0850688cee151",
+     "to": "190f9372315cf6d3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-057": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "59ad5aa2babc762d",
+     "to": "8eb6f0ac9718215a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-HYD-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "862e61211e3c5eef",
+     "to": "6911e86f179aa8dc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0b78a8c33f9e7a54",
+     "to": "eadcbe00df767ceb",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-019": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c058ae25886f6e29",
+     "to": "48571ead7403eac9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a4d001c65a155474",
+     "to": "de0422de062e8a42",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2f2406f350ff66b1",
+     "to": "5f37bf36a9327081",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cb8e153e743b7138",
+     "to": "96a115a9618ba37c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-058": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4521cb1e13b30c86",
+     "to": "caf7ee5ee83a1555",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "63d664ed125cfab4",
+     "to": "153d6394046d593b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-063": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "139330be799e304e",
+     "to": "6a5827f68afd7103",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-065": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "16968218efd970d0",
+     "to": "683ba465315f17ea",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "ORG-STR-072": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4044749dbe456b24",
+     "to": "8a939a6da6ce924f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-FIB-007": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ba34182634ec56a0",
+     "to": "80f79986785fe067",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-FIB-008": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "eec07104725b2f1f",
+     "to": "c11151fc54ec3559",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-FIB-009": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cf2267e2dc74b14f",
+     "to": "e4df9b8a9fe7623b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-FIB-010": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a6bd70801bc3b021",
+     "to": "463f82c040fd72a5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cac81f70ea626544",
+     "to": "66ee9336956c6d84",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a53267450f130ee5",
+     "to": "e73ef80d6984c2dc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "66f6a1f1b3abea28",
+     "to": "540c70c7587bff1e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "896cfff67d553eab",
+     "to": "600e918e4011238d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "166cad71ec452a69",
+     "to": "904f44ba390b733d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-032": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "66f9462cbca4e9d9",
+     "to": "89a0a8543b899557",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-046": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "716157cf351a7ffa",
+     "to": "c69160ae9565b7cb",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6e9ca91d38b619b5",
+     "to": "8f4f6f233f5047bf",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-057": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4635659c33b69b2e",
+     "to": "6d6777cbb9d3b8db",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-065": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f3161c1c02f1ee10",
+     "to": "99f7dd41f6693be0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-066": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "87fa22f926f6e91c",
+     "to": "e2c7ef22cd084962",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-PRT-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6232ae1f4a830164",
+     "to": "982a15f289858abe",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-009": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "93215afc09839402",
+     "to": "c2ce26a0c41fffa3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-010": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "30a38b57ac3ee281",
+     "to": "466962a8a1fb98e7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f4441b7f23f2c289",
+     "to": "d38d05dd46ab5080",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8061849fcfe198ba",
+     "to": "bb7e5392605d5cff",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-025": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1795477fd71266d0",
+     "to": "eabcfdff051477e1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-027": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ec49b917614c3aa7",
+     "to": "d7d152d60f10a8b6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3f7d1ee78bb74c4e",
+     "to": "b6187557279f67ca",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RES-033": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9427d58223389f04",
+     "to": "54f35f770a950fc6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-006": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d977ca3d9fce2526",
+     "to": "38065a3d65a802f8",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-007": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1cc81962d3824e37",
+     "to": "56f51391bd1d9679",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-009": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "50e2d5228b7a3370",
+     "to": "e8a942647de2d00b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-026": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7cd43d78c0e40481",
+     "to": "b08dec9f39a47126",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-027": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8614f941900f7786",
+     "to": "5a4b5c55a9d65c36",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-028": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "dcabad64d55fb168",
+     "to": "27bc3ddd2fb9081a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-RUB-029": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e6d241cab1932a92",
+     "to": "26ec1b751e3cc89f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c1fc2b201fef5841",
+     "to": "f7a8e4094e7ea230",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ef474669c3ad15b1",
+     "to": "cad87e476824c5a9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-020": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2552f9cc191adf54",
+     "to": "bca68013b060e6c1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-033": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "191e04274408289f",
+     "to": "9c5de547e98b587e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-042": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9d3ca0b14ce196d8",
+     "to": "03688a3cab01fc41",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-045": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "98f391ebcbcb0c1b",
+     "to": "337b1ae55c2f1334",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cb322c8a8c987e4f",
+     "to": "dfac9930e40c2ba5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ae7a2a59ea795724",
+     "to": "b26ffb76015d3382",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-051": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e2673934f8de13aa",
+     "to": "9a774555e4897ffd",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "POL-SUG-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "03521e6cadb1e2f4",
+     "to": "4ae66735d294acbf",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d6b3c6590434a61a",
+     "to": "7ca58c895617f1be",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1551e10199703ed7",
+     "to": "8c78a040a055fe24",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c2a53c798b1f267f",
+     "to": "bfab34fd5856dc20",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-029": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "623ed3e11e207ea2",
+     "to": "da1075bedd6daf2d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4edcb07ba62d2aad",
+     "to": "5708391ed2908ee3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-035": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "56662f28457f1b3b",
+     "to": "46aedc08a6c69423",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-041": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "538005023dffccb3",
+     "to": "5377d8882f68e516",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ACB-043": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ae6309c08f7a842a",
+     "to": "7083d64a738088a5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ATM-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6145c33b39503df2",
+     "to": "b7e45abdb6118a09",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d9c9f8b1fe89b7db",
+     "to": "e5c0e686b0c36228",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fe3fa3aa7ae291e7",
+     "to": "cc2eda42addcc9f3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-048": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3924b4d4e7f9cf64",
+     "to": "c04145333374c7bf",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-061": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3f19884813b272d4",
+     "to": "3087e4fcfb7c166d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-069": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0ff0204e2ea48826",
+     "to": "7e92195902eed2d6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-072": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4cb31b2c567897fd",
+     "to": "6912978da547d047",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-073": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6a8528fce1ea956e",
+     "to": "a7177e69304f8e67",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-076": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "79b9c9295cf7cf22",
+     "to": "8bb96719145a4e58",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-077": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e8f17f6af4bc73b2",
+     "to": "c676bad87b70298f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-082": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d9247b734579434b",
+     "to": "9ec81390047b99ac",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-084": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "75f7e24f4607836c",
+     "to": "f0cb89b5b7036e35",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-088": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "573c77932398e4f0",
+     "to": "5fcc10cb4a6082de",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-094": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "34272843400f8d40",
+     "to": "19adbcc4e05b7154",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-097": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ad4f2262aee2829c",
+     "to": "42151486e68c151c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-098": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1c1870d3592f1ce4",
+     "to": "b1db3c8dcee0a17d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-099": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e31c8af601062e6a",
+     "to": "eec8c4e347d93d4e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-104": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e8c115c16915f98c",
+     "to": "691b3e17371ac9a9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-111": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ce94f3fc26c743a2",
+     "to": "965700381d053f20",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-BND-112": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c85ef267e5ff55ba",
+     "to": "7d1a5138b6ae7763",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-010": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "acf29313b0a002f5",
+     "to": "7aed12926daf2b03",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a1f8a2f5c79ff183",
+     "to": "d185941c57dcae70",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7b3f7c4323f56f48",
+     "to": "97b84cf0f645e9ef",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-020": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9c7a3ca2c0df81f9",
+     "to": "892a9f7fce89a11e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d6adbfcb22b8d8a4",
+     "to": "573eac60cd61c363",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fb70ca946fe4b818",
+     "to": "465e0bee1daab3f7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-025": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3cfa5570bb492fe9",
+     "to": "8ecba6d22467e82c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9d93730460879139",
+     "to": "3258c0b53eeb319a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f51ef2b16a76d7eb",
+     "to": "bdfd809ee9c5899d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-041": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e54cfad3fc302aa8",
+     "to": "531276005ef335f8",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-048": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "79db19902525a575",
+     "to": "29071c74228fc3c7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e1226224e39f7f1d",
+     "to": "08751daf7d20d8fe",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f73c50c3b62a1c64",
+     "to": "b0f4d7278d7d6e94",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-057": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d3fcb3a53802c412",
+     "to": "c8eadd051c50ce90",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-062": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b9bb4282464d7c3d",
+     "to": "9b2062c92f5e1a64",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-063": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ac46cd3b22c66e94",
+     "to": "976ace390dc615a5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-064": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ec6a6faa97ea9baf",
+     "to": "25edf5fc0e38a721",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-065": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0ab80121b807af8a",
+     "to": "313124cce9f29323",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-066": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "65b8eac41153be83",
+     "to": "6093c79c1ad0506e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6ffc187d6809c528",
+     "to": "aa1125632ec58b62",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-070": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1741beea26cbdd24",
+     "to": "39ff625316f5efd7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-071": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1512e2a3f3f1f447",
+     "to": "1166e0c578c6fef9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-076": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1997d884660fd87b",
+     "to": "ae10fe6fadca75ea",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-078": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cad536fc769f55d1",
+     "to": "229a158acea3d25c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-081": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "defdf00b63dc3aae",
+     "to": "31f56cb89841e0f5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-084": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0498742f17da9173",
+     "to": "93cff93c749501af",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-089": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d276cb9d9a0f305f",
+     "to": "f8887c0e42869249",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-093": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "92112392e562d9e5",
+     "to": "33cb59e50b84dcfa",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ELC-095": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a93bcea5277412e7",
+     "to": "29af8c5d5cdd37bc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-010": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d75567402d76f393",
+     "to": "6cf0c679bd476df1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "093b9d5de36a3508",
+     "to": "207e3856887c7ae2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9de7b93ac0a925b5",
+     "to": "43827d2fd3daf363",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3157f0c507e6cddb",
+     "to": "4ac2d3f9e28f03ee",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0a40b8805df9bbf6",
+     "to": "2ed3215ff52e394c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5c30e11b5d1130e1",
+     "to": "71838d81c6eeb00c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-028": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d8c13b24d19f098d",
+     "to": "e5a245a39c638832",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fe06c9a6b7d65ead",
+     "to": "cf86811b078e66d9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-031": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9e337f86fb22b299",
+     "to": "786c175e558345fd",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-032": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7094a869f544e9c9",
+     "to": "8e3e8475e57dadac",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a1b33129d271c6a2",
+     "to": "358aadc2eac6c722",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8c2f07a4f501b14a",
+     "to": "a0b08f33b01d251d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-077": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0d967e52b7caca56",
+     "to": "f5bf10c364809c9e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-078": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "99f2f2d37dc949e6",
+     "to": "c6783b40fa47d514",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-082": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "99b742698714c9e3",
+     "to": "8cce9513e1772ed7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-091": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "636df047dfe1d09e",
+     "to": "483f4b3ecc03bc59",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-092": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6aba5657a0670b33",
+     "to": "8280bf81dd72fd09",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-094": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e0349f3efc09f40c",
+     "to": "49c61df6b33500c6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-095": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "491253f44bec355e",
+     "to": "5ff219ede38b2913",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-096": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7f3e2fbfd3aaab09",
+     "to": "8ea2d25c880f895c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-097": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7fd80849b4ef3c9b",
+     "to": "ab1671064fa5c50b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-098": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "15171c1c7284962a",
+     "to": "358a786764978097",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-112": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f322f11530040ef4",
+     "to": "2a293bd5e029e3f7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-113": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d17733711bee4fe4",
+     "to": "1f80a8e51054a3c7",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-117": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "19568436c150af80",
+     "to": "d9647c3f7c267686",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-120": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "25aa33ab7db46d6d",
+     "to": "8a5aee474d4e902b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-123": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "71ac22772ab170b6",
+     "to": "5848f8b6738dd254",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-124": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fba8caed3ea53494",
+     "to": "c6e587c971dce322",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-125": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "be3478e071170745",
+     "to": "f551aaf79b030fd9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-126": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e2ae3046421f8949",
+     "to": "cf8d5538d81584da",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-127": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3cbe6ff8a909c5fa",
+     "to": "5e9c89cc1e7eba73",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-128": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "351bced55e11cbf4",
+     "to": "110669a4a3375088",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-129": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "517d62b9c489264b",
+     "to": "40d8bb0c03581027",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-132": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0578598336bad960",
+     "to": "e428c72b7bc43e12",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-134": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a2988f5881726a09",
+     "to": "791fa1c7ff20a46d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-135": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e7dfbfd05f8c1228",
+     "to": "7aec89222dd77616",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-137": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4f70eaedd2db53b4",
+     "to": "2dc20fa9d43e7ae1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-147": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c740a6946a43f202",
+     "to": "c2a492236a8f6fb3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-155": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "95d6426a9c3813ac",
+     "to": "d5986c14f670a97d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-158": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "28dfb15334384efd",
+     "to": "bc2e81c08004ec5a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-EQL-160": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "71a0a99763866a51",
+     "to": "3f36a2f2233b9c73",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "857d27fa8fcbcc6f",
+     "to": "c0c1f2b088b5cfdd",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4baa466ea2b00de8",
+     "to": "7669bd7b4a1122a9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-016": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ce909eebbf307baa",
+     "to": "76550adeb2a83f03",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4064afb8ecb637d1",
+     "to": "0a52579a6b743aea",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "09cf524f5dbc58a7",
+     "to": "575420e10a770c0f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-020": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a757ba31541df439",
+     "to": "8770c89afc4d2e56",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f1aca1cf2b1cb210",
+     "to": "21167d9060d950dc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4a0c0f5e5209cac8",
+     "to": "6eebe62413ac9236",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e129f4edce5838e7",
+     "to": "6a3b483c315ad0b2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-031": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "81ea5beee818e2d6",
+     "to": "e9a03434179a8d06",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "455d965d3f19952b",
+     "to": "4557ef979034f877",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-040": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8460bf08cc565878",
+     "to": "715b7ad4a1199e75",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-042": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4915e53058c75544",
+     "to": "8ea009035fadd166",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-045": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "bca92c248be2715b",
+     "to": "7c1a8d4fd47c8eb5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-046": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "d5941381452f7ac4",
+     "to": "cbcb3f897e5c9804",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-048": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "acc01858027312d6",
+     "to": "ca4c106f3e8504b6",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2e5a94cbba09f63c",
+     "to": "504b1944adc07808",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9a4000fb530c49ce",
+     "to": "d6e5d8e1f634b7e0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c7929d164528051c",
+     "to": "e0d049e3cf3bc908",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-055": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0102ab520dd26a1e",
+     "to": "2f5f34266c7920c9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-056": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5a47f347045013f3",
+     "to": "60952a1737a05a62",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-061": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c696db3d975b4513",
+     "to": "ee06384cd94945e4",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-064": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7254eec2d1f83951",
+     "to": "be42e63bb1a20504",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-065": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ac996adb421a49fd",
+     "to": "11e268aef06d092b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-066": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2346dab30271d60f",
+     "to": "63db0f44029cff2e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-GAS-069": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e2f49623d307e9ba",
+     "to": "3b75fb033dcc5c80",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "22754147b62508d6",
+     "to": "87cecc388459906f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9488b869a737d1fd",
+     "to": "265ddf6fb361e89c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "66bfaef4ca4678ca",
+     "to": "cfd03141306aed45",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c6f809446cb6d515",
+     "to": "26ca9083bb78c71e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-020": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "73fd26108b323068",
+     "to": "61e805115f20a566",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "487d02b31c6c351a",
+     "to": "24ce2c464b79a430",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-052": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6e9d93cece6ac7a0",
+     "to": "0e35811faa55d0d5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-057": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a33d1d5ec355e47b",
+     "to": "d2d8d8df703bbd7e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-058": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a33b537985322706",
+     "to": "bec165b4c92b9f76",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-060": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "419cc37f00a7610d",
+     "to": "69fe8383163605f9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-071": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1ff3c667d525b5ab",
+     "to": "c205cbd1d529d4f4",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-073": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cd28b2025ed459ad",
+     "to": "b72e864731bfe68e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-083": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6899580bba01ec57",
+     "to": "ae0c0a5f1fe69325",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-090": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e6fc82e73e10cdc1",
+     "to": "51fd308bd0c0f12b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-099": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a9f2d15c5e612dd0",
+     "to": "db36f8705d200b1e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-102": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "23da59e6ce74eee3",
+     "to": "c6f600ad8e3359c8",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-103": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cab3ecea65424161",
+     "to": "e5685dd0f634b1dd",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-106": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "df405c61127641a9",
+     "to": "68d072d55e2a3379",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-108": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e8fd931b53a32c0a",
+     "to": "3026315ac792d78a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-110": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "739b291723377cab",
+     "to": "1ac8f9cd6c31d639",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-ION-111": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b3130da801b03f11",
+     "to": "486aef696cd96a3b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-014": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ff846ef1305bd347",
+     "to": "1478363c2c2bd998",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-030": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "724663345b7d7d4e",
+     "to": "2489c10ecbc1dd69",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9884a461c63945bc",
+     "to": "4bbb289ff13e2453",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-041": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ad33b7d266024f44",
+     "to": "f99b7cf33add90b2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-046": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ddc7e914d4078f77",
+     "to": "8e5a34db6988d697",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ef4c925ee202fa6f",
+     "to": "f3599dc5920f5f1e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f3c3a75f37cfcf70",
+     "to": "58a2c0fd99a81c23",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c48ac51066ac628c",
+     "to": "fb4d7c14647676bc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-MOL-052": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7d2488f293845569",
+     "to": "6138ba098b6291c9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "051b35988aef9420",
+     "to": "855c9d45dfdc5b4d",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-035": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "01edc59d971b2667",
+     "to": "c5eb5c54da4d3124",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-036": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "61069bb82da7ef4e",
+     "to": "b7ea9a0be26ad8d2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-037": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f76af26f4a58dd26",
+     "to": "f74ce604ff7ed607",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-038": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9ec1158965ea01eb",
+     "to": "9676d08595dc03b1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-049": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "736b07c8dfa07a15",
+     "to": "9972e26efc22a49f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e72a2d8a084b72c2",
+     "to": "ad74ed848da456bc",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-052": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "945bacfe4ba435c1",
+     "to": "293d18483e0d4ea9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f025aa898563c8da",
+     "to": "3684182d786c5836",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-054": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ddeed76f9cafc7b8",
+     "to": "f110e8ef782b95b2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-RDX-055": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "58ccd05bf2412a01",
+     "to": "bd7dfde540037164",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-016": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "40a77ce1aeccc57f",
+     "to": "864130e7a0d2c9b4",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-017": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "1bdd68fde59ec642",
+     "to": "3247502b3a00e4f0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-018": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e14ec60e1f2d2705",
+     "to": "fd7c13ba0ce136aa",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-019": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "693d09dd9a874b32",
+     "to": "c33b0618a45b9473",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-021": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cd5b40b7d7015645",
+     "to": "165eae1ab5a355cf",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a95558fde9725d8e",
+     "to": "c7ffac2722a74098",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-024": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "4654d571d0851cd2",
+     "to": "1a8fb5a7c4fae8a9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-026": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e72bdb89c9a0b04d",
+     "to": "f014c9dd086565b3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-041": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f2fb017974eeeaef",
+     "to": "4679d62a453c61f0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9cc4bc95683e9613",
+     "to": "f973e7658d2b131e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-050": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7318e25afbe8d8aa",
+     "to": "c4d312ea3d2ffcd5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-055": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6ed4e954173c4180",
+     "to": "6f667d42a7a08eea",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-060": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ceef0a4b9ddb6d6c",
+     "to": "c09b303257320098",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-068": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7fd49b9a0feaec10",
+     "to": "d5910479033de505",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-070": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6e3bc4e10d25207c",
+     "to": "872fdde3498f3dd5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-073": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "80664129a13b27ed",
+     "to": "650c6f11a4e24245",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-074": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "be73719486dca09c",
+     "to": "de8d1eefd68e18d4",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-077": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "ac8f619a560587dd",
+     "to": "9a5dd317311dcca5",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-083": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a90f04e118c7ed7b",
+     "to": "86461f067dbb1889",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-084": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2abf553652b8599b",
+     "to": "6d114d693b7e3029",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-087": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b6c2c14466ad3cea",
+     "to": "e0f61058fab2b00f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-089": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6f4b2de31b50abaf",
+     "to": "3be4fc1d44571329",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-090": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f95a77a92c6b2781",
+     "to": "095b5358a3e362d1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-093": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "e2285d42ec7c9f6d",
+     "to": "640dcad72233026a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-095": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "0164051fc596b490",
+     "to": "c629d73fe825001a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-096": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8a17f85112408e84",
+     "to": "16e8a828c32a8947",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-097": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "22d8e5c1f82050f8",
+     "to": "233263f5671ef058",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-098": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "511b80c7d4bee466",
+     "to": "3f6ec094471aa8d0",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-099": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "df569d32546ef04c",
+     "to": "c0002b30e29519ed",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-102": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "906409421d371c56",
+     "to": "8168baf202b4ac71",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-105": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a4c6d62c274e2637",
+     "to": "1bc0c31b49a64e8f",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-107": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a5ddd8572874a40e",
+     "to": "1bfae0c032fd61bd",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-108": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "7205bf221649a27a",
+     "to": "3f7a8933d09b2f94",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-112": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f8008f5f8a24fec6",
+     "to": "3f2fa99925a952ba",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-SOL-113": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "b4bc5207cf6b7901",
+     "to": "41c48aa10e247bf3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-011": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a2079d5267cdc14c",
+     "to": "1d2b9d7f8420188e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-012": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "a3086dc583441b6b",
+     "to": "c583531d41d3cc9c",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-013": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8edbc019aaf1831c",
+     "to": "632127b982883468",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-015": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "5c50e718481d94ea",
+     "to": "e788dcf49f78bdd3",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-016": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c75739acfc7d6bb1",
+     "to": "cddd0718b5dbd43a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-022": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "592e944ca493d841",
+     "to": "f1b4479ca7c73352",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-025": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f82a77a9f8d1545c",
+     "to": "72a1780718f88960",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-029": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "58fd619a3b6e30c9",
+     "to": "d28fe3691c52a14e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-043": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "51789d62c9c5a82a",
+     "to": "da9e3c45c48227e2",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-044": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "638184807344b715",
+     "to": "30826e89f2e42395",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-045": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "c043aa09deaa98b5",
+     "to": "9c2a3c0e6023c49e",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-046": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "76669fbcb8bb13d6",
+     "to": "a946241891ed06e9",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-047": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "60a70f9199f6f34e",
+     "to": "47071523b8bea209",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-051": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "21dc8abe2feffe31",
+     "to": "72a27b42e4bde708",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-052": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "cdada10e0994eb88",
+     "to": "105704fcefad8b89",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-053": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f6ca7ad64dc95b19",
+     "to": "17f130ea0256c89b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-054": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "6bb606ac2f0741f8",
+     "to": "6f95ba6c0d4c2252",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-055": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fab8e43ff26d5bb5",
+     "to": "e903b07d941aaad1",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-057": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "fb1af28eadf4bad0",
+     "to": "6e61b5422be74081",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-058": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "2804d63bc2d8fb08",
+     "to": "3eacca05519eedda",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-059": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "9fa344b15d4ce512",
+     "to": "c5bdc8f4ceb17509",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-060": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "400f21cb4e03d8db",
+     "to": "0627cf4143e71b7b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-061": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "3d288553d98bf6eb",
+     "to": "144e505a5845ad0b",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-067": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "f2d2baa5a9ed7335",
+     "to": "146371931cd9690a",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  },
+  "THE-THC-069": {
+   "epoch": 2,
+   "history": [
+    {
+     "level": "major",
+     "at": "2026-12-31T06:31:26Z",
+     "from": "8df89874c375c47a",
+     "to": "402a3c05ed4a6081",
+     "reason": "類題点検で C（元問題に似すぎ）と判定されたため、同じ ID のまま作り直した（docs/ruidai-c-rewrite-2026-12-31.md）"
+    }
+   ],
+   "since": "2026-12-31T06:31:26Z"
+  }
+ }
+}

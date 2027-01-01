@@ -22,6 +22,9 @@ quality.checks.human と verified は false のまま。人による内容の確
 - `docs/audit/a5-acid-base.json`（A5 酸・塩基の接続監査）の次の 29 問の判定は、**作り直し前の問題文に対するもの**で、今の問題には当てはまらない。A5 の記録は監査の記録として残し、書きかえていない。見直すときは作り直し後の問題で判定し直す。
   THE-ACB-012, THE-ACB-014, THE-ACB-024, THE-ACB-029, THE-ACB-030, THE-ACB-035, THE-ACB-041, THE-ACB-043, THE-ION-013, THE-ION-015, THE-ION-017, THE-ION-018, THE-ION-020, THE-ION-021, THE-ION-052, THE-ION-057, THE-ION-058, THE-ION-060, THE-ION-071, THE-ION-073, THE-ION-083, THE-ION-090, THE-ION-099, THE-ION-102, THE-ION-103, THE-ION-106, THE-ION-108, THE-ION-110, THE-ION-111
 
+## 学習記録
+v0.8.3 で、作り直す前の問題を解いた記録を、作り直した問題の「済」・復習・統計・推薦に使わない仕組みを入れた（`docs/content-revisions.md`。記録は消さない）。
+
 ## 作り直した問題
 - INO-ALK-023, INO-ALK-024, INO-AMP-011, INO-CSI-014, INO-HAL-019, INO-HAL-021, INO-HAL-022, INO-NIT-025
 - INO-OXS-011, INO-OXS-017, INO-OXS-018, INO-OXS-020, INO-PPT-036, INO-PPT-037, INO-PPT-046, INO-PPT-049
